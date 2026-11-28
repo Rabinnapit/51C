@@ -392,6 +392,9 @@ async function syncTests() {
   K.CORB.set('progress.seen.k1', '2026-11-29');
   K.open(); await settle();
   ok(rowSeen(server4.row('shared@example.com')) === 'k1', 'Board Ready saves to its own table with that sign-in');
+  ok(K.toasts.filter(function (t) { return /signed in as shared@example\.com/.test(t) && /saved to your account/.test(t); }).length === 1, 'and tells the reader once, because this app never showed them a sign-in');
+  K.open(); await settle();
+  ok(K.toasts.filter(function (t) { return /signed in as/.test(t); }).length === 1, 'it does not say it again on the next opening');
   ok(K.session().lastSync === 'B2B-LAST-SYNC' && K.session().lastLocal === 'B2B-LAST-LOCAL' && K.session().access !== 'expired', 'the sign-in was renewed and B2B Exam Prep\'s own notes are untouched');
   ok(K.notes().uid === u4.id && K.notes().lastSync, 'Board Ready keeps its own notes apart');
   K.acct.signOut(); await sleep(30);

@@ -294,8 +294,9 @@ Fiscal Law & Funding · Competition & Market Research · Acquisition Planning & 
   lastSync, lastLocal}`, the key and shape B2B Exam Prep uses; `lastSync` and `lastLocal` are B2B's and are only ever
   carried over. Board Ready's own notes are `corb.sync` `{uid, lastSync, lastLocal}` (the account copy this device last
   saw, and this device's `meta.updatedAt` at that moment). Other keys: `corb.acctAsk` (how often the reader was asked to
-  make an account) and `corb.b2bSync` (B2B's two fields, set aside at sign-out and put back when the same account signs
-  in here again).
+  make an account), `corb.b2bSync` (B2B's two fields, set aside at sign-out and put back when the same account signs
+  in here again) and `corb.signedHere` (the account that signed in through this app's own screens; a reader who arrives
+  already signed in through B2B Exam Prep is told once, when their progress here is first saved to the account).
 - **What counts as a change.** `CORB.set()` on a `progress.*` or `profile.*` path calls `CORB.store.stamp()`, which sets
   `state.meta.updatedAt` (and `meta.profileAt` for name, organization and warrant class) and emits `'stamp'`. Paths in
   `NO_STAMP` (`01-store.js`) do not: `progress.lastView`, `boards_live`, `projector`, `regs.calc`, `path.primersLast`,

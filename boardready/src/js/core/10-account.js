@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   var CORB = window.CORB;
-  var SESSION = 'b2b.account', SYNC = 'corb.sync', ASK = 'corb.acctAsk', B2B_NOTES = 'corb.b2bSync';
+  var SESSION = 'b2b.account', SYNC = 'corb.sync', ASK = 'corb.acctAsk', B2B_NOTES = 'corb.b2bSync', HERE = 'corb.signedHere';
   var TABLE = 'boardready_progress', ARCADE_BEST = 'boardready.arcade.v1', STATE_V = 'corb-state-1';
   var LOCAL_PROGRESS = { boards_live: 1, projector: 1 };                                             // live board-room state stays on the device
   var LOCAL_SETTINGS = { connector: 1, boardPasscode: 1, projector: 1, termsAccepted: 1, theme: 1, voice: 1 };   // secrets and this device's own choices (a voice exists on one device only)
@@ -405,7 +405,7 @@
   acct.signIn = function (email, password) {
     email = String(email || '').trim().toLowerCase();
     return call('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: password } })
-      .then(function (j) { keep(j, email); return afterSignIn(); });
+      .then(function (j) { write(HERE, keep(j, email).uid); return afterSignIn(); });
   };
   acct.signUp = function (name, email, password) {
     email = String(email || '').trim().toLowerCase();
@@ -425,7 +425,7 @@
   };
   acct.deleteAccount = function () {
     return session().then(function (s) { return call('/functions/v1/delete-account', { method: 'POST', token: s.access }); })
-      .then(function () { save(null); write(SYNC, null); write(B2B_NOTES, null); changed(); });
+      .then(function () { save(null); write(SYNC, null); write(B2B_NOTES, null); write(HERE, null); changed(); });
   };
   acct.google = function () {
     if (navigator.onLine === false) { CORB.ui.toast('You are offline. Connect to the internet to continue with Google.', 'warn', 5000); return; }
@@ -456,7 +456,7 @@
     }
     if (!p.access_token) return false;
     call('/auth/v1/user', { token: p.access_token }).then(function (u) {
-      keep({ access_token: p.access_token, refresh_token: p.refresh_token, expires_in: +p.expires_in || 3600, user: u }, u && u.email);
+      write(HERE, keep({ access_token: p.access_token, refresh_token: p.refresh_token, expires_in: +p.expires_in || 3600, user: u }, u && u.email).uid);
       if (p.type === 'recovery') { changed(); whenFree(newPassword); return; }
       return afterSignIn().then(function (r) { whenFree(function () { CORB.ui.toast(hello(r), 'ok', 5000); }); });
     }).catch(function (e) { whenFree(function () { CORB.ui.toast(e.message, 'warn', 7000); }); });
@@ -466,7 +466,7 @@
   // save a few seconds after every real change while signed in (and again when the connection comes back)
   var push = CORB.util.debounce(function () {
     if (applying || !acct.signedIn() || navigator.onLine === false) return;
-    if (!settled()) { check(quietPage()); return; }   // signed in, but not yet matched with the account (the first try failed)
+    if (!settled()) { firstCheck(quietPage()); return; }   // signed in, but not yet matched with the account
     var n = notes();
     if ((CORB.state.meta.updatedAt || '') === (n.lastLocal || '')) return;
     saveOrCombine().catch(function (e) { acct.error = e.message; changed(); });
@@ -474,16 +474,28 @@
   CORB.on('stamp', function () { if (!applying && acct.signedIn()) push(); });
   window.addEventListener('online', function () {
     if (!acct.ready() || !acct.signedIn()) return;
-    if (settled()) push(); else check(quietPage());   // signed in while offline (or in B2B Exam Prep): match the two now
+    if (settled()) push(); else firstCheck(quietPage());   // signed in while offline (or in B2B Exam Prep): match the two now
   });
   // an app left open (or installed and brought back to the front) checks the account again, at most every five minutes
   var lastCheck = 0;
   function check(redraw) { lastCheck = Date.now(); return sync(redraw).catch(function () {}); }
+  // The reader signed in somewhere else (B2B Exam Prep in this browser, or this app in another tab), so this app never
+  // showed them a sign-in. The first time their progress here is matched with the account, say that it happened.
+  function firstCheck(redraw) {
+    var s = load(), tell = !!s && read(HERE) !== s.uid;   // signed in through this app's own screens: they know already
+    return check(redraw).then(function (r) {
+      if (tell && r && r !== 'pending' && acct.signedIn()) whenFree(function () {
+        CORB.ui.toast(r === 'restored' || r === 'combined' ? hello(r) : 'You are signed in as ' + acct.email() + '. Your ' + appName() + ' progress is saved to your account.', 'ok', 7000);
+      });
+      adoptName();
+      return r;
+    });
+  }
   // B2B Exam Prep, or this app in another tab, signed in or out: the top bar follows, and a new sign-in is matched
   window.addEventListener('storage', function (e) {
     if (e.key !== SESSION || !acct.ready()) return;
     changed();
-    if (acct.signedIn() && !settled() && navigator.onLine !== false) check(quietPage());
+    if (acct.signedIn() && !settled() && navigator.onLine !== false) firstCheck(quietPage());
   });
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible' || !acct.ready() || !acct.signedIn() || navigator.onLine === false) return;
@@ -497,6 +509,7 @@
     if (fromRedirect() || !acct.signedIn()) return;
     setTimeout(function () {
       whenFree(function () {
+        if (!settled()) { firstCheck(true); return; }
         check(true).then(function (r) { if (r === 'pulled' || r === 'combined') CORB.ui.toast('Your progress from your account is here.', 'ok', 4000); adoptName(); });
       });
     }, 2500);
