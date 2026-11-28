@@ -11,8 +11,14 @@ README.md). One file of this guide changed:
   pages. Reproduced with a local server that sends Board Ready's page after 7 seconds, in a browser that already had
   the guide: the address was Board Ready's, the app that opened was B2B Exam Prep (with its "newer version" bar). The
   worker now returns early for everything under `boardready/`; the same test opens Board Ready.
-- The content hash and the version are unchanged, so nobody sees an update bar; browsers fetch the new worker by
-  themselves. Nothing else in the guide changed.
+- **The build id no longer changes with the time of the build** (`tools/build.py`). The id is what the guide compares
+  with `version.json` to offer "A newer version is ready", and it was a hash that included `meta.built_on`, the minute
+  of the build. Every push to `main` rebuilds the guide, so every push, a Board Ready-only one included, gave it a new
+  id and readers were offered an update with nothing new in it (two GitHub builds of the same guide seven minutes
+  apart on 29 November: `6bb79f70fe`, then `e447ad58fd`). `built_on` is now left out of the hash: two local builds a
+  minute apart give the same id. The first build after this change still has a new id (the formula changed), so
+  readers see the bar one last time for nothing; after that, only a change to the guide brings it.
+- The version is unchanged. Nothing else in the guide changed.
 
 ## 0.35.4 (29 November 2026): checked against today's FAR and DoW rules
 

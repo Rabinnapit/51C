@@ -100,7 +100,11 @@ repo = os.environ.get("GITHUB_REPOSITORY", "")
 if repo and "/" in repo and not META.get("site_url"):
     owner, name = repo.split("/", 1)
     META["site_url"] = f"https://{owner.lower()}.github.io/{name}/"
-CONTENT_HASH = hashlib.sha256(json.dumps(MODS, sort_keys=True, ensure_ascii=False).encode("utf-8")
+# The build id says what the reader gets, not when it was built, so the time of the build stays out of the hash. Every
+# push to main rebuilds this guide, and a push that changes only Board Ready (same site, same workflow) used to give the
+# guide a new id, so it offered "a newer version" with nothing new in it.
+HASHED = dict(MODS, meta={k: v for k, v in META.items() if k != "built_on"})
+CONTENT_HASH = hashlib.sha256(json.dumps(HASHED, sort_keys=True, ensure_ascii=False).encode("utf-8")
                               + json.dumps(PAGES, sort_keys=True).encode("ascii")
                               + b"".join(f.read_bytes() for f in core_files + view_files + vendor_files + arcade_files + css_files)).hexdigest()[:10]
 META["build_id"] = CONTENT_HASH
