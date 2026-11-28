@@ -18,7 +18,9 @@
       progress: { seen: {}, srs: {}, quiz: [], boards: [], games: {}, notes: {}, notesAt: {}, bookmarks: {}, path: {}, mentor: [] },
       settings: { connector: { provider: 'openai', baseUrl: '', model: '', headers: '' }, tts: true, ttsRate: 1, projector: false, boardPasscode: '', showDrafts: true, hideAnswersDefault: true },
       overrides: { questions: {}, added: [], removed: {}, meta: {} },
-      meta: { savedAt: '', lastOpened: '' }
+      // updatedAt: when study progress or the profile last really changed (the account sync compares it); profileAt: the
+      // same for name, organization and warrant class alone, so two devices can tell whose profile is newer
+      meta: { savedAt: '', lastOpened: '', updatedAt: '', profileAt: '' }
     };
   }
 
@@ -70,11 +72,41 @@
     return st;
   };
 
-  var persist = CORB.util.debounce(function () {
+  function write() {
     var copy = CORB.util.deepClone(CORB.state);
     if (copy.settings && copy.settings.connector) { var key = copy.settings.connector.apiKey; delete copy.settings.connector.apiKey; store.safeSet(SECRET, JSON.stringify({ apiKey: key || '' })); }
     store.safeSet(KEY, JSON.stringify(copy));
-  }, 300);
+  }
+  var persist = CORB.util.debounce(write, 300);
+  store.persistNow = write;
+
+  // ---- when did study progress really change? ----
+  // The account sync (web edition, core/10-account.js) sends progress up when meta.updatedAt moves. A page view must not
+  // move it: where the reader last was, a live board, the look of the app and scratch values are not study progress, and
+  // stamping them would make every device look "changed" each time it opens.
+  var NO_STAMP = /^(progress\.(lastView|boards_live|projector|regs\.calc|path\.primersLast|games\.jeopardy\.board)|profile\.(theme|textSize|role))(\.|$)/;
+  var PROFILE_AT = /^profile\.(name|unit|targetClass)$/;
+  store.stamp = function (profile) {
+    var now = new Date().toISOString();
+    CORB.state.meta = CORB.state.meta || {};
+    CORB.state.meta.updatedAt = now;
+    if (profile) CORB.state.meta.profileAt = now;
+    CORB.emit('stamp', { at: now });
+  };
+  // has this reader done anything yet? (what NO_STAMP leaves out does not count: where they last were, scratch values)
+  store.hasProgress = function () {
+    var p = Object.assign({}, CORB.get('progress', {}) || {});
+    ['lastView', 'boards_live', 'projector'].forEach(function (k) { delete p[k]; });
+    function without(o, k) { if (!o || typeof o !== 'object' || Array.isArray(o)) return o; var c = Object.assign({}, o); delete c[k]; return c; }
+    p.regs = without(p.regs, 'calc'); p.path = without(p.path, 'primersLast');
+    if (p.games && typeof p.games === 'object' && !Array.isArray(p.games)) { p.games = Object.assign({}, p.games); p.games.jeopardy = without(p.games.jeopardy, 'board'); }
+    function some(v, depth) {
+      if (Array.isArray(v)) return v.length > 0;
+      if (v && typeof v === 'object') return depth > 2 ? Object.keys(v).length > 0 : Object.keys(v).some(function (k) { return some(v[k], depth + 1); });
+      return !!v;
+    }
+    return Object.keys(p).some(function (k) { return some(p[k], 0); });
+  };
 
   CORB.get = function (path, fallback) {
     var cur = CORB.state; var parts = path.split('.');
@@ -85,6 +117,7 @@
     var parts = path.split('.'); var cur = CORB.state;
     for (var i = 0; i < parts.length - 1; i++) { if (cur[parts[i]] == null || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {}; cur = cur[parts[i]]; }
     cur[parts[parts.length - 1]] = value;
+    if ((path.indexOf('progress') === 0 || path.indexOf('profile') === 0) && !(opts && opts.stamp === false) && !NO_STAMP.test(path)) store.stamp(PROFILE_AT.test(path));
     if (!(opts && opts.silent)) CORB.emit('change', { path: path, value: value });
     if (path === 'profile.theme') store.safeSet(THEME, value || '');
     if (path === 'profile.textSize') store.safeSet(TEXT, String(value || 0));
@@ -123,14 +156,15 @@
     return new Promise(function (resolve, reject) {
       var r = new FileReader();
       r.onload = function () {
-        try { var p = JSON.parse(r.result); if (!p || p.version !== 'corb-state-1') throw new Error('Not a progress file from this app.'); var key = CORB.get('settings.connector.apiKey'); merge(CORB.state, p); if (key) CORB.state.settings.connector.apiKey = key; persist(); CORB.emit('change', { path: '*' }); resolve(p); }
+        try { var p = JSON.parse(r.result); if (!p || p.version !== 'corb-state-1') throw new Error('Not a progress file from this app.'); var key = CORB.get('settings.connector.apiKey'); merge(CORB.state, p); if (key) CORB.state.settings.connector.apiKey = key; store.stamp(true); persist(); CORB.emit('change', { path: '*' }); resolve(p); }
         catch (e) { reject(e); }
       };
       r.onerror = function () { reject(new Error('Could not read the file.')); };
       r.readAsText(file);
     });
   };
-  store.resetProgress = function () { var st = CORB.state; st.progress = defaults().progress; persist(); CORB.emit('change', { path: '*' }); };
+  // meta.resetAt tells the account sync that the emptiness is deliberate, so another device's older progress does not come back
+  store.resetProgress = function () { var st = CORB.state; st.progress = defaults().progress; st.meta.resetAt = new Date().toISOString(); store.stamp(); persist(); CORB.emit('change', { path: '*' }); };
 
   // ---- save a copy of the app with embedded overrides (facilitator/content editor) ----
   store.buildSavedHtml = function (pristine, payloadJson) {

@@ -11,7 +11,8 @@ Unofficial training aid. Not endorsed by the U.S. Army, the Department of War or
 
 `boardready/` holds **Board Ready**, the study and board-support app for the Army Contracting Officer Review Board (the
 warrant board that comes after certification). It is built by the same workflow and served at
-https://rabinnapit.github.io/51C/boardready/ (installable, offline, self-updating); see `boardready/docs/README.md`.
+https://rabinnapit.github.io/51C/boardready/ (installable, offline, self-updating, with the same optional accounts as
+this app); see `boardready/docs/README.md`.
 The two apps share one code base (`CONTRACT.md`) and will be fused into one career-long guide later.
 
 ## Owner and license
@@ -123,8 +124,15 @@ name.
   Supabase also keeps the identity Google shares (name, email address, profile picture link, Google account ID). Each
   signed-in reader can read and write only their own row (row-level security); signed-out visitors cannot read the
   table at all.
+- **Board Ready uses the same accounts** (since its 1.3.0). The two apps are served from the same website, so they share
+  the sign-in in a browser: `localStorage` `b2b.account` `{name, email, uid, access, refresh, exp, lastSync, lastLocal}`.
+  Signed in to one means signed in to both, and signing out of one signs out of both. Board Ready's progress is its own
+  row in its own table, `boardready_progress` (same rules; `supabase/migrations/20261128130000_boardready_progress_table.sql`),
+  and it never reads or writes `progress`. Deleting an account deletes both rows. **Keep the key `b2b.account` and its
+  shape stable, or change both apps together**; `lastSync` and `lastLocal` are this app's own and Board Ready only
+  carries them over. Details: `boardready/docs/README.md` (Accounts) and `boardready/docs/CONTRACT.md`.
 - **Sign-up:** the `signup` function creates accounts that work at once (no confirmation email: the free plan sends only
-  a few an hour) and stores the name. `delete-account` deletes the caller's own account and its progress.
+  a few an hour) and stores the name. `delete-account` deletes the caller's own account and its progress in both apps.
 - **Google sign-in** is on (`src/data/meta.json` → `sync.google`): the sign-in and sign-up pop-ups start with
   "Continue with Google". The app sends the reader to Supabase's `/auth/v1/authorize?provider=google` with `redirect_to`
   set to the page's own address; Supabase sends them to Google and back, and the session arrives after `#` in the

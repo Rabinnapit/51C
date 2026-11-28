@@ -1,0 +1,28 @@
+Subject: Board Ready: sign in once and your progress follows you (v1.3)
+
+Team,
+
+BLUF: Board Ready, the free warrant board study app, now has optional accounts. Sign in once, and your progress and notes are on your phone and on your computer. There is nothing to download again: if you already use the link or the installed app, the update is already there. It asks you to accept the updated terms once.
+
+    https://rabinnapit.github.io/51C/boardready/
+
+New here? Open the link and tap the one button it shows for your device (Android: Install app; iPhone: Share, then Add to Home Screen; computer: Install app at the top of the page). It opens like any other app, works with no signal and updates by itself, so this is the last time anyone needs to send you a file.
+
+What is new in v1.3:
+- Accounts (optional, free). Tap Sign in at the top, then create an account with an email address and a password, or continue with Google. Your progress and notes save to it a few seconds after every change and come back on any phone or computer where you sign in.
+- It is the same account as B2B Exam Prep. If you already have one there, sign in with it.
+- Two devices never overwrite each other. If you studied on both, the app combines them.
+- The installed app opens in about 3 seconds even on a slow connection, from the copy saved on your device.
+- Fixed: making or rebuilding the study plan no longer clears your packet checklist.
+
+Good to know:
+- You do not need an account. Without one, everything stays on your device, as before.
+- With one, your name, email address, progress and notes are stored with Supabase in the United States so they can follow you. A personal email address works fine. As always, keep names, contract numbers and anything sensitive out of your notes. You can delete your account from the app at any time. If you use the AI connector, its key never leaves your device.
+- If the network blocks the website, the single file still works: download it from the app's Settings page (Get the app), or ask me for the Word package for Army email. The single file has no accounts.
+- This is a training aid, not official guidance: confirm citations, thresholds and local procedures with C&P.
+
+Tell me what is wrong, missing or confusing: reply to this email, or use the email link on the app's About page.
+
+V/r,
+SFC Rabin Napit
+rabin.napit.mil@army.mil

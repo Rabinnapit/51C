@@ -276,3 +276,54 @@ Fiscal Law & Funding · Competition & Market Research · Acquisition Planning & 
 - Content that is not in the source lists goes in `tools/content_patches.py` as a dated function; `merge_content.py`
   applies it before writing `src/data`, so a merge never undoes it. `regulations.updates[]` (`{id, date, title, text,
   url, status, source}`) is the "What changed" panel in the Regulation explorer.
+
+## Accounts in the web edition (added 29 Nov 2026, v1.3.0)
+
+- **Web edition only.** `core/10-account.js` and `css/views/account.css` are in `WEB_ONLY_CORE` / `WEB_ONLY_CSS`
+  (`tools/build.py`), and `meta.sync` is removed from every other edition. The build fails if a single file contains
+  `CORE-10-ACCOUNT`, `supabase.co` or `/auth/v1/`. Views reach accounts only through `CORB.account`, and always behind
+  `CORB.account && CORB.account.ready()`.
+- `meta.sync` = `{url, key, google, reset}`: the Supabase project both apps use (51C), its **publishable** key, whether
+  Continue with Google is offered, whether password-reset email is set up. `check_content.py` refuses a secret key.
+- **The backend** is `../supabase/`: the table `boardready_progress` (`user_id` primary key → `auth.users` on delete
+  cascade, `state jsonb` under 2 MB, `updated_at` set by the trigger `touch_progress()`; row-level security: a signed-in
+  reader selects, inserts, updates and deletes only their own row; `anon` has no rights), and the functions `signup`
+  (creates an account that works at once) and `delete-account`. Both functions answer only to the website's origin and
+  to `localhost:8790` to `8792`. B2B Exam Prep's own table is `progress`; Board Ready never touches it.
+- **One sign-in for both apps.** The session is `localStorage` `b2b.account` `{name, email, uid, access, refresh, exp,
+  lastSync, lastLocal}`, the key and shape B2B Exam Prep uses; `lastSync` and `lastLocal` are B2B's and are only ever
+  carried over. Board Ready's own notes are `corb.sync` `{uid, lastSync, lastLocal}` (the account copy this device last
+  saw, and this device's `meta.updatedAt` at that moment). Other keys: `corb.acctAsk` (how often the reader was asked to
+  make an account) and `corb.b2bSync` (B2B's two fields, set aside at sign-out and put back when the same account signs
+  in here again).
+- **What counts as a change.** `CORB.set()` on a `progress.*` or `profile.*` path calls `CORB.store.stamp()`, which sets
+  `state.meta.updatedAt` (and `meta.profileAt` for name, organization and warrant class) and emits `'stamp'`. Paths in
+  `NO_STAMP` (`01-store.js`) do not: `progress.lastView`, `boards_live`, `projector`, `regs.calc`, `path.primersLast`,
+  `games.jeopardy.board`, `profile.theme`, `textSize`, `role`. A new scratch value that is not study progress belongs in
+  `NO_STAMP`; otherwise every page view would look like a change and be saved. Pass `{stamp: false}` to `CORB.set` for a
+  one-off. The Arcade stamps when a run is recorded (`A.best.record`). `CORB.store.resetProgress()` sets `meta.resetAt`.
+  `CORB.store.hasProgress()` ignores the same scratch values; `CORB.store.persistNow()` writes at once.
+- **The saved copy** (`snapshot()`): `{version: 'corb-state-1', app, appVersion, profile {name, unit, targetClass,
+  started}, progress (without boards_live and projector), settings (without connector, boardPasscode, projector,
+  termsAccepted, theme, voice), arcade {best}, meta {updatedAt, profileAt, resetAt}}`. A new setting that is a secret or
+  belongs to one device goes into `LOCAL_SETTINGS`; `profile.role` is never saved or restored.
+- **Saving** (`putRow()`): once this device has seen the account's copy, `PATCH ...?user_id=eq.<uid>&updated_at=eq.<the
+  copy it saw>`; an empty answer means another device saved in between. Before that, a plain `POST` (409 if a row
+  exists). Either way `sync()` then fetches the row and combines (`mergeStates(this device, account)`), up to three times.
+  Never replace this with an upsert: that is how one device silently erases another's work.
+- **Combining** (`mergeProgress`): a new kind of progress needs a rule there. Without one, this device's copy wins and
+  the account's is used only where this device has none. Records with a time (`ts`) are unioned by `id|ts`; maps of
+  ticks are OR-ed; anything with a date keeps the later one. `tools/test_account.js` has a check per rule.
+- **API**: `CORB.account.ready()`, `signedIn()`, `email()`, `name()`, `firstName()`, `lastSync()`, `signIn(email, pw)`,
+  `signUp(name, email, pw)`, `signOut()` (this device only), `saveNow()`, `setName(name)`, `deleteAccount()`, `google()`,
+  `openSignIn(prefill)`, `openSignUp(prefill)`, `openMenu()`, `topButton()`, `card()` (Settings), `ask('results' |
+  'home')` (the small "make an account" card, shown at most twice), `error`. `CORB.emit('change', {path: 'account'})`
+  fires when the sign-in state or the last save changes. `signIn` resolves with `saved`, `restored`, `same`, `combined`
+  or `pending` (signed in, but the progress could not be matched yet; the app tries again by itself).
+- **Wording.** Where a page says progress or scores stay on the device, give the signed-in reader the true sentence
+  (`CORB.account.signedIn()`): the note editor, Settings → Your data, About, the scenario index, the Arcade results.
+- **The top bar** sheds in steps so the page title is never cut (`css/04-shell.css`, with the measurements): labels
+  first, then, with the menu open below 1140 px, the organization picker, Text size, Day/night and the tour move to
+  `.side-tools`. A new top-bar control needs the sweep again at 861, 960, 1024, 1140, 1280 px, menu open and as a rail,
+  signed out, with Install app showing.
+- **Tests**: `node tools/test_account.js` (also run by `check_content.py`).

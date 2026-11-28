@@ -705,7 +705,9 @@
       h('ul.sc-ko-rules', {},
         h('li', {}, icon('hand'), 'Choose the way you actually would, not the way that scores well.'),
         h('li', {}, icon('scale'), 'Feedback names the rule and the risk behind the choice.'),
-        h('li', {}, icon('shield'), 'Scores stay on this device. Nothing is reported anywhere.'))));
+        h('li', {}, icon('shield'), (CORB.account && CORB.account.signedIn && CORB.account.signedIn())
+          ? 'Scores are kept on this device and in your account. Nothing is reported to anyone.'
+          : 'Scores stay on this device. Nothing is reported anywhere.'))));
 
     var grid = h('div.sc-cases');
     list.forEach(function (c) { grid.appendChild(caseCard(c)); });

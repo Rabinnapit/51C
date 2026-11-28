@@ -313,9 +313,13 @@
       if (ta.value !== CORB.get('progress.notes.' + q.id, '')) CORB.setNote(q.id, ta.value);
       document.querySelectorAll('article.qcard').forEach(function (c) { if (c.getAttribute('data-id') === q.id && c.renderAnswer) c.renderAnswer(); });
     }
+    // Signed in (website and installed app): the account keeps the notes, so the file copy is not offered.
+    var inAccount = !!(CORB.account && CORB.account.signedIn && CORB.account.signedIn());
     ui.modal({ title: 'My notes · ' + q.id, body: ui.h('div', {}, ui.h('p.small.muted', {}, q.question), ta,
-      ui.h('p.small.muted.mt-2', {}, 'Save note keeps it in this browser. Save to file also writes your notes into the Board Ready file, so they are still there after a restart.')),
-      actions: [{ label: 'Cancel' }, { label: 'Save to file', onClick: function () { keep(); ui.saveNotesToFile(); } }, { label: 'Save note', primary: true, onClick: function () { keep(); ui.toast('Note saved in this browser', 'ok'); } }] });
+      ui.h('p.small.muted.mt-2', {}, inAccount
+        ? 'Save note keeps it on this device and in your account, so it is there on any phone or computer where you sign in. Keep names, contract numbers and anything sensitive out of your notes.'
+        : 'Save note keeps it in this browser. Save to file also writes your notes into the Board Ready file, so they are still there after a restart.')),
+      actions: [{ label: 'Cancel' }].concat(inAccount ? [] : [{ label: 'Save to file', onClick: function () { keep(); ui.saveNotesToFile(); } }], [{ label: 'Save note', primary: true, onClick: function () { keep(); ui.toast(inAccount ? 'Note saved' : 'Note saved in this browser', 'ok'); } }]) });
   };
   // Writes every note into this HTML file (CORB.store.saveNotesToFile) and says where they went.
   ui.saveNotesToFile = function () {

@@ -6,8 +6,9 @@ Checks: every src/data/*.json parses; the modules the app needs are there with t
 meta.json carries version, app_name, maintainer, content_verified_on, the owner notice, the terms of use, the website's
 QR code (with the install sheet it belongs to) and a What's new entry for this version; no email address in the content apart from the
 maintainer's; every quiz item has exactly one right option and a reason per option; the right answer does not give itself
-away by length (the same rule as tools/merge_content.py); every view registers itself; and `node --check` passes on every
-script when Node is installed. Exit code 1 on any problem.
+away by length (the same rule as tools/merge_content.py); every view registers itself; and, when Node is installed,
+`node --check` passes on every script and tools/test_account.js (the account sync, simulated) passes. meta.sync, when
+present, holds the account server's address and its publishable key only. Exit code 1 on any problem.
 """
 import json, re, shutil, subprocess, sys
 from pathlib import Path
@@ -131,8 +132,25 @@ if node:
             bad += 1
             P(f"{f.relative_to(SRC).as_posix()}: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'syntax error'}")
     notes.append(f"node --check: {len(scripts) - bad} of {len(scripts)} scripts pass")
+    # the optional accounts (core/10-account.js): devices and the account server are simulated, nothing is sent
+    acct_test = APP / "tools" / "test_account.js"
+    if acct_test.exists() and (SRC / "js" / "core" / "10-account.js").exists():
+        r = subprocess.run([node, str(acct_test)], capture_output=True, text=True, timeout=300)
+        last = (r.stdout.strip().splitlines() or ["no output"])[-1]
+        if r.returncode:
+            P("tools/test_account.js: " + last + "".join("\n      " + ln.strip() for ln in r.stdout.splitlines() if "FAIL" in ln or "ERROR" in ln)[:1500])
+        else:
+            notes.append("account sync: " + last)
 else:
-    notes.append("node is not installed here, so the scripts were not syntax-checked")
+    notes.append("node is not installed here, so the scripts were not syntax-checked and the account tests did not run")
+
+# ---- optional accounts (web edition): the account server's address and its public key, and nothing secret ----
+sync = meta.get("sync")
+if sync is not None:
+    if not (isinstance(sync, dict) and re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", str(sync.get("url", ""))) and str(sync.get("key", "")).startswith("sb_publishable_")):
+        P("meta.json: sync needs url (https://<project>.supabase.co) and the publishable key (sb_publishable_...); never a secret key")
+    if re.search(r"sb_secret_|service_role|GOCSPX-", json.dumps(meta)):
+        P("meta.json: a secret key is in the file; only the publishable key belongs in the app")
 for f in (SRC / "css").rglob("*.css"):
     if re.search(r"url\(\s*['\"]?https?://", f.read_text(encoding="utf-8")):
         P(f"{f.name}: external url() in CSS (the app must not load anything from the network)")

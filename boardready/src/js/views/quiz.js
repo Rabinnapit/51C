@@ -641,7 +641,9 @@
       h('button.btn.lg', { type: 'button', onclick: reset }, icon('filter'), 'New quiz'),
       has('dashboard') ? h('button.btn.lg.ghost', { type: 'button', onclick: go('dashboard') }, icon('dashboard'), 'Dashboard') : null);
 
-    return h('div.qz-result', {}, score, h('div.qz-result-grid', {}, byDomain, missed), actions);
+    // the first score, on the website: offer an account once ("Save this score on every device"); null any other time
+    var ask = safe(function () { return CORB.account && CORB.account.ask ? CORB.account.ask('results') : null; }, null);
+    return h('div.qz-result', {}, score, ask, h('div.qz-result-grid', {}, byDomain, missed), actions);
   }
 
   // ------------------------------------------------------------------ paint

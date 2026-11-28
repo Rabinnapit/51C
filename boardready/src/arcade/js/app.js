@@ -414,7 +414,9 @@
       h('div.ar-res-card', {}, h('div.ar-kicker', {}, h('i'), 'This run'), h('div.ar-res-grid', {},
         h('div', {}, h('small', {}, 'Accuracy'), h('b', {}, acc == null ? '—' : acc + '%')), h('div', {}, h('small', {}, 'Answered'), h('b', {}, String(total))), h('div', {}, h('small', {}, 'Level'), h('b', {}, String(state.level))),
         h('div', {}, h('small', {}, 'Time'), h('b', {}, Math.round(state.elapsed) + 's')), h('div', {}, h('small', {}, 'Lives left'), h('b', {}, String(Math.max(0, state.lives)))), h('div', {}, h('small', {}, 'Drills'), h('b', { style: { fontSize: '13px', fontFamily: 'var(--font-body)' } }, def.drills || ''))),
-        h('p', { style: { marginTop: '14px', color: 'var(--muted)', fontSize: '12.5px' } }, 'Scores are kept in this browser only. Nothing is sent anywhere.'))));
+        h('p', { style: { marginTop: '14px', color: 'var(--muted)', fontSize: '12.5px' } }, (function () { try { return !!(window.CORB && window.CORB.account && window.CORB.account.signedIn()); } catch (e) { return false; } })()
+          ? 'Your best scores are kept on this device and in your account. Nobody else sees them.'
+          : 'Scores are kept in this browser only. Nothing is sent anywhere.'))));
     var missed = state.review.filter(function (r) { return !r.ok; });
     var review = h('div.ar-review');
     review.appendChild(h('h3', {}, missed.length ? 'What to study (' + missed.length + ' missed)' : (total ? 'Perfect run — every answer correct' : 'Answer questions during the run to build your study list')));

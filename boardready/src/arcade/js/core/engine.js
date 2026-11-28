@@ -34,6 +34,8 @@
       cur.best = Math.max(cur.best || 0, score); cur.plays = (cur.plays || 0) + 1; cur.last = score; cur.lastAt = new Date().toISOString();
       if (extra) Object.keys(extra).forEach(function (k) { cur[k] = extra[k]; });
       all[key] = cur; A.store.set(BEST_KEY, JSON.stringify(all));
+      // inside Board Ready a finished run counts as progress, so a signed-in player's scores follow them (core/10-account.js)
+      try { if (window.CORB && window.CORB.store && window.CORB.store.stamp) window.CORB.store.stamp(); } catch (e) {}
       return { record: isRecord, entry: cur };
     }
   };

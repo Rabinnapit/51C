@@ -448,7 +448,12 @@
     var plan = currentPlan();
     var card = h('section.card.db-plan', { 'aria-label': 'Study plan' });
     function swap(next) { var fresh = planCard(ctx); if (card.parentNode) card.parentNode.replaceChild(fresh, card); if (next) next(fresh); }
-    function generate() { var p = buildPlan(days, ranked, meta); CORB.set('progress.path', p); CORB.ui.toast('Six-week plan generated', 'ok'); swap(); }
+    // progress.path also holds the packet checklist ticks and the primers marked read: a new plan must not erase them
+    function generate() {
+      var p = buildPlan(days, ranked, meta), old = CORB.get('progress.path', {}) || {};
+      ['process', 'primersRead', 'primersLast'].forEach(function (k) { if (old[k] != null) p[k] = old[k]; });
+      CORB.set('progress.path', p); CORB.ui.toast('Six-week plan generated', 'ok'); swap();
+    }
 
     if (!plan) {
       var top3 = ranked.slice(0, 3).map(function (r) { return r.name; });
@@ -525,6 +530,8 @@
         root.appendChild(h('div.db-countrow.rise.rise-1', {}, countdownTile(meta)));
       } else {
         root.appendChild(continueSection(R, firstRun, due, quiz, boards, srsAll, ranked));
+        // on the website, a week in and still without an account: one offer to keep the progress on every device
+        var ask = CORB.account && CORB.account.ask ? CORB.account.ask('home') : null; if (ask) root.appendChild(ask);
         root.appendChild(h('div.db-top.rise.rise-3', {}, readinessCard(R, firstRun), h('div.db-side', {}, countdownTile(meta), streakTile(R, quiz, boards))));
       }
       root.appendChild(h('div.db-split.rise.rise-4', {}, heatCard(ranked, firstRun), planCard({ meta: meta, ranked: ranked, firstRun: firstRun })));

@@ -7,7 +7,48 @@ self-contained HTML files. It lives in the `boardready/` folder of the public re
 
 | Where | Edition | For |
 |---|---|---|
-| `https://rabinnapit.github.io/51C/boardready/` | Candidate, web | Open it on a phone or computer: it offers to install itself as an app (Android, iPhone, Windows, Mac), works offline afterwards and updates itself when a newer build is published. Its Settings page offers the files below for download |
+| `https://rabinnapit.github.io/51C/boardready/` | Candidate, web | Open it on a phone or computer: it offers to install itself as an app (Android, iPhone, Windows, Mac), works offline afterwards and updates itself when a newer build is published. An optional free account (the same one as B2B Exam Prep) keeps progress and notes on every device. Its Settings page offers the files below for download |
+
+**The website is the way to hand the app out.** Send the link or the QR code once; every later release reaches people by
+itself (the page checks `version.json`, the installed app updates in the background). The files below are for computers
+that cannot reach the website.
+
+**Accounts (v1.3.0), on the website and the installed app only.** Optional, and the same accounts as B2B Exam Prep: the
+Supabase project 51C, whose address and publishable key are in `meta.sync` (never a secret key; `check_content.py`
+refuses one). `core/10-account.js` and `css/views/account.css` are built into the web edition only. The single-file
+editions carry no account code and no server address, and `build.py` fails if they do.
+
+- **Signing in.** Sign in sits in the top bar, on the landing page and in Settings → Your account: an email address and
+  a password, or Continue with Google. The two apps are served from the same website, so they share the sign-in in a
+  browser (`localStorage` `b2b.account`): signed in to one means signed in to both, and signing out of one signs out of
+  both. Board Ready keeps its own notes about what it last saved in `corb.sync`, apart from B2B's.
+- **What is saved.** The profile (name, organization, warrant class, start date), all study progress and notes, the
+  settings that are not secrets, and the Arcade's best scores: one row per account in the table `boardready_progress`
+  (`supabase/migrations/20261128130000_boardready_progress_table.sql`; row-level security lets a reader read and write
+  only their own row, and deleting the account deletes the row). **Never saved:** the AI connector's endpoint, model and
+  key, the board room passcode, a live board, the theme and the read-aloud voice.
+- **When.** About 4 seconds after a real change (`CORB.store.stamp` moves `meta.updatedAt`; looking at a page, changing
+  the theme or the text size does not), again when the connection returns, and a check when the app is opened or brought
+  back to the front.
+- **Two devices never overwrite each other.** A save is sent only if the account still holds the copy this device last
+  saw (the request names that copy's `updated_at`). If another device saved in between, the two copies are combined
+  record by record and saved again: questions seen, flashcard schedules (the card graded last), quiz runs, mock boards,
+  bookmarks, notes (the newer copy of each), games (the best score), the study plan, the packet checklist.
+  "Reset my progress" stands when it was made after the other device last changed.
+- **Signing in on a device that already has other progress** asks once: Combine both (the default, also when the question
+  is closed) or Use my account only. A device that was only looked around on is not asked.
+- **Signing out** is for this device and leaves the progress on it. **Delete my account** (the account screen) removes the
+  account and the progress saved in it for both apps; the progress on the device stays.
+- **Tests.** `node tools/test_account.js` runs the real store and account code in simulated devices against a simulated
+  account server (sign-up, sign-in, the conditional save, key order as the database stores it): more than 90 checks, also run by
+  `check_content.py`. Run it after any change to `10-account.js` or to what `01-store.js` stamps.
+- **Google's sign-in screen** names the app the Google client was made for (B2B Exam Prep), because both apps use that
+  one client. Renaming it is done in the Google Cloud console of the account that owns it.
+
+**The top bar at in-between widths (v1.3.0).** Sign in and Install app joined the bar, so it sheds in steps and a page
+title is never cut: Search and Install app keep only their icons below 1280 px, and from 861 to 1139 px with the menu
+open the organization picker, Text size, Day/night and the tour move into the side menu (the same four a phone has in
+its drawer). The measurements are in the comment in `css/04-shell.css`.
 
 Self-contained HTML files for Contracting Officer Review Board preparation and board support, in three files:
 
@@ -89,10 +130,11 @@ Settings → Your data) writes them into the HTML file itself. In Edge and Chrom
 file the app was opened from and replace it, and later saves write straight to it. Where the browser blocks that, a copy with
 the notes inside downloads instead. Opening that file brings the notes back even after the browser was cleared; a newer note
 in the browser wins over the copy in the file. Anyone given that file can read the notes. A facilitator's "Save a new copy
-of the app" never includes notes. The study-group notes that used to sit under some answers are gone.
+of the app" never includes notes. The study-group notes that used to sit under some answers are gone. A reader signed in on
+the website has their notes in the account instead, so Save notes and "Save to file" are not offered there.
 
-**On a phone.** The top bar keeps the menu, search and the class chip; the organization picker, day/night and the tour sit
-in the menu. The bottom bar is Dashboard, Library, Cards, Quiz and Board.
+**On a phone.** The top bar keeps the menu, search, the class chip and (on the website) the account button; the
+organization picker, day/night and the tour sit in the menu. The bottom bar is Dashboard, Library, Cards, Quiz and Board.
 
 ## What is inside (29 October 2026 build)
 
@@ -167,7 +209,7 @@ use the files. Army email blocks .html attachments, so email the Word packages i
 1. Email "1 - READ ME FIRST - How to install Board Ready.docx" with the code document for the edition you need from `dist/docx/`: "4 - BoardReady-Candidate-Offline.html.docx" to share with candidates, "3 - BoardReady-Candidate.html.docx" for the candidate edition with the AI connector, "2 - BoardReady.html.docx" for the full version. Inside the Army network the .html file itself can be shared on Teams or SharePoint; recipients click it and choose Open or Save.
 2. Recipients follow READ ME FIRST: open the code document in Word, then File → Save As → Plain Text, type the file name with the quotation marks ("BoardReady-Candidate.html" or "BoardReady.html"), and choose UTF-8. That document lists the exact file size to expect.
 3. They double-click the file. The first time, it offers the guided tour. Progress is kept in that browser (when the network allows browser storage) and can always be exported to a file from Settings → Data. Notes can also be saved into the HTML file itself with Save notes.
-4. To move progress between devices: Settings → Export progress file, then Import on the other device.
+4. To move progress between devices with the files: Settings → Export progress file, then Import on the other device. On the website an account does this by itself.
 
 ## Content labels
 
@@ -231,12 +273,19 @@ src/web/              web edition only: sw.js (service worker), icons/ and favic
 handout/              the QR code and the one-page install sheet (tools/make_handout.py); the PDF is printed here, not committed
 js/core/08a-terms.js  owner notice and terms of use (meta.terms), shown once before first use
 js/core/09-pwa.js     web edition only: install page, service worker registration, update bar
-tools/                build_bank.py, merge_content.py, content_patches.py, check_content.py, build.py, make_docx.py, publish_site.py, make_icons.py, make_handout.py, check_ladder.py, fetch_fonts.py, qa_browser.js
+js/core/10-account.js web edition only: optional accounts shared with B2B Exam Prep (sign-in, saving, combining two devices)
+../supabase/          the account backend both apps use: migrations/ (tables and their rules) and functions/ (signup, delete-account)
+tools/                build_bank.py, merge_content.py, content_patches.py, check_content.py, build.py, make_docx.py, publish_site.py, make_icons.py, make_handout.py, check_ladder.py, fetch_fonts.py, qa_browser.js, test_account.js
 docs/CONTRACT.md      the build contract every module follows
 ```
 
 Local preview: `python -m http.server 8766 --directory src` then open `http://localhost:8766/index.dev.html`. The web edition:
 `python tools/publish_site.py` then `python -m http.server 8795 --directory ../docs/boardready` (the service worker registers on localhost).
+To try accounts locally, serve the whole site folder the way GitHub Pages does, on a port the sign-up service accepts
+(8790, 8791 or 8792): build B2B Exam Prep too (`python tools/build.py` in the repository root), then
+`python -m http.server 8791 --directory ../docs` and open `http://localhost:8791/boardready/`; `http://localhost:8791/` is
+B2B Exam Prep on the same origin, so the shared sign-in can be checked. A registered service worker hides a fresh build:
+unregister it and clear the site's caches between builds.
 
 ## AI mentor connector
 
@@ -248,7 +297,7 @@ The mentor works offline by retrieving from the embedded repository. In the othe
 * Claude: provider "Anthropic", base URL `https://api.anthropic.com`, model, key.
 * Gemini: provider "Google Gemini", base URL `https://generativelanguage.googleapis.com`, model, key.
 
-Keys stay in that browser only and are never written into exported progress files or saved copies of the app.
+Keys stay in that browser only and are never written into exported progress files, saved copies of the app or an account.
 The service must allow browser requests (CORS). On NIPR the connector is expected to fail; the offline mentor keeps working.
 
 ## Sources

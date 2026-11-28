@@ -117,6 +117,10 @@
       h('button.btn.sm.class-chip', { type: 'button', onclick: function () { CORB.ui.classPicker(); }, title: 'Your warrant class. Every page follows it.' }, icon('award'), h('span.long', {}, ''), h('span.short', {}, '')),
       cand ? null : h('button.btn.sm.role-chip', { onclick: function () { CORB.ui.rolePicker(); }, title: 'Switch role' }, icon(CORB.role() === 'candidate' ? 'user' : 'users'), h('span', {}, roleLabel(CORB.role()))),
       h('button.btn.sm.notes-btn', { type: 'button', hidden: true, onclick: function () { CORB.ui.saveNotesToFile(); }, title: 'Some of your notes are only in this browser. Save them into the Board Ready file so a restart cannot lose them.' }, icon('save'), h('span.hide-sm', {}, 'Save notes')),
+      // web edition, on a computer whose browser can install the app (the install page is for phones)
+      h('button.btn.sm.install-btn', { type: 'button', hidden: true, title: 'Install Board Ready as an app on this computer', onclick: function () { if (CORB.pwa) CORB.pwa.install(); } }, icon('download'), h('span', {}, 'Install app')),
+      // web edition: Sign in, or the reader's initials once signed in (core/10-account.js)
+      CORB.account && CORB.account.ready() ? CORB.account.topButton() : null,
       h('button.btn.icon.sm.ghost.hide-sm.text-btn', { type: 'button', 'aria-label': 'Text size', 'data-tip': 'Text size', onclick: function () { CORB.cycleTextSize(); } }, icon('text')),
       h('button.btn.icon.sm.ghost.theme-btn.hide-sm', { type: 'button', 'aria-label': 'Day or night mode', onclick: toggleTheme, 'data-tip': 'Day / night' }, icon(isDark() ? 'sun' : 'moon')),
       h('button.btn.icon.sm.ghost.help-btn.hide-sm', { 'aria-label': 'Guided tour', onclick: function () { if (CORB.tour) CORB.tour.start(); }, 'data-tip': 'Guided tour' }, icon('help')),
@@ -132,15 +136,24 @@
     app.appendChild(shell);
     paintClassChip();
     paintNotesBtn();
+    paintInstallBtn();
     paintSide();
   }
-  // Shown only while some note is not yet saved into the file (CORB.store.saveNotesToFile).
+  // Shown only while some note is not yet saved into the file (CORB.store.saveNotesToFile). A reader signed in on the
+  // website has their notes in the account, so the button stays away there.
   function paintNotesBtn() {
     var b = shell && shell.querySelector('.notes-btn'); if (!b) return;
     var n = CORB.store && CORB.store.unsavedNotes ? CORB.store.unsavedNotes() : 0;
-    b.hidden = !n;
+    var inAccount = !!(CORB.account && CORB.account.signedIn && CORB.account.signedIn());
+    b.hidden = !n || inAccount;
     b.setAttribute('aria-label', 'Save notes into the app file (' + n + ' not saved yet)');
   }
+  function paintInstallBtn() {
+    var b = shell && shell.querySelector('.install-btn'); if (!b) return;
+    var p = CORB.pwa;
+    b.hidden = !(p && p.canInstall && !p.isStandalone() && p.platform().desktop);
+  }
+  CORB.on('change', function (e) { if (e && e.path === 'pwa') paintInstallBtn(); if (e && e.path === 'account') paintNotesBtn(); });
   function unitName(id) { var u = (CORB.DATA.units || []).filter(function (x) { return x.id === id; })[0]; return u ? u.name : id; }
   CORB.unitName = unitName;
   function openSide() { var s = shell && shell.querySelector('.side'); if (!s) return; s.classList.add('open'); var scrim = CORB.ui.h('div.side-scrim', { onclick: closeSide }); scrim.id = 'sideScrim'; document.body.appendChild(scrim); }

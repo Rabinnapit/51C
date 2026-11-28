@@ -8,7 +8,7 @@
     "name": "SFC Rabin Napit",
     "email": "rabin.napit.mil@army.mil"
   },
-  "version": "1.2.3",
+  "version": "1.3.0",
   "built_on": "",
   "content_verified_on": "2026-10-29",
   "next_board": "2026-10-14",
@@ -34,11 +34,17 @@
     "weekday": 3
   },
   "site_url": "https://rabinnapit.github.io/51C/boardready/",
+  "sync": {
+    "url": "https://efnoeusptnedvlaiomaa.supabase.co",
+    "key": "sb_publishable_m4YxQDgwACDtrVmdmd-Dbw_ews0up2a",
+    "google": true,
+    "reset": false
+  },
   "owner": "SFC Rabin Napit",
   "copyright": "© 2026 Rabin Napit. All rights reserved.",
   "terms": {
     "title": "Terms of use",
-    "version": "2026-10-30.1",
+    "version": "2026-11-29.1",
     "intro": "Board Ready is owned by SFC Rabin Napit. Please read these short terms before you use it.",
     "points": [
       "**Owner.** Board Ready, including its code, design, primers, quiz items, scenarios and games, is the work of SFC Rabin Napit, who owns it. © 2026 Rabin Napit. All rights reserved.",
@@ -47,12 +53,26 @@
       "**Not allowed without the owner's written permission:** copying or changing its code or design; putting any part of it into another app, website, course or product; hosting a copy on another website; selling it or charging for it; removing the owner's name or these terms. Fixing or adding questions with the app's own content editor, and sharing that copy inside your unit, is allowed.",
       "**Training aid only.** It is not official guidance and is not endorsed by the U.S. Army, Army Contracting Command, the 411th Contracting Support Brigade or the Department of War. Every answer shows how far to trust it; always check the official sources it links to and your Contracting & Policy office. It is provided as is, without any warranty.",
       "**Public material stays public.** The regulations, statutes and government documents it quotes are public works of the U.S. Government and remain free for everyone. The fonts are used under the SIL Open Font License.",
-      "**Your privacy.** No tracking and no accounts. Your progress and notes stay in your browser or in the copy of the file you save them into, and nothing is sent anywhere, unless you set up the optional AI connector in an edition that has one: then the questions you ask the mentor go to the service you chose, with your own key. A file with notes saved inside carries those notes to anyone you give it to.",
+      "**Your privacy.** No tracking. Without an account, your progress and notes stay in your browser or in the copy of the file you save them into. Accounts are optional, exist on the website and the installed app only, and are the same accounts as B2B Exam Prep: if you create one, with an email address and a password or with your Google account, your name, email address, study progress and notes are stored with Supabase in the United States so you can continue on any device. Signing in with Google also passes on the profile picture link that Google shares; nothing else is collected. You can delete your account at any time. If you set up the optional AI connector in an edition that has one, the questions you ask the mentor go to the service you chose, with your own key; that key and the connector's settings never go to an account. A file with notes saved inside carries those notes to anyone you give it to.",
       "**Questions or permission:** email the owner at {email}."
     ],
     "agree": "Select I agree to accept these terms and start using Board Ready. If you do not agree, please close it."
   },
   "whats_new": [
+    {
+      "version": "1.3.0",
+      "date": "2026-11-29",
+      "title": "Sign in, and your progress follows you",
+      "items": [
+        "Accounts, on the website and the installed app: tap Sign in at the top to create a free account with an email address and a password, or continue with Google. Your progress and notes are saved to it a few seconds after every change and come back on any phone or computer where you sign in.",
+        "It is the same account as B2B Exam Prep. In the same browser, signing in to either app signs you in to both.",
+        "Two devices never overwrite each other: if you studied on both, the app combines them. The AI connector's settings and key, and the board room passcode, stay on the device.",
+        "The installed app now opens in about 3 seconds on a slow connection, from the copy saved on your device, and downloads the update in the background.",
+        "Install page: Samsung Internet and the other Android browsers are walked through the hand-off to Chrome, an iPhone gets the three taps in any browser, and a computer is no longer stopped by a full page (Install app sits in the top bar).",
+        "Fixed: making or rebuilding the study plan no longer clears your packet checklist ticks or the primers you marked read.",
+        "The terms changed (accounts), so the app asks you to accept them once more."
+      ]
+    },
     {
       "version": "1.2.3",
       "date": "2026-10-30",

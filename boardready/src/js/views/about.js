@@ -19,7 +19,7 @@
 
   var IS = [
     ['cards', 'A study and rehearsal tool', 'The board questions from the source lists with answers, citations and a verification status, plus flashcards, a quiz, scenarios, mock boards' + (CORB.isCandidateEdition() ? ' and the Arcade.' : ' and a projector mode for group sessions.')],
-    ['shield', (CORB.isWeb && CORB.isWeb()) ? 'An app, or one file' : 'One file', 'No account. It works without a network connection, on a laptop or a phone' + ((CORB.isWeb && CORB.isWeb()) ? ', and installs from the website with one tap.' : '; the website version installs as an app.')]
+    ['shield', (CORB.isWeb && CORB.isWeb()) ? 'An app, or one file' : 'One file', ((CORB.isWeb && CORB.isWeb()) ? 'No account needed; a free one keeps your progress on every device. ' : 'No account. ') + 'It works without a network connection, on a laptop or a phone' + ((CORB.isWeb && CORB.isWeb()) ? ', and installs from the website with one tap.' : '; the website version installs as an app.')]
   ];
   var IS_NOT = [
     ['alert', 'Not authoritative guidance', 'It is a training aid built from study material. It does not state policy and it is not legal advice. The FAR, DFARS, AFARS, the Army Warranting Program Policy and your C&P office always win.'],
@@ -138,7 +138,7 @@
         svg ? h('div.ab-qr', { html: svg }) : null,
         h('div', {},
           web ? null : h('p', {}, 'This copy was built ' + (m.built_on ? util.fmtDate(str(m.built_on).slice(0, 10)) : 'on an earlier date') + ' and does not update itself. The newest version is always on the website, where it installs as an app:'),
-          web ? h('p', {}, 'Scan this code with a phone camera to get ' + (m.app_name || 'Board Ready') + ' as an app: free, with no app store and no account. Show it to anyone who needs it.') : null,
+          web ? h('p', {}, 'Scan this code with a phone camera to get ' + (m.app_name || 'Board Ready') + ' as an app: free, with no app store and no account needed. Show it to anyone who needs it.') : null,
           h('a.ab-url', { href: m.site_url, target: '_blank', rel: 'noopener' }, m.site_url),
           h('ul.ab-steps', {},
             h('li', {}, icon('phone'), h('span', {}, h('b', {}, 'iPhone: '), 'scan with the Camera app. The page opens in Safari: tap Share, then "Add to Home Screen", then Add.')),
@@ -224,11 +224,13 @@
   // ------------------------------------------------------------- your data
   function storage() {
     var avail = safe(function () { return CORB.store.available; }, null);
+    var acct = !!safe(function () { return CORB.account && CORB.account.ready(); }, false);   // the website and the installed app
     var items = [
-      ['user', 'It stays in this browser', 'Your profile, progress and notes are saved in this browser on this computer. Clearing site data, a private window or another computer starts fresh.'],
-      ['save', 'Save notes into the file', 'Save notes writes your notes into the Board Ready file itself, so they come back even after the browser is cleared. Anyone you give that file to can read them.'],
+      acct ? ['user', 'With an account, on every device', 'Sign in at the top of the page and your progress and notes are saved to your account. They come back on any phone or computer where you sign in. It is the same account as B2B Exam Prep.'] : null,
+      ['phone', acct ? 'Without one, in this browser' : 'It stays in this browser', 'Your profile, progress and notes are saved in this browser on this computer. Clearing site data, a private window or another computer starts fresh.'],
+      acct ? null : ['save', 'Save notes into the file', 'Save notes writes your notes into the Board Ready file itself, so they come back even after the browser is cleared. Anyone you give that file to can read them.'],
       ['download', 'Export is your backup', 'Settings → Your data downloads one file with your progress. Import it on another computer.' + (CORB.hasConnector() ? ' Your API key is never written to it.' : '')],
-      CORB.hasConnector() ? ['key', 'Keys are separate', 'If you set up an AI endpoint, the key stays in this browser and is left out of every file the app produces.'] : null
+      CORB.hasConnector() ? ['key', 'Keys are separate', 'If you set up an AI endpoint, the key stays in this browser and is left out of every file the app produces' + (acct ? ' and of your account.' : '.')] : null
     ].filter(Boolean);
     return section('data', '', 'How your progress is stored',
       [h('div.ab-data', {}, items.map(function (it) {

@@ -1,5 +1,19 @@
 # Changelog
 
+## Worker fix, no version change (29 November 2026): Board Ready opens as Board Ready
+
+Published with Board Ready 1.3.0 (`boardready/`, which now has this guide's accounts; see the Accounts section of
+README.md). One file of this guide changed:
+
+- **`src/web/sw.js` leaves Board Ready's pages alone.** Since 0.35.3 the worker opens the guide's saved page for any
+  page of the site that takes longer than 3 seconds. Board Ready lives in a folder of the same site, and until a
+  reader's first visit there has installed Board Ready's own worker, this guide's worker is the one in charge of its
+  pages. Reproduced with a local server that sends Board Ready's page after 7 seconds, in a browser that already had
+  the guide: the address was Board Ready's, the app that opened was B2B Exam Prep (with its "newer version" bar). The
+  worker now returns early for everything under `boardready/`; the same test opens Board Ready.
+- The content hash and the version are unchanged, so nobody sees an update bar; browsers fetch the new worker by
+  themselves. Nothing else in the guide changed.
+
 ## 0.35.4 (29 November 2026): checked against today's FAR and DoW rules
 
 The owner asked for a health check and a check that the guide's answers are current. The site, the accounts service

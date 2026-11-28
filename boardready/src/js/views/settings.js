@@ -11,6 +11,7 @@
   var CORB = window.CORB, ui = CORB.ui, h = ui.h, icon = ui.icon, util = CORB.util;
 
   var SECTIONS = [
+    { id: 'account', title: 'Your account', icon: 'user', blurb: 'Your progress and notes on every phone and computer' },
     { id: 'profile', title: 'Profile', icon: 'user', blurb: 'Your name, organization and warrant class' },
     { id: 'appearance', title: 'Appearance', icon: 'sun', blurb: CORB.isCandidateEdition() ? 'Theme, text size and answers' : 'Theme, text size, projector mode and answers' },
     { id: 'app', title: 'Get the app', icon: 'download', blurb: (CORB.isWeb && CORB.isWeb()) ? 'Install it on a phone or computer, or download a copy for computers without internet' : 'The newest version is on the website, where it installs as an app' },
@@ -31,7 +32,10 @@
   function sec(id) { for (var i = 0; i < SECTIONS.length; i++) { if (SECTIONS[i].id === id) return SECTIONS[i]; } return SECTIONS[0]; }
   function cand() { return CORB.isCandidateEdition(); }
   function online() { return CORB.hasConnector(); }
-  function shown(id) { return !(cand() && id === 'boardroom') && !(!online() && id === 'ai') && !(id === 'app' && !meta().site_url && !(CORB.isWeb && CORB.isWeb())); }
+  // accounts exist on the website and the installed app only (core/10-account.js is left out of the single files)
+  function accounts() { return !!safe(function () { return CORB.account && CORB.account.ready(); }, false); }
+  function signedIn() { return accounts() && !!safe(function () { return CORB.account.signedIn(); }, false); }
+  function shown(id) { return !(cand() && id === 'boardroom') && !(!online() && id === 'ai') && !(id === 'app' && !meta().site_url && !(CORB.isWeb && CORB.isWeb())) && !(id === 'account' && !accounts()); }
   function arr(v) { return Array.isArray(v) ? v : []; }
   function str(v) { return v == null ? '' : String(v); }
   function meta() { return (CORB.DATA && CORB.DATA.meta) || {}; }
@@ -238,6 +242,9 @@
   }
 
 
+  // ------------------------------------------------------------- your account (web edition)
+  function accountCard() { return cardShell(sec('account'), [CORB.account.card()]); }
+
   // ------------------------------------------------------------- get the app (web edition)
   function fileAppCard(m) {
     return cardShell(sec('app'), [h('div.stack', {},
@@ -257,9 +264,9 @@
         h('p', {}, 'The installed app has its own icon, opens full screen without a browser bar, works with no signal and updates itself.'),
         h('div.set-actions', {}, h('button.btn.primary', { type: 'button', onclick: function () { safe(function () { CORB.pwa.showInstall(); }, null); } }, icon('download'), 'Install the app')),
         h('ul.set-tips', {},
-          h('li', {}, 'Android: Chrome installs it with one tap. Samsung Internet and other browsers make only a shortcut, so the page hands over to Chrome.'),
-          h('li', {}, 'iPhone or iPad: Safari only (Apple\'s rule). Share, then Add to Home Screen, then Add.'),
-          h('li', {}, 'Computer: Edge or Chrome, the install icon at the right end of the address bar.')));
+          h('li', {}, 'Android: Chrome installs it with one tap. Samsung Internet and the other browsers make only a shortcut, so the install page hands you over to Chrome.'),
+          h('li', {}, 'iPhone or iPad: tap Share, then Add to Home Screen, then Add. Apple allows no install button, so the install page shows the three taps.'),
+          h('li', {}, 'Computer: Edge or Chrome. Use Install app at the top of the page, or the install icon at the right end of the address bar.')));
     var files = h('div.stack', {},
       h('p', {}, 'Army networks often block websites like this one. Download the single-file copy for Teams, SharePoint or a thumb drive, or the Word package for Army email (which blocks .html attachments).'),
       h('div.set-actions', {},
@@ -483,8 +490,9 @@
         });
     } });
 
+    var inAccount = signedIn();   // signed in on the website: notes and progress are already in the account
     body.push(h('div.set-data-grid', {},
-      dataAction('save', 'Save my notes into this file', notesBlurb(),
+      inAccount ? null : dataAction('save', 'Save my notes into this file', notesBlurb(),
         h('button.btn.primary', { type: 'button', onclick: function () {
           ui.saveNotesToFile().then(function (r) { if (r && r.how !== 'cancel') { pendingScroll = 'data'; safe(function () { CORB.refresh(); }, null); } });
         } }, icon('save'), 'Save notes')),
@@ -495,9 +503,9 @@
         } }, icon('download'), 'Export')),
       dataAction('upload', 'Import a progress file', 'Adds a file you exported earlier to this copy.' + (online() ? ' Your API key is left alone.' : ''),
         h('button.btn', { type: 'button', onclick: function () { try { fileIn.click(); } catch (e) { ui.toast('The browser blocked the file picker', 'danger'); } } }, icon('upload'), 'Choose a file')),
-      dataAction('refresh', 'Reset my progress', 'Clears your progress, bookmarks and notes. Your profile and settings stay. This cannot be undone, so export first.',
+      dataAction('refresh', 'Reset my progress', 'Clears your progress, bookmarks and notes' + (inAccount ? ', here and in your account' : '') + '. Your profile and settings stay. This cannot be undone, so export first.',
         h('button.btn.danger', { type: 'button', onclick: function () {
-          ui.confirm('Reset all of your progress in this copy? Questions opened, review schedule, bookmarks, notes, quiz history and mock board results are all cleared. This cannot be undone.', { title: 'Reset progress', ok: 'Reset everything', danger: true }).then(function (yes) {
+          ui.confirm('Reset all of your progress' + (inAccount ? ', on this device and in your account' : ' in this copy') + '? Questions opened, review schedule, bookmarks, notes, quiz history and mock board results are all cleared. This cannot be undone.', { title: 'Reset progress', ok: 'Reset everything', danger: true }).then(function (yes) {
             if (!yes) return;
             safe(function () { CORB.store.resetProgress(); }, null);
             ui.toast('Progress reset', 'ok');
@@ -509,6 +517,8 @@
 
     var storageNote = avail === false
       ? { kind: 'warn', title: 'Browser storage is blocked in this session', detail: 'Everything on this page still works for as long as the tab is open, but nothing is remembered after you close it. Save your notes into the file and export your progress before you finish, and import it next time. This is normal in a private window or under a locked-down browser policy.' }
+      : inAccount ? { kind: 'ok', title: 'Your progress is saved to your account', detail: 'It follows you to any phone or computer where you sign in.' }
+      : accounts() ? { kind: 'ok', title: 'Your progress stays on this device', detail: 'It is saved in this browser only. Create an account (top of this page) and it follows you to any phone or computer.' }
       : { kind: 'ok', title: 'Your progress stays on this computer', detail: 'It is saved in this browser only. A different browser or computer starts fresh, so export your progress to move it.' };
     body.push(h('div.callout.' + storageNote.kind, {}, icon(storageNote.kind === 'ok' ? 'check' : 'alert'), h('div', {}, h('b', {}, storageNote.title), storageNote.detail)));
     body.push(h('p.small.muted.set-foot-note', {}, (online() ? 'Exported files never contain your API key. ' : '') + 'Do not put personal information, real board results or anyone\'s name in a file you share.'));
@@ -549,7 +559,7 @@
       })));
 
     var main = h('div.set-main', {});
-    var cards = [['profile', profileCard], ['appearance', appearanceCard], ['app', appCard], ['voice', voiceCard], ['ai', connectorCard], ['boardroom', boardRoomCard], ['data', dataCard]]
+    var cards = [['account', accountCard], ['profile', profileCard], ['appearance', appearanceCard], ['app', appCard], ['voice', voiceCard], ['ai', connectorCard], ['boardroom', boardRoomCard], ['data', dataCard]]
       .filter(function (c) { return shown(c[0]); });
     cards.forEach(function (pair, i) {
       var card, fn = pair[1];
@@ -574,7 +584,14 @@
       var want = pendingScroll || ((ctx && ctx.params && ctx.params.section) || '');
       pendingScroll = null;
       if (want) setTimeout(function () { goSection(want); }, 60);
+      // signing in or out changes what "Your data" offers: draw the page again, but only when that flips (a save to the
+      // account also reports a change, and redrawing then would take the cursor out of a field)
+      var was = signedIn();
+      R.offAccount = CORB.on('change', function (e) {
+        if (!e || e.path !== 'account' || signedIn() === was) return;
+        was = signedIn(); safe(function () { CORB.refresh(); }, null);
+      });
     },
-    onLeave: function () { R = null; }
+    onLeave: function () { if (R && R.offAccount) R.offAccount(); R = null; }
   });
 })();

@@ -3,9 +3,13 @@
    slow or stalled one the saved copy opens instead and the new page is saved when it arrives (it opens next time, and
    the app offers the update). Before 0.35.3 a saved copy was used only when fully offline: on a 1 Mbps connection the
    installed app took 36 s to open, and on a stalled one it never did. A first visit has nothing saved and waits.
-   Icons and the manifest: cache first. */
+   Icons and the manifest: cache first.
+   Board Ready (the boardready/ folder of this site) is its own app with its own worker. Until that worker is installed,
+   which is every reader's first visit there, this worker is the one in charge of Board Ready's pages, so it leaves
+   them alone: answering for them opened this guide's saved page at Board Ready's address after 3 slow seconds. */
 var BUILD = '__BUILD_ID__';
 var CACHE = 'b2b-guide-' + BUILD;
+var OTHER_APP = new URL('./boardready/', self.location).pathname;   // "/51C/boardready/" on the website
 var CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
@@ -20,6 +24,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   var url = new URL(req.url);
+  if (url.pathname.indexOf(OTHER_APP) === 0) return;                      // Board Ready's own pages and files: not this worker's
   if (/version\.json$/.test(url.pathname)) return;                       // always from the network
   if (/\.(mp4|webm|vtt)$/.test(url.pathname)) return;                     // the intro video streams in ranges: the browser fetches it itself
   var isPage = req.mode === 'navigate' || /\/$|\.html$/.test(url.pathname);

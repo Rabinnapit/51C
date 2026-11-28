@@ -44,8 +44,8 @@ if _repo and "/" in _repo and not meta.get("site_url"):
     _owner, _name = _repo.split("/", 1)
     meta["site_url"] = f"https://{_owner.lower()}.github.io/{_name}/boardready/"
 WEB = SRC / "web"
-WEB_ONLY_CORE = {"09-pwa.js"}      # install page, service worker and update bar: web edition only
-WEB_ONLY_CSS = {"install.css"}
+WEB_ONLY_CORE = {"09-pwa.js", "10-account.js"}   # install page, service worker, update bar and optional accounts: web edition only
+WEB_ONLY_CSS = {"install.css", "account.css"}
 WEBHEAD = ('<link rel="manifest" href="manifest.webmanifest">\n'
            '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n'
            '<meta name="apple-mobile-web-app-capable" content="yes">\n'
@@ -112,6 +112,8 @@ def data_js(edition: str = "full", web: bool = False) -> str:
         obj = json.loads(f.read_text(encoding="utf-8"))
         if name == "meta":
             obj = dict(meta, edition=edition, web=web)
+            if not web:   # accounts exist on the website only: a single file carries no account server address
+                obj.pop("sync", None)
         elif name == "questions":   # a mixed tag keeps only its contracting officer classes; study-group notes are not shipped
             obj = [dict({k: v for k, v in q.items() if k != "deck_notes"}, classes=[c for c in q.get("classes") or [] if c in KO_CLASSES],
                         domain=DOMAIN_FIX.get(q.get("id"), q.get("domain")))
@@ -395,8 +397,10 @@ if __name__ == "__main__":
         if ed == "web":
             if "CORE-09-PWA" not in ed_html or '"web":true' not in ed_html.replace(" ", ""):
                 probs.append("web: the install page module or the web flag is missing")
-        else:   # a single file never registers a service worker or shows the install page
-            for needle in ("CORE-09-PWA", "serviceWorker.register"):
+            if meta.get("sync") and ("CORE-10-ACCOUNT" not in ed_html or '"sync":' not in ed_html.replace(" ", "")):
+                probs.append("web: the account module or meta.sync is missing")
+        else:   # a single file never registers a service worker, shows the install page or talks to the account server
+            for needle in ("CORE-09-PWA", "serviceWorker.register", "CORE-10-ACCOUNT", "supabase.co", "/auth/v1/"):
                 if needle in ed_html:
                     probs.append(f"{ed}: {needle} is in the file")
     print(f"web:  {web_dir} (manifest, sw.js build {BUILD_ID}, icons, version.json, downloads/, handout/)")
