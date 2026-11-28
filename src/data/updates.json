@@ -1,6 +1,22 @@
 {
   "far_updates": [
     {
+      "date": "2026-11-17",
+      "title": "FAPIIS name retired: responsibility records are in SAM.gov",
+      "body": "Before an award above the simplified acquisition threshold, the contracting officer now reviews the offeror's responsibility/qualification (R/Q) records in SAM.gov. The FAR text no longer says FAPIIS. Past performance ratings stay in CPARS.",
+      "source": "FAR Council, FAR Updates to Align with Integrity Records Transition to SAM.gov (18 Nov 2026)",
+      "url": "https://www.acquisition.gov/content/far-updates-align-integrity-records-transition-sam.gov",
+      "details": "From 17 November 2026 Government users create integrity records in SAM.gov and no longer in CPARS.gov. To match, the FAR Council changed the overhauled text of Part 9 (9.104-6 and the debarment and suspension sections), Subpart 42.11 and the two responsibility clauses in Part 52. What the contracting officer does is the same: review the records, weigh them in the responsibility determination, and document a nonresponsibility determination. Only the place and the name changed: the records are the R/Q records, and they are posted in the integrity records part of the SAM.gov Workspace. The FAR Council expects each agency to adopt the change in its own deviation, so DoW's wording may follow a little later. Older slides, and possibly older exam questions, still say FAPIIS: it is the same thing."
+    },
+    {
+      "date": "2026-10-30",
+      "title": "FAR Companion 3.0 is out",
+      "body": "The FAR Council's plain-language guide to the overhauled FAR has a new version with more practice tips: industry engagement, evaluation techniques, commercial buying, market research and contract administration.",
+      "source": "FAR Companion, Version 3.0 (30 October 2026)",
+      "url": "https://www.acquisition.gov/sites/default/files/page_file_uploads/far-companion.pdf",
+      "details": "Version 3.0 brings in the Smart Accelerators from the FAR Overhaul practitioner albums and feedback from the field. The Companion is guidance, not regulation: it explains how to use the rules, and the FAR text still decides. It is one of the study sources this guide recommends (Certification 101, The exam). It is 145 pages, so read the parts on the exam's list first."
+    },
+    {
       "date": "2026-10-19",
       "title": "Comments closed on the second batch of FAR Overhaul proposed rules",
       "body": "The FAR Council's second set of four proposed rules, published 18 September 2026, covered about 16 more FAR parts. Four more proposed rules and then the final rules are still to come. Until then, DoW keeps using its RFO class deviations.",
@@ -37,6 +53,14 @@
       "body": "For DoW prime contracts awarded after 30 June 2026, certified cost or pricing data are required above $10 million unless an exception applies (FY2026 NDAA; DFARS 215.403-3 class deviation). The governmentwide FAR figure is still $2.5 million.",
       "source": "10 U.S.C. 3702; DoW Class Deviation for DFARS Part 215",
       "details": "The FY2026 NDAA changed the law (10 U.S.C. 3702), and DoW put the new figure into DFARS 215.403-3(a) through its Part 215 class deviation. For DoW, the award date decides the line: after 30 June 2026 it is $10 million; on or before that date it stays $2.5 million unless the contract says otherwise. FAR 15.403-2 still forbids asking for certified cost or pricing data in these cases:\n- at or below the SAT\n- adequate price competition\n- prices set by law or regulation\n- commercial products and commercial services (also when modifying a contract for them)\n- a waiver from the head of the contracting activity (HCA)"
+    },
+    {
+      "date": "2026-07-01",
+      "title": "Fixed-price is the default contract type",
+      "body": "Executive Order 14402 made fixed-price types the default and preferred contract types (FAR 16.102). In DoW, a contract or order that is not fixed-price and is worth $100 million or more needs a justification approved by the head of the agency (FAR 16.104).",
+      "source": "Executive Order 14402 (30 Apr 2026); FAR Council guidance and updated Part 16 (1 Jul 2026)",
+      "url": "https://www.acquisition.gov/content/far-overhaul-updates-parts-16-and-52-implementation-e.o.-14402-promoting-efficiency-accountability-and-performance-federal-contracting",
+      "details": "The FAR already steered contracting officers toward firm-fixed-price when the risk is low. Since 1 July 2026 the overhauled Part 16 says it outright: fixed-price types are the default and preferred contract types, and when a fixed price does not fit the whole contract, look for a part that can be fixed-price. The file must still explain any other choice (FAR 16.103). The new justification in FAR 16.104 covers contracts and orders that are not fixed-price, or are firm-fixed-price level-of-effort: $100 million or more for DoW, $35 million for NASA, $25 million for Homeland Security and $10 million for other agencies. It does not apply to multiple-award contracts themselves (their orders are covered), contingency operations and emergencies, research and development, or pre-production development of a major system. This guide's lesson on contract types has the rule. It was added to this list on 28 November 2026."
     },
     {
       "date": "2026-06-23",
@@ -107,6 +131,12 @@
     }
   ],
   "guide_changes": [
+    {
+      "version": "0.35.4",
+      "date": "2026-11-29",
+      "title": "Checked against today's FAR and DoW rules",
+      "notes": "Every dollar threshold, deadline and FAR citation in the guide was checked against the official text on 28 November 2026, and all of them still stand. Three things had changed and are now in the lessons: fixed-price is the default contract type (FAR 16.102, Lesson 15); the FAR no longer says FAPIIS, the responsibility records are the R/Q records in SAM.gov (Lesson 23); and five DoW rules have new DFARS numbers, such as the QASP rule, now DFARS 237.872. FAR & key numbers lists the old and new numbers side by side. What changed lately has three new entries, and the course, exam and official document pages show their new check dates."
+    },
     {
       "version": "0.35.3",
       "date": "2026-11-20",

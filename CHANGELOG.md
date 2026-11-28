@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.35.4 (29 November 2026): checked against today's FAR and DoW rules
+
+The owner asked for a health check and a check that the guide's answers are current. The site, the accounts service
+and the outside links were sound. The content check is in `content/AUDIT-2026-11-28.md`; in short:
+
+- **Still right** (nothing changed): all 19 dollar thresholds and 24 deadlines, read in today's RFO text; all 374 live
+  FAR citations (`tools/far_anchors.py --refresh`); the certification standard, courses, exam facts, Pearson's rules,
+  the Prompt Payment rate and the reclassification dates. Of the 36 RFO parts the guide draws on, 33 are word for word
+  what they were on 18 November. No FAR or DFARS rule has been published since September.
+- **Fixed-price is the default contract type** (Executive Order 14402; RFO Part 16 since 1 July 2026, missed in
+  October). Lesson 15 now says so, cites FAR 16.102 to 16.104, and gives DoW's $100 million justification.
+- **FAPIIS** is no longer the FAR's word (RFO Parts 9, 42 and 52, updated 17 November 2026): responsibility records
+  are the R/Q records in SAM.gov. Lesson 23, the glossary's SAM entry and the news list say so. No term was added, so
+  the glossary still has 254.
+- **Five DFARS numbers** now follow DoW's class deviation text, which is what every DFARS citation in the guide opens:
+  QASP 237.872 (was 237.172), only one offer 215.202-71 (was 215.371-2), LPTA limits 215.103-72 (was 215.103-2-70,
+  which is in neither text), deployed contractor personnel 225.771 (was 225.371-3), debriefing follow-up questions
+  215.301-71. acquisition.gov's codified DFARS still shows the older numbers; Lesson 9 names both, and the old-to-new
+  table in FAR & key numbers has the five pairs (49 rows).
+- **Class material check**: the debriefing follow-up rule and automated contract closeout are confirmed in DoW's
+  current text (DFARS 215.301-71; PGI 204.308-170) and no longer marked "verify".
+- **What changed lately**: three entries (FAR Companion 3.0 of 30 October, the SAM records change of 17 November, and
+  the fixed-price default dated 1 July). `far.json`'s timeline has the two FAR updates.
+- **Links and dates**: the WarU Help Desk link is services.waru.edu; FAR Companion's note says Version 3.0; the
+  "checked" dates on FAR & key numbers, Courses, Official documents and the exam sources read 28 November 2026.
+- No question, term, lesson or deck was added or removed (395, 254, 35, 14), so the intro videos stay true.
+
 ## 0.35.3 (20 November 2026): opens on a slow connection, and new CON 7300V dates
 
 The owner could not open the guide on any device on the morning of 20 November. The site was up and served 0.35.2 to

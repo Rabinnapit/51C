@@ -1,6 +1,6 @@
 {
   "lede": "The real documents from DoW and WarU, each with a simple picture version. Documents marked \"In this file\" open without internet.",
-  "checked": "28 Oct 2026",
+  "checked": "28 Nov 2026",
   "hub": {"title": "DPCAP Contract Policy: Workforce Development", "url": "https://www.acq.osd.mil/asda/dpc/cp/policy/workforce-development.html", "note": "The official page that lists these documents. Newer versions appear there first."},
   "groups": [
     {"id": "exam", "title": "The exam (CON 3990V)", "icon": "award"},
@@ -18,7 +18,7 @@
     {"id": "exam-faq", "group": "exam", "icon": "help", "title": "Contracting Certification Exam FAQs", "who": "DPCAP", "date": "1 Oct 2026",
      "url": "https://www.acq.osd.mil/asda/dpc/cp/policy/docs/wd/CON_Certification_Exam_FAQs_(As_of_01_Oct_2026).pdf",
      "simple": ["examfacts", "blueprint", "attempts", "grace"], "summary": "18 answers: the pass mark, the questions per topic, test center or online, retakes, extra training after a fail, and the 3-year grace period."},
-    {"id": "cert-standard", "group": "cert", "icon": "certificate", "kind": "web", "title": "Contracting Professional certification standard", "who": "WarU iCatalog", "date": "checked 28 Oct 2026",
+    {"id": "cert-standard", "group": "cert", "icon": "certificate", "kind": "web", "title": "Contracting Professional certification standard", "who": "WarU iCatalog", "date": "checked 28 Nov 2026",
      "url": "https://icatalog.waru.edu/CertificationStandard?cfld=3&lvl=4",
      "simple": ["requirements"], "summary": "The official list: 5 courses, the exam, 12 months of experience, no degree requirement, then 80 CL hours every 2 years."},
     {"id": "fy27-change", "group": "cert", "icon": "plus", "title": "Contracting Certification Change for FY27 (CON 7300V)", "who": "Principal Director, DPCAP", "date": "5 Jun 2026",
@@ -45,13 +45,13 @@
     {"id": "cl-guide", "group": "career", "icon": "clock", "title": "Professional Currency and Continuous Learning Credit Guide", "who": "USD(A&S)", "date": "14 Nov 2024",
      "url": "https://www.acq.osd.mil/asda/dpc/cp/policy/docs/wd/USA001628-24%20USD%20Continuous%20Learning_SIGNED%20(14_Nov_2024).pdf",
      "simple": ["cl"], "summary": "How many continuous learning points each kind of learning earns, and the limits. WarU keeps the same chart online."},
-    {"id": "credentials", "group": "career", "icon": "award", "kind": "web", "title": "Defense Acquisition Credentials: Contracting", "who": "WarU iCatalog", "date": "checked 28 Oct 2026",
+    {"id": "credentials", "group": "career", "icon": "award", "kind": "web", "title": "Defense Acquisition Credentials: Contracting", "who": "WarU iCatalog", "date": "checked 28 Nov 2026",
      "url": "https://icatalog.waru.edu/Credential?tab=CON",
      "summary": "The contracting credentials (CCON). Short, job-focused training. Encouraged, not required."},
     {"id": "ojt-tool", "group": "career", "icon": "clipboard", "kind": "web", "title": "On-the-Job Training Tool for Contract Specialists", "who": "WarU", "date": "updated 22 Apr 2026",
      "url": "https://www.waru.edu/tools/job-training-tool-contract-specialists",
      "simple": ["ojt"], "summary": "A spreadsheet of sample job tasks for each competency. You and your supervisor rate each task from 1 to 3."},
-    {"id": "pricing-plan", "group": "career", "icon": "bar-chart", "kind": "web", "title": "Training Plan Framework for Pricing Professionals", "who": "DPCAP", "date": "checked 28 Oct 2026",
+    {"id": "pricing-plan", "group": "career", "icon": "bar-chart", "kind": "web", "title": "Training Plan Framework for Pricing Professionals", "who": "DPCAP", "date": "checked 28 Nov 2026",
      "url": "https://www.acq.osd.mil/asda/dpc/pcf/resources-training.html",
      "summary": "Pricing training and resources to grow after CON 7300V."},
     {"id": "reciprocity-faq", "group": "career", "icon": "repeat", "title": "Contracting Certification Reciprocity MOU FAQs", "who": "DPCAP", "date": "Aug 2025",
@@ -86,7 +86,7 @@
      "summary": "Removed the old rule of 24 business credit hours for DoD contracting jobs. A bachelor's degree is still required for 1102 civilians."},
     {"id": "as-framework", "group": "background", "icon": "alert", "broken": true, "title": "2024 Acquisition and Sustainment Workforce Framework", "who": "USD(A&S)", "date": "May 2024",
      "url": "https://www.acq.osd.mil/asda/dpc/cp/policy/docs/wd/2024_A&S_Workforce_Framework.pdf",
-     "summary": "Listed on the DPCAP page, but its link returned \"not found\" on 28 Oct 2026. Ask your DACM office for a copy."}
+     "summary": "Listed on the DPCAP page, but its link still returned \"not found\" on 28 Nov 2026. Ask your DACM office for a copy."}
   ],
   "explain": {
     "owners": [
@@ -210,7 +210,7 @@
         {"title": "Experience", "rule": "up to 60", "pct": 75, "eg": "On-the-job assignments: up to 20 · rotations: up to 40 · mentoring: up to 5 a year"}
       ],
       "courses": [["CON 1100V", 29], ["CON 1200V", 45], ["CON 1300V", 41], ["CON 1400V", 34], ["CON 7300V", 28], ["CON 3910", 22], ["CON 3900V", 13], ["CON 3990V", 3]],
-      "source": "Points: WarU Continuous Learning Point Credit chart and the iCatalog course pages, checked 28 Oct 2026."
+      "source": "Points: WarU Continuous Learning Point Credit chart and the iCatalog course pages, checked 28 Nov 2026."
     },
     "reciprocity": {
       "left": "DoW Contracting Professional", "right": "FAC-C (Professional)", "middle": "Equal since 16 Oct 2023",

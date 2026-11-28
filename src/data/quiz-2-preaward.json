@@ -9,7 +9,7 @@
      {"text": "Price the Government's detailed step-by-step instructions", "correct": false, "why": "A SOO deliberately leaves out detailed instructions."},
      {"text": "Submit only a price, since the SOO already defines every task", "correct": false, "why": "A SOO needs a proposed approach from the offeror."},
      {"text": "Write the Government's quality assurance surveillance plan for approval", "correct": false, "why": "The QASP is the Government's plan."}]},
-  {"id": "Q0903", "lesson": "L09", "phase": "pre", "comp": "2.1.1", "d": 1, "stem": "What is a quality assurance surveillance plan (QASP)?", "cite": "DFARS 237.172",
+  {"id": "Q0903", "lesson": "L09", "phase": "pre", "comp": "2.1.1", "d": 1, "stem": "What is a quality assurance surveillance plan (QASP)?", "cite": "DFARS 237.872",
    "options": [{"text": "The Government's plan for checking the contractor's work", "correct": true, "why": "It says what will be checked, how and how often."},
      {"text": "The contractor's internal quality control plan", "correct": false, "why": "That is the contractor's quality control plan, not the Government's QASP."},
      {"text": "The pricing schedule for the services and the payment terms", "correct": false, "why": "Prices are in the schedule, not the QASP."},

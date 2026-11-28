@@ -161,9 +161,9 @@
      {"text": "Immediately on delivery of the last item", "correct": false, "why": "Closeout follows physical completion and the closeout checks."}]},
   {"id": "T021", "src": "tips", "lesson": "L13", "phase": "pre", "comp": "2.1.1", "d": 3,
    "stem": "A DoW competitive solicitation that allowed 20 days for responses drew only one offer. What does the DFARS generally require?",
-   "cite": "DFARS 215.371-2",
+   "cite": "DFARS 215.202-71",
    "options": [
-     {"text": "Resolicit for at least 30 more days, unless an exception applies", "correct": true, "why": "DFARS 215.371-2 requires resoliciting for an additional period of at least 30 days when competitive procedures drew only one offer and the solicitation allowed fewer than 30 days, unless an exception or waiver applies. The DoW RFO deviation for Part 14 points to the same procedure."},
+     {"text": "Resolicit for at least 30 more days, unless an exception applies", "correct": true, "why": "DFARS 215.202-71 requires resoliciting for an additional period of at least 30 days when competitive procedures drew only one offer and the solicitation allowed fewer than 30 days, unless an exception or waiver applies. The DoW RFO deviation for Part 14 points to the same procedure."},
      {"text": "Award to the single offeror immediately as adequate price competition", "correct": false, "why": "For DoW, one offer is not adequate price competition (FAR 15.403-2(c)(1))."},
      {"text": "Cancel the requirement", "correct": false, "why": "Resoliciting is the normal step."},
      {"text": "Convert to a sole-source contract without a justification", "correct": false, "why": "Any sole-source award still needs proper authority."}]},

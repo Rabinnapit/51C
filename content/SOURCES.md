@@ -1,5 +1,7 @@
 # Sources (checked 22 October 2026; class materials, exam path and official documents checked 28 October 2026)
 
+**Re-checked 28 November 2026** (`AUDIT-2026-11-28.md`): the RFO part pages, DoW's class deviations and DFARS RFO deviation text, the Federal Register, the DPCAP workforce development page, WarU iCatalog, Pearson VUE, USAASC and Treasury. DFARS section numbers in the guide now follow DoW's deviation text, not acquisition.gov's codified DFARS.
+
 Everything in B2B Guide 0.9.0 comes from these public sources. Official WarU material from the maintainer, when it
 arrives, should be checked against this list and take precedence.
 
