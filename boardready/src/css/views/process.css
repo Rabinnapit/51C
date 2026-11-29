@@ -121,7 +121,7 @@ html[data-theme="dark"] .v-process .p-thr.hit { color: var(--bg); }
 
 .v-process .p-calc { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .95fr); gap: var(--space-4); align-items: start; }
 .v-process .p-calc-in { padding: 22px; }
-.v-process .p-calc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.v-process .p-calc-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
 .v-process .p-calc-inputs .input { font-family: var(--font-mono); font-size: var(--fs-md); min-height: 44px; }
 .v-process .p-calc-refs { margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--line-2); }
 .v-process .p-calc-refs-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: var(--fs-xs); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -299,6 +299,7 @@ html[data-theme="dark"] .v-process .p-check-mark { color: var(--bg); }
 .v-process .p-after li { counter-increment: after; position: relative; padding: 16px 20px 16px 64px; border-radius: var(--r-md); background: var(--panel); border: 1px solid var(--line); font-size: var(--fs-sm); color: var(--ink-2); }
 .v-process .p-after li::before { content: counter(after, decimal-leading-zero); position: absolute; left: 18px; top: 14px; font-family: var(--font-display); font-size: 1.5rem; line-height: 1; color: var(--accent-2); }
 .v-process .p-after .p-source { margin-top: 8px; }
+.v-process .p-after-title { display: block; margin-bottom: 4px; font-size: var(--fs-md); color: var(--ink); }
 
 /* ---------- empty state ---------- */
 .v-process .p-empty { margin-top: var(--space-5); padding: var(--space-8) var(--space-5); }
@@ -331,7 +332,7 @@ body[data-projector] .v-process .p-calc-out, body[data-projector] .v-process .p-
   .v-process .p-ladder-head { display: none; }
   .v-process .p-rung { grid-template-columns: 96px 1fr; }
   .v-process .p-rung-col { grid-column: 2; }
-  .v-process .p-calc { grid-template-columns: 1fr; }
+  .v-process .p-calc { grid-template-columns: minmax(0, 1fr); }
   .v-process .p-calc-out { position: static; }
 }
 @media (max-width: 760px) {

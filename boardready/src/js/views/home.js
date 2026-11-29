@@ -39,17 +39,18 @@
         h('div.l-bg', { 'aria-hidden': 'true' }, h('div.l-orb.l-orb-1'), h('div.l-orb.l-orb-2'), h('div.l-orb.l-orb-3'), h('div.l-grid'), h('div.l-grain')),
         h('header.l-nav', {},
           h('a.l-brand', { href: '#/home' }, h('span.l-mark' + (CORB.monogram().length > 1 ? '.two' : ''), {}, CORB.monogram()), h('span', {}, CORB.appName())),
-          h('div.l-nav-cta', {}, accountBtn(), h('button.btn.sm.l-ghost', { type: 'button', onclick: startTour }, icon('help'), 'Guided tour'))
+          h('div.l-nav-cta', {}, accountBtn(), h('button.btn.sm.l-ghost.l-tour', { type: 'button', 'aria-label': 'Guided tour', onclick: startTour }, icon('help'), h('span.l-tour-label', {}, 'Guided tour')))
         ),
         h('section.l-hero', {},
           h('div.l-hero-copy', {},
             h('div.l-eyebrow.rise', {}, h('span.l-pip'), meta.org || '411th Contracting Support Brigade'),
             h('h1.l-title.rise.rise-1', {}, 'Prepare the packet.', h('br'), 'Master the board.', h('br'), h('em', {}, 'Sign with authority.')),
-            h('p.l-lede.rise.rise-2', {}, 'Board questions, practice and the warrant process in one file that works offline.'),
+            h('p.l-lede.rise.rise-2', {}, 'Board questions, practice and the warrant process in one ' + (CORB.isWeb() ? 'app' : 'file') + ' that works offline.'),
             h('div.l-cta.rise.rise-3', {},
               h('button.btn.lg.gold', { onclick: function () { enter('candidate', 'dashboard'); } }, icon('zap'), cand ? 'Start studying' : 'Start as a candidate'),
               cand ? null : h('button.btn.lg.l-ghost', { onclick: function () { enter('board', 'board'); } }, icon('users'), 'Board room'),
-              cand ? null : h('button.btn.lg.l-ghost', { onclick: function () { enter('facilitator', 'dashboard'); } }, icon('settings'), 'Facilitator')),
+              cand ? null : h('button.btn.lg.l-ghost', { onclick: function () { enter('facilitator', 'dashboard'); } }, icon('settings'), 'Facilitator'),
+              CORB.intro && CORB.intro.available() ? h('button.btn.lg.l-ghost.l-intro', { type: 'button', onclick: function () { CORB.intro.play({ replay: true }); } }, icon('play'), 'Watch the ' + CORB.intro.minutes() + '-minute intro') : null),
             h('div.l-trust.rise.rise-4', {}, icon('shield'), h('span', {}, CORB.isWeb && CORB.isWeb() ? 'No account needed. Free, and it works offline.' : 'No account needed. Nothing to install.'))
           ),
           h('div.l-hero-panel.rise.rise-3', {},

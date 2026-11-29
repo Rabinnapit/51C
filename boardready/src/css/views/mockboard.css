@@ -303,7 +303,7 @@
   position: sticky; bottom: 0; z-index: 5;
   display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;
   padding: var(--space-4) 0 var(--space-2);
-  background: linear-gradient(to top, var(--bg) 62%, transparent);
+  background: linear-gradient(to top, var(--bg) calc(100% - var(--space-4)), transparent);   /* solid behind the buttons, a fade only over the padding */
 }
 .v-mockboard .mb-foot-hint { display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--muted); }
 .v-mockboard .mb-foot-hint kbd { margin-left: 6px; }
@@ -411,9 +411,17 @@ body[data-projector] .v-mockboard .mb-rate button { width: 48px; height: 48px; }
   .v-mockboard .mb-shape { flex-direction: column; gap: var(--space-4); }
   .v-mockboard .mb-seg { width: 100%; }
   .v-mockboard .mb-seg button { flex: 1 1 0; }
-  .v-mockboard .mb-clock { flex-direction: column; align-items: stretch; text-align: center; padding: var(--space-4); }
-  .v-mockboard .mb-dial { margin: 0 auto; }
-  .v-mockboard .mb-clock-copy { text-align: left; }
+  /* a phone shows the question first, then a compact clock: the dial beside its buttons, the coaching line under them */
+  .v-mockboard .mb-top { order: -2; gap: var(--space-2) var(--space-3); }
+  .v-mockboard .mb-pips { order: 3; flex: 1 1 100%; }
+  .v-mockboard .mb-question { order: -1; }
+  .v-mockboard .mb-clock { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-4); }
+  .v-mockboard .mb-clock-copy { display: contents; }
+  .v-mockboard .mb-dial { grid-column: 1; grid-row: 1; }
+  .v-mockboard .mb-state { max-width: 72%; line-height: 1.2; text-wrap: balance; }   /* "Answered in 0:14" on two lines: it stays inside the smaller ring */
+  .v-mockboard .mb-controls { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .v-mockboard .mb-clock-copy .eyebrow { grid-column: 1 / -1; grid-row: 2; }
+  .v-mockboard .mb-clock-copy p { grid-column: 1 / -1; grid-row: 3; margin-top: 0; max-width: none; }
   .v-mockboard .mb-controls .btn { flex: 1 1 auto; }
   .v-mockboard .mb-qid { margin-left: 0; }
   .v-mockboard .mb-dim-head { gap: var(--space-3); }
@@ -422,12 +430,17 @@ body[data-projector] .v-mockboard .mb-rate button { width: 48px; height: 48px; }
   .v-mockboard .mb-model, .v-mockboard .mb-rubric { padding: var(--space-4); }
   .v-mockboard .mb-foot { padding-bottom: var(--space-3); }
   .v-mockboard .mb-foot-hint { order: 3; width: 100%; }
+  .v-mockboard .mb-foot-keys, .v-mockboard .mb-foot .grow { display: none; }   /* keyboard keys: no use on a phone */
   .v-mockboard .mb-foot .btn { flex: 1 1 auto; }
+  .v-mockboard .mb-foot .btn.ghost { flex: 0 1 auto; padding-left: 10px; padding-right: 10px; font-size: var(--fs-sm); }
   .v-mockboard .mb-hero { padding: var(--space-5); gap: var(--space-4); justify-content: center; }
   .v-mockboard .mb-hero-copy { text-align: center; }
   .v-mockboard .mb-hero-copy p { margin-left: auto; margin-right: auto; }
   .v-mockboard .mb-actions .btn { flex: 1 1 auto; }
 }
+
+/* with the phone's bottom bar on screen, the session footer sticks above it, not under it (1.4.0) */
+@media (max-width: 860px) { .v-mockboard .mb-foot { bottom: var(--mnav-h); } }
 
 @media (prefers-reduced-motion: reduce) {
   .v-mockboard .mb-resume, .v-mockboard .mb-question, .v-mockboard .mb-hero { animation: none !important; }

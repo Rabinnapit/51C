@@ -49,6 +49,7 @@
   --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
   --dur: 220ms; --dur-slow: 480ms;
   --side-w: 256px; --top-h: 60px;
+  --mnav-h: calc(53px + max(6px, env(safe-area-inset-bottom, 0px)));   /* the phone's bottom bar: anything that sticks to the bottom of the page sits above it */
   --content-max: 1180px;
 
   /* ---- landing palette (dark cinematic) ---- */

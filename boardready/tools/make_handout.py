@@ -37,7 +37,7 @@ META["app_qr"] = ["".join("1" if cell else "0" for cell in row) for row in qr.ma
 text = json.dumps(META, ensure_ascii=False, indent=2) + "\n"
 META_FILE.write_text(text.replace("\n", "\r\n") if CRLF else text, encoding="utf-8", newline="")
 
-svg = qr.svg_inline(scale=10, border=4)
+svg = qr.svg_inline(scale=10, border=4, omitsize=True)   # a viewBox, no fixed size: without one the box cuts the code off and no camera can read it
 url = html.escape(URL)
 sheet = f"""<!DOCTYPE html>
 <html lang="en">
@@ -55,24 +55,24 @@ body {{ color: #14181f; background: #fff; font: 12.5pt/1.45 "Segoe UI", system-u
 .band h1 {{ margin: 0; font: 800 32pt/1 "Bahnschrift", "Segoe UI", Arial, sans-serif; letter-spacing: 0.01em; }}
 .band p {{ margin: 0.09in 0 0; font-size: 13pt; color: #d6e2f5; }}
 .stripe {{ height: 0.12in; background: linear-gradient(90deg, #b8862b 0 25%, #2a5aa0 25% 50%, #1f7a4d 50% 75%, #e2b657 75%); }}
-.scan {{ display: grid; grid-template-columns: 2.7in 1fr; gap: 0.38in; align-items: center; margin-top: 0.26in; }}
+.scan {{ display: grid; grid-template-columns: 2.7in 1fr; gap: 0.38in; align-items: center; margin-top: 0.2in; }}
 .qrbox {{ border: 1.5pt solid #14181f; border-radius: 0.06in; padding: 0.05in; line-height: 0; }}
 .qrbox svg {{ display: block; width: 100%; height: auto; }}
 .k {{ display: inline-block; background: #173a6b; color: #fff; font-size: 10pt; letter-spacing: 0.12em; padding: 0.05in 0.1in 0.04in; border-radius: 0.04in; }}
 .scan h2 {{ margin: 0.12in 0 0.06in; font: 800 25pt/1.05 "Bahnschrift", "Segoe UI", Arial, sans-serif; }}
 .scan p {{ margin: 0 0 0.1in; }}
 .url {{ display: block; margin-top: 0.04in; padding: 0.1in 0.13in; border: 1.5pt solid #173a6b; border-radius: 0.05in; background: #e6edf8; font-size: 14pt; word-break: break-all; }}
-.steps {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; margin-top: 0.26in; }}
+.steps {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; margin-top: 0.2in; }}
 .col {{ border: 1.5pt solid #14181f; border-radius: 0.06in; padding: 0.14in 0.2in 0.08in; }}
 .col h3 {{ margin: 0 0 0.08in; font: 800 15pt/1.2 "Bahnschrift", "Segoe UI", Arial, sans-serif; }}
 .col h3 span {{ font: 400 11pt "Segoe UI", system-ui, sans-serif; color: #5f6774; }}
 ol {{ margin: 0; padding: 0; list-style: none; counter-reset: s; }}
 li {{ position: relative; padding: 0 0 0.09in 0.36in; counter-increment: s; font-size: 11.5pt; line-height: 1.36; }}
 li::before {{ content: counter(s); position: absolute; left: 0; top: 0.01in; width: 0.24in; height: 0.24in; border-radius: 50%; background: #173a6b; color: #fff; text-align: center; font: 700 10.5pt/0.24in "Bahnschrift", Arial, sans-serif; }}
-.does {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.12in; margin-top: 0.22in; }}
+.does {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.12in; margin-top: 0.16in; }}
 .cell {{ border-radius: 0.06in; background: #f1f3f7; padding: 0.12in 0.14in; font-size: 11pt; line-height: 1.38; }}
 .cell b {{ display: block; margin-bottom: 0.03in; font-size: 12pt; color: #173a6b; }}
-.foot {{ margin-top: 0.2in; font-size: 9.5pt; line-height: 1.45; color: #5f6774; }}
+.foot {{ margin-top: 0.15in; font-size: 9.5pt; line-height: 1.45; color: #5f6774; }}
 @media screen and (max-width: 640px) {{ body {{ padding: 8px; }} .scan, .steps, .does {{ grid-template-columns: 1fr; }} .band h1 {{ font-size: 24pt; }} .scan h2 {{ font-size: 20pt; }} }}
 </style>
 </head>
@@ -80,7 +80,7 @@ li::before {{ content: counter(s); position: absolute; left: 0; top: 0.01in; wid
 <div class="sheet">
   <div class="band">
     <h1>{html.escape(NAME)}</h1>
-    <p>Free study app for the Army contracting officer warrant board (CORB) &middot; works offline after the first open</p>
+    <p>Free study app for the Army contracting officer warrant board (CORB)</p>
   </div>
   <div class="stripe"></div>
   <div class="scan">
@@ -88,7 +88,7 @@ li::before {{ content: counter(s); position: absolute; left: 0; top: 0.01in; wid
     <div>
       <span class="k">SCAN WITH YOUR PHONE CAMERA</span>
       <h2>Get the app in one minute</h2>
-      <p>The page that opens has one job: put the app on your phone. No app store, no cost, and no account needed.</p>
+      <p>A 2-minute intro plays first (<b>Skip</b> is fine), then the install page. No app store, cost or account needed.</p>
       <span class="url">{url}</span>
     </div>
   </div>
@@ -105,9 +105,9 @@ li::before {{ content: counter(s); position: absolute; left: 0; top: 0.01in; wid
       <li>Open it from the new icon once while online.</li></ol></div>
   </div>
   <div class="does">
-    <div class="cell"><b>Know the questions</b>More than 300 board questions with answers and citations, filtered to your warrant class and organization, plus study primers.</div>
-    <div class="cell"><b>Rehearse the board</b>Flashcards, a quiz that explains every option, scenarios, a timed mock board scored on the rubric, a mentor and eight games.</div>
-    <div class="cell"><b>Always current</b>New versions arrive by themselves when you are online. A free account, if you want one, keeps your progress and notes on every device.</div>
+    <div class="cell"><b>Know the questions</b>More than 300 practice questions, filtered to your class and organization. Each answer is labeled official or draft. Ask Buddy anything in the app.</div>
+    <div class="cell"><b>Rehearse the board</b>Flashcards, a quiz that explains every option, scenarios, a timed mock board with a practice rubric, and eight games.</div>
+    <div class="cell"><b>Always with you</b>Works offline. New versions arrive by themselves. A free account, if you want one, keeps your progress on every device.</div>
   </div>
   <p class="foot"><b>{html.escape(COPY)}</b> Owned by {html.escape(WHO)}. Free for your own study and for sharing this sheet or the link;
   copying, changing or selling the app needs the owner's written permission.<br>A training aid, not official guidance: confirm citations, thresholds and local
@@ -129,5 +129,8 @@ if edge:
         subprocess.run([edge, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}", "--no-pdf-header-footer",
                         f"--print-to-pdf={pdf}", html_file.as_uri()], check=False, capture_output=True, timeout=120)
     print("printed", pdf.relative_to(ROOT) if pdf.exists() else "nothing: open the HTML sheet and print it to PDF")
+    if pdf.exists():
+        b = pdf.read_bytes(); pages = b.count(b"/Type /Page") - b.count(b"/Type /Pages")
+        if pages != 1: sys.exit(f"The install sheet runs to {pages} pages: shorten it to one.")
 else:
     print("Microsoft Edge not found: open the HTML sheet and print it to PDF")

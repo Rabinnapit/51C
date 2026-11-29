@@ -259,10 +259,12 @@
     var m = meta(), standalone = safe(function () { return !!(CORB.pwa && CORB.pwa.isStandalone()); }, false);
     if (!(CORB.isWeb && CORB.isWeb())) return fileAppCard(m);
     var base = str(m.app_name || 'Board Ready').replace(/[^\w-]+/g, '');
-    var install = standalone ? h('p', {}, 'You are using the installed app. It works offline and updates itself when a newer build is published.')
+    // the intro video (core/13-intro.js): it plays by itself only on a first visit in a browser; here it replays any time
+    function introBtn() { return CORB.intro && CORB.intro.available() ? h('button.btn', { type: 'button', onclick: function () { CORB.intro.play({ replay: true }); } }, icon('play'), 'Watch the intro (' + CORB.intro.minutes() + ' min)') : null; }
+    var install = standalone ? h('div.stack', {}, h('p', {}, 'You are using the installed app. It works offline and updates itself when a newer build is published.'), introBtn() ? h('div.set-actions', {}, introBtn()) : null)
       : h('div.stack', {},
         h('p', {}, 'The installed app has its own icon, opens full screen without a browser bar, works with no signal and updates itself.'),
-        h('div.set-actions', {}, h('button.btn.primary', { type: 'button', onclick: function () { safe(function () { CORB.pwa.showInstall(); }, null); } }, icon('download'), 'Install the app')),
+        h('div.set-actions', {}, h('button.btn.primary', { type: 'button', onclick: function () { safe(function () { CORB.pwa.showInstall(); }, null); } }, icon('download'), 'Install the app'), introBtn()),
         h('ul.set-tips', {},
           h('li', {}, 'Android: Chrome installs it with one tap. Samsung Internet and the other browsers make only a shortcut, so the install page hands you over to Chrome.'),
           h('li', {}, 'iPhone or iPad: tap Share, then Add to Home Screen, then Add. Apple allows no install button, so the install page shows the three taps.'),

@@ -130,6 +130,7 @@
 .v-primers .p-related-list .qcard { padding: 14px 16px; }
 .v-primers .p-related-list .qcard .q-text { font-size: var(--fs-md); }
 .v-primers .p-related-foot { margin-top: var(--space-4); }
+.v-primers .p-related-foot .btn { max-width: 100%; white-space: normal; text-align: left; }   /* a long domain name wraps on a phone */
 
 /* ---------- reader: wrap-up + pager ---------- */
 .v-primers .p-finish { margin-top: var(--space-7); padding: var(--space-5) var(--space-6); border-radius: var(--r-xl); background: linear-gradient(135deg, var(--accent-soft), var(--panel) 70%); border: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-5); align-items: center; }

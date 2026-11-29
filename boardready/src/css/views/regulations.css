@@ -158,7 +158,7 @@
 .v-regulations .rg-more { display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; font-size: var(--fs-xs); font-weight: 800; color: var(--accent); }
 .v-regulations .rg-more svg { width: 13px; height: 13px; }
 .v-regulations .rg-same { margin-left: 6px; }
-.v-regulations .rg-src { font-size: var(--fs-xs); white-space: nowrap; }
+.v-regulations .rg-src { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-xs); white-space: nowrap; }
 .v-regulations .rg-src svg { width: 12px; height: 12px; }
 .v-regulations .rg-showmore { display: flex; justify-content: center; margin-top: var(--space-4); }
 .v-regulations .rg-showmore:empty { display: none; }
@@ -288,6 +288,7 @@
   .v-regulations .rg-table tbody tr:last-child { border-bottom: 0; }
   .v-regulations .rg-table td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; padding: 5px 0; border: 0; min-width: 0; max-width: none; }
   .v-regulations .rg-table td::before { content: attr(data-label); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .v-regulations .rg-table td > * { grid-column: 2; justify-self: start; }   /* Notes and the source link sit under their value, and a badge keeps its own width */
   .v-regulations .rg-table td[colspan] { display: block; padding: 6px 0 2px; }
   .v-regulations .rg-table td[colspan]::before { display: none; }
   .v-regulations .rg-table tr:hover td { background: transparent; }

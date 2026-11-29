@@ -66,6 +66,9 @@ elif meta.get("site_url") and sheet.exists():
         P("the install sheet does not show the current site_url; run tools/make_handout.py")
     if re.search(r"<(script|link|img)[^>]+(src|href)=\"https?://", sheet_text):
         P("the install sheet loads something from the network; it must stay self-contained")
+    code = re.search(r"<svg([^>]*)>", sheet_text)
+    if not code or "viewBox" not in code.group(1):   # without one the box cuts the code off and no camera can read it
+        P("the install sheet's QR code has no viewBox, so it is cut off; run tools/make_handout.py")
 wn = meta.get("whats_new")
 if not isinstance(wn, list) or not wn or not all(isinstance(v, dict) and v.get("version") and v.get("items") for v in wn):
     P("meta.json: whats_new needs a list of {version, date, title, items[]}")
@@ -141,6 +144,15 @@ if node:
             P("tools/test_account.js: " + last + "".join("\n      " + ln.strip() for ln in r.stdout.splitlines() if "FAIL" in ln or "ERROR" in ln)[:1500])
         else:
             notes.append("account sync: " + last)
+    # Buddy (core/11-buddy.js): everyday questions must still open with the right passage of this content
+    buddy_test = APP / "tools" / "test_buddy.js"
+    if buddy_test.exists() and (SRC / "js" / "core" / "11-buddy.js").exists():
+        r = subprocess.run([node, str(buddy_test)], capture_output=True, text=True, timeout=300)
+        last = (r.stdout.strip().splitlines() or ["no output"])[-1]
+        if r.returncode:
+            P("tools/test_buddy.js: " + last + "".join("\n      " + ln.strip() for ln in r.stdout.splitlines() if "FAIL" in ln or "ERROR" in ln)[:1800])
+        else:
+            notes.append("Buddy: " + last)
 else:
     notes.append("node is not installed here, so the scripts were not syntax-checked and the account tests did not run")
 

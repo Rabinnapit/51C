@@ -1,0 +1,43 @@
+/* The intro video (core/13-intro.js, web edition only): a dark layer above the install page on the first visit, and the
+   player behind every "Watch the intro" button. The same player as B2B Exam Prep's, in Board Ready's navy and gold. */
+.intro-layer { position: fixed; inset: 0; z-index: 450; overflow: auto; -webkit-overflow-scrolling: touch; background: #0a1120; color: #eef2f8;
+  display: flex; align-items: flex-start; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) 12px max(16px, env(safe-area-inset-bottom, 0px)); }
+.intro-box { width: 100%; max-width: min(960px, max(320px, calc((100vh - 250px) * 16 / 9))); margin: auto; display: flex; flex-direction: column; gap: 12px; }
+.intro-head { display: flex; align-items: center; gap: 12px; }
+.intro-head b { display: block; font-size: var(--fs-lg); line-height: 1.2; }
+.intro-head small { display: block; color: #a9b4c8; font-size: var(--fs-sm); }
+.intro-icon { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+.intro-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 20px 60px -20px rgba(0,0,0,.8); }
+.intro-video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.intro-sound { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px;
+  border: 0; border-radius: var(--r-pill); background: #e2b657; color: #1b1407; font: inherit; font-weight: 800; cursor: pointer; }
+.intro-sound svg { width: 20px; height: 20px; }
+.intro-sound[hidden], .intro-play[hidden] { display: none; }
+.intro-play { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; display: inline-flex; align-items: center; gap: 10px;
+  min-height: 56px; padding: 14px 22px; border: 0; border-radius: var(--r-pill); background: #e2b657; color: #1b1407; font: inherit; font-weight: 850; font-size: var(--fs-md); cursor: pointer; }
+.intro-play svg { width: 24px; height: 24px; }
+.intro-words { min-height: 3em; margin: 0; text-align: center; font-size: var(--fs-md); line-height: 1.45; color: #f3f5f9; }
+.intro-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; }
+.intro-skip { min-height: 48px; }
+.intro-later { margin: 0; color: #a9b4c8; font-size: var(--fs-sm); text-align: center; }
+.intro-later b { color: #eef2f8; }
+@media (max-width: 640px) and (orientation: portrait) { .intro-box { gap: 10px; } .intro-head b { font-size: var(--fs-md); } .intro-words { font-size: var(--fs-sm); } }
+/* the phone-sized cut (a phone held upright, core/13-intro.js): an upright picture, as tall as the screen allows with the
+   title, the words and Skip still in view; a short screen drops the "Watch it any time" line to give it room */
+.intro-layer.tall .intro-frame { aspect-ratio: 9 / 16; align-self: center; min-width: 180px;
+  width: min(100%, calc((100vh - 252px) * 9 / 16)); width: min(100%, calc((100dvh - 252px) * 9 / 16)); }
+@media (max-height: 700px) {
+  .intro-layer.tall .intro-later { display: none; }
+  .intro-layer.tall .intro-frame { width: min(100%, calc((100vh - 200px) * 9 / 16)); width: min(100%, calc((100dvh - 200px) * 9 / 16)); }
+}
+/* while a phone keeps the first play silent: the whole picture is the sound button, with one big pill in the middle */
+.intro-tap { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 0; border: 0; cursor: pointer;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.18), rgba(0,0,0,.42)); color: #1b1407; -webkit-tap-highlight-color: transparent; }
+.intro-tap[hidden] { display: none; }
+.intro-tap-pill { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 12px 26px; border-radius: 999px;
+  background: #e2b657; color: #1b1407; font-weight: 850; font-size: clamp(17px, 2.6vw, 22px); box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  animation: intro-tap-pulse 1.6s ease-in-out infinite; }
+.intro-tap-pill svg { width: 26px; height: 26px; }
+.intro-tap:focus-visible .intro-tap-pill { outline: 3px solid #fff; outline-offset: 3px; }
+@keyframes intro-tap-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .intro-tap-pill { animation: none; } }

@@ -172,6 +172,8 @@ body[data-projector] .v-mentor .men-composer { position: static; }
   .v-mentor .men-rail { position: static; order: 2; }
   .v-mentor .men-col { order: 1; }
 }
+/* with the phone's bottom bar on screen, the box you type in sticks above it, not under it (1.4.0) */
+@media (max-width: 860px) { .v-mentor .men-composer { bottom: calc(var(--mnav-h) + 8px); } }
 @media (max-width: 760px) {
   .v-mentor .men-head-actions { width: 100%; }
   .v-mentor .men-head-actions .btn { flex: 1 1 auto; }

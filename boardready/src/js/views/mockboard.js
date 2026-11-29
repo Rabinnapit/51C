@@ -495,6 +495,7 @@
     persist();
     repaint();
     if (R.stage && R.stage.focus) safe(function () { R.stage.focus(); });
+    safe(function () { window.scrollTo(0, 0); });   // the first question starts at the top of the page, as every next one does
   }
 
   // ---- setup rail ----------------------------------------------------------
@@ -958,7 +959,7 @@
     var last = sess.i >= sess.items.length - 1;
     R.foot.innerHTML = '';
     if (!it.revealed) {
-      R.foot.appendChild(h('div.mb-foot-hint', {}, h('kbd', {}, 'Space'), h('span', {}, 'reveal'), h('kbd', {}, 'Enter'), h('span', {}, last ? 'finish' : 'next'), h('kbd', {}, 'Esc'), h('span', {}, 'end')));
+      R.foot.appendChild(h('div.mb-foot-hint.mb-foot-keys', {}, h('kbd', {}, 'Space'), h('span', {}, 'reveal'), h('kbd', {}, 'Enter'), h('span', {}, last ? 'finish' : 'next'), h('kbd', {}, 'Esc'), h('span', {}, 'end')));
       R.foot.appendChild(h('div.grow'));
       R.foot.appendChild(h('button.btn.ghost', { onclick: next }, last ? 'Finish without the answer' : 'Skip to next'));
       R.foot.appendChild(h('button.btn.lg.primary', { 'data-fk': 'reveal', onclick: reveal }, icon('eye'), 'Show model answer'));

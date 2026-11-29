@@ -85,7 +85,7 @@
 .v-about .ab-step p { margin: 0; font-size: var(--fs-sm); color: var(--muted); line-height: 1.6; max-width: 72ch; }
 
 /* ---- keyboard shortcuts ---- */
-.v-about .ab-keys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-4); }
+.v-about .ab-keys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-4); }
 .v-about .ab-keys-group { padding: var(--space-4) var(--space-4) var(--space-2); border-radius: var(--r-lg); background: var(--panel); border: 1px solid var(--line); }
 .v-about .ab-keys-group h3 { margin: 0 0 var(--space-2); font-size: var(--fs-xs); font-weight: 800; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--accent-2); }
 .v-about .ab-keys td { padding: 9px 0; vertical-align: middle; }

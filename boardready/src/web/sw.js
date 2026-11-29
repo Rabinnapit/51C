@@ -26,6 +26,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   var url = new URL(req.url);
   if (/version\.json$/.test(url.pathname) || /\/downloads\//.test(url.pathname)) return;   // always from the network
+  if (/\.(mp4|webm|vtt)$/.test(url.pathname)) return;                                       // the intro video streams in ranges: the browser fetches it itself
   var isPage = req.mode === 'navigate' || /\/$|\.html$/.test(url.pathname);
   if (isPage) {
     // The app is one page whatever follows it in the address (?install=1, index.html): one saved copy, under "./".

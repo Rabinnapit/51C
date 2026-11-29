@@ -50,6 +50,27 @@ title is never cut: Search and Install app keep only their icons below 1280 px, 
 open the organization picker, Text size, Day/night and the tour move into the side menu (the same four a phone has in
 its drawer). The measurements are in the comment in `css/04-shell.css`.
 
+**Buddy (v1.4.0), in every edition.** A chat bubble at the bottom right of the pages with the menu. The reader asks in
+plain words and Buddy shows the passage that answers it, with the label it carries on its own page and a button that
+opens that page. It is not an AI: `core/11-buddy.js` searches the app's content on the device (no network code; a test
+checks), the same engine as B2B Exam Prep's Buddy.
+
+- **Going deeper** is the reader's choice: Ask the mentor opens the Mentor with the question, and in the editions that
+  have the connector file (not the offline one), Google AI Mode, ChatGPT or Claude opens with the question in the
+  reader's own account. Nothing is sent before a tap, and the panel says so.
+- The bubble hides where it would be in the way: during a quiz, flashcard, mock board or scenario run, in the board
+  tools, and on the Mentor page. Answers that are lists stay lists, and an answer that had to be cut ends in "…" or
+  says how many more items the page has.
+- **Tests.** `node tools/test_buddy.js` asks everyday questions and checks which passage answers them; `check_content.py`
+  runs it too. When a reader's question is answered badly, add it there, then fix the search or the content.
+
+**The intro video (v1.4.0), on the website only.** A 2-minute film plays above the install page the first time the
+website is opened in a browser, with captions and a Skip button; later it is under Watch the intro on the first page,
+in About and in Settings. A phone held upright plays a cut filmed at its size. The player is `core/13-intro.js`
+(web edition only), the settings are `meta.intro`, and the files are in `src/web/root/` (copied next to the page; the
+service worker leaves them to the browser). How it is made, and the list of what each claim in it rests on, is in
+`teaser/script.md`: read that list before changing the film.
+
 Self-contained HTML files for Contracting Officer Review Board preparation and board support, in three files:
 
 | File | Edition | For |

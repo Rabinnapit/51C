@@ -1,0 +1,107 @@
+# Board Ready intro video: script, claims, shots and build (v1.0, 29 November 2026)
+
+A 114-second introduction, made the same way as the B2B Exam Prep teaser (`<repo>/teaser/`): real screens of the app
+(1.4.0) driven by a visible cursor (or taps), one narrator, captions, three title cards, and a procedural music bed
+whose hits land on the cuts. There are two cuts of one film, on one timeline, with one sound mix and one captions file:
+
+- **wide**, 1920 x 1080: the app in a 1280 x 720 window filmed at 2x, captions at the lower left.
+- **tall**, 1080 x 1920: the app in a 360 x 560 window filmed at 3x, under a 240 px band that carries the caption, so
+  nothing covers the app. A phone held upright plays this one (`meta.intro.tall`, `core/13-intro.js`).
+
+**Audience.** Contracting officer candidates, and the people who decide what they study.
+
+**Outputs.** `Board_Ready_Intro_1080p.mp4` (28 MB at most), `Board_Ready_Intro_Email_720p.mp4` (under 20 MB),
+`Board_Ready_Intro_Phone_1080x1920.mp4` and `..._720x1280.mp4`. They are not in git. The copies the app plays are in
+`../src/web/root/` (`intro.mp4`, `intro-tall.mp4`, their posters, `intro.vtt`), made by `build/webcopy.py`.
+
+**Voice and music.** Edge neural "Andrew" (rate -5 %, pitch -3 Hz). The bed is B2B's "Day One" two semitones lower
+(`build/music.py`), 100 BPM, so a bar is 2.4 s; the hits are at 14.4, 36.0, 72.0 and 103.2 s.
+
+## Claims: what every number and promise rests on
+
+Everything said or shown has to be true of the web edition. Check this list before any recut. The first draft said four
+things that were not true, and they are listed so they do not come back.
+
+| Said or shown | Rests on | Do not say |
+|---|---|---|
+| "More than 300 practice questions", "307 practice questions" | `CORB.DATA.questions` in the web edition: 307, of which 232 are from the source lists and 75 were written for practice (`sources[].src` starts with `ai-authored`) | that they "could come up" on a board |
+| "Every answer has a label: official, or draft" | `answer_status`: 181 official, 126 AI draft, none without one | that every question has a citation (106 have none) |
+| "10 steps, who does what, in what order" | `process.steps`: 1 to 9 run from application to appointment, 10 is transfers | "10 steps, from application to appointment" |
+| "Scored on a practice rubric" | `rubric_board.rubric.note`: a generic study rubric; the 411th's own scoring sheet is the only one of record | "the board's rubric" |
+| "306 items, a reason for every choice" | `mcq`: 306 in the web edition, and all four options of each have a `why`; the quiz shows them all | |
+| "Your practice follows it" (the warrant class) | the class chip: questions for that class and the lower classes | |
+| FAR 6.302-1 is now FAR 6.103-1 | `regulations.crosswalk`, verified | |
+| "The dollar thresholds" | `regulations.thresholds`: 33, each with its cite | |
+| "Eight games" | the Arcade's lobby | |
+| "Answered from the app, on your device" | `core/11-buddy.js` has no network code (`tools/test_buddy.js` checks) | |
+| "Your progress follows you", "New versions arrive by themselves", "No app store", "Free" | accounts (1.3.0), the service worker, the install page | |
+| "Built by a 51C, for warrant board candidates" | the owner | "for the warrant board" (it reads as official) |
+
+The end card says: owned and built by SFC Rabin Napit; a training aid, not official guidance; not endorsed by the Army
+or the DoW. No other person is named anywhere.
+
+## Narration
+
+| at | id | line |
+|----|----|------|
+| 0:00 | L01 | Your warrant board is coming, and there is a lot to study. |
+| 0:06 | L02 | Working through a spreadsheet is no way to get ready. There is a better way. |
+| 0:15 | L03 | This is Board Ready. Prepare the packet. Master the board. |
+| 0:20 | L04 | Pick your warrant class once, and your practice follows it. |
+| 0:27 | L05 | More than three hundred practice questions. Every answer has a label that says how far to trust it: official, or draft. |
+| 0:36 | L06 | The warrant process, step by step, with the packet checklist. |
+| 0:44 | L07 | The FAR overhaul moved the numbers. Look up the old citation, and get the new one. The dollar thresholds are here too. |
+| 0:53 | L08 | Flashcards that bring back what you miss. |
+| 0:58 | L09 | A quiz that explains every choice, right or wrong. |
+| 1:05 | L10 | Then say it out loud: a timed mock board, scored on a practice rubric. |
+| 1:12 | L11 | Then the Arcade: eight games on the same content. In Threshold Run, you race into the lane of the class that can sign. |
+| 1:22 | L12 | Ask Buddy. — What goes in the warrant packet? — Answered from the app, on your device. |
+| 1:29 | L13 | Sign in, and your progress follows you. |
+| 1:35 | L14 | On your phone, your laptop, or your tablet. New versions arrive by themselves. No app store. Free. |
+| 1:44 | L15 | Built by a 51C. Board Ready. Sign with authority. |
+
+The voice says FAR as a word, so its line is spelled "far". The written captions use the app's spelling.
+`webcopy.py` stops if a line was reworded and its caption was not.
+
+## Shots (every cut is on a bar line)
+
+| t | clip | screen |
+|---|------|--------|
+| 0:00 | c_open | "300+ PRACTICE QUESTIONS. / One warrant board." |
+| 0:05 | home | the first page, pulling back; Start studying; the dashboard's first steps |
+| 0:14 | c_title | HIT · "Board Ready / Prepare the packet. Master the board. Sign with authority." |
+| 0:19 | setup | the class chip, Class II, and the flashcards already showing Class II |
+| 0:26 | library | search "berry", the Berry Amendment question (Q0045), its label, answer and citations |
+| 0:36 | process | HIT · the steps; the packet checklist, two items ticked |
+| 0:43 | regs | Where did it go? FAR 6.302-1 → FAR 6.103-1; the thresholds |
+| 0:53 | cards | Q0003: the question, the flip, a grade, the next card |
+| 0:58 | quiz | what an indefinite-quantity award must obligate; the right choice; a reason for every choice |
+| 1:05 | mock | Q0130 (allowable and allocable costs); the clock; the model answer; a score on the rubric |
+| 1:12 | arcade | HIT · the lobby; Threshold Run, a $92K action: from lane II into lane I, the gate opens. In the tall cut, the action and the four classes are also written large under the game, read live from the game |
+| 1:22 | buddy | the bubble; the question typed; the packet as a numbered list |
+| 1:29 | signin | Sign in, and the account screen |
+| 1:34 | phone | "On your phone. On your laptop. On your tablet." / "New versions arrive by themselves." / "Free. No app store." with a phone showing the dashboard, a flashcard and the Arcade |
+| 1:43 | c_end | HIT · Board Ready, "Sign with authority.", the QR code of the app's address; fade out |
+
+## Build (in `build/`; Edge, ffmpeg and `pip install playwright edge-tts pillow soundfile scipy` needed)
+
+0. `python tools/build.py && python tools/publish_site.py ../docs/boardready` (in `boardready/`). To keep building the
+   app while filming, copy `docs/boardready` somewhere and film the copy: `TEASER_DOCS=<its parent folder>`.
+1. `python narration.py ../narration lines`, then `missing` until every line exists: the voice service often answers
+   "NoAudioReceived". `missing` also records any line whose words changed.
+2. `python cards.py all` renders the title cards and captions of both cuts, `python music.py` the bed.
+3. `python capture.py ../frames_smoke 1` and `python capture.py ../frames_tall_smoke 1 tall` film quick trials;
+   `python sheet.py <dir> all` makes a sheet per shot to look at. Then film `python capture.py ../frames 2` and
+   `python capture.py ../frames_tall 3 tall`. Two captures at once need different ports (`TEASER_PORT`).
+   - Film the whole cut whenever the app changed: a few shots on their own still get the right class, but shots from
+     different builds can disagree.
+   - The film's clock always says 9 a.m., so the greeting is always "Good morning".
+   - What comes up at random is fixed by a seed per shot, set at the click. `python capture.py <dir> 1 wide seeds`
+     lists what other seeds bring, with lengths: a phone screen holds little.
+   - Never use Playwright clicks or hovers: they wait on an animation clock that this script has replaced.
+4. `python assemble.py` (wide, and the sound mix), then `python assemble.py tall`. `--finish` keeps finished clips.
+5. `python verify.py wide` and `python verify.py tall`: a frame every 2 s, the narration against the shots, the
+   loudness, and any frozen or black stretch. Look at the sheets.
+6. `python webcopy.py all` writes the copies the app plays into `../src/web/root/`; then build the app again.
+
+Heavy products (frames, clips, cards, audio, MP3s, MP4s, logs) stay out of git (`.gitignore`).

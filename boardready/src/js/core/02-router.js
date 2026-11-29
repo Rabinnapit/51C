@@ -130,7 +130,7 @@
     var mobileItems = navDefs().filter(function (d) { return d.mobile; }).slice(0, 5);
     var mobile = h('nav.mobile-nav', {}, mobileItems.map(function (d) { return h('button', { 'data-view': d.id, onclick: function () { CORB.go(d.id); } }, icon(d.icon || 'dot'), h('span', {}, d.short || d.title)); }));
 
-    var main = h('main.main', {}, h('div.update-slot'), top, h('div.content#content', { tabindex: '-1' }), mobile);
+    var main = h('main.main', {}, h('div.update-slot'), top, h('div.content#content', { tabindex: '-1' }), mobile, CORB.buddy ? CORB.buddy.fab() : null);   // Buddy's chat bubble (core/11-buddy.js)
     shell = h('div.shell', {}, side, main);
     app.innerHTML = '';
     app.appendChild(shell);
@@ -231,6 +231,11 @@
     try { def.render(view, { params: r.params }); } catch (e) { console.error('[CORB] view error', def.id, e); view.appendChild(CORB.ui.h('div.callout.danger', {}, CORB.ui.icon('alert'), CORB.ui.h('div', {}, CORB.ui.h('b', {}, 'This page hit an error'), String(e && e.message || e)))); }
     leaveFn = def.onLeave || null;
     window.scrollTo(0, 0);
+    // a link can open a tab that is off to the side on a phone: the strip shows the open one
+    view.querySelectorAll('[role="tablist"]').forEach(function (bar) {
+      var on = bar.querySelector('[aria-selected="true"]');
+      if (on && bar.scrollWidth > bar.clientWidth + 2) bar.scrollLeft += on.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - on.offsetWidth) / 2;
+    });
     if (lastId && lastId !== def.id) { try { content.focus({ preventScroll: true }); } catch (e) {} }   // a screen reader reads the new page
     lastId = def.id;
     CORB.emit('route', current);
@@ -282,6 +287,7 @@
     CORB.emit('boot');
     var offer = function () { if (CORB.tour && CORB.tour.offer) setTimeout(function () { try { CORB.tour.offer(); } catch (e) {} }, 900); };   // first open: offer the guided tour
     var terms = function () { if (CORB.terms && CORB.terms.require) CORB.terms.require(offer); else offer(); };   // the owner notice and terms, once
-    if (CORB.pwa && CORB.pwa.first) CORB.pwa.first(terms); else terms();   // the web edition shows its install page first
+    var install = function () { if (CORB.pwa && CORB.pwa.first) CORB.pwa.first(terms); else terms(); };   // the web edition shows its install page first
+    if (CORB.intro && CORB.intro.first) CORB.intro.first(install); else install();                          // and, on a first visit, the intro video above it (core/13-intro.js)
   };
 })();

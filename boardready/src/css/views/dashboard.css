@@ -69,7 +69,14 @@ html[data-theme="dark"] .v-dashboard {
 /* =====================================================================
    Top row: readiness + side column (countdown, streak)
    ===================================================================== */
-.v-dashboard .db-countrow { max-width: 520px; }
+/* day one: the countdown has the row to itself, so it fills it, with the number beside its words (1.4.0) */
+@media (min-width: 701px) {
+  .v-dashboard .db-countrow .db-count { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--space-5); padding: var(--space-4) var(--space-5); }
+  .v-dashboard .db-countrow .db-count-eyebrow { grid-column: 1 / -1; }
+  .v-dashboard .db-countrow .db-count-big { grid-column: 1; grid-row: 2 / span 3; align-self: center; margin-top: 4px; }
+  .v-dashboard .db-countrow .db-count-label { grid-column: 2; align-self: end; }
+  .v-dashboard .db-countrow .db-count-note { grid-column: 2; margin-top: 0; }
+}
 .v-dashboard .db-heat-more { margin-top: var(--space-3); }
 .v-dashboard .db-onboard-actions { display: flex; align-items: flex-start; gap: var(--space-3); flex-wrap: wrap; align-self: flex-end; }
 .v-dashboard .db-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, .8fr); gap: var(--space-4); align-items: stretch; }
@@ -102,12 +109,25 @@ html[data-theme="dark"] .v-dashboard {
 
 /* four-part breakdown */
 .v-dashboard .db-parts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); flex: 1 1 auto; min-width: 0; }
-.v-dashboard .db-part { display: flex; align-items: center; gap: var(--space-3); padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--panel-2); min-width: 0; }
-.v-dashboard .db-part-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.v-dashboard .db-part { position: relative; display: flex; align-items: center; gap: var(--space-3); padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--panel-2); min-width: 0; }
+.v-dashboard .db-part-text { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .v-dashboard .db-part-text b { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .v-dashboard .db-part-name { font-size: var(--fs-xs); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-top: 2px; }
-.v-dashboard .db-part-sub { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.v-dashboard .db-part-w { margin-left: auto; flex: none; align-self: flex-start; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--muted-2); padding: 1px 7px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--panel); }
+.v-dashboard .db-part-sub { font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+.v-dashboard .db-part-w { position: absolute; top: 11px; right: 12px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--muted-2); padding: 1px 7px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--panel); }
+/* the card fits its own width (1.4.0): the side menu and the cards beside it change that more than the window does */
+.v-dashboard .db-ready { container-type: inline-size; }
+@container (max-width: 640px) {
+  .v-dashboard .db-ready-body { gap: var(--space-5); }
+  .v-dashboard .db-ready-body .db-ring-lg { --size: 150px; }
+  .v-dashboard .db-part { gap: 10px; padding: 10px 12px; }
+  .v-dashboard .db-part .db-ring-sm { --size: 40px; }
+}
+@container (max-width: 560px) {
+  .v-dashboard .db-ready-body { flex-direction: column; align-items: center; }
+  .v-dashboard .db-ready-body .db-parts { width: 100%; }
+}
+@container (max-width: 370px) { .v-dashboard .db-ready-body .db-parts { grid-template-columns: 1fr; } }
 
 /* ---- countdown tile ---- */
 .v-dashboard .db-count {
@@ -286,7 +306,6 @@ html[data-theme="dark"] .v-dashboard {
   .v-dashboard .db-parts { grid-template-columns: 1fr; }
   .v-dashboard .db-actions { grid-template-columns: 1fr; }
   .v-dashboard .db-count-big { font-size: 3.2rem; }
-  .v-dashboard .db-countrow { max-width: none; }
   .v-dashboard .db-count { padding: var(--space-4); }
   .v-dashboard .db-count-orn { display: none; }
   .v-dashboard .db-sub .btn { width: 100%; justify-content: center; margin-top: 4px; }

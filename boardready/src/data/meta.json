@@ -8,7 +8,7 @@
     "name": "SFC Rabin Napit",
     "email": "rabin.napit.mil@army.mil"
   },
-  "version": "1.3.0",
+  "version": "1.4.0",
   "built_on": "",
   "content_verified_on": "2026-10-29",
   "next_board": "2026-10-14",
@@ -40,6 +40,21 @@
     "google": true,
     "reset": false
   },
+  "intro": {
+    "src": "intro.mp4",
+    "poster": "intro-poster.jpg",
+    "captions": "intro.vtt",
+    "minutes": 2,
+    "version": "1.0",
+    "tall": {
+      "src": "intro-tall.mp4",
+      "poster": "intro-tall-poster.jpg"
+    }
+  },
+  "buddy": {
+    "name": "Buddy",
+    "tagline": "Your study buddy"
+  },
   "owner": "SFC Rabin Napit",
   "copyright": "© 2026 Rabin Napit. All rights reserved.",
   "terms": {
@@ -59,6 +74,21 @@
     "agree": "Select I agree to accept these terms and start using Board Ready. If you do not agree, please close it."
   },
   "whats_new": [
+    {
+      "version": "1.4.0",
+      "date": "2026-11-29",
+      "title": "Ask Buddy, and a 2-minute intro",
+      "items": [
+        "Ask Buddy: tap the chat bubble at the bottom right and ask in plain words, like \"who approves a J&A\", \"what goes in the packet\" or \"where did FAR 15.403 go\". Buddy finds the answer in the app, on your device, with no signal and no AI account. Every answer keeps its label and has a button that opens the page it came from.",
+        "Want more depth? Ask the mentor is one tap away under Buddy's answers. Except in the offline edition, so are Google AI Mode, ChatGPT and Claude: your question leaves the device only when you tap one of them.",
+        "A 2-minute intro video, with captions, plays once the first time you open the website (Skip is fine). Watch it again from the first page, About or Settings. A phone held upright gets a version made for its screen.",
+        "Quiz: after you answer, you can now also read why each of the other choices is wrong.",
+        "Mock board on a phone: the question now comes first, above a smaller clock, and the buttons stay above the bottom bar. The Mentor's typing box moved above it too.",
+        "Warrant process: how a suspension or a termination is recorded, the 411th's termination steps, and headings for what to do after you are appointed now show under Reciprocity & termination.",
+        "The install sheet's QR code was cut off and could not be scanned. It works now: if you printed the sheet before this version, print it again (Settings or About).",
+        "Fixed on phones: messages that covered the bottom bar, the Arcade's game bar and the threshold table on narrow screens, the first page's header, and tabs that stayed out of sight when a link opened them. On a computer, the countdown on a new dashboard no longer leaves half its row empty. Numbered answers typed on one line now show as a list."
+      ]
+    },
     {
       "version": "1.3.0",
       "date": "2026-11-29",

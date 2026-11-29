@@ -188,7 +188,7 @@
       h('div.empty.p-empty', {},
         h('div.p-empty-icon', {}, icon('search')),
         h('h3', {}, 'That primer is not in this copy'),
-        h('p', {}, 'Nothing matches the id "' + id + '". It may have been renamed or removed when this file was rebuilt.'),
+        h('p', {}, 'Nothing matches the id "' + id + '". It may have been renamed or removed in an update.'),
         h('div.row.p-empty-actions', {},
           h('button.btn.primary', { onclick: function () { CORB.go('primers'); } }, icon('layers'), 'All primers'),
           all[0] ? h('button.btn', { onclick: function () { open(all[0].id); } }, 'Open the first primer', icon('arrow-right')) : null))));

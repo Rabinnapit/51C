@@ -98,7 +98,7 @@
   };
   function here(flag) { return location.host + location.pathname + (flag ? '?install=' + flag : ''); }
   function scheme() { return location.protocol.replace(':', ''); }
-  function armedUrl() { return location.origin + location.pathname + '?install=1'; }   // copied to another browser: the install page opens there
+  function armedUrl() { return location.origin + location.pathname + '?install=next'; }   // copied to another browser: the install page opens there, with no second intro (core/13-intro.js)
   // Android: open this page in Chrome. An Android intent link naming Chrome's package; the Play Store page for Chrome
   // if Chrome is missing. Chromium-based browsers (Samsung Internet included) answer it with a two-entry list,
   // Chrome or themselves; "?install=chrome" tells the page which choice brought it back.

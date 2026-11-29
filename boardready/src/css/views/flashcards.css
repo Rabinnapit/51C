@@ -327,7 +327,7 @@ body[data-projector] .v-flashcards .fc-keys { display: none; }
 
   /* keep the grade buttons above the mobile nav and under the thumb */
   .v-flashcards .fc-dock {
-    position: sticky; bottom: 62px; z-index: 8; margin: var(--space-2) calc(-1 * var(--space-4)) 0;
+    position: sticky; bottom: var(--mnav-h); z-index: 8; margin: var(--space-2) calc(-1 * var(--space-4)) 0;
     padding: var(--space-3) var(--space-4) var(--space-3);
     background: color-mix(in srgb, var(--bg) 94%, transparent);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);

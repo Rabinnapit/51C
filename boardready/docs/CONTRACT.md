@@ -328,3 +328,28 @@ Fiscal Law & Funding · Competition & Market Research · Acquisition Planning & 
   `.side-tools`. A new top-bar control needs the sweep again at 861, 960, 1024, 1140, 1280 px, menu open and as a rail,
   signed out, with Install app showing.
 - **Tests**: `node tools/test_account.js` (also run by `check_content.py`).
+
+## Buddy and the intro video (added 29 Nov 2026, v1.4.0)
+
+- **Buddy** is `core/11-buddy.js` and `css/views/buddy.css`, in every edition; its name and tagline are `meta.buddy`.
+  The shell draws the bubble with `CORB.buddy.fab()` (`02-router.js`). API: `search(q, limit)`, `ask(q)`, `open()`,
+  `close()`, `isOpen()`, `starters()`, `name()`; `_index()` is for the tests.
+- **A passage** is `{type, title, text, view, params, w, badges, q}`. `text` keeps its line breaks, and `ui.rich` makes
+  a real list only of lines that all start with a mark, so build lists with `numbered()` or `dotted()`. `clipText()`
+  ends a cut answer in "…". A new kind of content needs its passages in `build()` and a question in `test_buddy.js`.
+- `ui.rich` also splits "1. … 2. … 3. …" typed on one line into a list (a few source answers are typed that way).
+- **Going online** is only `CORB.connector.askOnline(q)` in `06b-connector-network.js`, so the offline edition has none.
+- **The bubble steps aside** with a `:has()` list at the top of `buddy.css`. A page with its own box or bar at the bottom
+  right goes on that list.
+- **What sticks to the bottom of a page on a phone** sits above the bottom bar: use `bottom: var(--mnav-h)`
+  (`01-tokens.css`), as the mock board, flashcards, Mentor and pop-up messages do.
+- **The intro** is `core/13-intro.js` and `css/views/intro.css`, web edition only (`WEB_ONLY_CORE`, `WEB_ONLY_CSS`);
+  `meta.intro` = `{src, poster, captions, minutes, version, tall: {src, poster}}` is removed from every other edition.
+  `build.py` copies `src/web/root/` next to the page and fails if a file named in `meta.intro` is missing, or if a
+  single file contains the player. `sw.js` ignores `.mp4`, `.webm` and `.vtt`.
+- Boot order on the website: intro (once per browser, `corb.introSeen`), install page, terms, tour. `?intro=1` shows it
+  again; a page handed over by the install page (`?install=chrome|safari|next`) skips it; the installed app never opens
+  on it.
+- **The install sheet** (`tools/make_handout.py`) needs `omitsize=True` for its QR code. Without it the code has no
+  `viewBox`, the box cuts it off and no camera can read it (that was the case from 1.2.1 to 1.3.0). The script also
+  stops if the sheet runs past one page.

@@ -542,13 +542,13 @@
           (susp.length || term.length) ? h('div.p-reasons', {},
             susp.length ? stagger(h('div.card.tight.p-reason.warn', {}, h('h3', {}, icon('pause'), 'Suspend when'), h('ul.p-reason-list', {}, susp.map(function (x) { return h('li', {}, icon('chevron-right'), x); }))), 0) : null,
             term.length ? stagger(h('div.card.tight.p-reason.danger', {}, h('h3', {}, icon('stop'), 'Terminate when'), h('ul.p-reason-list', {}, term.map(function (x) { return h('li', {}, icon('chevron-right'), x); }))), 1) : null) : null,
-          h('div.grid.cols-2.mt-4.p-notes', {}, [['suspension_mechanics', 'How a suspension is recorded', 'pause'], ['termination_mechanics', 'How a termination is recorded', 'stop'], ['after_termination', 'After termination', 'x'], ['reinstatement', 'Reinstatement', 'refresh'], ['unapprove', 'Unapprove (corrections)', 'edit'], ['retention', 'Record retention', 'clock']].filter(function (c) { return has(st[c[0]]); }).map(function (c, i) { return noteCard(c[1], c[2], st[c[0]], i); })),
-          source(st.source))));
+          h('div.grid.cols-2.mt-4.p-notes', {}, [['suspension_rule', 'How a suspension is recorded', 'pause'], ['termination_rule', 'How a termination is recorded', 'stop'], ['termination_411th_process', 'Termination at the 411th', 'shuffle'], ['termination_vce_steps', 'Terminating a warrant in VCE-Warrants', 'monitor'], ['reinstatement', 'Reinstatement', 'refresh'], ['unapprove', 'Unapprove (corrections)', 'edit'], ['retention', 'Record retention', 'clock']].filter(function (c) { return has(st[c[0]]); }).map(function (c, i) { return noteCard(c[1], c[2], st[c[0]], i); })),
+          source([st.suspension_reasons_source, st.termination_reasons_source, st.termination_411th_source].filter(has).join('; ') || st.source))));
     } else out.push(missing('suspension and termination'));
 
     if (after.length) {
       out.push(section({ id: 'p-after', eyebrow: 'After appointment', title: 'Life with a warrant', sub: 'What changes once the SCO approves, and what to do when your situation changes.' },
-        h('ol.p-after', {}, after.map(function (a, i) { var t = typeof a === 'object' ? a : { text: a }; return stagger(h('li', {}, h('div', {}, rich(t.text), has(t.source) ? h('div.p-source', {}, icon('book'), h('span', {}, 'Source: ' + txt(t.source))) : null)), i); }))));
+        h('ol.p-after', {}, after.map(function (a, i) { var t = typeof a === 'object' ? a : { text: a }; return stagger(h('li', {}, h('div', {}, has(t.title) ? h('b.p-after-title', {}, txt(t.title)) : null, rich(t.text), has(t.source) ? h('div.p-source', {}, icon('book'), h('span', {}, 'Source: ' + txt(t.source))) : null)), i); }))));
     } else out.push(missing('after-appointment'));
     return panel('reciprocity', out);
   }

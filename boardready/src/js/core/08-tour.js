@@ -47,9 +47,7 @@
     return list.length ? (Array.isArray(found) ? list : list[0]) : null;
   }
 
-  // Eight stops for a candidate (the full edition adds its role, board room and editor stops). Each one points at a
-  // control or a menu group; the pages themselves are left to explain their own screens.
-  // Eight stops for a candidate (the full edition adds its role, board room and editor stops). Each one points at a
+  // Nine stops for a candidate (the full edition adds its role, board room and editor stops). Each one points at a
   // control or a menu group; the pages themselves are left to explain their own screens.
   function steps() {
     var cand = CORB.isCandidateEdition();
@@ -73,6 +71,8 @@
         text: 'Facilitators fix or add questions here, then save a new copy of the app to share.' },
       { title: 'Search everything', target: function () { return q('.topbar .search-btn'); },
         text: 'Find any question, primer, term or threshold from any page. On a keyboard, press the / key.' },
+      CORB.buddy ? { title: 'Ask ' + CORB.buddy.name(), optional: true, view: 'dashboard', target: function () { return q('.buddy-fab'); },
+        text: CORB.buddy.name() + ' is your study buddy: tap the chat bubble and ask in plain words, like "what is a J&A" or "what goes in the packet". It answers from the app, on this device, with no signal needed.' } : null,
       { title: 'Settings', view: 'settings', target: function () { return q('.set-nav') || q('.set-head'); },
         text: 'Read aloud, whether answers stay hidden until you ask, and your data. Save your notes into the Board Ready file here so a restart cannot lose them.' },
       { title: 'You are set', view: 'dashboard', target: function () { return q('.db-start') || q('.db-continue'); },

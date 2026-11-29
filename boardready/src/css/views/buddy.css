@@ -1,0 +1,83 @@
+/* Buddy, the study buddy (core/11-buddy.js): the chat bubble on every page of the shell and the chat panel.
+   The same look as B2B Exam Prep's Buddy. */
+.buddy-fab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 90;
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px 12px 14px; border: 0; border-radius: var(--r-pill); cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 800; box-shadow: var(--shadow-lg); }
+.buddy-fab svg { width: 22px; height: 22px; }
+.buddy-fab:hover { filter: brightness(1.12); }
+.buddy-fab[hidden] { display: none; }
+/* a run in progress (a quiz, a flashcard session, the mock board, a scenario) and the board room pages: the bubble stays
+   out of the way; so does it while the phone's menu is open */
+.main:has(.qz-run, .fc-session, .mb-stage, .sc-play, .v-board, .v-projector, .v-editor, .v-mentor) .buddy-fab { display: none; }   /* a run in progress, the board tools, and the Mentor (its own box to type in sits where the bubble would) */
+.shell:has(.side.open) .buddy-fab { display: none; }
+body[data-projector] .buddy-fab { display: none; }
+/* until Buddy has been opened once: now and then, at a random moment (core/11-buddy.js adds .go), a small lift with a
+   ring that spreads and fades */
+.buddy-fab.nudge::after { content: ''; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
+.buddy-fab.nudge.go { animation: buddy-nudge 1.6s ease-in-out 1; }
+.buddy-fab.nudge.go::after { animation: buddy-ring 1.6s ease-out 1; }
+@keyframes buddy-nudge { 0%, 100% { transform: none; } 18% { transform: translateY(-5px) scale(1.06); } 40% { transform: none; } 58% { transform: translateY(-3px) scale(1.03); } 78% { transform: none; } }
+@keyframes buddy-ring { 0% { opacity: .75; transform: scale(1); } 85% { opacity: 0; transform: scale(1.55); } 100% { opacity: 0; transform: scale(1); } }
+/* the icon on the same beat: the bubble's outline draws itself from a dot at the tail, then three typing dots pop in */
+.buddy-fab .bb-ic { display: inline-flex; }
+.buddy-fab.nudge .bb-line { stroke-dasharray: 100; }
+.buddy-fab.nudge .bb-dot { transform-box: fill-box; transform-origin: center; }
+.buddy-fab.nudge.go .bb-line { animation: bb-draw 1.6s ease-out 1; }
+.buddy-fab.nudge.go .bb-dot { animation: bb-dot 1.6s ease-out 1 both; }
+.buddy-fab.nudge.go .bb-dot:nth-child(3) { animation-delay: .2s; }
+.buddy-fab.nudge.go .bb-dot:nth-child(4) { animation-delay: .4s; }
+@keyframes bb-draw { 0% { stroke-dashoffset: 100; } 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+@keyframes bb-dot { 0%, 55% { opacity: 0; transform: scale(.3); } 75% { opacity: 1; transform: scale(1.25); } 88%, 100% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .buddy-fab.nudge.go, .buddy-fab.nudge.go::after, .buddy-fab .bb-line, .buddy-fab .bb-dot { animation: none !important; } }
+@media (max-width: 860px) {
+  .buddy-fab { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); padding: 13px; }   /* above the bottom bar; icon only */
+  .buddy-fab > span:not(.bb-ic) { display: none; }
+}
+/* a toast never lands on the bubble */
+@media (min-width: 861px) { body:has(.buddy-fab:not([hidden])) .toasts { bottom: 84px; } }
+@media (max-width: 860px) { body:has(.buddy-fab:not([hidden])) .toasts { right: 76px; } }   /* beside the bubble, not over it */
+
+.buddy { position: fixed; right: 16px; bottom: 16px; z-index: 95; width: min(430px, calc(100vw - 32px)); height: min(660px, calc(100vh - 32px));
+  display: flex; flex-direction: column; background: var(--panel); color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--r-xl); box-shadow: var(--shadow-lg); overflow: hidden; }
+@media (max-width: 860px) {
+  .buddy { right: 0; left: 0; bottom: 0; width: auto; height: min(88vh, calc(100vh - 40px)); border-radius: var(--r-xl) var(--r-xl) 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+.buddy-head { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+.buddy-head .grow { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.buddy-head .grow span { font-size: var(--fs-xs); color: var(--muted); }
+.buddy-avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 900; }
+.buddy-log { flex: 1; overflow: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+.bmsg { max-width: 92%; }
+.bmsg.me { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-radius: 16px 16px 4px 16px; padding: 9px 13px; font-weight: 600; }
+.bmsg.me p { margin: 0; }
+.bmsg.bot { align-self: flex-start; width: 92%; }
+.bcard { background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 11px 13px; }
+.bcard.plain p { margin: 0; }
+.bcard-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.bcard-title { display: block; font-size: var(--fs-md); line-height: 1.35; margin-bottom: 6px; }
+.bcard > p, .bcard-text { margin: 0 0 10px; font-size: var(--fs-sm); line-height: 1.5; }
+.bcard-text p { margin: 0 0 6px; }
+.bcard-text ul, .bcard-text ol { margin: 0 0 6px; padding-left: 1.2em; }
+.bcard-text .li { display: block; padding-left: .9em; text-indent: -.9em; }
+.bcard-cite { margin: 0 0 10px; font-size: var(--fs-xs); color: var(--muted); }
+.bmore { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-sm); }
+.bmore > span { color: var(--muted); font-weight: 700; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .04em; }
+.bmore .linkish { text-align: left; }
+.buddy-ai { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--muted); }
+.buddy-ai .btn { font-size: var(--fs-xs); padding: 4px 9px; }
+.buddy-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.buddy-chips .chip { cursor: pointer; text-align: left; }
+.buddy-ask { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--panel); }
+.buddy-ask .input { flex: 1; min-width: 0; }
+.buddy-foot { margin: 0; padding: 0 12px 10px; font-size: .7rem; color: var(--muted); }
+@media (max-width: 860px) { .shell .content { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); } }   /* the bubble never covers the last button */
+
+/* phones: tucked away while the reader scrolls down, back on the way up (it covered whatever sat under it) */
+@media (max-width: 860px) {
+  .buddy-fab { transition: transform .22s ease, opacity .22s ease; }
+  .buddy-fab.tuck { transform: translateY(140%); opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .buddy-fab { transition: none; } }
+/* touch screens: the same 44 px rule as every other control */
+@media (pointer: coarse) { .buddy-ai .btn { min-height: 44px; padding: 8px 12px; } .bmore .linkish { min-height: 44px; display: flex; align-items: center; } .buddy-fab { min-width: 48px; min-height: 48px; justify-content: center; } }
+@media print { .buddy-fab, .buddy { display: none !important; } }

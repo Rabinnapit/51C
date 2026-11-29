@@ -1060,6 +1060,9 @@
         draw: draw,
         onKey: onKey,
         onPointer: onPointer,
+        // for automated checks and the intro video's capture (teaser/build/capture.py): where the car is and which lane is right
+        peek: function () { return { lane: st.lane, over: !!st.over, answered: st.answered, correct: st.correct, gate: st.gate ? { z: st.gate.z, resolved: !!st.gate.resolved, lane: st.gate.correctLane } : null,
+          item: st.item ? { label: st.item.label, value: api.money(st.item.total), cls: st.item.cls } : null }; },
         destroy: function () {
           st.traffic.length = 0; st.gate = null; st.item = null; st.fb = null;
           pool = []; stars.length = 0; skyline.length = 0; posts.length = 0;

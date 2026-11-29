@@ -539,6 +539,11 @@
     rows.push(h('div.qz-fb-row.good', {},
       h('div.qz-fb-label', {}, icon('check'), 'Why that is right'),
       h('div.qz-fb-body', {}, right.why ? ui.rich(right.why) : h('p.muted.small', {}, 'This item has no written reason yet. Open the source question for the full answer.'))));
+    // the choices nobody picked have reasons too: open on a wide screen, one tap away on a phone, so Next stays close
+    var others = it.options.filter(function (o, i) { return i !== it.correctIndex && o !== mine && str(o.why).trim(); });
+    if (others.length) rows.push(h('details.acc.qz-others', { open: window.innerWidth > 860 },
+      h('summary', {}, icon('book'), others.length === 1 ? 'Why the other choice is wrong' : 'Why the other choices are wrong', icon('chevron', 'chev')),
+      h('ul.acc-body.qz-others-list', {}, others.map(function (o) { return h('li', {}, h('b', {}, o.text), ui.rich(o.why)); }))));
 
     var nextBtn = h('button.btn.lg.primary.qz-next', { type: 'button', onclick: next }, last ? 'See results' : 'Next question', icon(last ? 'trophy' : 'arrow-right'));
     R.next = nextBtn;

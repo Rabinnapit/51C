@@ -19,8 +19,9 @@
 
   var IS = [
     ['cards', 'A study and rehearsal tool', 'The board questions from the source lists with answers, citations and a verification status, plus flashcards, a quiz, scenarios, mock boards' + (CORB.isCandidateEdition() ? ' and the Arcade.' : ' and a projector mode for group sessions.')],
-    ['shield', (CORB.isWeb && CORB.isWeb()) ? 'An app, or one file' : 'One file', ((CORB.isWeb && CORB.isWeb()) ? 'No account needed; a free one keeps your progress on every device. ' : 'No account. ') + 'It works without a network connection, on a laptop or a phone' + ((CORB.isWeb && CORB.isWeb()) ? ', and installs from the website with one tap.' : '; the website version installs as an app.')]
-  ];
+    ['shield', (CORB.isWeb && CORB.isWeb()) ? 'An app, or one file' : 'One file', ((CORB.isWeb && CORB.isWeb()) ? 'No account needed; a free one keeps your progress on every device. ' : 'No account. ') + 'It works without a network connection, on a laptop or a phone' + ((CORB.isWeb && CORB.isWeb()) ? ', and installs from the website with one tap.' : '; the website version installs as an app.')],
+    CORB.buddy ? ['message', CORB.buddy.name() + ', your study buddy', 'Tap the chat bubble and ask in plain words. ' + CORB.buddy.name() + ' is not an AI: it finds the answer in the app, on your device, keeps the label that answer carries (official, AI draft, verify locally) and opens the page to read more. For more depth, one tap asks the mentor' + (CORB.hasConnector() ? ', or sends your question to an AI in your own account.' : '.')] : null
+  ].filter(Boolean);
   var IS_NOT = [
     ['alert', 'Not authoritative guidance', 'It is a training aid built from study material. It does not state policy and it is not legal advice. The FAR, DFARS, AFARS, the Army Warranting Program Policy and your C&P office always win.'],
     ['scale', 'Not a warrant decision', 'A mock board score here means nothing official. The real board and the appointing authority decide. Scores only show you where to study next.'],
@@ -132,6 +133,8 @@
   function phone() {
     var m = meta(), rows = arr(m.app_qr), web = !!(CORB.isWeb && CORB.isWeb());
     if (!m.site_url) return null;
+    // the website opens on the intro video for a first visit (core/13-intro.js); the steps say so, and the video replays here
+    var intro = web && CORB.intro && CORB.intro.available() ? CORB.intro : null, after = intro ? 'After the ' + intro.minutes() + '-minute intro (Skip is fine), ' : '';
     var svg = rows.length && ui.qrSvg ? ui.qrSvg(rows, 'QR code for ' + m.site_url) : '';
     return section('phone', '', web ? 'Share it: the phone app' : 'The newest version, and the phone app',
       [h('div.ab-phone', {},
@@ -141,12 +144,13 @@
           web ? h('p', {}, 'Scan this code with a phone camera to get ' + (m.app_name || 'Board Ready') + ' as an app: free, with no app store and no account needed. Show it to anyone who needs it.') : null,
           h('a.ab-url', { href: m.site_url, target: '_blank', rel: 'noopener' }, m.site_url),
           h('ul.ab-steps', {},
-            h('li', {}, icon('phone'), h('span', {}, h('b', {}, 'iPhone: '), 'scan with the Camera app. The page opens in Safari: tap Share, then "Add to Home Screen", then Add.')),
-            h('li', {}, icon('phone'), h('span', {}, h('b', {}, 'Android: '), 'scan with the Camera app, then tap "Install app". If the page opens in Samsung Internet, it offers "Install with Chrome" first.')),
+            h('li', {}, icon('phone'), h('span', {}, h('b', {}, 'iPhone: '), 'scan with the Camera app. ' + (after ? after + 'the install page opens: tap' : 'The page opens in Safari: tap') + ' Share, then "Add to Home Screen", then Add.')),
+            h('li', {}, icon('phone'), h('span', {}, h('b', {}, 'Android: '), 'scan with the Camera app' + (after ? '; ' + after.charAt(0).toLowerCase() + after.slice(1) : ', then ') + 'tap "Install app". If Samsung Internet asks which app to use, choose Chrome, then tap "Install app" there.')),
             h('li', {}, icon('refresh'), h('span', {}, 'Open it once while online. After that it works offline, and new versions arrive by themselves.')),
             web ? null : h('li', {}, icon('shield'), h('span', {}, 'Where the network blocks the website, keep using this file; the website\'s Settings page offers the newest file for download.'))),
           h('div.ab-legend-actions', {},
             web ? h('a.btn', { href: 'handout/Board_Ready_Install_Sheet.html', target: '_blank', rel: 'noopener' }, icon('print'), 'Print the install sheet') : null,
+            intro ? h('button.btn.ghost', { type: 'button', onclick: function () { intro.play({ replay: true }); } }, icon('play'), 'Watch the intro (' + intro.minutes() + ' min)') : null,
             h('button.btn' + (web ? '.ghost' : ''), { type: 'button', onclick: function () { ui.copyText(m.site_url); } }, icon('copy'), 'Copy the link'))))]);
   }
 

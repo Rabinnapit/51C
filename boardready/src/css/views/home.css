@@ -19,6 +19,11 @@
 .v-home .l-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; font-size: 17px; }
 .v-home .l-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(140deg, var(--l-gold), #b8862b); color: #14100a; font-family: var(--font-display); font-size: 21px; box-shadow: 0 8px 24px -8px rgba(226,182,87,.7); }
 .v-home .l-nav-cta { margin-left: auto; display: flex; gap: 8px; }
+/* The header gained Sign in in 1.3.0. On a small phone the name was squeezed onto two lines and its mark into an oval:
+   the name and the mark keep their shape, and the tour button keeps only its icon. */
+.v-home .l-brand { white-space: nowrap; }
+.v-home .l-mark { flex: none; }
+@media (max-width: 480px) { .v-home .l-nav { gap: 12px; } .v-home .l-tour-label { display: none; } .v-home .l-nav-cta .btn { padding-left: 12px; padding-right: 12px; } }
 .v-home .btn.l-ghost { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.14); color: var(--l-ink); }
 .v-home .btn.l-ghost:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.28); }
 .v-home .btn.gold { box-shadow: 0 10px 30px -10px rgba(226,182,87,.6); }

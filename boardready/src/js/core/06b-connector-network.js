@@ -61,4 +61,13 @@
   };
 
   cx.test = function () { return cx.ask([{ role: 'user', content: 'Reply with the single word READY.' }], { maxTokens: 20, system: 'You are a connectivity test.' }); };
+
+  // Buddy's "more depth" links (core/11-buddy.js): one of these opens in a new tab, in the reader's own account, with the
+  // question and the board's context. A plain link: nothing is sent until the reader taps it. The offline candidate
+  // edition does not have this file, so Buddy shows no such links there.
+  cx.askOnline = function (q) {
+    var p = 'I am a U.S. Army contracting professional preparing for a Contracting Officer Review Board (the warrant board). The FAR in force is the one rewritten by the Revolutionary FAR Overhaul (RFO numbering since 1 February 2026). Please answer for that, and name the FAR, DFARS or AFARS cite. My question: ' + String(q || '');
+    return [['Google AI Mode', 'https://www.google.com/search?udm=50&q='], ['ChatGPT', 'https://chatgpt.com/?q='], ['Claude', 'https://claude.ai/new?q=']]
+      .map(function (a) { return { label: a[0], url: a[1] + encodeURIComponent(p) }; });
+  };
 })();

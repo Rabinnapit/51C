@@ -166,12 +166,19 @@
       return url ? '<a class="cite" href="' + ui.esc(url) + '" target="_blank" rel="noopener">' + m + '</a>' : '<span class="cite">' + m + '</span>';
     });
   };
+  // "1. Active… 2. Expired… 3. Cancelled…" typed on one line, as a few source answers are, is still a list
+  function unroll(line) {
+    if (!/^\s*1[.)]\s/.test(line)) return [line];
+    var out = [], rest = line, n = 2, m;
+    while ((m = rest.match(new RegExp('[.;:)]\\s+(?=' + n + '[.)]\\s+[A-Z])')))) { out.push(rest.slice(0, m.index + 1)); rest = rest.slice(m.index + m[0].length); n++; }
+    return out.concat(rest);
+  }
   ui.rich = function (text, opts) {
     opts = opts || {};
     var t = String(text == null ? '' : text).replace(/\r/g, '');
     var blocks = t.split(/\n\s*\n/);
     var html = blocks.map(function (b) {
-      var lines = b.split('\n').filter(function (l) { return l.trim().length; });
+      var lines = [].concat.apply([], b.split('\n').filter(function (l) { return l.trim().length; }).map(unroll));
       if (!lines.length) return '';
       var isList = lines.every(function (l) { return /^\s*(?:[-•*]|\d+[.)])\s+/.test(l); });
       if (isList) {

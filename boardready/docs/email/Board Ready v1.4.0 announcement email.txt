@@ -1,0 +1,29 @@
+Subject: Board Ready: ask Buddy, and watch the 2-minute intro (v1.4)
+
+Team,
+
+BLUF: Board Ready, the free warrant board study app, now has Buddy: ask a question in plain words and get the answer from the app. There is also a 2-minute intro video. There is nothing to download again: if you already use the link or the installed app, it updates by itself.
+
+    https://rabinnapit.github.io/51C/boardready/
+
+New here? Open the link. The intro plays first (Skip is fine), then tap the one button it shows for your device (Android: Install app; iPhone: Share, then Add to Home Screen). On a computer, choose Install app at the top of the page. It opens like any other app and works with no signal.
+
+What is new in v1.4:
+- Ask Buddy. Tap the chat bubble at the bottom right and ask, for example, "who approves a J&A", "what goes in the packet" or "where did FAR 15.403 go". Buddy finds the answer in the app, on your device. Every answer keeps its label (official answer, AI draft or verify locally) and has a button that opens the page it came from.
+- The intro video, with captions. Watch it any time: first page, About or Settings. A phone held upright gets its own version.
+- The quiz now also shows why each of the other choices is wrong.
+- On a phone, the mock board shows the question first, and its buttons stay above the bottom bar.
+- The warrant process page now shows how a suspension or a termination is recorded, the 411th's termination steps, and what to do after you are appointed.
+
+If you printed or forwarded the install sheet before today: its QR code was cut off and does not scan. Please replace it with the new sheet, on the website (Settings, Get the app) or attached. The link itself always worked.
+
+Good to know:
+- Buddy is not an AI. If you tap Google AI Mode, ChatGPT or Claude under an answer, your question goes to that service. Nothing is sent before you tap. Never put names, contract numbers or anything sensitive in a question.
+- If the network blocks the website, the single file still works and has Buddy too (no video): download it from the app's Settings page (Get the app), or ask me for the Word package for Army email.
+- This is a training aid, not official guidance: confirm citations, thresholds and local procedures with C&P.
+
+Tell me what is wrong, missing or confusing: reply to this email, or use the email link on the app's About page.
+
+V/r,
+SFC Rabin Napit
+rabin.napit.mil@army.mil

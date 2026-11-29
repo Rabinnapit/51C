@@ -622,7 +622,7 @@
       h('div.men-head-row', {},
         h('div.men-head-copy', {},
           h('h1', {}, 'Mentor'),
-          h('p.lede', {}, 'Explain a rule, quiz you cold, or grade your answer — offline, from this file.')),
+          h('p.lede', {}, 'Explain a rule, quiz you cold, or grade your answer — offline, from this ' + (CORB.isWeb() ? 'app' : 'file') + '.')),
         h('div.men-head-actions', {},
           R.clearBtn = h('button.btn.sm.ghost.men-clear', {
             type: 'button', onclick: function () {
