@@ -132,6 +132,12 @@
   ],
   "guide_changes": [
     {
+      "version": "0.35.5",
+      "date": "2026-12-02",
+      "title": "New CON 7300V class list",
+      "notes": "Courses, CON 7300V: the class list from AITAS of 2 December 2026. It has the same 63 classes to September 2027, and 31 have open seats. The earliest is still Class 372 (Pacific), starting 2 February 2027, with 3 seats left. Every class in April is now full, so the FAQ \"CON 7300V is full. What do I do?\" now points to May and later."
+    },
+    {
       "version": "0.35.4",
       "date": "2026-11-29",
       "title": "Checked against today's FAR and DoW rules",

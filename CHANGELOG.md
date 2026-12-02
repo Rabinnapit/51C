@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.35.5 (2 December 2026): the CON 7300V class list of 2 December
+
+- **CON 7300V class list of 2 December 2026** (`data/classes.json`, from the owner's AITAS spreadsheet): the same 63
+  classes as on 20 November, from 8 December 2026 to 21 September 2027 in five time zones, with no dates changed. Seats
+  and waitlists moved on 29 of them: 31 now have open seats (35 on 20 November). The earliest is still Class 372
+  (Pacific, 2 February 2027), now with 3 seats; reservations close 27 January. Now full: 952 (Eastern, 15 March), 333
+  and 334 (Eastern, 20 and 27 April) and 349 (Central, 13 July); 336 (Eastern, 10 May) has 1 seat left. Every April
+  class is full. Class 313 (Central, 5 January) has the longest waitlist, 37.
+- The FAQ answer "CON 7300V is full. What do I do?" quotes the list of 2 December: most classes before May 2027 are
+  full, many with waitlists, and most from May on have open seats (it said April before).
+
 ## Worker fix, no version change (29 November 2026): Board Ready opens as Board Ready
 
 Published with Board Ready 1.3.0 (`boardready/`, which now has this guide's accounts; see the Accounts section of
