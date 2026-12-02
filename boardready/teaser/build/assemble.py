@@ -35,10 +35,10 @@ TL = [
     ("c_open",  0.0,   4.8,  None, 0.0),
     ("home",    4.8,   14.4, [("cap_home", 0.5, 4.6), ("cap_start", 5.8, 99)], 0.8),
     ("c_title", 14.4,  19.2, None, 0.25),
-    ("setup",   19.2,  26.4, "cap_class", 0.5),
-    ("library", 26.4,  36.0, [("cap_library", 0.5, 4.4), ("cap_answer", 5.0, 99)], 0.4),
-    ("process", 36.0,  43.2, [("cap_process", 0.5, 3.2), ("cap_packet", 3.7, 99)], 0.25),
-    ("regs",    43.2,  52.8, [("cap_crosswalk", 0.5, 5.8), ("cap_thresholds", 6.6, 99)], 0.4),
+    ("setup",   19.2,  28.8, [("cap_class", 0.4, 4.3), ("cap_unit", 4.75, 99)], 0.5),
+    ("library", 28.8,  38.4, [("cap_library", 0.5, 4.4), ("cap_answer", 5.0, 99)], 0.4),
+    ("process", 38.4,  45.6, [("cap_process", 0.5, 3.2), ("cap_packet", 3.7, 99)], 0.25),
+    ("regs",    45.6,  52.8, "cap_crosswalk", 0.4),
     ("cards",   52.8,  57.6, "cap_cards", 0.4),
     ("quiz",    57.6,  64.8, [("cap_quiz", 0.4, 3.3)], 0.3),          # gone before the reasons under the choices appear
     ("mock",    64.8,  72.0, "cap_mock", 0.4),
@@ -50,8 +50,8 @@ TL = [
 ]
 END = 114.4
 # when each narration line starts (narration.py; lengths in narration/timing.json). verify() checks that none runs into the next.
-VO = {"L01": 0.4, "L02": 6.2, "L03": 14.8, "L04": 20.0, "L05": 27.0, "L06": 36.5, "L07": 43.7, "L08": 53.2, "L09": 58.0, "L10": 65.2,
-      "L11": 72.4, "L12a": 82.0, "L12b": 83.5, "L12c": 86.0, "L13": 89.3, "L14": 94.5, "L15": 103.9}
+VO = {"L01": 0.4, "L02": 6.2, "L03": 14.8, "L04": 20.0, "L04b": 23.9, "L05": 29.4, "L06": 38.9, "L07": 46.1, "L08": 53.2, "L09": 58.0,
+      "L10": 65.2, "L11": 72.4, "L12a": 82.0, "L12b": 83.5, "L12c": 86.0, "L13": 89.3, "L14": 94.5, "L15": 103.9}
 PFX = (TAG + "_") if TAG else ""
 OUTS = (((PFX + "Board_Ready_Intro_Phone_1080x1920.mp4", 1920, 26.0, 160), (PFX + "Board_Ready_Intro_Phone_720x1280.mp4", 1280, 17.0, 112)) if TALL else
         ((PFX + "Board_Ready_Intro_1080p.mp4", 1080, 28.0, 160), (PFX + "Board_Ready_Intro_Email_720p.mp4", 720, 19.0, 112)))

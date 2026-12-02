@@ -119,6 +119,50 @@ window.__note = () => {
   [...el.querySelectorAll('.c span')].forEach((s, i) => { s.className = done ? (i === g.lane ? 'ok' : 'dim') : (pk && i === pk.lane ? 'on' : ''); });
 };
 window.__noteOff = () => ['__note', '__notecss'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); });
+/* The organization picker is a select: its open list is drawn by the system, outside the page, so no screenshot holds it.
+   The film draws that list from the select's own options: wide, the list a computer drops under the picker (highlight
+   follows the pointer); tall, the dialog a phone opens (a radio button per organization). Choosing sets the real select
+   and fires its change, so the app answers as it does for a reader. */
+window.__dd = (() => {
+  const TALL = __TALL__; let box = null, sel = null;
+  const rows = () => box ? [...box.querySelectorAll('[data-v]')] : [];
+  return {
+    open(s) {
+      sel = s; const b = s.getBoundingClientRect(), cs = getComputedStyle(s);
+      box = document.createElement('div'); box.id = '__dd';
+      if (!TALL) {
+        Object.assign(box.style, {position:'fixed', left:b.left + 'px', top:(b.bottom + 2) + 'px', minWidth:b.width + 'px', zIndex:'2147481000', background:'#fff',
+          border:'1px solid #8a8a8a', boxShadow:'0 6px 18px rgba(0,0,0,.22)', padding:'3px 0', fontFamily:cs.fontFamily, fontSize:'14px', color:'#1b1b1b'});
+        [...s.options].forEach(o => { const r = document.createElement('div'); r.dataset.v = o.value; r.textContent = o.textContent;
+          Object.assign(r.style, {padding:'6px 16px', whiteSpace:'nowrap', lineHeight:'1.3'}); box.appendChild(r); });
+      } else {
+        Object.assign(box.style, {position:'fixed', inset:'0', zIndex:'2147481000', background:'rgba(0,0,0,.45)', display:'grid', placeItems:'center'});
+        const card = document.createElement('div');
+        Object.assign(card.style, {width:'296px', background:'#fff', borderRadius:'22px', padding:'10px 0', boxShadow:'0 18px 50px rgba(0,0,0,.4)', fontFamily:cs.fontFamily, color:'#1b1b1b'});
+        [...s.options].forEach(o => { const r = document.createElement('div'); r.dataset.v = o.value; r.innerHTML = '<span></span><i></i>'; r.firstChild.textContent = o.textContent;
+          Object.assign(r.style, {display:'flex', alignItems:'center', justifyContent:'space-between', height:'43px', padding:'0 22px', fontSize:'16px'});
+          Object.assign(r.lastChild.style, {width:'20px', height:'20px', borderRadius:'50%', border:'2px solid #5f6368', boxSizing:'border-box', flex:'none'});
+          card.appendChild(r); });
+        box.appendChild(card);
+      }
+      document.body.appendChild(box); this.mark(s.value);
+    },
+    mark(v) { rows().forEach(r => { const on = r.dataset.v === v;
+      if (!TALL) { r.style.background = on ? '#767676' : ''; r.style.color = on ? '#fff' : '#1b1b1b'; }
+      else { const i = r.lastChild; i.style.borderColor = on ? '#1a73e8' : '#5f6368'; i.style.background = on ? 'radial-gradient(circle, #1a73e8 0 4.5px, #fff 5.5px)' : ''; } }); },
+    hover(x, y) { const r = rows().find(e => { const b = e.getBoundingClientRect(); return y >= b.top && y < b.bottom && x >= b.left && x < b.right; }); if (r) this.mark(r.dataset.v); },
+    row(v) { return rows().find(r => r.dataset.v === v) || null; },
+    choose(v) { this.mark(v); this.close(); if (sel) { sel.value = v; sel.dispatchEvent(new Event('change', {bubbles: true})); } },
+    close() { if (box) box.remove(); box = null; }
+  };
+})();
+/* the app's own message after a choice ("Showing ..."): shown for the rest of the shot (its timer runs on real time,
+   which the film's clock outpaces), then cleared */
+window.__toastOn = () => { const t = document.getElementById('toasts'); if (t) t.innerHTML = '';
+  if (!window.__t0) { window.__t0 = CORB.ui.toast; CORB.ui.toast = (m, k) => window.__t0(m, k, 600000); }
+  if (!document.getElementById('__ton')) { const st = document.createElement('style'); st.id = '__ton'; st.textContent = '.toasts{display:flex!important}'; document.head.appendChild(st); } };
+window.__toastOff = () => { if (window.__t0) { CORB.ui.toast = window.__t0; window.__t0 = null; }
+  const st = document.getElementById('__ton'); if (st) st.remove(); const t = document.getElementById('toasts'); if (t) t.innerHTML = ''; };
 window.__btn = re => [...document.querySelectorAll('button, a.btn')].find(b => re.test(b.textContent.trim()) && b.offsetParent !== null);
 window.__resetClass = () => { CORB.set('profile.targetClass', '', {silent: true}); };
 """.replace("__TALL__", "true" if TALL else "false")
@@ -226,20 +270,51 @@ def seg_home(r, page):        # 9.6 s: the landing page, a slow pull back; Start
     if y > 20: r.scroll_to(0, y, 1.2)
     r.fill(9.6)
 
-def pre_setup(r, page):
-    r.js("__resetClass()"); go(r, "dashboard", wait=800, settle=20)
+UNIT = "411th CSB"                                         # the organization picked in "setup" (the app's default; every later shot shows it)
 
-def seg_setup(r, page):       # 7.2 s: the class chip, Class II, and a practice page already following it
+def pre_setup(r, page):       # no class yet, and every organization showing: the shot picks both
+    r.js("__resetClass(); CORB.set('profile.unit', 'all', {silent: true}); document.querySelectorAll('.unit-select').forEach(s => { s.value = 'all'; })")
+    go(r, "flashcards", wait=800, settle=20)
+
+def seg_setup(r, page):       # 9.6 s: the class chip, Class II, the flashcards following it; then the organization list, 411th CSB · Korea, and the app saying so
     r.seg("setup")
     click(r, page, "document.querySelector('.topbar .class-chip')", 0.8, wait=450, settle=8)
     r.hold(0.7, settle=0)
     PICK = "[...document.querySelectorAll('.class-pick-item')].find(b => /^Class II\\b/.test(b.textContent.trim()) && !/^Class III/.test(b.textContent.trim()))"
-    click(r, page, PICK, 0.6, wait=600, settle=10)
-    r.js("__cur.hide()"); r.hold(1.3, settle=0)
-    go(r, "flashcards", wait=800, settle=14)                                # every page follows: the flashcards already say Class II
-    y = r.top("document.querySelector('.class-line')", 0, 200 if not TALL else 150)
-    if y > 30: r.scroll_to(0, y, 0.7)
-    r.fill(7.2)
+    click(r, page, PICK, 0.6, wait=600, settle=10)                          # the flashcards now say Class II
+    r.js("__cur.hide()"); r.fill(4.0)                                       # L04 ends; L04b ("Pick your organization") starts at 4.7 s
+    SEL = "[...document.querySelectorAll('.side .unit-select')].find(s => s.offsetParent !== null)" if TALL else "document.querySelector('.topbar .unit-select')"
+    if TALL:                                                                # a phone keeps the picker at the foot of the menu
+        click(r, page, "document.querySelector('.topbar .menu-btn')", 0.6, wait=400, settle=8)
+        r.js("__cur.hide()"); r.hold(0.2, settle=0)
+        sc = r.ev("(() => { const s = " + SEL + "; let p = s && s.parentElement;"
+                  " while (p && !(p.scrollHeight > p.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(p).overflowY))) p = p.parentElement;"
+                  " if (!p) return null; p.id = p.id || '__sidescroll'; const want = s.getBoundingClientRect().top - p.getBoundingClientRect().top + p.scrollTop - p.clientHeight * 0.42;"
+                  " return [p.id, p.scrollTop, Math.max(0, Math.min(want, p.scrollHeight - p.clientHeight))]; })()")
+        if sc and sc[2] > sc[1] + 10:
+            r.anim(0.6, lambda p: f"document.getElementById('{sc[0]}').scrollTop = {sc[1]} + ({sc[2]} - {sc[1]}) * {ease(p)}")
+    c = center(page, SEL); point(r, c[0], c[1], 0.6)
+    r.js("__toastOn()")
+    if TALL: press(r, ""); r.js(f"__dd.open({SEL})")                        # a phone: the tap on the picker, then its dialog
+    else: press(r, f"__dd.open({SEL})")                                     # a computer: the list drops as the button goes down
+    r.hold(0.45 if TALL else 0.35, settle=0)                                # the list, "All organizations" marked
+    c2 = center(page, f"__dd.row('{UNIT}')")
+    if TALL:                                                                # the tap fills the radio button, then the dialog closes
+        point(r, c2[0] - 40, c2[1], 0.5); press(r, f"__dd.mark('{UNIT}')"); r.hold(0.12, settle=0); r.js(f"__dd.choose('{UNIT}')")
+    else:                                                                   # the highlight follows the pointer down the list
+        x0, y0 = r.at; x1, y1 = c2[0] + 60, c2[1]                          # the tip past the words, so the pointer does not cover the choice
+        r.anim(0.55, lambda p: f"__cur.to({x0 + (x1 - x0) * ease(p):.1f}, {y0 + (y1 - y0) * ease(p):.1f}); __dd.hover({x0 + (x1 - x0) * ease(p):.1f}, {y0 + (y1 - y0) * ease(p):.1f})")
+        r.at = (x1, y1); r.hold(0.15, settle=0)
+        press(r, f"__dd.choose('{UNIT}')")
+    r.real(500); r.settle(10); r.js("__cur.hide()")
+    if TALL and r.ev("!!document.querySelector('.side.open')"):            # the menu shows the choice, then a tap beside it closes the menu
+        r.hold(0.6, settle=0)
+        point(r, W - 34, H * 0.55, 0.4)
+        press(r, "const s = document.getElementById('sideScrim'); if (s) s.click()")
+        r.real(300); r.settle(8); r.js("__cur.hide()")
+    print("  setup:", r.ev("CORB.get('profile.unit') + ' | class ' + CORB.get('profile.targetClass') + ' | toast: ' + ((document.getElementById('toasts') || {}).innerText || '').replace(/\\s+/g, ' ')"), flush=True)
+    r.fill(9.6)
+    r.js("__toastOff()")
 
 def seg_library(r, page):     # 9.6 s: the list; a word in the search box; an answer with its labels and citation
     r.seg("library"); go(r, "library", {"status": "official"}, wait=900, settle=20)
@@ -274,7 +349,7 @@ def seg_process(r, page):     # 7.2 s: the steps; the packet checklist, two item
         click(r, page, BOX, 0.45, wait=200, settle=4)
     r.js("__cur.hide()"); r.fill(7.2)
 
-def seg_regs(r, page):        # 9.6 s: "Where did it go?" answering an old citation; the dollar thresholds
+def seg_regs(r, page):        # 7.2 s: "Where did it go?" answering an old citation (the dollar thresholds left the film in v1.1)
     r.seg("regs"); go(r, "regulations", {"tab": "crosswalk"}, wait=900, settle=20)
     r.hold(0.7 if TALL else 0.4, settle=0)
     IN = "document.querySelector('input[aria-label=\"Citation to map\"]')"
@@ -286,13 +361,7 @@ def seg_regs(r, page):        # 9.6 s: "Where did it go?" answering an old citat
     r.js("__cur.hide()")
     y = r.top("document.querySelector('.rg-result-card')", 0, 340 if not TALL else 130)
     if y > r.scroll_y() + 30: r.scroll_to(r.scroll_y(), y, 0.6)
-    r.hold(1.6, settle=0)
-    if r.scroll_y() > 10: r.scroll_to(r.scroll_y(), 0, 0.45)
-    click(r, page, "document.getElementById('rg-tab-thresholds')", 0.55, wait=600, settle=10)
-    r.js("__cur.hide()"); r.hold(0.5, settle=0)
-    y2 = r.top("document.querySelector('.rg-th-row')", 900, 200 if not TALL else 130)      # the figures themselves: name, value, citation
-    r.scroll_to(0, y2, 1.4)
-    r.fill(9.6)
+    r.fill(7.2)
 
 def seg_cards(r, page):       # 4.8 s: start, the question side, the flip, a grade
     r.seg("cards"); r.js(f"__seed({SEED['cards']})"); go(r, "flashcards", wait=800, settle=14)
@@ -569,7 +638,8 @@ def main():
                 if os.path.exists(mp): r.segs = [s for s in json.load(open(mp))["segments"] if s["name"] not in todo]
             t = time.time(); page.screenshot(type="jpeg", quality=Q); print(f"screenshot cost {time.time()-t:.2f}s at DPR {DPR}; capturing {todo}", flush=True)
             for name in todo:
-                if name not in ("home", "setup") and name not in AUX_SEGS: r.js("if (CORB.get('profile.targetClass') !== 'II') { CORB.set('profile.targetClass', 'II'); CORB.refresh(); }")   # the class picked in "setup", also when only later shots are filmed
+                if name not in ("home", "setup") and name not in AUX_SEGS:   # the class and organization picked in "setup", also when only later shots are filmed
+                    r.js("if (CORB.get('profile.targetClass') !== 'II' || CORB.get('profile.unit') !== '%s') { CORB.set('profile.targetClass', 'II'); CORB.set('profile.unit', '%s'); CORB.refresh(); }" % (UNIT, UNIT))
                 if name in PRE: PRE[name](r, page)
                 if name in AUX_SEGS: SEGS[name](r, page, ctx)
                 else: SEGS[name](r, page)

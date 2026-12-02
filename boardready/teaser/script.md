@@ -1,4 +1,8 @@
-# Board Ready intro video: script, claims, shots and build (v1.0, 29 November 2026)
+# Board Ready intro video: script, claims, shots and build (v1.1, 2 December 2026)
+
+v1.1 (2 December 2026): the class shot also picks the organization (line L04b, 2.4 s longer), and the dollar
+thresholds left the regulation shot (2.4 s shorter), so the film still runs 114.4 s. v1.0 was published on
+29 November 2026 with Board Ready 1.4.0.
 
 A 114-second introduction, made the same way as the B2B Exam Prep teaser (`<repo>/teaser/`): real screens of the app
 (1.4.0) driven by a visible cursor (or taps), one narrator, captions, three title cards, and a procedural music bed
@@ -15,7 +19,8 @@ whose hits land on the cuts. There are two cuts of one film, on one timeline, wi
 `../src/web/root/` (`intro.mp4`, `intro-tall.mp4`, their posters, `intro.vtt`), made by `build/webcopy.py`.
 
 **Voice and music.** Edge neural "Andrew" (rate -5 %, pitch -3 Hz). The bed is B2B's "Day One" two semitones lower
-(`build/music.py`), 100 BPM, so a bar is 2.4 s; the hits are at 14.4, 36.0, 72.0 and 103.2 s.
+(`build/music.py`), 100 BPM, so a bar is 2.4 s; the hits are at 14.4, 38.4, 72.0 and 103.2 s (the second one a bar
+later than B2B's, since v1.1).
 
 ## Claims: what every number and promise rests on
 
@@ -30,8 +35,8 @@ things that were not true, and they are listed so they do not come back.
 | "Scored on a practice rubric" | `rubric_board.rubric.note`: a generic study rubric; the 411th's own scoring sheet is the only one of record | "the board's rubric" |
 | "306 items, a reason for every choice" | `mcq`: 306 in the web edition, and all four options of each have a `why`; the quiz shows them all | |
 | "Your practice follows it" (the warrant class) | the class chip: questions for that class and the lower classes | |
+| "Pick your organization, and the questions are tailored to your unit and location" | the organization picker (the top bar; on a phone, the foot of the menu), `units.json` and `core/04-data.js`: the question lists show that organization's own questions plus the ACC-wide set (213 of the web edition's 307), so 214 to 241 instead of 307; practice (the Quiz and the Arcade) leaves out the other organizations' local procedures (Korea's LCS & SOFA, Germany's ABG-75); the 411th CSB also leaves out grants and agreements. The app answers a choice with "Showing <the organization's full name>" | that every organization has many questions of its own (USACE Dallas and MICC HQ have one each, ACC-WRN two), or that the app knows each organization's local procedures |
 | FAR 6.302-1 is now FAR 6.103-1 | `regulations.crosswalk`, verified | |
-| "The dollar thresholds" | `regulations.thresholds`: 33, each with its cite | |
 | "Eight games" | the Arcade's lobby | |
 | "Answered from the app, on your device" | `core/11-buddy.js` has no network code (`tools/test_buddy.js` checks) | |
 | "Your progress follows you", "New versions arrive by themselves", "No app store", "Free" | accounts (1.3.0), the service worker, the install page | |
@@ -48,9 +53,10 @@ or the DoW. No other person is named anywhere.
 | 0:06 | L02 | Working through a spreadsheet is no way to get ready. There is a better way. |
 | 0:15 | L03 | This is Board Ready. Prepare the packet. Master the board. |
 | 0:20 | L04 | Pick your warrant class once, and your practice follows it. |
-| 0:27 | L05 | More than three hundred practice questions. Every answer has a label that says how far to trust it: official, or draft. |
-| 0:36 | L06 | The warrant process, step by step, with the packet checklist. |
-| 0:44 | L07 | The FAR overhaul moved the numbers. Look up the old citation, and get the new one. The dollar thresholds are here too. |
+| 0:24 | L04b | Pick your organization, and the questions are tailored to your unit and location. |
+| 0:29 | L05 | More than three hundred practice questions. Every answer has a label that says how far to trust it: official, or draft. |
+| 0:39 | L06 | The warrant process, step by step, with the packet checklist. |
+| 0:46 | L07 | The FAR overhaul moved the numbers. Look up the old citation, and get the new one. |
 | 0:53 | L08 | Flashcards that bring back what you miss. |
 | 0:58 | L09 | A quiz that explains every choice, right or wrong. |
 | 1:05 | L10 | Then say it out loud: a timed mock board, scored on a practice rubric. |
@@ -70,10 +76,10 @@ The voice says FAR as a word, so its line is spelled "far". The written captions
 | 0:00 | c_open | "300+ PRACTICE QUESTIONS. / One warrant board." |
 | 0:05 | home | the first page, pulling back; Start studying; the dashboard's first steps |
 | 0:14 | c_title | HIT · "Board Ready / Prepare the packet. Master the board. Sign with authority." |
-| 0:19 | setup | the class chip, Class II, and the flashcards already showing Class II |
-| 0:26 | library | search "berry", the Berry Amendment question (Q0045), its label, answer and citations |
-| 0:36 | process | HIT · the steps; the packet checklist, two items ticked |
-| 0:43 | regs | Where did it go? FAR 6.302-1 → FAR 6.103-1; the thresholds |
+| 0:19 | setup | on the flashcards: the class chip, Class II, and "10 new cards · Class II"; then the organization picker, its list, 411th CSB · Korea, and the app's "Showing 411th Contracting Support Brigade (Korea)". A select's open list is drawn by the system, outside the page, so the film draws it from the select's own options: on a computer the list under the top bar's picker, on a phone (the picker at the foot of the menu) the dialog with a radio button per organization. The shot starts on All organizations and ends on the 411th, which every later shot shows |
+| 0:28 | library | search "berry", the Berry Amendment question (Q0045), its label, answer and citations |
+| 0:38 | process | HIT · the steps; the packet checklist, two items ticked |
+| 0:45 | regs | Where did it go? FAR 6.302-1 → FAR 6.103-1 |
 | 0:53 | cards | Q0003: the question, the flip, a grade, the next card |
 | 0:58 | quiz | what an indefinite-quantity award must obligate; the right choice; a reason for every choice |
 | 1:05 | mock | Q0130 (allowable and allocable costs); the clock; the model answer; a score on the rubric |
