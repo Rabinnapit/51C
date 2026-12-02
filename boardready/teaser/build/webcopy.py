@@ -43,7 +43,8 @@ WRITTEN = {
     "L13": ("Sign in, and your progress follows you.", ["Sign in, and your progress follows you."]),
     "L14": ("On your phone, your laptop, or your tablet. New versions arrive by themselves. No app store. Free.",
             ["On your phone, your laptop, or your tablet.", "New versions arrive by themselves.", "No app store. Free."]),
-    "L15": ("Built by a fifty-one Charlie. Board Ready. Sign with authority.", ["Built by a 51C.", "Board Ready. Sign with authority."]),
+    "L15": ("Built by a fifty-one Charlie, for warrant board candidates. Board Ready. Sign with authority.",
+            ["Built by a 51C, for warrant board candidates.", "Board Ready. Sign with authority."]),
 }
 
 def split_words(text): return [w for w in re.split(r"\s+", text.strip()) if w]

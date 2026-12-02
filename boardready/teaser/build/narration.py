@@ -33,7 +33,7 @@ LINES = [
     ("L12c", "Answered from the app, on your device."),
     ("L13", "Sign in, and your progress follows you."),
     ("L14", "On your phone, your laptop, or your tablet. New versions arrive by themselves. No app store. Free."),
-    ("L15", "Built by a fifty-one Charlie. Board Ready. Sign with authority."),
+    ("L15", "Built by a fifty-one Charlie, for warrant board candidates. Board Ready. Sign with authority."),
 ]
 
 async def synth(id_, text, timing):

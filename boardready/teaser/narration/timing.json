@@ -863,57 +863,77 @@
   ]
  },
  "L15": {
-  "text": "Built by a fifty-one Charlie. Board Ready. Sign with authority.",
-  "dur": 4.539,
+  "text": "Built by a fifty-one Charlie, for warrant board candidates. Board Ready. Sign with authority.",
+  "dur": 6.513,
   "words": [
    [
-    0.118,
-    0.211,
+    0.105,
+    0.184,
     "Built"
    ],
    [
-    0.329,
+    0.289,
     0.145,
     "by"
    ],
    [
-    0.474,
-    0.066,
+    0.434,
+    0.053,
     "a"
    ],
    [
-    0.539,
-    0.684,
+    0.5,
+    0.658,
     "fifty-one"
    ],
    [
-    1.224,
-    0.539,
+    1.171,
+    0.566,
     "Charlie"
    ],
    [
-    2.197,
+    1.974,
     0.237,
+    "for"
+   ],
+   [
+    2.224,
+    0.461,
+    "warrant"
+   ],
+   [
+    2.684,
+    0.276,
+    "board"
+   ],
+   [
+    2.974,
+    0.803,
+    "candidates"
+   ],
+   [
+    4.197,
+    0.21,
     "Board"
    ],
    [
-    2.434,
-    0.303,
+    4.408,
+    0.316,
     "Ready"
    ],
    [
-    3.158,
-    0.434,
+    5.158,
+    0.408,
     "Sign"
    ],
    [
-    3.776,
+    5.697,
     0.158,
     "with"
    ],
    [
-    3.934,
-    0.605,
+    5.855,
+    0.658,
     "authority"
    ]
   ]

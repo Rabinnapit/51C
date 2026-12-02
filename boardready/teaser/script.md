@@ -64,7 +64,7 @@ or the DoW. No other person is named anywhere.
 | 1:22 | L12 | Ask Buddy. — What goes in the warrant packet? — Answered from the app, on your device. |
 | 1:29 | L13 | Sign in, and your progress follows you. |
 | 1:35 | L14 | On your phone, your laptop, or your tablet. New versions arrive by themselves. No app store. Free. |
-| 1:44 | L15 | Built by a 51C. Board Ready. Sign with authority. |
+| 1:44 | L15 | Built by a 51C, for warrant board candidates. Board Ready. Sign with authority. |
 
 The voice says FAR as a word, so its line is spelled "far". The written captions use the app's spelling.
 `webcopy.py` stops if a line was reworded and its caption was not.
