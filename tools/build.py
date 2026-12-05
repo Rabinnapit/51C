@@ -21,6 +21,7 @@ Run tools/check_content.py first to validate the content itself.
 """
 import base64, json, os, re, sys, shutil, hashlib, datetime, html as htmlmod
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -290,8 +291,15 @@ def write_web_assets():
         "name": META.get("app_name", "B2B Exam Prep"),
         "short_name": META.get("short_name", "B2B Exam Prep"),
         "description": META.get("description", ""),
-        "start_url": "./",
-        "scope": "./",
+        # Scope and start are the page, not the folder: Board Ready lives in this site's boardready/ folder, and with a
+        # scope of "./" (all of /51C/) Android opened Board Ready's QR code and links in this guide's installed app (its
+        # icon flashed, and Board Ready could not be installed from there). A scope is a path prefix, so the only way to
+        # leave boardready/ out is to name the page. "id" keeps the identity the app had before 0.35.7 (Chrome derived it
+        # from the old start_url, the site's folder), so installed copies update instead of becoming a second app.
+        # core/09-pwa.js renames the website's address from the folder to index.html, so the page is in its own scope.
+        "id": urlparse(META.get("site_url", "") or "/").path or "/",
+        "start_url": "./index.html",
+        "scope": "./index.html",
         "display": "standalone",
         "orientation": "any",
         "background_color": "#f3f5f1",

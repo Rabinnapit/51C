@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.35.7 (5 December 2026): Board Ready's links open Board Ready
+
+The owner scanned Board Ready's QR code (`/51C/boardready/?install=1`) on an Android phone that has this guide
+installed and saw the B2B icon flash before Board Ready appeared. The guide's manifest had `"scope": "./"`, all of
+`/51C/`, and Board Ready lives in `/51C/boardready/`: Android hands a link from another app (the camera) to an
+installed web app whose scope covers it, so Board Ready opened inside this guide's app window (its splash screen is
+the flash), where Board Ready cannot be installed either.
+
+- **`tools/build.py`: the manifest's scope and start are the page**, `./index.html`, not the folder. A scope is a
+  path prefix and cannot leave a subfolder out, so naming the page is the only way to keep `boardready/` out of it.
+  `"id": "/51C/"` (the path of `meta.site_url`) keeps the identity Chrome gave the app before, which it derived from
+  the old start_url: Chrome changes an installed app's start_url only when the manifest has an id, so installed
+  copies update in place instead of becoming a second app. On Android the update is queued and applied when the
+  phone is idle; `chrome://webapks` → Update applies it at once.
+- **`src/js/core/09-pwa.js` names the page.** The website's address is the folder (`/51C/`), outside the new scope;
+  the install code renames it to `/51C/index.html` with `history.replaceState` (no reload, query and hash kept, so
+  `?install=1` and the Google sign-in return still work; the sign-in's allowed addresses are `/51C/**`). The page is
+  then inside its own app's scope in every browser. Web edition only; the offline file is unchanged.
+- Board Ready is unchanged. Its own scope is `/51C/boardready/`.
+
 ## 0.35.6 (5 December 2026): app voices download with a true bar and are stored once
 
 Published with Board Ready 1.5.0, which now uses the same app voices (same files, same cache, so a voice downloaded in

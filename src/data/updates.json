@@ -132,6 +132,12 @@
   ],
   "guide_changes": [
     {
+      "version": "0.35.7",
+      "date": "2026-12-05",
+      "title": "Board Ready links open Board Ready",
+      "notes": "On an Android phone with this guide installed, a Board Ready link or QR code opened inside this guide's app: the B2B icon flashed, and Board Ready could not be installed from there. The guide's app now keeps to its own page, so Board Ready's links open Board Ready. Phones apply the change by themselves, usually within a day or two of opening the guide. The website's address now ends in index.html; old links and bookmarks still work."
+    },
+    {
       "version": "0.35.6",
       "date": "2026-12-05",
       "title": "App voices: a true download bar, stored once",

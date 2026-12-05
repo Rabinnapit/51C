@@ -18,6 +18,12 @@
 (function () {
   'use strict';
   var CORB = window.CORB;
+  // The app's scope is "index.html", not the folder (tools/build.py says why: Board Ready lives in the folder below and
+  // a scope of "/51C/" made the installed guide open Board Ready's QR code). The website's address is the folder, so
+  // name the page, without a reload, and the page is inside its own app's scope on every browser.
+  if (/^https?:$/.test(location.protocol) && /\/$/.test(location.pathname)) {
+    try { history.replaceState(history.state, '', location.pathname + 'index.html' + location.search + location.hash); } catch (e) {}
+  }
   var pwa = CORB.pwa = { canInstall: false, installed: false, deferred: null };
   var ASKED = 'b2b.installAsked';   // this device's last "Not now": the install page then waits 3 days
   var PLAY_CHROME = 'https://play.google.com/store/apps/details?id=com.android.chrome';
