@@ -1,11 +1,15 @@
-# Board Ready intro video: script, claims, shots and build (v1.1, 2 December 2026)
+# Board Ready intro video: script, claims, shots and build (v1.2, 5 December 2026)
+
+v1.2 (5 December 2026, with Board Ready 1.5.0): after the crosswalk, a new shot ("source", 4.8 s, line L07b) opens the
+new number's link: acquisition.gov's RFO Part 6 comes up at FAR 6.103-1, under an address bar. Everything after it is
+two bars later, so the film runs 119.2 s.
 
 v1.1 (2 December 2026): the class shot also picks the organization (line L04b, 2.4 s longer), and the dollar
 thresholds left the regulation shot (2.4 s shorter), so the film still runs 114.4 s. v1.0 was published on
 29 November 2026 with Board Ready 1.4.0.
 
-A 114-second introduction, made the same way as the B2B Exam Prep teaser (`<repo>/teaser/`): real screens of the app
-(1.4.0) driven by a visible cursor (or taps), one narrator, captions, three title cards, and a procedural music bed
+A 119-second introduction, made the same way as the B2B Exam Prep teaser (`<repo>/teaser/`): real screens of the app
+(1.5.0) driven by a visible cursor (or taps), one narrator, captions, three title cards, and a procedural music bed
 whose hits land on the cuts. There are two cuts of one film, on one timeline, with one sound mix and one captions file:
 
 - **wide**, 1920 x 1080: the app in a 1280 x 720 window filmed at 2x, captions at the lower left.
@@ -19,8 +23,8 @@ whose hits land on the cuts. There are two cuts of one film, on one timeline, wi
 `../src/web/root/` (`intro.mp4`, `intro-tall.mp4`, their posters, `intro.vtt`), made by `build/webcopy.py`.
 
 **Voice and music.** Edge neural "Andrew" (rate -5 %, pitch -3 Hz). The bed is B2B's "Day One" two semitones lower
-(`build/music.py`), 100 BPM, so a bar is 2.4 s; the hits are at 14.4, 38.4, 72.0 and 103.2 s (the second one a bar
-later than B2B's, since v1.1).
+(`build/music.py`), 100 BPM, so a bar is 2.4 s; the hits are at 14.4, 38.4, 76.8 and 108.0 s (the second one a bar
+later than B2B's since v1.1, the last two two bars later since v1.2).
 
 ## Claims: what every number and promise rests on
 
@@ -37,6 +41,7 @@ things that were not true, and they are listed so they do not come back.
 | "Your practice follows it" (the warrant class) | the class chip: questions for that class and the lower classes | |
 | "Pick your organization, and the questions are tailored to your unit and location" | the organization picker (the top bar; on a phone, the foot of the menu), `units.json` and `core/04-data.js`: the question lists show that organization's own questions plus the ACC-wide set (213 of the web edition's 307), so 214 to 241 instead of 307; practice (the Quiz and the Arcade) leaves out the other organizations' local procedures (Korea's LCS & SOFA, Germany's ABG-75); the 411th CSB also leaves out grants and agreements. The app answers a choice with "Showing <the organization's full name>" | that every organization has many questions of its own (USACE Dallas and MICC HQ have one each, ACC-WRN two), or that the app knows each organization's local procedures |
 | FAR 6.302-1 is now FAR 6.103-1 | `regulations.crosswalk`, verified | |
+| "Follow a citation, and it opens right at that section of the regulation"; the RFO Part 6 page at 6.103-1 | `core/04-data.js` (`citeUrl`) and `tools/test_cites.js`: of the 2,680 different citations in the content, every FAR, DFARS, PGI and AFARS citation that `tools/far_anchors.py` or `tools/cite_links.py` found on its page opens at its own place there (a cited FAR paragraph is also marked), and a U.S. Code section opens its own page on Cornell LII. The shot opens the crosswalk's answer, FAR 6.103-1, live on acquisition.gov | "every citation" (a document cited by name, such as an Army regulation, may open its home page or nothing), or that every citation opens at the paragraph (only FAR paragraphs are marked) |
 | "Eight games" | the Arcade's lobby | |
 | "Answered from the app, on your device" | `core/11-buddy.js` has no network code (`tools/test_buddy.js` checks) | |
 | "Your progress follows you", "New versions arrive by themselves", "No app store", "Free" | accounts (1.3.0), the service worker, the install page | |
@@ -57,14 +62,15 @@ or the DoW. No other person is named anywhere.
 | 0:29 | L05 | More than three hundred practice questions. Every answer has a label that says how far to trust it: official, or draft. |
 | 0:39 | L06 | The warrant process, step by step, with the packet checklist. |
 | 0:46 | L07 | The FAR overhaul moved the numbers. Look up the old citation, and get the new one. |
-| 0:53 | L08 | Flashcards that bring back what you miss. |
-| 0:58 | L09 | A quiz that explains every choice, right or wrong. |
-| 1:05 | L10 | Then say it out loud: a timed mock board, scored on a practice rubric. |
-| 1:12 | L11 | Then the Arcade: eight games on the same content. In Threshold Run, you race into the lane of the class that can sign. |
-| 1:22 | L12 | Ask Buddy. — What goes in the warrant packet? — Answered from the app, on your device. |
-| 1:29 | L13 | Sign in, and your progress follows you. |
-| 1:35 | L14 | On your phone, your laptop, or your tablet. New versions arrive by themselves. No app store. Free. |
-| 1:44 | L15 | Built by a 51C, for warrant board candidates. Board Ready. Sign with authority. |
+| 0:53 | L07b | Follow a citation, and it opens right at that section of the regulation. |
+| 0:58 | L08 | Flashcards that bring back what you miss. |
+| 1:03 | L09 | A quiz that explains every choice, right or wrong. |
+| 1:10 | L10 | Then say it out loud: a timed mock board, scored on a practice rubric. |
+| 1:17 | L11 | Then the Arcade: eight games on the same content. In Threshold Run, you race into the lane of the class that can sign. |
+| 1:27 | L12 | Ask Buddy. — What goes in the warrant packet? — Answered from the app, on your device. |
+| 1:34 | L13 | Sign in, and your progress follows you. |
+| 1:39 | L14 | On your phone, your laptop, or your tablet. New versions arrive by themselves. No app store. Free. |
+| 1:49 | L15 | Built by a 51C, for warrant board candidates. Board Ready. Sign with authority. |
 
 The voice says FAR as a word, so its line is spelled "far". The written captions use the app's spelling.
 `webcopy.py` stops if a line was reworded and its caption was not.
@@ -80,14 +86,15 @@ The voice says FAR as a word, so its line is spelled "far". The written captions
 | 0:28 | library | search "berry", the Berry Amendment question (Q0045), its label, answer and citations |
 | 0:38 | process | HIT · the steps; the packet checklist, two items ticked |
 | 0:45 | regs | Where did it go? FAR 6.302-1 → FAR 6.103-1 |
-| 0:53 | cards | Q0003: the question, the flip, a grade, the next card |
-| 0:58 | quiz | what an indefinite-quantity award must obligate; the right choice; a reason for every choice |
-| 1:05 | mock | Q0130 (allowable and allocable costs); the clock; the model answer; a score on the rubric |
-| 1:12 | arcade | HIT · the lobby; Threshold Run, a $92K action: from lane II into lane I, the gate opens. In the tall cut, the action and the four classes are also written large under the game, read live from the game |
-| 1:22 | buddy | the bubble; the question typed; the packet as a numbered list |
-| 1:29 | signin | Sign in, and the account screen |
-| 1:34 | phone | "On your phone. On your laptop. On your tablet." / "New versions arrive by themselves." / "Free. No app store." with a phone showing the dashboard, a flashcard and the Arcade |
-| 1:43 | c_end | HIT · Board Ready, "Sign with authority.", the QR code of the app's address; fade out |
+| 0:53 | source | the answer's new number, FAR 6.103-1, is a link: the pointer opens it and the page it opens comes up under an address bar (acquisition.gov's RFO Part 6, scrolled by the browser to 6.103-1 and clear of the site's fixed header). The page is filmed live in its own window at the app's size, before the shot starts, so its load time is not in the film |
+| 0:58 | cards | Q0003: the question, the flip, a grade, the next card |
+| 1:02 | quiz | what an indefinite-quantity award must obligate; the right choice; a reason for every choice |
+| 1:10 | mock | Q0130 (allowable and allocable costs); the clock; the model answer; a score on the rubric |
+| 1:17 | arcade | HIT · the lobby; Threshold Run, a $92K action: from lane II into lane I, the gate opens. In the tall cut, the action and the four classes are also written large under the game, read live from the game |
+| 1:26 | buddy | the bubble; the question typed; the packet as a numbered list |
+| 1:34 | signin | Sign in, and the account screen |
+| 1:38 | phone | "On your phone. On your laptop. On your tablet." / "New versions arrive by themselves." / "Free. No app store." with a phone showing the dashboard, a flashcard and the Arcade |
+| 1:48 | c_end | HIT · Board Ready, "Sign with authority.", the QR code of the app's address; fade out |
 
 ## Build (in `build/`; Edge, ffmpeg and `pip install playwright edge-tts pillow soundfile scipy` needed)
 

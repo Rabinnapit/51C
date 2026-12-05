@@ -64,7 +64,18 @@ checks), the same engine as B2B Exam Prep's Buddy.
 - **Tests.** `node tools/test_buddy.js` asks everyday questions and checks which passage answers them; `check_content.py`
   runs it too. When a reader's question is answered badly, add it there, then fix the search or the content.
 
-**The intro video (v1.4.0), on the website only.** A 2-minute film plays above the install page the first time the
+**Citation links (v1.5.0).** Every citation the app shows is found by `ui.citeRe()` (`core/03-ui.js`) and opened where
+it cites by `CORB.data.citeUrl` (`core/04-data.js`): the FAR at its section's id on the RFO part page on acquisition.gov,
+with a cited paragraph marked by a text fragment; DFARS, DFARS PGI and AFARS at the section's id on acquisition.gov, a
+DoD RFO number the codified DFARS does not show yet on the DoD class deviations page, an Army RFO number at its page of
+the combined AFARS PDF; the U.S. Code on Cornell LII (the House site's section links answer "Page Not Found"); the CFR
+on eCFR; documents cited by name from `NAMED`. The ids come from two tools that read the pages:
+`python tools/far_anchors.py` writes `src/data/far_anchors.json` and `python tools/cite_links.py` writes
+`src/data/cite_links.json` (both cache what they fetch; `--refresh` reads the pages again). Run both after a content
+merge or when acquisition.gov republishes a part. `node tools/test_cites.js` (also run by `check_content.py`) resolves
+every citation in the content and pins the links of known ones; `--list` prints them all.
+
+**The intro video (v1.2, with app 1.5.0), on the website only.** A 2-minute film plays above the install page the first time the
 website is opened in a browser, with captions and a Skip button; later it is under Watch the intro on the first page,
 in About and in Settings. A phone held upright plays a cut filmed at its size. The player is `core/13-intro.js`
 (web edition only), the settings are `meta.intro`, and the files are in `src/web/root/` (copied next to the page; the
@@ -295,6 +306,7 @@ handout/              the QR code and the one-page install sheet (tools/make_han
 js/core/08a-terms.js  owner notice and terms of use (meta.terms), shown once before first use
 js/core/09-pwa.js     web edition only: install page, service worker registration, update bar
 js/core/10-account.js web edition only: optional accounts shared with B2B Exam Prep (sign-in, saving, combining two devices)
+js/core/12-voices.js  web edition only: the app voices (four Piper voices, downloaded once, shared with B2B Exam Prep)
 ../supabase/          the account backend both apps use: migrations/ (tables and their rules) and functions/ (signup, delete-account)
 tools/                build_bank.py, merge_content.py, content_patches.py, check_content.py, build.py, make_docx.py, publish_site.py, make_icons.py, make_handout.py, check_ladder.py, fetch_fonts.py, qa_browser.js, test_account.js
 docs/CONTRACT.md      the build contract every module follows

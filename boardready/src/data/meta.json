@@ -8,7 +8,7 @@
     "name": "SFC Rabin Napit",
     "email": "rabin.napit.mil@army.mil"
   },
-  "version": "1.4.0",
+  "version": "1.5.0",
   "built_on": "",
   "content_verified_on": "2026-10-29",
   "next_board": "2026-10-14",
@@ -51,12 +51,16 @@
       "poster": "intro-tall-poster.jpg"
     }
   },
+  "voices": {
+    "base": "https://rabinnapit.github.io/51C-voices/v1/"
+  },
   "buddy": {
     "name": "Buddy",
     "tagline": "Your study buddy"
   },
   "owner": "SFC Rabin Napit",
   "copyright": "© 2026 Rabin Napit. All rights reserved.",
+  "credits": "Fonts: Instrument Serif, Manrope and JetBrains Mono (SIL Open Font License), stored inside the app so it works offline and on government networks. App voices (website and installed app only): Piper (MIT) with ONNX Runtime Web (MIT) and the piper-wasm phonemizer (MIT; espeak-ng data, GPL-3.0); the voices Amber (HFC dataset, CC BY-NC-SA 4.0), Joe (CC0), Cori (public domain) and Leo (CC BY-SA 4.0), fetched from the owner's GitHub page only when you choose one. They are the same downloads as B2B Exam Prep's.",
   "terms": {
     "title": "Terms of use",
     "version": "2026-11-29.1",
@@ -74,6 +78,20 @@
     "agree": "Select I agree to accept these terms and start using Board Ready. If you do not agree, please close it."
   },
   "whats_new": [
+    {
+      "version": "1.5.0",
+      "date": "2026-12-05",
+      "title": "Citations open at the section, and natural voices",
+      "items": [
+        "Every citation is a link to its source, opened at the place it cites. RFO FAR 16.104 opens Part 16 on acquisition.gov scrolled to 16.104, and a cited paragraph such as FAR 6.104(a) is also marked on the page. DFARS, DFARS PGI and AFARS citations open their section on acquisition.gov; a DoD RFO number the codified DFARS does not show yet opens the DoD class deviations page at that part, and an Army RFO number opens the page of the AFARS where it starts.",
+        "U.S. Code citations such as 10 U.S.C. 3374 now open Cornell's Legal Information Institute at that section. The House U.S. Code site they used to open answers \"Page Not Found\". CFR citations open eCFR at the section or paragraph, and Federal Register pages and GAO decisions open on their own sites.",
+        "Documents cited by name open their official copy too: DoD instructions and the Joint Ethics Regulation, the DoD FMR volume, Army regulations on the Army Publishing Directorate, a DoD class deviation at its own line on the DoD page, the U.S.-ROK SOFA at the cited article, USFK instructions, GAO's Red Book, the DoD Source Selection Procedures and the DoD Other Transactions Guide. The Army Warranting Program Policy opens its page on PAM (a CAC is needed there).",
+        "Regulation explorer: in the old-to-new table, the old number opens the FAR as codified (it still uses the old numbers) and the new number opens the RFO section.",
+        "App voices on the website and the installed app: Settings → Voice now offers four natural voices (Amber, Joe, Cori, Leo). Each is a one-time download of about 63 MB, plus 31 MB for the speech engine the first time, and then works offline. Your device's own voices are listed too, the most natural first. The downloads are shared with B2B Exam Prep, so a voice you already have there is ready here.",
+        "Read aloud stops when you move on to the next card, term or question.",
+        "Fixed: DFARS clause numbers lost their last digit in links (DFARS 252.225-7001 opened as 252.225-700)."
+      ]
+    },
     {
       "version": "1.4.0",
       "date": "2026-11-29",

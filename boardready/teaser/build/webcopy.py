@@ -31,6 +31,8 @@ WRITTEN = {
     "L06": ("The warrant process, step by step, with the packet checklist.", ["The warrant process, step by step,", "with the packet checklist."]),
     "L07": ("The far overhaul moved the numbers. Look up the old citation, and get the new one.",
             ["The FAR overhaul moved the numbers.", "Look up the old citation, and get the new one."]),
+    "L07b": ("Follow a citation, and it opens right at that section of the regulation.",
+             ["Follow a citation,", "and it opens right at that section of the regulation."]),
     "L08": ("Flashcards that bring back what you miss.", ["Flashcards that bring back what you miss."]),
     "L09": ("A quiz that explains every choice, right or wrong.", ["A quiz that explains every choice, right or wrong."]),
     "L10": ("Then say it out loud: a timed mock board, scored on a practice rubric.",

@@ -49,8 +49,7 @@
   function bar(pct, cls) { return fill(h('div.bar' + (cls ? '.' + cls : ''), {}, h('span')), pct); }
   function citeChip(c) {
     var t = str(c).trim(); if (!t) return null;
-    var url = safe(function () { return CORB.data && CORB.data.citeUrl ? CORB.data.citeUrl(t) : null; }, null);
-    return url ? h('a.cite', { href: url, target: '_blank', rel: 'noopener' }, t) : h('span.cite', {}, t);
+    return safe(function () { return CORB.ui.citeNode(t); }, null) || h('span.cite', {}, t);
   }
   function sourceQ(qid) {
     var id = str(qid).trim(); if (!id) return null;
@@ -276,10 +275,10 @@
       });
   }
   function reset() { stopTimer(); view.run = null; view.result = null; view.phase = 'setup'; paint(); }
-  function speakStem(it) {
+  function speakStem(it, owner) {   // owner: the button tapped; the next question replaces it and the voice stops
     if (!CORB.speech || !CORB.speech.available) return;
     var text = it.stem + '. ' + it.options.map(function (o, i) { return LETTERS[i] + '. ' + o.text; }).join('. ');
-    try { CORB.speech.speak(text); } catch (e) {}
+    try { CORB.speech.speak(text, { owner: owner }); } catch (e) {}
   }
 
   // ------------------------------------------------------------------ modal
@@ -493,7 +492,7 @@
           h('span.badge.neutral.qz-dombadge', {}, it.domain)),
         h('div.qz-runbar-right', {},
           timeEl,
-          (CORB.speech && CORB.speech.available) ? h('button.btn.icon.sm.ghost', { type: 'button', 'aria-label': 'Read the question aloud', 'data-tip': 'Read aloud', onclick: function () { speakStem(it); } }, icon('volume')) : null,
+          (CORB.speech && CORB.speech.available) ? h('button.btn.icon.sm.ghost', { type: 'button', 'aria-label': 'Read the question aloud', 'data-tip': 'Read aloud', onclick: function (e) { speakStem(it, e.currentTarget); } }, icon('volume')) : null,
           h('button.btn.sm.ghost.qz-end', { type: 'button', onclick: endEarly }, icon('x'), h('span.hide-sm', {}, 'End quiz')))),
       progressStrip(r));
 

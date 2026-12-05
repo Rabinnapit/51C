@@ -56,6 +56,12 @@
     var v = parseFloat(m[1]); if (isNaN(v)) return NaN;
     return v * ({ k: 1e3, m: 1e6, b: 1e9 }[m[2]] || 1);
   }
+  // a crosswalk number as a link to where it is published: the old side is pre-RFO (codified FAR), the new side the RFO page
+  function cwCite(cls, s, legacy) {
+    var t = norm(s);
+    if (!t) return h('span.' + cls, {}, '—');
+    return safe(function () { return CORB.ui.citeNode(t, { cls: cls, legacy: legacy }); }, null) || h('span.' + cls, {}, t);
+  }
   function ext(url, label, cls, iconName) {
     if (!isHttp(url)) return null;
     return h('a', { class: cls || 'rg-ext', href: url, target: '_blank', rel: 'noopener noreferrer' }, label, icon(iconName || 'external'));
@@ -224,7 +230,7 @@
       grid.appendChild(h('div.rg-part.rg-dpart', { style: { animationDelay: (Math.min(i, 24) * 30) + 'ms' } },
         h('div.rg-part-top', {}, h('span.rg-part-num', {}, g.statute ? 'Statutes' : g.abbr + ' Part ' + g.num), h('span.badge.neutral', {}, util.plural(g.pairs.length, 'pair'))),
         h('div.rg-part-title', {}, g.title || (g.statute ? 'Not renumbered by the RFO' : 'Sections mapped by the crosswalk')),
-        h('ul.rg-dpart-list', {}, top.map(function (e) { return h('li', {}, h('span.rg-old', {}, norm(e.old)), ckey(e.old) !== ckey(e.new) ? [icon('arrow-right'), h('span.rg-new', {}, norm(e.new))] : h('span.rg-same-tag', {}, 'unchanged')); })),
+        h('ul.rg-dpart-list', {}, top.map(function (e) { return h('li', {}, cwCite('rg-old', e.old, true), ckey(e.old) !== ckey(e.new) ? [icon('arrow-right'), cwCite('rg-new', e.new, false)] : h('span.rg-same-tag', {}, 'unchanged')); })),
         h('div.rg-part-foot', {},
           h('button.btn.sm', { type: 'button', onclick: function () { st.select('crosswalk', g.statute ? { q: 'U.S.C.' } : { part: { abbr: g.abbr, num: g.num, label: g.abbr + ' Part ' + g.num } }); } }, icon('refresh'), g.renumbered ? util.plural(g.renumbered, 'renumbered cite') : 'See the pairs'),
           ext(g.url, 'Source', 'btn sm ghost'))));
@@ -301,9 +307,9 @@
     return h('div.rg-result-card.rg-result-map', {},
       h('div.rg-result-head', {}, h('div.eyebrow', {}, head), confBadge(e.confidence)),
       h('div.rg-arrow', {},
-        h('div.rg-arrow-cell', {}, h('span.rg-arrow-label', {}, 'Pre-RFO'), h('span.rg-old', {}, norm(e.old) || '—')),
+        h('div.rg-arrow-cell', {}, h('span.rg-arrow-label', {}, 'Pre-RFO'), cwCite('rg-old', e.old, true)),
         h('div.rg-arrow-mid', {}, icon('arrow-right')),
-        h('div.rg-arrow-cell.to', {}, h('span.rg-arrow-label', {}, 'RFO'), h('span.rg-new', {}, norm(e.new) || '—'))),
+        h('div.rg-arrow-cell.to', {}, h('span.rg-arrow-label', {}, 'RFO'), cwCite('rg-new', e.new, false))),
       e.title ? h('div.rg-result-title', {}, e.title) : null,
       lead,
       e.note ? rich(e.note, { cls: 'rg-result-body' }) : null,
@@ -395,8 +401,8 @@
     var noteEl = e.note ? h('div.rg-note.clamp', {}, e.note) : null;
     var toggle = e.note && e.note.length > 150 ? h('button.rg-more', { type: 'button', 'aria-expanded': 'false', onclick: function () { var open = noteEl.classList.toggle('open'); this.setAttribute('aria-expanded', open ? 'true' : 'false'); this.textContent = open ? 'Less' : 'More'; } }, 'More') : null;
     return h('tr', {},
-      h('td.rg-td-old', { 'data-label': 'Pre-RFO' }, h('span.rg-old', {}, norm(e.old) || '—')),
-      h('td.rg-td-new', { 'data-label': 'RFO' }, h('span.rg-new', {}, norm(e.new) || '—'), same ? h('span.badge.neutral.rg-same', {}, 'unchanged') : null),
+      h('td.rg-td-old', { 'data-label': 'Pre-RFO' }, cwCite('rg-old', e.old, true)),
+      h('td.rg-td-new', { 'data-label': 'RFO' }, cwCite('rg-new', e.new, false), same ? h('span.badge.neutral.rg-same', {}, 'unchanged') : null),
       h('td.rg-td-title', { 'data-label': 'Section' }, h('div.rg-title', {}, e.title || ''), noteEl, toggle),
       h('td.rg-td-conf', { 'data-label': 'Confidence' }, confBadge(e.confidence)),
       h('td.rg-td-src', { 'data-label': 'Source' }, ext(e.source_url, hostOf(e.source_url) || 'link', 'rg-src') || h('span.muted.small', {}, 'No link recorded')));

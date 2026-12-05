@@ -568,8 +568,7 @@
     cites = cites.filter(Boolean);
     if (cites.length) nodes.push(h('div.fc-cites', {}, h('span.fc-cites-label', {}, 'Cite'),
       cites.map(function (c) {
-        var u = safe(function () { return CORB.data.citeUrl(c); }, null);
-        return u ? h('a.cite', { href: u, target: '_blank', rel: 'noopener' }, str(c)) : h('span.cite', {}, str(c));
+        return safe(function () { return CORB.ui.citeNode(str(c)); }, null) || h('span.cite', {}, str(c));
       })));
 
     if (crossNode) nodes.push(crossNode);
@@ -597,7 +596,7 @@
     var text = S.flipped ? (str(q.answer) || str(q.question)) : str(q.question);
     if (!text) return;
     spoke = true;
-    var ok = safe(function () { return CORB.speech.speak(text); }, false);
+    var ok = safe(function () { return CORB.speech.speak(text, { owner: R.card || null }); }, false);   // the next card replaces it: the voice stops
     if (!ok) { spoke = false; ui.toast('Read-aloud is switched off in Settings.'); }
   }
 

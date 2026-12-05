@@ -143,6 +143,7 @@ CAPS = {
     "cap_process":    ("Warrant process", "10 steps · who does what, in what order"),
     "cap_packet":     ("Packet checklist", "Tick it off as you build the packet"),
     "cap_crosswalk":  ("Regulation explorer", "Old citation in · new citation out"),
+    "cap_source":     ("Citations", "Open the source at the cited section"),
     "cap_cards":      ("Flashcards", "They bring back what you miss"),
     "cap_quiz":       ("Quiz", "306 items · a reason for every choice"),
     "cap_mock":       ("Mock board", "Timed · scored on a practice rubric"),

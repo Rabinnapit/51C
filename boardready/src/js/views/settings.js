@@ -4,8 +4,9 @@
    Data: CORB.DATA.units, CORB.DATA.meta, CORB.DATA.process.warrant_classes, CORB.connector.PROVIDERS.
    Every card degrades on its own: a missing data module only removes its own control, never throws.
    Persists: profile.name/role/unit/targetClass/started/theme, settings.* (hideAnswersDefault,
-   showDrafts, tts, ttsRate, projector, boardPasscode, connector.*). The API key lives only in this
-   browser (CORB.store writes it to its own key) and is stripped from every exported file. */
+   showDrafts, tts, ttsRate, ttsTone, voice, projector, boardPasscode, connector.*). The Voice card's list and its app
+   voice downloads (CORB.voices, web edition only) are B2B Exam Prep's Read aloud picker in this page's look.
+   The API key lives only in this browser (CORB.store writes it to its own key) and is stripped from every exported file. */
 (function () {
   'use strict';
   var CORB = window.CORB, ui = CORB.ui, h = ui.h, icon = ui.icon, util = CORB.util;
@@ -175,6 +176,83 @@
   }
 
   // ------------------------------------------------------------------ voice
+  // the sentence a voice is tried on: Test the voice, a new pick in the list, a finished download
+  var SAMPLE = 'Under what authority may a KO limit the sources solicited? Cite the RFO numbering, for example FAR 6.103-1.';
+
+  // The voice list, as in B2B Exam Prep's Read aloud picker: the app's own voices first where this edition has them
+  // (core/12-voices.js, on the website and in the installed app: a one-time download each, then offline), then this
+  // device's natural and standard voices. The choice lives in settings.voice ('app:<id>' for an app voice). A pick plays
+  // the sample; an app voice that is not on the device yet downloads first, with its progress under the list.
+  function voicePicker(sample) {
+    var AV = safe(function () { return CORB.voices && CORB.voices.available ? CORB.voices : null; }, null), haveIds = [];
+    var sel = h('select.select', { 'aria-label': 'Voice' });
+    var dlText = h('span.small.muted', {}, ''), dlFill = h('span', { style: { width: '0%' } });
+    var dlBar = h('div.bar', { role: 'progressbar', 'aria-label': 'Download progress', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, dlFill);
+    var dl = h('div.set-dl', { hidden: true }, dlText, dlBar);
+    function progress(pct) { pct = Math.max(0, Math.min(100, Math.round(Number(pct) || 0))); dlFill.style.width = pct + '%'; dlBar.setAttribute('aria-valuenow', String(pct)); }
+    function fill() {
+      var list = safe(function () { return CORB.speech.voices ? CORB.speech.voices() : []; }, []) || [], cur = str(CORB.get('settings.voice', ''));
+      sel.innerHTML = '';
+      sel.appendChild(h('option', { value: '' }, 'Best voice on this device' + (list[0] ? ': ' + list[0].name : '')));
+      function group(label, items) { if (!items.length) return; var g = h('optgroup', { label: label }); items.forEach(function (v) { g.appendChild(h('option', { value: v.id }, v.name)); }); sel.appendChild(g); }
+      if (AV) group('App voices: download once, then offline', AV.list().map(function (v) { return { id: 'app:' + v.id, name: v.name + ' · ' + v.who + (haveIds.indexOf(v.id) >= 0 ? ' · downloaded' : ' · ' + v.mb + ' MB') }; }));
+      group(AV ? 'Natural voices on this device' : 'Natural voices', list.filter(function (v) { return v.natural; }));
+      group(AV ? 'Standard voices on this device' : 'Standard voices', list.filter(function (v) { return !v.natural; }));
+      var isApp = cur.indexOf('app:') === 0 && AV && AV.get(cur.slice(4));
+      sel.value = isApp || list.some(function (v) { return v.id === cur; }) ? cur : '';
+    }
+    fill();
+    var offVoices = CORB.on('voices', function () { if (sel.isConnected) fill(); else offVoices(); });
+    var offChanged = CORB.on('voices-changed', function () { if (!sel.isConnected) { offChanged(); return; } if (AV) AV.downloaded().then(function (ids) { haveIds = ids; fill(); paintManage(); }); });
+    function pick(val) { safe(function () { CORB.speech.setVoice(val); }, null); toastSaved(); sample(); }
+    sel.addEventListener('change', function () {
+      var val = sel.value, prev = str(CORB.get('settings.voice', ''));
+      if (val.indexOf('app:') !== 0 || !AV) { pick(val); return; }
+      var v = AV.get(val.slice(4)); if (!v) { sel.value = prev; return; }
+      AV.ready(v.id).then(function (ready) {
+        if (ready) { pick(val); return; }
+        var need = v.mb + (haveIds.length ? 0 : AV.RUNTIME_MB);
+        if (!navigator.onLine) { ui.toast('You are offline. ' + v.name + ' needs a one-time download of about ' + need + ' MB.', 'warn', 5000); sel.value = prev; return; }
+        dl.hidden = false; progress(0); dlText.textContent = 'Downloading ' + v.name + ' (about ' + need + ' MB, once)…'; sel.disabled = true;
+        AV.download(v.id, function (p) { dlText.textContent = 'Downloading ' + v.name + ': ' + Math.round(p.loadedMB) + ' of ' + Math.round(p.totalMB) + ' MB'; progress(p.pct); })
+          .then(function () { dl.hidden = true; sel.disabled = false; safe(function () { CORB.speech.setVoice(val); }, null); ui.toast(v.name + ' is ready and works offline from now on.', 'ok', 4000); if (sel.isConnected) sample(); },
+            function (err) { dl.hidden = true; sel.disabled = false; sel.value = prev; ui.toast('Could not download ' + v.name + ': ' + str(err && err.message || err), 'danger', 6000); });
+      });
+    });
+    // the downloaded app voices, each with its Remove button; the files are shared with B2B Exam Prep in this browser
+    var manage = h('div.set-voice-manage', {});
+    function paintManage() {
+      if (!AV) return;
+      AV.downloaded().then(function (ids) {
+        haveIds = ids;
+        manage.innerHTML = '';
+        if (!ids.length) { manage.appendChild(h('span.small.muted', {}, 'No app voice is downloaded yet. Pick one in the list to download it.')); return; }
+        ids.forEach(function (id) {
+          var v = AV.get(id); if (!v) return;
+          manage.appendChild(h('button.btn.sm.ghost', { type: 'button', onclick: function () {
+            ui.confirm('Remove ' + v.name + ' from this device? B2B Exam Prep uses the same download in this browser, so it goes from there too. You can download it again later.', { ok: 'Remove' }).then(function (yes) {
+              if (!yes) return;
+              AV.remove(id).then(function () { if (CORB.get('settings.voice') === 'app:' + id) CORB.speech.setVoice(''); ui.toast(v.name + ' removed', 'ok'); pendingScroll = 'voice'; CORB.render(); });
+            });
+          } }, icon('x'), 'Remove ' + v.name));
+        });
+        manage.appendChild(h('button.btn.sm.ghost', { type: 'button', onclick: function () {
+          ui.confirm('Remove every app voice and the speech engine from this device? B2B Exam Prep uses the same downloads in this browser, so they go from there too.', { ok: 'Remove all' }).then(function (yes) {
+            if (!yes) return;
+            AV.removeAll().then(function () { if (str(CORB.get('settings.voice')).indexOf('app:') === 0) CORB.speech.setVoice(''); ui.toast('App voices removed', 'ok'); pendingScroll = 'voice'; CORB.render(); });
+          });
+        } }, icon('trash'), 'Remove all (frees about ' + (AV.RUNTIME_MB + 63 * ids.length) + ' MB)'));
+        fill();
+      });
+    }
+    paintManage();
+    var about = AV ? h('details.set-more', {}, h('summary', {}, 'About the app voices'),
+      h('p.small.muted', {}, 'Four voices that run inside the app: Amber and Joe (US), Cori and Leo (UK); Joe and Leo are men. Each is a one-time download of about 63 MB, plus 31 MB for the speech engine the first time; after that they work offline and sound the same on every phone. Download on Wi-Fi. They come from the owner\'s GitHub page, not from a cloud service: nothing you read is sent anywhere. B2B Exam Prep uses the same downloads, so in this browser a voice downloaded in one app is ready in the other.'),
+      manage) : null;
+    var tip = safe(function () { return CORB.speech.ios; }, false) ? h('div.hint', {}, 'No sound on an iPhone or iPad? Turn the volume up and check Silent mode (the switch or Action button on the side).') : null;
+    return { select: sel, progress: dl, tip: tip, about: about, app: !!AV };
+  }
+
   function voiceCard() {
     var available = safe(function () { return !!(CORB.speech && CORB.speech.available); }, false);
     if (!available) {
@@ -193,24 +271,18 @@
       onchange: function (e) { save('settings.ttsRate', Number(e.target.value) || 1); }
     });
 
+    function sample() {
+      if (CORB.get('settings.tts', true) === false) return false;
+      return safe(function () { return CORB.speech.speak(SAMPLE, { rate: Number(slider.value) || 1 }); }, false);
+    }
     var testBtn = h('button.btn', { type: 'button', onclick: function () {
       var sp = CORB.speech;
       if (sp.speaking) { safe(function () { sp.stop(); }, null); return; }
       if (CORB.get('settings.tts', true) === false) { ui.toast('Turn read aloud on first', 'warn'); return; }
-      var ok = safe(function () { return sp.speak('Under what authority may a KO limit the sources solicited? Cite the RFO numbering, for example FAR 6.103-1.', { rate: Number(slider.value) || 1 }); }, false);
-      if (!ok) ui.toast('The browser would not start the voice', 'warn');
+      if (!sample()) ui.toast('The browser would not start the voice', 'warn');
     } }, icon('play'), 'Test the voice');
 
-    var voiceSel = h('select.select', { 'aria-label': 'Voice', onchange: function (e) { safe(function () { CORB.speech.setVoice(e.target.value); }, null); toastSaved(); } });
-    function fillVoices() {
-      voiceSel.innerHTML = '';
-      var list = safe(function () { return CORB.speech.voices ? CORB.speech.voices() : []; }, []) || [], curV = str(CORB.get('settings.voice', ''));
-      voiceSel.appendChild(h('option', { value: '' }, 'Best voice on this device' + (list[0] ? ': ' + list[0].name : '')));
-      function group(label, items) { if (!items.length) return; var g = h('optgroup', { label: label }); items.forEach(function (v) { g.appendChild(h('option', { value: v.id, selected: v.id === curV }, v.name)); }); voiceSel.appendChild(g); }
-      group('Natural voices', list.filter(function (v) { return v.natural; })); group('Standard voices', list.filter(function (v) { return !v.natural; }));
-    }
-    fillVoices();
-    var offVoices = CORB.on('voices', function () { if (voiceSel.isConnected) fillVoices(); else offVoices(); });
+    var pk = voicePicker(sample), voiceSel = pk.select;
     var toneCur = CORB.get('settings.ttsTone', 'lively') === 'even' ? 'even' : 'lively';
     var toneBtns = [['lively', 'Lively'], ['even', 'Even']].map(function (o) {
       var on = o[0] === toneCur;
@@ -223,15 +295,18 @@
         onchange: function (v) { if (!v) safe(function () { CORB.speech.stop(); }, null); save('settings.tts', v, { message: v ? 'Read aloud on' : 'Read aloud off' }); }
       })),
       h('div.field.set-field', {},
-        h('label', { 'for': voiceSel.id = fid() }, 'Voice'), voiceSel,
-        h('div.hint', {}, 'Voices come from your phone or computer; natural ones sound like a person. The list shows the best first.')),
+        h('label', { 'for': voiceSel.id = fid() }, 'Voice'), voiceSel, pk.progress,
+        h('div.hint', {}, (pk.app ? 'App voices run inside the app and sound the same on every phone, after a one-time download. The other voices come from your phone or computer; natural ones sound like a person. ' : 'Voices come from your phone or computer; natural ones sound like a person. ') + 'The list shows the best first.'),
+        pk.tip, pk.about),
       h('div.field.set-field', {},
         h('label', {}, 'Tone'), h('div.seg.set-seg', { role: 'group', 'aria-label': 'Tone' }, toneBtns),
         h('div.hint', {}, 'Lively rises on a question and settles at the end of a sentence, and says KO, COR and DFARS the way contracting people do. Even keeps one tone.')),
       h('details.set-more', {}, h('summary', {}, 'Want a more human voice?'), h('ul.set-tips', {},
+        pk.app ? h('li', {}, h('b', {}, 'Any phone: '), 'pick an App voice in the list above. On Android, Chrome ignores the voice you choose from the phone\'s own list and always speaks with the system default, so an App voice is the way to get a man\'s voice or a UK accent there.') : null,
         h('li', {}, h('b', {}, 'Windows: '), 'Microsoft Edge has natural voices built in (Aria, Guy, Jenny); Chrome has only the basic ones.'),
-        h('li', {}, h('b', {}, 'iPhone or iPad: '), 'Settings, Accessibility, Spoken Content, Voices, English: download an Enhanced or Premium voice, then reopen the app and pick it above.'),
-        h('li', {}, h('b', {}, 'Android: '), 'Settings, General management (or System), Language, Text-to-speech, Google Speech Services: install voice data.'))),
+        h('li', {}, h('b', {}, 'iPhone or iPad: '), 'Settings, Accessibility, Spoken Content, Voices, English: download an Enhanced or Premium voice (Ava, Zoe, Evan), then reopen the app and pick it above.'),
+        h('li', {}, h('b', {}, 'Android: '), 'Settings, General management (or System), Language, Text-to-speech, Google Speech Services: install voice data, then pick a different voice (some are men). That changes the one voice Chrome uses. Samsung phones also offer Samsung text-to-speech voices.'),
+        h('li', {}, h('b', {}, 'Mac: '), 'System Settings, Accessibility, Spoken Content, System voice, Manage Voices: download an Enhanced voice.'))),
       h('div.field.set-field', {},
         h('label', { 'for': slider.id = fid() }, 'Speaking speed'),
         h('div.set-rate', {}, h('span.set-rate-end', {}, 'Slower'), slider, h('span.set-rate-end', {}, 'Faster'), rateOut),

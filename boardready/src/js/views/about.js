@@ -1,9 +1,10 @@
 /* VIEW: about — what this app is, what it is not, and how to read everything in it.
    Layout: the app name with its edition and dates, the developer and maintainer (where to report a problem),
    the owner and terms, the phone app with its QR code and install sheet, what's new, the three candidate names (full
-   edition), an is/is-not pair, what is inside (counts from this build), the badge legend with the RFO baseline, sources,
-   how progress is stored, how a facilitator updates content (full edition) and the keyboard shortcuts, collapsed.
-   Data: CORB.DATA.meta (name_options, sources, disclaimer, version, built_on, content_verified_on).
+   edition), an is/is-not pair, what is inside (counts from this build), the badge legend with the RFO baseline, sources
+   and credits, how progress is stored, how a facilitator updates content (full edition) and the keyboard shortcuts,
+   collapsed.
+   Data: CORB.DATA.meta (name_options, sources, credits, disclaimer, version, built_on, content_verified_on).
    Renders sensible copy when meta is missing or partial. Never throws. Stores nothing. */
 (function () {
   'use strict';
@@ -220,9 +221,11 @@
       ? h('ol.ab-sources', {}, list.map(function (s) { return h('li', {}, str(s)); }))
       : h('div.callout.info', {}, icon('info'), h('div', {}, h('b', {}, 'No source list in this build'),
           'The question bank still records a source on each item. Ask the facilitator for the document set.'));
+    var credits = str(meta().credits).trim();   // the fonts and the app voices' software and licenses (meta.credits)
     return section('sources', '', 'Where the content came from',
       [body,
-       h('p.ab-note', {}, 'Every question records its source document, and every drafted answer says it was drafted. Where the sources say nothing about a 411th threshold or approval level, the item says so and tells you to ask C&P.')]);
+       h('p.ab-note', {}, 'Every question records its source document, and every drafted answer says it was drafted. Where the sources say nothing about a 411th threshold or approval level, the item says so and tells you to ask C&P.'),
+       credits ? h('p.ab-note', { id: 'ab-credits' }, h('b', {}, 'Credits. '), credits) : null]);
   }
 
   // ------------------------------------------------------------- your data

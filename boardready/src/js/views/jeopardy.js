@@ -98,8 +98,7 @@
     list = list.map(str).filter(Boolean);
     if (!list.length) return null;
     return h('div.jp-cites', {}, h('span.jp-cites-label', {}, 'Cite'), list.map(function (c) {
-      var url = safe(function () { return CORB.data && CORB.data.citeUrl ? CORB.data.citeUrl(c) : null; }, null);
-      return url ? h('a.cite', { href: url, target: '_blank', rel: 'noopener' }, c) : h('span.cite', {}, c);
+      return safe(function () { return CORB.ui.citeNode(c); }, null) || h('span.cite', {}, c);
     }));
   }
   function responseBlock(item) {

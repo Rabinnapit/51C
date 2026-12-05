@@ -59,16 +59,20 @@ def patch_2026_10_29(mods):
         if th:
             th["value"] = "$35,000,000 (since 1 Oct 2026)"
             th["applies"] = "governmentwide (statute); contracts and subcontracts awarded on or after 1 Oct 2026 (before that: $2,500,000, TINA-linked)"
-            th["notes"] = (th.get("notes") or "") + " Update 29 Oct 2026: the rule is now in force; the board answer is the single $35 million applicability threshold."
+            if "Update 29 Oct 2026" not in (th.get("notes") or ""):   # run again on patched data, it must not add the line twice
+                th["notes"] = (th.get("notes") or "") + " Update 29 Oct 2026: the rule is now in force; the board answer is the single $35 million applicability threshold."
         th = _by(regs.get("thresholds") or [], "id", "cas_trigger_exemption")
         if th:
             th["value"] = "Eliminated 1 Oct 2026 (was $7,500,000)"
             th["applies"] = "no longer in force: removed by 91 FR 56056 effective 1 Oct 2026; the single $35 million applicability threshold replaced it"
-            th["notes"] = (th.get("notes") or "") + " Update 29 Oct 2026: eliminated; keep only as history."
+            if "Update 29 Oct 2026" not in (th.get("notes") or ""):
+                th["notes"] = (th.get("notes") or "") + " Update 29 Oct 2026: eliminated; keep only as history."
         regs["verified_on"] = "2026-10-29"
         notes = regs.get("notes")
         note = "29 Oct 2026: acquisition.gov/far-overhaul and the DPCAP class deviations page re-checked; thresholds unchanged apart from the CAS rows; the PAM-hosted Army policy and AFARS not re-checked (CAC needed)."
-        if isinstance(notes, list):
+        if note in (notes if isinstance(notes, list) else [notes or ""]) or (isinstance(notes, str) and note in notes):
+            pass
+        elif isinstance(notes, list):
             notes.append(note)
         elif isinstance(notes, str):
             regs["notes"] = (notes + " " if notes else "") + note
@@ -134,7 +138,33 @@ def patch_2026_10_29_links(mods):
         _ensure(rs, "url", r["url"], r)
 
 
-PATCHES = [patch_2026_10_29, patch_2026_10_29_links]
+def patch_2026_12_05_usc(mods):
+    """The House U.S. Code site answers "Page Not Found" for every section link since November 2026 (a reader hit it
+    on 10 U.S.C. 3374). The two resources that still pointed there open Cornell's LII instead; both pages were read
+    live on 5 Dec 2026 (titles: section 4021 "Research projects: transactions other than contracts and grants",
+    section 4022 "Authority of the Department of Defense to carry out certain prototype projects")."""
+    rs = mods.get("resources")
+    if not isinstance(rs, list):
+        return
+    titles = {"4021": "Research projects: transactions other than contracts and grants",
+              "4022": "Authority of the Department of Defense to carry out certain prototype projects"}
+    for it in rs:
+        u = str(it.get("url", ""))
+        if "uscode.house.gov" not in u:
+            continue
+        m = __import__("re").search(r"title(\d+)-section(\w+)", u)
+        if not m:
+            continue
+        t, s = m.group(1), m.group(2)
+        it["url"] = f"https://www.law.cornell.edu/uscode/text/{t}/{s.lower()}"
+        it["title"] = f"{t} U.S.C. {s} - {titles.get(s, str(it.get('title', '')).split(' - ', 1)[-1].replace(' (uscode.house.gov)', ''))} (Cornell LII)"
+        lead = str(it.get("note", "")).split(".")[0].strip()
+        it["note"] = (lead + ". " if lead else "") + "Opens Cornell's Legal Information Institute; the House U.S. Code site's section links answer \"Page Not Found\" since November 2026."
+        it["status"] = "ok"
+        it["checked_on"] = "2026-12-05"
+
+
+PATCHES = [patch_2026_10_29, patch_2026_10_29_links, patch_2026_12_05_usc]
 
 
 def apply(mods):

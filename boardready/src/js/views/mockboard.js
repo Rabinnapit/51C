@@ -735,7 +735,7 @@
   function speakQuestion() {
     var it = sess && sess.items[sess.i];
     if (!it || !speechOk() || !ttsOn()) return;
-    safe(function () { CORB.speech.speak(it.question || ''); });
+    safe(function () { CORB.speech.speak(it.question || '', { owner: R.stage || null }); });   // the next question replaces the stage: the voice stops
     paintSpeakBtn();
   }
   function stopSpeak() { safe(function () { if (CORB.speech && CORB.speech.stop) CORB.speech.stop(); }); }
@@ -860,8 +860,7 @@
     cites = cites.filter(Boolean);
     if (cites.length) {
       box.appendChild(h('div.mb-cites', {}, 'Cite: ', cites.map(function (c) {
-        var u = safe(function () { return CORB.data.citeUrl(c); }, null);
-        return u ? h('a.cite', { href: u, target: '_blank', rel: 'noopener' }, txt(c)) : h('span.cite', {}, txt(c));
+        return safe(function () { return CORB.ui.citeNode(txt(c)); }, null) || h('span.cite', {}, txt(c));
       })));
     }
     var cw = arr(q.rfo && q.rfo.crosswalk).filter(Boolean);

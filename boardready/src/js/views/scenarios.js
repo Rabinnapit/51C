@@ -233,8 +233,7 @@
     if (!cs.length) return null;
     return h('div.sc-cites', {}, h('span.sc-cites-k', {}, label || 'Cite'),
       cs.map(function (c) {
-        var u = safe(function () { return CORB.data.citeUrl(c); }, null);
-        return u ? h('a.cite', { href: u, target: '_blank', rel: 'noopener' }, c) : h('span.cite', {}, c);
+        return safe(function () { return CORB.ui.citeNode(c); }, null) || h('span.cite', {}, c);
       }));
   }
 
@@ -464,7 +463,7 @@
         q.topic ? h('span.sc-tag', {}, icon('target'), str(q.topic)) : null,
         q.unit ? h('span.sc-tag', {}, icon('users'), str(q.unit)) : null,
         h('span.grow'),
-        CORB.speech && CORB.speech.available ? h('button.btn.sm.ghost', { type: 'button', 'data-tip': 'Read the situation aloud', onclick: function () { safe(function () { return CORB.speech.speak(str(q.question)); }, null); } }, icon('volume'), 'Read aloud') : null,
+        CORB.speech && CORB.speech.available ? h('button.btn.sm.ghost', { type: 'button', 'data-tip': 'Read the situation aloud', onclick: function (e) { var b = e.currentTarget; safe(function () { return CORB.speech.speak(str(q.question), { owner: b }); }, null); } }, icon('volume'), 'Read aloud') : null,
         h('button.btn.sm.ghost' + (CORB.get('progress.bookmarks.' + q.id) ? '.on' : ''), {
           type: 'button', 'data-tip': 'Bookmark',
           onclick: function () { var v = !CORB.get('progress.bookmarks.' + q.id); CORB.set('progress.bookmarks.' + q.id, v); this.classList.toggle('on', v); ui.toast(v ? 'Bookmarked' : 'Bookmark removed'); }

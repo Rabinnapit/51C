@@ -153,6 +153,15 @@ if node:
             P("tools/test_buddy.js: " + last + "".join("\n      " + ln.strip() for ln in r.stdout.splitlines() if "FAIL" in ln or "ERROR" in ln)[:1800])
         else:
             notes.append("Buddy: " + last)
+    # citation links (core/03-ui.js, core/04-data.js): every cite in the content opens its source at its place
+    cite_test = APP / "tools" / "test_cites.js"
+    if cite_test.exists():
+        r = subprocess.run([node, str(cite_test)], capture_output=True, text=True, timeout=300)
+        last = (r.stdout.strip().splitlines() or ["no output"])[-1]
+        if r.returncode:
+            P("tools/test_cites.js: " + last + "".join("\n      " + ln.strip() for ln in r.stdout.splitlines() if "FAIL" in ln or "ERROR" in ln)[:1800])
+        else:
+            notes.append("citation links: " + " ".join(r.stdout.strip().splitlines()[-2:]))
 else:
     notes.append("node is not installed here, so the scripts were not syntax-checked and the account tests did not run")
 

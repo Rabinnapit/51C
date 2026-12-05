@@ -609,8 +609,7 @@
   function citeLine(cites) {
     return h('div.pj-cite', {}, h('span.pj-cite-lbl', {}, 'Cite'),
       h('span.pj-cite-list', {}, cites.map(function (c) {
-        var url = safe(function () { return CORB.data.citeUrl(c); }, null);
-        return url ? h('a.cite', { href: url, target: '_blank', rel: 'noopener' }, c) : h('span.cite', {}, c);
+        return safe(function () { return CORB.ui.citeNode(c); }, null) || h('span.cite', {}, c);
       })));
   }
 

@@ -315,22 +315,22 @@
   "checked_on": "2026-09-13"
  },
  {
-  "title": "10 U.S.C. 4021 - Research projects: transactions other than contracts and grants (uscode.house.gov)",
-  "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title10-section4021&num=0&edition=prelim",
+  "title": "10 U.S.C. 4021 - Research projects: transactions other than contracts and grants (Cornell LII)",
+  "url": "https://www.law.cornell.edu/uscode/text/10/4021",
   "kind": "regulation",
-  "note": "Statutory authority for research Other Transactions. uscode.house.gov refused the TCP connection from this host today (DNS resolves); the same section and title were confirmed same-day at law.cornell.edu/uscode/text/10/4021.",
+  "note": "Statutory authority for research Other Transactions. Opens Cornell's Legal Information Institute; the House U.S. Code site's section links answer \"Page Not Found\" since November 2026.",
   "access": "public",
-  "status": "unreachable",
-  "checked_on": "2026-09-13"
+  "status": "ok",
+  "checked_on": "2026-12-05"
  },
  {
-  "title": "10 U.S.C. 4022 - Authority to carry out certain prototype projects (uscode.house.gov)",
-  "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title10-section4022&num=0&edition=prelim",
+  "title": "10 U.S.C. 4022 - Authority of the Department of Defense to carry out certain prototype projects (Cornell LII)",
+  "url": "https://www.law.cornell.edu/uscode/text/10/4022",
   "kind": "regulation",
-  "note": "Statutory authority for prototype OTs and follow-on production. uscode.house.gov refused the connection from this host today; section and title confirmed same-day at law.cornell.edu/uscode/text/10/4022.",
+  "note": "Statutory authority for prototype OTs and follow-on production. Opens Cornell's Legal Information Institute; the House U.S. Code site's section links answer \"Page Not Found\" since November 2026.",
   "access": "public",
-  "status": "unreachable",
-  "checked_on": "2026-09-13"
+  "status": "ok",
+  "checked_on": "2026-12-05"
  },
  {
   "title": "U.S.-ROK Status of Forces Agreement (SOFA) text (USFK)",

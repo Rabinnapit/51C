@@ -173,10 +173,7 @@
   function citeChips(t) {
     if (!t.cites.length) return null;
     return h('div.gl-cites', {}, t.cites.map(function (c) {
-      var url = safe(function () { return CORB.data && CORB.data.citeUrl ? CORB.data.citeUrl(c) : null; }, null);
-      return url
-        ? h('a.cite.gl-cite', { href: url, target: '_blank', rel: 'noopener', title: 'Open ' + c + ' on acquisition.gov' }, c, icon('external'))
-        : h('span.cite.gl-cite', { title: c }, c);
+      return safe(function () { return CORB.ui.citeNode(c, { cls: 'gl-cite', icon: true }); }, null) || h('span.cite.gl-cite', { title: c }, c);
     }));
   }
   function termCard(t, i) {
@@ -281,7 +278,7 @@
     box.appendChild(h('div.gl-deck-nav', {},
       h('button.btn', { type: 'button', disabled: S.di === 0, onclick: function () { deckStep(-1); } }, icon('arrow-left'), 'Previous'),
       S.revealed ? h('button.btn.ghost', { type: 'button', onclick: deckReveal }, icon('eye-off'), 'Hide') : null,
-      CORB.speech && CORB.speech.available ? h('button.btn.ghost', { type: 'button', 'data-tip': 'Read aloud', onclick: function () { safe(function () { return CORB.speech.speak(t.term + '. ' + (S.revealed ? (t.expansion ? t.expansion + '. ' : '') + t.definition : '')); }, null); } }, icon('volume'), 'Read aloud') : null,
+      CORB.speech && CORB.speech.available ? h('button.btn.ghost', { type: 'button', 'data-tip': 'Read aloud', onclick: function (e) { var b = e.currentTarget; safe(function () { return CORB.speech.speak(t.term + '. ' + (S.revealed ? (t.expansion ? t.expansion + '. ' : '') + t.definition : ''), { owner: b }); }, null); } }, icon('volume'), 'Read aloud') : null,
       h('button.btn.ghost', { type: 'button', onclick: function () { CORB.go('library', { q: t.term }); } }, icon('book'), 'Questions on this'),
       S.di < n - 1
         ? h('button.btn.primary', { type: 'button', onclick: function () { deckStep(1); } }, 'Next term', icon('arrow-right'))

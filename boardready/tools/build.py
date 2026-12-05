@@ -44,7 +44,7 @@ if _repo and "/" in _repo and not meta.get("site_url"):
     _owner, _name = _repo.split("/", 1)
     meta["site_url"] = f"https://{_owner.lower()}.github.io/{_name}/boardready/"
 WEB = SRC / "web"
-WEB_ONLY_CORE = {"09-pwa.js", "10-account.js", "13-intro.js"}   # install page, service worker, update bar, optional accounts and the intro video: web edition only
+WEB_ONLY_CORE = {"09-pwa.js", "10-account.js", "12-voices.js", "13-intro.js"}   # install page, service worker, update bar, optional accounts, the app voices (downloaded from the owner's GitHub page) and the intro video: web edition only
 WEB_ONLY_CSS = {"install.css", "account.css", "intro.css"}
 WEBHEAD = ('<link rel="manifest" href="manifest.webmanifest">\n'
            '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n'
@@ -112,9 +112,10 @@ def data_js(edition: str = "full", web: bool = False) -> str:
         obj = json.loads(f.read_text(encoding="utf-8"))
         if name == "meta":
             obj = dict(meta, edition=edition, web=web)
-            if not web:   # accounts and the intro video exist on the website only: a single file carries neither
+            if not web:   # accounts, the app voices and the intro video exist on the website only: a single file carries none of them
                 obj.pop("sync", None)
                 obj.pop("intro", None)
+                obj.pop("voices", None)
         elif name == "questions":   # a mixed tag keeps only its contracting officer classes; study-group notes are not shipped
             obj = [dict({k: v for k, v in q.items() if k != "deck_notes"}, classes=[c for c in q.get("classes") or [] if c in KO_CLASSES],
                         domain=DOMAIN_FIX.get(q.get("id"), q.get("domain")))
@@ -405,6 +406,8 @@ if __name__ == "__main__":
         if ed == "web":
             if "CORE-09-PWA" not in ed_html or '"web":true' not in ed_html.replace(" ", ""):
                 probs.append("web: the install page module or the web flag is missing")
+            if "CORE-12-VOICES" not in ed_html:
+                probs.append("web: the app voices module (core/12-voices.js) is missing")
             if meta.get("sync") and ("CORE-10-ACCOUNT" not in ed_html or '"sync":' not in ed_html.replace(" ", "")):
                 probs.append("web: the account module or meta.sync is missing")
             intro = meta.get("intro") or {}
@@ -415,7 +418,7 @@ if __name__ == "__main__":
                     if name and not (DIST / "web" / name).exists():
                         probs.append(f"web: meta.intro names {name}, which is not in src/web/root/")
         else:   # a single file never registers a service worker, shows the install page or talks to the account server
-            for needle in ("CORE-09-PWA", "serviceWorker.register", "CORE-10-ACCOUNT", "supabase.co", "/auth/v1/", "CORE-13-INTRO", "intro.mp4"):
+            for needle in ("CORE-09-PWA", "serviceWorker.register", "CORE-10-ACCOUNT", "supabase.co", "/auth/v1/", "CORE-12-VOICES", "51C-voices", "CORE-13-INTRO", "intro.mp4"):
                 if needle in ed_html:
                     probs.append(f"{ed}: {needle} is in the file")
     print(f"web:  {web_dir} (manifest, sw.js build {BUILD_ID}, icons, version.json, downloads/, handout/)")

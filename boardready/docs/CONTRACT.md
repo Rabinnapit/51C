@@ -249,6 +249,12 @@ Fiscal Law & Funding · Competition & Market Research · Acquisition Planning & 
   411th's second Wednesday) whenever the stored date has passed.
 - Read-aloud (`05-speech.js`) is the engine shared with B2B Exam Prep: `sp.voices()`, `sp.setVoice(id)`
   (`settings.voice`), `sp.segments(text)`, `settings.ttsTone` `lively` | `even`; `sp.listen()` is Board Ready's own.
+  `sp.speak(text, { owner })`: the voice stops when `owner` (the button, card or stage being read) leaves the page.
+- **App voices** are `core/12-voices.js` (`CORB.voices`), B2B Exam Prep's module, web edition only (`WEB_ONLY_CORE`;
+  `meta.voices` is removed from every other edition and `build.py` fails if a single file contains either). Four Piper
+  voices from `meta.voices.base`; `settings.voice` `app:<id>` picks one in Settings → Voice. Same files, cache
+  (`b2b-voices-v1`) and `b2b.voicesBase` override as B2B, so on the website one download serves both apps. `sw.js`
+  answers only requests inside the app's own folder, so it never keeps a second copy of a voice.
 - Owner and terms (1.2.1): `meta.owner`, `meta.copyright`, `meta.terms` {title, version, intro, points[], agree};
   `CORB.terms.require(then)` runs after the install page and before the tour offer (router boot); `CORB.terms.show()`
   is the reading copy (About, side foot). A new `terms.version` asks everyone again (`settings.termsAccepted`).

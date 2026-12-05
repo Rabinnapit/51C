@@ -25,7 +25,7 @@ ONLY = len(sys.argv) > 5 and sys.argv[5] == "only"
 W, H = (360, 560) if TALL else (1280, 720)               # wide: a 1280 x 720 screen filmed at 2x and shown at 1920 x 1080, so the app's words are 1.5 times larger
 AW, AH = (1080, 1920) if TALL else (1920, 1080)          # the auxiliary page: title cards and the "every screen" composite
 FPS = 30; DT = 1000.0 / FPS; Q = 92
-ORDER = ["home", "setup", "library", "process", "regs", "cards", "quiz", "mock", "arcade", "buddy", "signin", "phone", "c_open", "c_title", "c_end"]
+ORDER = ["home", "setup", "library", "process", "regs", "source", "cards", "quiz", "mock", "arcade", "buddy", "signin", "phone", "c_open", "c_title", "c_end"]
 META = json.load(open(os.path.join(APP, "src", "data", "meta.json"), encoding="utf-8"))
 TERMS = META["terms"]["version"]
 FONTS = open(os.path.join(APP, "src", "css", "00-fonts.css"), encoding="utf-8").read()
@@ -363,6 +363,66 @@ def seg_regs(r, page):        # 7.2 s: "Where did it go?" answering an old citat
     if y > r.scroll_y() + 30: r.scroll_to(r.scroll_y(), y, 0.6)
     r.fill(7.2)
 
+BARH = 38 if TALL else 40                                  # the address bar drawn over the opened source
+EDGE_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0"
+PHONE_UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36"
+
+def source_shot(ctx, href):
+    """The page a citation opens, as a reader's browser shows it: its own window (no film clock), the same size and
+    density as the app, scrolled by the browser to the section the link names, then clear of the site's fixed header."""
+    kw = dict(viewport={"width": W, "height": H - BARH}, device_scale_factor=DPR, user_agent=PHONE_UA if TALL else EDGE_UA)
+    if TALL: kw.update(is_mobile=True, has_touch=True)
+    c2 = ctx.browser.new_context(**kw); pg = c2.new_page()
+    try:
+        pg.goto(href, wait_until="load", timeout=120000); pg.wait_for_timeout(3000)
+        print("  source:", pg.evaluate("""(() => {
+          const id = decodeURIComponent(location.hash.slice(1).split(':~:')[0]), e = id && document.getElementById(id);
+          if (!e) return 'no element #' + id + ' on ' + location.href;
+          e.scrollIntoView({behavior: 'instant'}); let cover = 0;
+          for (let x of [8, innerWidth / 2, innerWidth - 8]) { let n = document.elementFromPoint(x, 2);
+            while (n && n !== document.body) { const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') { cover = Math.max(cover, n.getBoundingClientRect().bottom); break; } n = n.parentElement; } }
+          window.scrollTo({top: window.scrollY + e.getBoundingClientRect().top - (cover + 14), behavior: 'instant'});
+          return document.title + ' | #' + id + ' at ' + Math.round(e.getBoundingClientRect().top) + ' px (header ' + Math.round(cover) + ' px)';
+        })()"""), flush=True)
+        pg.wait_for_timeout(800)
+        print("  source: settled at", pg.evaluate("(() => { const id = decodeURIComponent(location.hash.slice(1).split(':~:')[0]), e = id && document.getElementById(id); return e ? Math.round(e.getBoundingClientRect().top) + ' px' : '?'; })()"), flush=True)
+        return base64.b64encode(pg.screenshot(type="jpeg", quality=92)).decode()
+    finally:
+        c2.close()
+
+def seg_source(r, page, ctx):  # 4.8 s: the new number in the answer is a link; it opens the RFO FAR at that very section on acquisition.gov
+    LINK = "document.querySelector('.rg-result-card a.rg-new')"
+    if not r.ev("!!" + LINK):                                               # filmed on its own: the answer "regs" ends on
+        go(r, "regulations", {"tab": "crosswalk"}, wait=900, settle=20)
+        r.js("const i = document.querySelector('input[aria-label=\"Citation to map\"]'); i.value = '" + CITE + "'; document.querySelector('form.rg-paste-form').requestSubmit()")
+        r.real(450); r.settle(10)
+        y = r.top("document.querySelector('.rg-result-card')", 0, 340 if not TALL else 130); r.js(f"window.scrollTo(0, {y})"); r.settle(4)
+    href = r.ev(LINK + ".href"); print("  source link:", r.ev(LINK + ".textContent"), "->", href, flush=True)
+    img = source_shot(ctx, href)                                            # before the shot starts: its real time is not filmed
+    m = __import__("re").match(r"https?://(?:www\.)?([^/]+)(/.*)?$", href); host, path = m.group(1), m.group(2) or ""
+    if TALL and len(path) > 34: path = "/…" + path[path.rfind("/", 0, path.find("#") if "#" in path else len(path)):]
+    r.seg("source")
+    r.hold(0.3, settle=0)
+    c = r.ev("(() => { const b = " + LINK + ".getBoundingClientRect(); return [b.left + b.width * 0.7, b.top + b.height * 0.6]; })()")   # on the number's last digits
+    point(r, c[0], c[1], 0.6)
+    press(r, ""); r.js("__cur.hide()")
+    r.js("const d = document.createElement('div'); d.id = '__src';"
+         " Object.assign(d.style, {position:'fixed', inset:'0', zIndex:'2147482500', background:'#fff', opacity:'0', display:'flex', flexDirection:'column', overflow:'hidden'});"
+         f" d.innerHTML = '<div class=b><div class=p><svg width=12 height=12 viewBox=\"0 0 24 24\" fill=none stroke=\"#3c4043\" stroke-width=2.4><rect x=5 y=11 width=14 height=10 rx=2 /><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/></svg><span class=h></span><span class=r></span></div></div><img>';"
+         f" const b = d.firstChild; Object.assign(b.style, {{height:'{BARH}px', flex:'none', background:'#dee1e6', display:'flex', alignItems:'center', padding:'0 {8 if TALL else 14}px', borderBottom:'1px solid #c7cbd1'}});"
+         f" const p = b.firstChild; Object.assign(p.style, {{flex:'1', minWidth:'0', height:'{BARH - 12}px', borderRadius:'999px', background:'#fff', display:'flex', alignItems:'center', gap:'7px', padding:'0 12px',"
+         f"   fontFamily:'\"Segoe UI\", system-ui, sans-serif', fontSize:'{12 if TALL else 14}px', whiteSpace:'nowrap', overflow:'hidden'}});"
+         f" p.querySelector('.h').textContent = {json.dumps(host)}; p.querySelector('.h').style.color = '#202124';"
+         f" const rr = p.querySelector('.r'); rr.textContent = {json.dumps(path)}; Object.assign(rr.style, {{color:'#5f6368', overflow:'hidden', textOverflow:'ellipsis'}});"
+         f" const im = d.lastChild; im.src = 'data:image/jpeg;base64,{img}'; Object.assign(im.style, {{display:'block', width:'100%', height:'calc(100% - {BARH}px)', transformOrigin:'50% 12%'}});"
+         " document.body.appendChild(d)")
+    r.real(300)
+    r.anim(0.4, lambda p: f"const d = document.getElementById('__src'); d.style.opacity = {ease(p):.4f}; d.style.transform = 'translateY({(1 - ease(p)) * 22:.2f}px)'")
+    rest = max(0.5, 4.8 - r.dur() - 0.3)                                  # fill() below always holds at least 0.3 s
+    r.anim(rest, lambda p: f"document.querySelector('#__src img').style.transform = 'scale({1 + 0.035 * ease(p):.5f})'")
+    r.fill(4.8)
+    r.js("const d = document.getElementById('__src'); if (d) d.remove()")
+
 def seg_cards(r, page):       # 4.8 s: start, the question side, the flip, a grade
     r.seg("cards"); r.js(f"__seed({SEED['cards']})"); go(r, "flashcards", wait=800, settle=14)
     r.hold(0.4, settle=0)
@@ -588,7 +648,7 @@ def seg_c_title(r, page, ctx): r.seg("c_title"); card_push(r, ctx, "card_title",
 def seg_c_end(r, page, ctx):   r.seg("c_end");   card_push(r, ctx, "card_end", 11.2, 1.0, 1.07)
 
 SEGS = {n: globals()["seg_" + n] for n in ORDER}
-AUX_SEGS = {"phone", "c_open", "c_title", "c_end"}
+AUX_SEGS = {"phone", "c_open", "c_title", "c_end", "source"}   # these are handed the browser context too
 PRE = {"setup": pre_setup}
 
 def list_seeds(br, kw, n=40):

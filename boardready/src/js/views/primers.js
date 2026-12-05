@@ -352,7 +352,7 @@
       speechBtn = h('button.btn.ghost.p-listen', { 'aria-label': 'Read this primer aloud', onclick: function () {
         if (CORB.speech.speaking && startedHere) { CORB.speech.stop(); return; }
         startedHere = true;
-        if (!CORB.speech.speak(spokenText(e))) { startedHere = false; ui.toast('Text-to-speech is turned off in Settings.'); }
+        if (!CORB.speech.speak(spokenText(e), { owner: speechBtn })) { startedHere = false; ui.toast('Text-to-speech is turned off in Settings.'); }
       } }, icon('volume'), 'Listen');
       later(CORB.on('speech', function (s) {
         var on = !!(s && s.speaking) && startedHere; if (!(s && s.speaking)) startedHere = false;

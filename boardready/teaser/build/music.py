@@ -21,6 +21,29 @@ def lower(m): return _midi(m + SHIFT)
 synth_music.midi = lower
 music_b2b.midi = lower
 music_b2b.HIT2 = 16             # 38.4 s: the warrant process (the cue reads its section marks when it builds)
+# v1.2 (5 December 2026): a citation opening its source adds two bars at 52.8 s, so everything from bar 22 on moves two
+# bars later: the Arcade accent to bar 32 (76.8 s), the chat to bars 36 to 38, the end card to bar 45 (108.0 s)
+music_b2b.ACC = 32
+music_b2b.HIT3 = 45
+music_b2b.TOTAL = music_b2b.HIT3 * music_b2b.BAR + music_b2b.FINAL_TAIL
+def section(b):
+    if b < 2: return "intro"
+    if b < 6: return "build"
+    if b < 16: return "drive"
+    if b < 24: return "drive2"
+    if b < 27: return "voice"
+    if b < 32: return "study"
+    if b < 36: return "arcade"
+    if b < 39: return "buddy"
+    if b < 45: return "rebuild"
+    return "final"
+music_b2b.section = section
+# two accents in the cue are written as bar numbers: the braams on bars 32 and 39 and the taiko on bar 25 move two bars
+# too. B2B's file stays as it is; this copy of build() is the same code with those three numbers moved.
+import inspect
+_src = inspect.getsource(music_b2b.build)
+assert "(10, 19, 32, 39)" in _src and "if b == 25:" in _src, "music_b2b.build changed: move its bar numbers here again"
+exec(_src.replace("(10, 19, 32, 39)", "(10, 19, 34, 41)").replace("if b == 25:", "if b == 27:"), music_b2b.__dict__)
 
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(HERE), "audio", "music.wav")

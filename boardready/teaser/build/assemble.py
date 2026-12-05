@@ -39,19 +39,20 @@ TL = [
     ("library", 28.8,  38.4, [("cap_library", 0.5, 4.4), ("cap_answer", 5.0, 99)], 0.4),
     ("process", 38.4,  45.6, [("cap_process", 0.5, 3.2), ("cap_packet", 3.7, 99)], 0.25),
     ("regs",    45.6,  52.8, "cap_crosswalk", 0.4),
-    ("cards",   52.8,  57.6, "cap_cards", 0.4),
-    ("quiz",    57.6,  64.8, [("cap_quiz", 0.4, 3.3)], 0.3),          # gone before the reasons under the choices appear
-    ("mock",    64.8,  72.0, "cap_mock", 0.4),
-    ("arcade",  72.0,  81.6, [("cap_arcade", 0.4, 2.3), ("cap_run", 2.9, 99)], 0.3),
-    ("buddy",   81.6,  88.8, "cap_buddy", 0.3),
-    ("signin",  88.8,  93.6, "cap_signin", 0.4),
-    ("phone",   93.6,  103.2, None, 0.4),
-    ("c_end",   103.2, 114.4, None, 0.3),
+    ("source",  52.8,  57.6, [("cap_source", 0.3, 99)], 0.15),        # v1.2: a citation opens its source at the section
+    ("cards",   57.6,  62.4, "cap_cards", 0.4),
+    ("quiz",    62.4,  69.6, [("cap_quiz", 0.4, 3.3)], 0.3),          # gone before the reasons under the choices appear
+    ("mock",    69.6,  76.8, "cap_mock", 0.4),
+    ("arcade",  76.8,  86.4, [("cap_arcade", 0.4, 2.3), ("cap_run", 2.9, 99)], 0.3),
+    ("buddy",   86.4,  93.6, "cap_buddy", 0.3),
+    ("signin",  93.6,  98.4, "cap_signin", 0.4),
+    ("phone",   98.4,  108.0, None, 0.4),
+    ("c_end",   108.0, 119.2, None, 0.3),
 ]
-END = 114.4
+END = 119.2
 # when each narration line starts (narration.py; lengths in narration/timing.json). verify() checks that none runs into the next.
-VO = {"L01": 0.4, "L02": 6.2, "L03": 14.8, "L04": 20.0, "L04b": 23.9, "L05": 29.4, "L06": 38.9, "L07": 46.1, "L08": 53.2, "L09": 58.0,
-      "L10": 65.2, "L11": 72.4, "L12a": 82.0, "L12b": 83.5, "L12c": 86.0, "L13": 89.3, "L14": 94.5, "L15": 103.9}
+VO = {"L01": 0.4, "L02": 6.2, "L03": 14.8, "L04": 20.0, "L04b": 23.9, "L05": 29.4, "L06": 38.9, "L07": 46.1, "L07b": 52.95, "L08": 58.0, "L09": 62.8,
+      "L10": 70.0, "L11": 77.2, "L12a": 86.8, "L12b": 88.3, "L12c": 90.8, "L13": 94.1, "L14": 99.3, "L15": 108.7}
 PFX = (TAG + "_") if TAG else ""
 OUTS = (((PFX + "Board_Ready_Intro_Phone_1080x1920.mp4", 1920, 26.0, 160), (PFX + "Board_Ready_Intro_Phone_720x1280.mp4", 1280, 17.0, 112)) if TALL else
         ((PFX + "Board_Ready_Intro_1080p.mp4", 1080, 28.0, 160), (PFX + "Board_Ready_Intro_Email_720p.mp4", 720, 19.0, 112)))

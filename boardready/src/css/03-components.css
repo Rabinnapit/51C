@@ -176,6 +176,10 @@
 .qcard .q-actions { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
 .cite { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 5px; background: var(--bg-2); border: 1px solid var(--line); font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); }
 .cite a { color: inherit; }
+a.cite { text-decoration: none; }
+a.cite:hover { border-color: var(--accent); color: var(--accent); }
+.cite-multi { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); line-height: 1.9; }
+.cite-multi .cite { margin: 0 1px; }
 
 /* ---- timer ---- */
 .timer { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 2rem; font-weight: 600; letter-spacing: -.02em; }

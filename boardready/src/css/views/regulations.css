@@ -40,6 +40,8 @@
 .v-regulations .rg-old, .v-regulations .rg-new { font-family: var(--font-mono); font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .v-regulations .rg-old { color: var(--ink-2); }
 .v-regulations .rg-new { color: var(--accent); }
+.v-regulations a.rg-old, .v-regulations a.rg-new { display: inline; align-self: flex-start; padding: 0; border: 0; border-radius: 0; background: none; font-size: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.v-regulations a.rg-old:hover, .v-regulations a.rg-new:hover { text-decoration-style: solid; color: var(--accent); }
 .v-regulations .rg-ext { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: var(--fs-sm); }
 .v-regulations .rg-ext svg { width: 13px; height: 13px; flex: none; }
 .v-regulations a.btn svg { width: 14px; height: 14px; }

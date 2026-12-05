@@ -71,6 +71,11 @@
 .v-settings .set-range::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); border: 3px solid var(--panel); box-shadow: var(--shadow-sm); cursor: pointer; }
 .v-settings .set-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--panel); box-shadow: var(--shadow-sm); cursor: pointer; }
 .v-settings .set-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* the app voices (web edition): download progress under the list, and a Remove button for each downloaded voice */
+.v-settings .set-dl { display: flex; flex-direction: column; gap: 6px; margin-top: var(--space-2); }
+.v-settings .set-dl[hidden] { display: none; }
+.v-settings .set-voice-manage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--space-2); }
+.v-settings .set-field > .set-more { margin-top: var(--space-2); }
 
 /* ---- connector ---- */
 .v-settings .set-key-note { max-width: 90ch; }

@@ -159,12 +159,44 @@
   };
 
   // ---- rich text: plain text -> safe HTML with paragraphs, bullets and citation links ----
-  var CITE_RE = /\b((?:RFO\s+)?(?:DFARS\s+PGI|AFARS\s+PGI|PGI|FAR|DFARS|AFARS)\s+(?:Part\s+|Subpart\s+)?\d{1,4}(?:\.\d{1,4})?(?:-\d{1,3})*(?:\([a-zA-Z0-9]{1,3}\))*|\d{1,2}\s+U\.?S\.?C\.?\s+(?:§\s*)?\d{3,5}[a-z]?|\d{1,2}\s+C\.?F\.?R\.?\s+(?:§\s*)?\d{1,4}(?:\.\d+)?)/g;
+  // what a citation looks like; CORB.data.citeUrl says where each one opens. Clause numbers keep all four digits
+  // (DFARS 252.225-7001), "part"/"subpart" may be lower case, and documents cited by name (CORB.data.citeNamed) count too.
+  var CITE_PARTS = [
+    /AFARS\s+Appendix\s+[A-Z]{2}\b/,
+    /(?:RFO\s+)?(?:DFARS\s+PGI|AFARS\s+PGI|PGI|FAR|DFARS|AFARS)\s+(?:[Pp]art\s+|[Ss]ubpart\s+)?\d{1,4}(?:\.\d{1,4})?(?:-\d{1,4})*(?:\([a-zA-Z0-9]{1,4}\))*/,
+    /\d{1,2}\s+U\.?S\.?C\.?\s+(?:[Cc]hapter\s+\d{1,3}\b|(?:§+\s*)?\d{1,5}(?:[a-zA-Z](?![a-zA-Z]))?(?:\([a-zA-Z0-9]{1,4}\))*)/,
+    /\d{1,2}\s+C\.?F\.?R\.?\s+(?:[Cc]hapter\s+[IVXL]+(?:,?\s+[Ss]ubchapter\s+[A-Z]\b)?|(?:§+\s*|[Pp]arts?\s+)?\d{1,4}(?:\.\d+(?:-\d{1,4})*)?(?:\([a-zA-Z0-9]{1,4}\))*(?:,?\s+[Ss]ubpart\s+[A-Z]\b)?)/,
+    /DoDGARs\s+(?:[Pp]art\s+)?\d{2}\.\d{3}/,
+    /\d{2,3}\s+FR\s+\d{3,6}\b/,
+    /(?:GAO\s+)?B-\d{6}(?:\.\d{1,2})?\b/];
+  var citeRe = null;
+  ui.citeRe = function () {
+    if (!citeRe) citeRe = new RegExp('\\b(' + CITE_PARTS.concat(((CORB.data && CORB.data.citeNamed) || []).map(function (n) { return n[0]; })).map(function (r) { return r.source; }).join('|') + ')', 'g');
+    citeRe.lastIndex = 0;
+    return citeRe;
+  };
+  function citeTitle(c, url) { var host = CORB.data && CORB.data.citeHost ? CORB.data.citeHost(url) : ''; return 'Open ' + c + (host ? ' on ' + host : ''); }
   ui.linkCites = function (escaped) {
-    return escaped.replace(CITE_RE, function (m) {
-      var url = CORB.data && CORB.data.citeUrl ? CORB.data.citeUrl(m) : null;
-      return url ? '<a class="cite" href="' + ui.esc(url) + '" target="_blank" rel="noopener">' + m + '</a>' : '<span class="cite">' + m + '</span>';
+    return escaped.replace(ui.citeRe(), function (m) {
+      var url = CORB.data && CORB.data.citeUrl ? CORB.data.citeUrl(m) : null;   // a citation has nothing esc() changes
+      return url ? '<a class="cite" href="' + ui.esc(url) + '" target="_blank" rel="noopener" title="' + ui.esc(citeTitle(m, url)) + '">' + m + '</a>' : '<span class="cite">' + m + '</span>';
     });
+  };
+  // one citation from a list (a question's Cite line, a card, a glossary term): a link to where it opens; a string that
+  // names several ("RFO FAR subpart 8.2; 41 U.S.C. chapter 85") links each one inside it. opts: cls, icon (external icon),
+  // legacy (a pre-RFO number, the crosswalk's old side: a FAR cite opens the codified FAR)
+  ui.citeNode = function (c, opts) {
+    opts = opts || {};
+    var t = String(c == null ? '' : c).trim(); if (!t) return null;
+    var cls = opts.cls ? '.' + opts.cls.split(/\s+/).join('.') : '';
+    var uo = opts.legacy ? { legacy: true } : undefined;
+    var found = t.match(ui.citeRe()) || [];
+    // several sources in one ("SOFA Article XV; USFKI 4901.01; 411th study deck"): each linked to its own, the rest plain
+    if (found.length > 1 || (found.length === 1 && (/;/.test(t) || (found[0].length < t.length - 12 && !(CORB.data.citeUrl && CORB.data.citeUrl(t, uo))))))
+      return ui.h('span.cite-multi' + cls, { html: ui.linkCites(ui.esc(t)) });
+    var url = null;
+    try { url = CORB.data.citeUrl(t, uo) || (found[0] ? CORB.data.citeUrl(found[0], uo) : null); } catch (e) { url = null; }
+    return url ? ui.h('a.cite' + cls, { href: url, target: '_blank', rel: 'noopener', title: citeTitle(t, url) }, t, opts.icon ? ui.icon('external') : null) : ui.h('span.cite' + cls, { title: t }, t);
   };
   // "1. Active… 2. Expired… 3. Cancelled…" typed on one line, as a few source answers are, is still a list
   function unroll(line) {
@@ -295,7 +327,7 @@
       var alts = ui.distinctAlts(q);
       if (alts.length) ansWrap.appendChild(ui.h('details.acc.mt-3', {}, ui.h('summary', {}, ui.icon('book'), 'Other answers in the source lists (' + alts.length + ')', ui.icon('chevron', 'chev')), ui.h('div.acc-body', {}, ui.h('p.muted.small', {}, 'Shown exactly as written in the source list. Citations and dollar figures may predate the FAR Overhaul; the answer above is the one kept current.'), alts.map(function (a) { return ui.h('div.mb-3', {}, ui.h('div.eyebrow', {}, ui.srcLabel(a.src)), ui.rich(a.text)); }))));
       var cites = (q.citations_rfo && q.citations_rfo.length) ? q.citations_rfo : (q.citations || []);
-      if (cites.length) ansWrap.appendChild(ui.h('div.q-cite', {}, 'Cite: ', cites.map(function (c) { var u = CORB.data.citeUrl(c); return u ? ui.h('a.cite', { href: u, target: '_blank', rel: 'noopener' }, c) : ui.h('span.cite', {}, c); })));
+      if (cites.length) ansWrap.appendChild(ui.h('div.q-cite', {}, 'Cite: ', cites.map(function (c) { return ui.citeNode(c); })));
       if (cross) ansWrap.appendChild(cross);
     }
     renderAnswer();
@@ -305,7 +337,7 @@
       var seen = CORB.get('progress.seen.' + q.id); var bm = CORB.get('progress.bookmarks.' + q.id);
       var actions = ui.h('div.q-actions', {},
         ui.h('button.btn.sm', { onclick: function () { show = !show; renderAnswer(); this.textContent = ''; this.appendChild(ui.icon(show ? 'eye-off' : 'eye')); this.appendChild(document.createTextNode(show ? ' Hide answer' : ' Show answer')); if (show) CORB.set('progress.seen.' + q.id, CORB.util.today()); } }, ui.icon(show ? 'eye-off' : 'eye'), show ? ' Hide answer' : ' Show answer'),
-        CORB.speech && CORB.speech.available ? ui.h('button.btn.sm.ghost', { onclick: function () { CORB.speech.speak(q.question); }, 'data-tip': 'Read aloud' }, ui.icon('volume')) : null,
+        CORB.speech && CORB.speech.available ? ui.h('button.btn.sm.ghost', { onclick: function (e) { CORB.speech.speak(q.question, { owner: e.currentTarget }); }, 'data-tip': 'Read aloud' }, ui.icon('volume')) : null,
         ui.h('button.btn.sm.ghost' + (bm ? '.on' : ''), { onclick: function () { var v = !CORB.get('progress.bookmarks.' + q.id); CORB.set('progress.bookmarks.' + q.id, v); this.classList.toggle('on', v); ui.toast(v ? 'Bookmarked' : 'Bookmark removed'); }, 'data-tip': 'Bookmark' }, ui.icon('bookmark')),
         ui.h('button.btn.sm.ghost', { onclick: function () { ui.noteEditor(q); }, 'data-tip': 'My notes' }, ui.icon('note')),
         ui.h('button.btn.sm.ghost', { onclick: function () { CORB.go('mentor', { q: q.question.slice(0, 200) }); }, 'data-tip': 'Ask the mentor' }, ui.icon('chat')),

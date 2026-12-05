@@ -272,7 +272,7 @@
       q && arr(q.citations_rfo && q.citations_rfo.length ? q.citations_rfo : q.citations).length ? h('p.bcard-cite', { html: 'Cite: ' + CORB.ui.linkCites(CORB.ui.esc(arr(q.citations_rfo && q.citations_rfo.length ? q.citations_rfo : q.citations).slice(0, 4).join('; '))) }) : null,
       h('div.row', {},
         h('button.btn.sm', { type: 'button', onclick: function () { openIt(it); } }, icon('arrow-right'), q ? 'Open the question' : 'Open in the app'),
-        speakable ? h('button.btn.sm.ghost', { type: 'button', onclick: function () { CORB.speech.speak(it.title + '. ' + it.text.replace(/•\s*/g, '')); } }, icon('volume'), 'Listen') : null));
+        speakable ? h('button.btn.sm.ghost', { type: 'button', onclick: function (e) { CORB.speech.speak(it.title + '. ' + it.text.replace(/•\s*/g, ''), { owner: e.currentTarget }); } }, icon('volume'), 'Listen') : null));   // the answer closed or replaced: the voice stops
   }
   function more(list) {
     if (!list.length) return null;
@@ -285,7 +285,7 @@
     if (/^(hi|hello|hey|yo|sup|good (morning|afternoon|evening)|hola)\b/.test(s)) return 'Hi! Ask me anything about the warrant board, the packet or the regulations, in plain words. Try one of the questions below.';
     if (/\bthank/.test(s)) return 'Any time. Ask me another one.';
     if (/\b(who|what) (are|r) (you|u)\b|who made you|are you (an? )?(ai|robot|bot)/.test(s)) return 'I am ' + name() + ', the study buddy built into ' + app() + (meta().owner ? ' by ' + meta().owner : '') + '. I am not an AI: I find the part of the app that answers you, right on this device, so I work with no signal. Every answer keeps its label (official, AI draft, verify locally). For a longer, coached answer, tap Ask the mentor under my answers.';
-    if (/\b(voice|voices|accent|read aloud|read-aloud|listen button|robotic)\b/.test(s)) return 'Pick a voice in Settings → Voice. The list shows the voices your phone or computer already has, the natural ones first; Speed and Tone are on the same card.';
+    if (/\b(voice|voices|accent|read aloud|read-aloud|listen button|robotic)\b/.test(s)) return 'Pick a voice in Settings → Voice. ' + (CORB.voices && CORB.voices.available ? 'The App voices (Amber and Joe for US English, Cori and Leo for UK English; Joe and Leo are men) download once, about 63 MB each plus 31 MB the first time, and then work offline on any phone; B2B Exam Prep shares the same downloads. ' : '') + 'The list also shows the voices your phone or computer already has, the natural ones first; on an iPhone the Apple Enhanced and Premium voices sound best. Speed and Tone are on the same card.';
     if (/^(help|\?)$/.test(s)) return 'Ask like you would ask a mentor: "what is a J&A", "how much is the SAT", "what goes in the packet", "how is the board scored", "where did FAR 15.403 go", "what does a Class II sign". I answer from the app and show where to read more.';
     return null;
   }

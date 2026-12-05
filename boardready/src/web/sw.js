@@ -4,7 +4,12 @@
    the app offers the update). Before 1.3.0 the saved copy was used only when fully offline, so on a slow connection the
    installed app waited for the whole 4 MB page again. A first visit has nothing saved and waits.
    Icons and the manifest: cache first. Downloads (the single-file editions and Word packages) are never cached.
-   The same rule as B2B Exam Prep's service worker. */
+   The same rule as B2B Exam Prep's service worker.
+   Only this app's own folder is answered from here. Other files on the site are left to the browser: the app voices
+   (/51C-voices/, about 94 MB, which core/12-voices.js keeps in its own cache, 'b2b-voices-v1', shared with B2B Exam
+   Prep) would otherwise be saved a second time in this worker's cache, and Remove in Settings would not free that copy.
+   On activate this worker deletes only its own older caches ('board-ready-' with an older build id); B2B Exam Prep's
+   caches and the voices' cache stay. */
 var BUILD = '__BUILD_ID__';
 var CACHE = 'board-ready-' + BUILD;
 var CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
@@ -25,6 +30,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   var url = new URL(req.url);
+  if (url.pathname.indexOf(ROOT) !== 0) return;                                             // not this app's folder: the voices, B2B Exam Prep
   if (/version\.json$/.test(url.pathname) || /\/downloads\//.test(url.pathname)) return;   // always from the network
   if (/\.(mp4|webm|vtt)$/.test(url.pathname)) return;                                       // the intro video streams in ranges: the browser fetches it itself
   var isPage = req.mode === 'navigate' || /\/$|\.html$/.test(url.pathname);

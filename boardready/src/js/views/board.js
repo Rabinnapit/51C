@@ -476,8 +476,7 @@
       if (q && arr(q.key_points).length) panel.appendChild(h('div.panel-soft.mt-3', {}, h('div.eyebrow', {}, 'Key points'), h('ul.mt-2', {}, arr(q.key_points).map(function (k) { return h('li', {}, txt(k)); }))));
       var cites = q ? (arr(q.citations_rfo).length ? arr(q.citations_rfo) : arr(q.citations)) : [];
       if (cites.length) panel.appendChild(h('div.bd-answer-cite', {}, 'Cite: ', cites.map(function (c) {
-        var u = safe(function () { return CORB.data.citeUrl(c); }, null);
-        return u ? h('a.cite', { href: u, target: '_blank', rel: 'noopener' }, txt(c)) : h('span.cite', {}, txt(c));
+        return safe(function () { return CORB.ui.citeNode(txt(c)); }, null) || h('span.cite', {}, txt(c));
       })));
       ansWrap.appendChild(panel);
     }
