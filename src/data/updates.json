@@ -132,6 +132,12 @@
   ],
   "guide_changes": [
     {
+      "version": "0.35.6",
+      "date": "2026-12-05",
+      "title": "App voices: a true download bar, stored once",
+      "notes": "Settings, Read aloud: while an app voice downloads, the bar now counts the real size, about 93 MB for the speech engine and the first voice, and only moves forward. Before, the total shrank from about 94 MB to 71 as the files arrived, the bar went back twice, showed full with 5 MB still to come, and ended at \"75 of 71 MB\". Each voice is also stored on your phone once instead of twice: the guide no longer keeps its own second copy of the voice files. A voice you downloaded in Board Ready on the same browser is ready here too."
+    },
+    {
       "version": "0.35.5",
       "date": "2026-12-02",
       "title": "New CON 7300V class list",

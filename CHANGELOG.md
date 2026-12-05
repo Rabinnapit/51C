@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.35.6 (5 December 2026): app voices download with a true bar and are stored once
+
+Published with Board Ready 1.5.0, which now uses the same app voices (same files, same cache, so a voice downloaded in
+one app is ready in the other on the same browser). Two fixes in this guide:
+
+- **The download bar counts real bytes** (`src/js/core/12-voices.js`). GitHub Pages sends every voice file gzipped
+  (measured 5 Dec 2026: the engine and Joe are 70.6 MB on the wire, 93.2 MB unpacked), so `Content-Length` is the
+  compressed size, while the stream reader counts unpacked bytes. The bar replaced its estimates with `Content-Length`:
+  the total shrank from about 94 MB to 71, the count went back twice between files, the bar showed full at 70.5 MB and
+  it ended at "75 of 71 MB". A file now counts as the largest of its unpacked estimate, its `Content-Length` and what has
+  arrived, then as what arrived once it is done; the percentage never goes back (simulated with the real sizes: 0 to
+  93.2 MB, no step back). The estimates are the measured unpacked sizes. Same rule as Board Ready's copy.
+- **Each voice is stored once** (`src/web/sw.js`). The voices live on the same site (`/51C-voices/`), outside the guide's
+  folder, and the worker answered every request of the site: each voice file the app downloaded also went into the
+  guide's own cache, about 93 MB twice. The worker now answers only inside its own folder (`/51C/`). The copies already
+  made go away by themselves: the new build id clears the old `b2b-guide-` cache when the new worker takes over.
+
 ## 0.35.5 (2 December 2026): the CON 7300V class list of 2 December
 
 - **CON 7300V class list of 2 December 2026** (`data/classes.json`, from the owner's AITAS spreadsheet): the same 63

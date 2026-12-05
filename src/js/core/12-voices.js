@@ -3,6 +3,8 @@
    (about 31 MB) and each voice (about 63 MB) are fetched once from the owner's GitHub Pages (rabinnapit.github.io/
    51C-voices, $0) and kept in Cache Storage, so after the first download they work offline and sound the same on every
    phone. The phone's own voices stay available; an app voice is chosen in Settings → Display → Read aloud.
+   Board Ready (boardready/src/js/core/12-voices.js) uses the same files, cache name and base-address override, so on
+   rabinnapit.github.io a voice downloaded in one app is ready in the other, in the same browser. Keep them in step.
    CORB.voices: list(), get(id), selected(), ready(id), downloaded(), download(id, onProgress), remove(id), removeAll(),
    speak(segments, { rate, onend, onfail }), stop(). */
 (function () {
@@ -52,13 +54,19 @@
       var list = files(id);
       return Promise.all(list.map(function (p) { return have(c, p); })).then(function (has) {
         var todo = list.filter(function (p, i) { return !has[i]; });
-        var est = { 'ort/ort.min.js': 0.6, 'ort/ort-wasm-simd.wasm': 11.8, 'piper/piper_phonemize.js': 0.1, 'piper/piper_phonemize.wasm': 0.6, 'piper/piper_phonemize.data': 18.1 };
+        // GitHub Pages sends these files gzipped, so Content-Length counts the compressed bytes while the reader counts the
+        // unpacked ones. Before 0.35.6 the bar trusted Content-Length: for the engine and Joe its total shrank from about 94 MB
+        // to 71 (the compressed size), the count went back twice and it ended at "75 of 71 MB" (measured 5 Dec 2026). A file now counts as the largest of its unpacked estimate, its Content-Length and
+        // what has arrived, then as what arrived once it is done, and the bar never goes back (as in Board Ready's copy).
+        var est = { 'ort/ort.min.js': 0.55, 'ort/ort-wasm-simd.wasm': 10.6, 'piper/piper_phonemize.js': 0.12, 'piper/piper_phonemize.wasm': 0.64, 'piper/piper_phonemize.data': 18.1 };
         var sizes = {}; todo.forEach(function (p) { sizes[p] = (est[p] || (/\.onnx$/.test(p) ? v.mb : 0.01)) * 1e6; });
-        var total = todo.reduce(function (s, p) { return s + sizes[p]; }, 0), doneBytes = 0;
+        var total = todo.reduce(function (s, p) { return s + sizes[p]; }, 0), doneBytes = 0, shown = 0;
+        function report(bytes, p) { if (!onProgress) return; shown = Math.max(shown, total ? Math.min(100, Math.round(bytes * 100 / total)) : 0); onProgress({ loadedMB: bytes / 1e6, totalMB: Math.max(total, bytes) / 1e6, pct: shown, file: p }); }
         return todo.reduce(function (chain, p) {
           return chain.then(function () {
-            return fetchInto(c, p, function (loaded, size) { if (size) { total += size - sizes[p]; sizes[p] = size; } if (onProgress) onProgress({ loadedMB: (doneBytes + loaded) / 1e6, totalMB: total / 1e6, pct: total ? Math.min(100, Math.round((doneBytes + loaded) * 100 / total)) : 0, file: p }); })
-              .then(function () { doneBytes += sizes[p]; });
+            var got = 0;
+            return fetchInto(c, p, function (loaded, size) { got = loaded; var want = Math.max(sizes[p], size || 0, loaded); total += want - sizes[p]; sizes[p] = want; report(doneBytes + loaded, p); })
+              .then(function () { total += got - sizes[p]; sizes[p] = got; doneBytes += got; report(doneBytes, p); });
           });
         }, Promise.resolve());
       });

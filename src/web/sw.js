@@ -6,9 +6,13 @@
    Icons and the manifest: cache first.
    Board Ready (the boardready/ folder of this site) is its own app with its own worker. Until that worker is installed,
    which is every reader's first visit there, this worker is the one in charge of Board Ready's pages, so it leaves
-   them alone: answering for them opened this guide's saved page at Board Ready's address after 3 slow seconds. */
+   them alone: answering for them opened this guide's saved page at Board Ready's address after 3 slow seconds.
+   Only this guide's own folder is answered at all. The app voices live beside it on the same site (/51C-voices/, about
+   93 MB for the engine and one voice) and core/12-voices.js keeps them in their own cache, 'b2b-voices-v1'; before
+   0.35.6 this worker also saved every voice file it saw into the guide's cache, so each download was stored twice. */
 var BUILD = '__BUILD_ID__';
 var CACHE = 'b2b-guide-' + BUILD;
+var ROOT = new URL('./', self.location).pathname;                     // "/51C/" on the website
 var OTHER_APP = new URL('./boardready/', self.location).pathname;   // "/51C/boardready/" on the website
 var CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
@@ -24,7 +28,8 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   var url = new URL(req.url);
-  if (url.pathname.indexOf(OTHER_APP) === 0) return;                      // Board Ready's own pages and files: not this worker's
+  if (url.pathname.indexOf(ROOT) !== 0) return;                          // not this guide's folder: the app voices
+  if (url.pathname.indexOf(OTHER_APP) === 0) return;                     // Board Ready's own pages and files: not this worker's
   if (/version\.json$/.test(url.pathname)) return;                       // always from the network
   if (/\.(mp4|webm|vtt)$/.test(url.pathname)) return;                     // the intro video streams in ranges: the browser fetches it itself
   var isPage = req.mode === 'navigate' || /\/$|\.html$/.test(url.pathname);
