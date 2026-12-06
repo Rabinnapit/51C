@@ -164,7 +164,193 @@ def patch_2026_12_05_usc(mods):
         it["checked_on"] = "2026-12-05"
 
 
-PATCHES = [patch_2026_10_29, patch_2026_10_29_links, patch_2026_12_05_usc]
+import re as _re
+
+# Names that changed, as B2B Exam Prep already writes them (owner's request, 6 Dec 2026). Official titles keep the
+# name they were issued under (the DoD Source Selection Procedures, DoD FMR, DoDI, DoDAAC, 2018 and 2024 deviations,
+# statute and clause titles); a quotation from a statute keeps its words.
+_KEEP = [
+    r"DoD Source Selection Procedures", r"DoD SSP", r"DoD Other Transactions Guide", r"DoD OT Guide",
+    r"DoD Grants? and Agreements?(?: Regulations?)?", r"DoD 5500\.07-R", r"DoD Government Charge Card Guidebook",
+    r"DoD GPC Guidebook", r"DoD IG", r"DoD Inspector General", r"DoD FMR", r"DoD Financial Management Regulation",
+    r"DoD Enterprise Software Initiative", r"DoD ESI", r"DoD Assessment", r"DoD Standard for Contracting Officer",
+    r"DoD Officials", r"DoD Components?", r"DoD Class Deviation 20(?:18|24)", r"DPC memo", r"-DPC\b",
+    r"USD\(AT&L\)", r"Authority of the Department of Defense to carry out certain prototype projects",
+    r"Exercise of authority by Secretary of Defense", r"solicitation of sources by the Department of Defense",
+    r"subcontract for the Department of Defense", r"the study decks still say FPDS-NG",
+    r'The answer said "Issue draft PWS on FBO"', r"Older decks and policy memos still say DAU", r"\(formerly DAU\)", r"formerly DAU", r"DAU renamed",
+]
+_RULES = [
+    # WarU, formerly DAU
+    (r"the DAU \(WARU\) contracting courses", "the WarU contracting courses"),
+    (r"\bDAU courses\b", "WarU (formerly DAU) courses"),
+    (r"\bDAU Tests\b", "WarU tests"), (r"\bDAU coursework\b", "WarU coursework"),
+    (r"\(DAU, etc\.\)", "(WarU, etc.)"), (r"point them to DAU\.", "point them to WarU."),
+    (r" Audit flag: per AGENT_BRIEF, DAU/WARU naming is unverified and should read 'DAU \(WARU\) Acquipedia'\.", ""),
+    (r", which per the agent brief should read 'DAU \(WARU\) Acquipedia' until the naming is confirmed", " (WarU, formerly DAU)"),
+    # ACWS, not PD2 (the Army retired PD2 for ACWS)
+    (r"that is replacing PD2 and PADDS", "that replaced PD2 and is replacing PADDS"),
+    (r"\ba PD2 Modification / Close out action", "an ACWS modification / closeout action"),
+    (r"\bPD2\b", "ACWS"),
+    # FPDS: the FAR still names it; only the old NG suffix and FPDS.gov are gone
+    (r"\(now SAM\.gov contract data, formerly FPDS-NG\)", "(now the contract award data in SAM.gov, formerly searched on FPDS.gov)"),
+    (r"\(CAR's\)", "(CARs)"), (r"\bFPDS-NG\b", "FPDS"),
+    # FAPIIS: since 17 Nov 2026 the FAR says responsibility/qualification (R/Q) records, created in SAM.gov
+    (r"report termination information to the Federal Awardee Performance and Integrity Information System",
+     "report termination information to the responsibility/qualification (R/Q) records in SAM.gov (formerly FAPIIS)"),
+    (r"I report it in CPARS and FAPIIS\.", "I report it in CPARS and in the R/Q records in SAM.gov (formerly FAPIIS)."),
+    (r"CPARS/FAPIIS reporting", "CPARS and SAM.gov R/Q reporting"),
+    (r"information available through FAPIIS", "information available through the R/Q records in SAM.gov (formerly FAPIIS)"),
+    (r"negative information included in FAPIIS", "negative information in those records"),
+    (r"report it to FAPIIS", "report it in the R/Q records in SAM.gov (formerly FAPIIS)"),
+    (r"FAPIIS reporting of terminations", "R/Q record reporting (formerly FAPIIS) of terminations"),
+    (r"\(FAPIIS termination reporting;", "(R/Q record termination reporting, formerly FAPIIS;"),
+    (r"final-decision language and FAPIIS", "final-decision language and an R/Q record in SAM.gov"),
+    (r"in the FAPIIS module of CPARS", "in the R/Q records in SAM.gov (formerly the FAPIIS module of CPARS)"),
+    (r"Within 3 calendar days FAPIIS must show", "Within 3 calendar days the R/Q records in SAM.gov (formerly FAPIIS) must show"),
+    (r"FAPIIS entries within 3 calendar days", "R/Q record entries in SAM.gov within 3 calendar days"),
+    (r"FAPIIS within 3 calendar days", "R/Q records within 3 calendar days"),
+    (r"^FAPIIS, together with", "The R/Q records in SAM.gov (formerly FAPIIS), together with"),
+    (r"FAPIIS carries termination history", "The R/Q records in SAM.gov (formerly FAPIIS) carry termination history"),
+    (r"\); FAPIIS\b", "); the R/Q records in SAM.gov (formerly FAPIIS)"),
+    (r"before FAPIIS information becomes publicly available", "before R/Q record information in SAM.gov becomes publicly available"),
+    (r"non-public segment of FAPIIS", "non-public segment of the R/Q records in SAM.gov"),
+    (r"\bFAPIIS has two segments", "The R/Q records in SAM.gov (formerly FAPIIS) have two segments"),
+    (r"pulls SAM, FAPIIS, and other data", "pulls SAM.gov registration, R/Q (formerly FAPIIS) and other data"),
+    (r"the KO reviews FAPIIS", "the KO reviews the R/Q records in SAM.gov (formerly FAPIIS)"),
+    (r"exclusions, FAPIIS, and \(since", "exclusions, the responsibility/qualification (R/Q) records (called FAPIIS until November 2026), and (since"),
+    (r"report the action to FAPIIS", "post the action in the R/Q records in SAM.gov (formerly FAPIIS)"),
+    (r"\(including FAPIIS\)", "(including the R/Q records in SAM.gov, formerly FAPIIS)"),
+    (r"Check FAPIIS for", "Check the R/Q records in SAM.gov (formerly FAPIIS) for"),
+    (r"SAM, exclusions, FAPIIS, performance", "SAM, exclusions, R/Q records, performance"),
+    (r"reported in CPARS and FAPIIS", "reported in CPARS and the R/Q records in SAM.gov"),
+    (r"9\.104-6 FAPIIS \(above SAT\)", "9.104-6 R/Q records in SAM.gov, formerly FAPIIS (above SAT)"),
+    (r"written notice content, FAPIIS reporting", "written notice content, R/Q record reporting"),
+    # retired systems and sites
+    (r"\bEPLS Listing\b", "SAM exclusions listing"),
+    (r"CPARS and PPIRS-type records", "CPARS (which absorbed PPIRS)"),
+    (r"posted at FedBizOpps \(https://www\.fbo\.gov\)", "posted on SAM.gov (https://sam.gov), the governmentwide point of entry"),
+    (r"Issue draft PWS on FBO\b", "Issue the draft PWS on SAM.gov"),
+    (r"posted on beta\.sam\.gov", "posted on SAM.gov"),
+    (r"Separately worth a content pass: the answer says \"Issue the draft PWS on SAM\.gov\", and FBO \(FedBizOpps\) was retired into SAM\.gov / the GPE\. That is a substance fix, not a citation fix, so it was left alone here\.",
+     "The answer said \"Issue draft PWS on FBO\"; FBO (FedBizOpps) was retired into SAM.gov, the GPE, and the 6 Dec 2026 names pass changed it to SAM.gov."),
+    # Truthful Cost or Pricing Data, formerly the Truth in Negotiations Act
+    (r"Truth in Negotiations Act \(TINA\)", "Truthful Cost or Pricing Data (TINA)"),
+    (r"\bThe Truth in Negotiations Act\b", "The Truthful Cost or Pricing Data statute (TINA)"),
+    (r"\bTruth in Negotiations Act\b", "Truthful Cost or Pricing Data statute (TINA)"),
+    # offices and titles
+    (r"\bDPC\b", "DPCAP"),
+    (r"\bCO\b", "KO"),
+    (r"(?<!the policy's term: )Acquisition, Technology and Logistics \(AT&L\) position",
+     "acquisition-coded position (the policy's term: Acquisition, Technology and Logistics (AT&L) position)"),
+    (r"\bAT&L[- ]designated position", "acquisition-coded (AT&L-designated) position"),
+    (r"\bdesignated AT&L position", "designated acquisition-coded (AT&L) position"),
+    (r"\bAT&L (position|designation)", r"acquisition-coded (AT&L) \1"),
+    # commercial products and commercial services (the FAR's terms since December 2021)
+    (r"\bCommercial Items\b", "Commercial Products and Services"),
+    (r"\bcommercial items, services or mature product lines", "commercial products and services, or mature product lines"),
+    (r"\bcommercial items and routine services", "commercial products and routine services"),
+    (r"\bcommercial items\b", "commercial products and services"),
+    (r"\bCommercial items\b", "Commercial products and services"),
+    (r"\bCommercial Item\b", "Commercial product or service"),
+    (r"\b(the|brand-name) commercial item\b", r"\1 commercial product"),
+    (r"\bcommercial item\b", "commercial product or service"),
+    # Department of War (the secondary name since September 2025; the app's own wording uses it, as B2B does)
+    (r"OSD recently implemented", "DoW recently implemented"), (r"\bOSD (tracks?)\b", r"DoW \1"),
+    (r"does OSD track", "does DoW track"),
+    (r"above \$500 million OSD", "above $500 million USD(A&S) or USD(R&E)"),
+    (r"the Army SPE and OSD", "the Army SPE and USD(A&S) or USD(R&E)"),
+    (r"OSD's DFARS RFO class deviation index", "DPCAP's DFARS RFO class deviation index"),
+    (r"\bSecDef\b", "SecWar"),
+    (r"Secretary of Defense", "Secretary of War"),
+    (r"Department of Defense", "Department of War"),
+    (r"\bDoD\b", "DoW"),
+]
+_KEEP_RE = _re.compile("|".join("(?:%s)" % k for k in _KEEP))
+_RULES_RE = [(_re.compile(p, _re.M), r) for p, r in _RULES]
+_SKIP_KEYS = {"url", "id", "tags", "href", "sources", "term"}
+_SKIP_TERMS = {"DoW", "DoD", "CO", "FAPIIS", "R/Q records", "WarU", "ACQuipedia"}   # entries that name the old term on purpose
+
+
+def _rename(s):
+    keep = []
+    def hold(m):
+        keep.append(m.group(0))
+        return "\x00%d\x00" % (len(keep) - 1)
+    t = _KEEP_RE.sub(hold, s)
+    for rx, rep in _RULES_RE:
+        t = rx.sub(rep, t)
+    return _re.sub("\x00(\\d+)\x00", lambda m: keep[int(m.group(1))], t)
+
+
+def _walk(o):
+    if isinstance(o, dict):
+        if o.get("term") in _SKIP_TERMS:
+            return
+        for k in list(o):
+            if k in _SKIP_KEYS:
+                continue
+            v = o[k]
+            if isinstance(v, str):
+                o[k] = _rename(v)
+            else:
+                _walk(v)
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            if isinstance(v, str):
+                o[i] = _rename(v)
+            else:
+                _walk(v)
+
+
+def patch_2026_12_06_terms(mods):
+    """Current names, as B2B Exam Prep writes them (owner's request, 6 Dec 2026): WarU (formerly DAU), ACWS (PD2
+    retired), SAM.gov (FedBizOpps, beta.sam.gov, EPLS), CPARS (PPIRS), the R/Q records in SAM.gov (FAPIIS; FAR Council,
+    "FAR Updates to Align with Integrity Records Transition to SAM.gov", 18 Nov 2026, read live 6 Dec 2026), Truthful
+    Cost or Pricing Data (TINA), DPCAP (DPC), KO (the Army's abbreviation), acquisition-coded (AT&L) positions,
+    commercial products and services (the FAR's terms since December 2021) and the Department of War (DoW) in the app's
+    own wording. FPDS stays where the FAR names it (RFO FAR 4.301); only "FPDS-NG" goes. PADDS stays: ACC Contracting
+    Note 26-03 (May 2026) still has the PADDS profile step."""
+    for name in ("questions", "mcq", "games", "glossary", "primers", "process", "regulations", "resources", "rubric_board", "units"):
+        if name in mods:
+            _walk(mods[name])
+    g = mods.get("glossary")
+    if isinstance(g, list):
+        it = _by(g, "term", "DAU (WARU) Acquipedia")
+        if it:
+            it.update({"term": "ACQuipedia", "expansion": "WarU's acquisition encyclopedia (formerly DAU Acquipedia)",
+                       "definition": "WarU's online reference articles on acquisition topics at waru.edu (dau.edu addresses redirect there). Useful for board prep on fiscal law, contract types, and source selection basics, but always cite the FAR, DFARS, or statute at the board.",
+                       "cite": "waru.edu ACQuipedia"})
+        it = _by(g, "term", "FAPIIS")
+        if it:
+            it["definition"] = ("The former name of the responsibility and integrity records a KO reviews before an award above the SAT: "
+                                "terminations for default or cause, defective pricing determinations, nonresponsibility determinations and administrative agreements. "
+                                "Since 17 November 2026 the FAR calls them the responsibility/qualification (R/Q) records, and Government users create them in SAM.gov, no longer in CPARS.gov. "
+                                "Older slides and questions still say FAPIIS: it is the same thing.")
+        it = _by(g, "term", "DoW")
+        if it:
+            it["definition"] = ("The Department of Defense's secondary name since the September 2025 executive order, and the name this app uses, as the Secretary of War, WarU and DPCAP memos do. "
+                                "Statutes (title 10), the DFARS title and documents issued earlier still say 'Department of Defense' and 'DoD', and titles such as the DoD Source Selection Procedures keep their names, "
+                                "so both are correct in a board answer; say which document you are quoting.")
+        _ensure(g, "term", "R/Q records", {"term": "R/Q records", "expansion": "Responsibility/qualification records in SAM.gov (formerly FAPIIS)",
+            "definition": "The integrity records a KO reviews before an award above the SAT and weighs in the responsibility determination: terminations for default or cause, defective pricing determinations, nonresponsibility determinations and administrative agreements. Since 17 November 2026 Government users create them in SAM.gov; the KO posts a covered action within 3 calendar days. Older material calls them FAPIIS.",
+            "domain": "Responsibility & Exclusions", "cite": "RFO FAR 9.104-6; RFO FAR subpart 42.11"})
+        _ensure(g, "term", "DoD", {"term": "DoD", "expansion": "Department of Defense (now also the Department of War, DoW)",
+            "definition": "The department's statutory name. Since September 2025 it also uses Department of War (DoW), which this app uses. Statutes, the DFARS and documents issued under the old name still say DoD.",
+            "domain": "General Contracting", "cite": ""})
+        _ensure(g, "term", "CO", {"term": "CO", "expansion": "Contracting Officer",
+            "definition": "How the FAR and other agencies abbreviate contracting officer. The Army writes KO, and so does this app.",
+            "domain": "Authority, Ethics & Leadership", "cite": "RFO FAR 2.101"})
+    regs = mods.get("regulations")
+    if isinstance(regs, dict):
+        _ensure(regs.setdefault("updates", []), "id", "rq-records-2026-11", {
+            "id": "rq-records-2026-11", "date": "2026-11-17", "title": "FAPIIS name retired: integrity records are created in SAM.gov", "status": "verified",
+            "text": "From 17 November 2026 Government users create integrity records in SAM.gov and no longer in CPARS.gov. The FAR Council changed the model deviation text in FAR Part 9 and subpart 42.11 to match: the KO still reviews the records before an award above the SAT and weighs them in the responsibility determination, but the FAR now calls them the responsibility/qualification (R/Q) records in SAM.gov, not FAPIIS. Each agency adopts the change in its own deviation, so DoW's wording may follow later. Older slides and questions that say FAPIIS mean the same records.",
+            "url": "https://www.acquisition.gov/content/far-updates-align-integrity-records-transition-sam.gov",
+            "source": "FAR Council, FAR Updates to Align with Integrity Records Transition to SAM.gov (18 Nov 2026), read live 6 Dec 2026"})
+
+
+PATCHES = [patch_2026_10_29, patch_2026_10_29_links, patch_2026_12_05_usc, patch_2026_12_06_terms]
 
 
 def apply(mods):
@@ -175,14 +361,17 @@ def apply(mods):
 
 
 if __name__ == "__main__":
-    names = ["regulations", "glossary", "primers", "resources", "meta"]
+    names = ["regulations", "glossary", "primers", "resources", "meta", "questions", "mcq", "games", "process", "rubric_board", "units"]
     mods = {}
     for n in names:
         p = DATA / f"{n}.json"
         if p.exists():
             mods[n] = json.loads(p.read_text(encoding="utf-8"))
+    before = {n: json.dumps(o, sort_keys=True) for n, o in mods.items()}
     apply(mods)
     for n, obj in mods.items():
+        if json.dumps(obj, sort_keys=True) == before[n]:
+            continue   # unchanged: keep the file byte for byte (units.json has its own layout)
         p = DATA / f"{n}.json"
         raw = p.read_bytes()
         crlf = b"\r\n" in raw

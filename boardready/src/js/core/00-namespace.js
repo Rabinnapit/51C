@@ -3,7 +3,7 @@
   'use strict';
   window.CORB_DATA = window.CORB_DATA || {};
   var CORB = window.CORB = window.CORB || {};
-  CORB.VERSION = '1.5.0';
+  CORB.VERSION = '1.6.0';
   CORB.DATA = window.CORB_DATA;
   CORB.views = {};
   CORB.viewOrder = [];
@@ -25,8 +25,8 @@
   // 'candidate' is study only, with no board room, projector, content editor or role switching.
   CORB.edition = function () { return (CORB.DATA.meta && CORB.DATA.meta.edition) === 'candidate' ? 'candidate' : 'full'; };
   CORB.isCandidateEdition = function () { return CORB.edition() === 'candidate'; };
-  // The offline candidate edition is built without the AI endpoint code (core/06b-connector-network.js), so the mentor only
-  // retrieves and the app makes no network requests. Views hide every connector setting and mention when this is false.
+  // The offline candidate edition is built without core/06b-connector-network.js (the "Ask an AI" links to Google AI Mode,
+  // ChatGPT and Claude), so Mentor answers from the app only. Views leave those links out, and say so, when this is false.
   CORB.hasConnector = function () { return !!(CORB.connector && CORB.connector.online); };
   // The web edition (tools/build.py marks meta.web) is served from GitHub Pages, installs as an app and updates itself.
   CORB.isWeb = function () { return !!(CORB.DATA.meta && CORB.DATA.meta.web); };

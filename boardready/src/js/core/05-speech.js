@@ -214,6 +214,7 @@
     owner = o.owner && o.owner.nodeType === 1 ? o.owner : null; watchOwner();
     sp.wake();
     var app = !o.device && CORB.voices && CORB.voices.selected && CORB.voices.selected();
+    if (!app && !o.device && CORB.voices && CORB.voices.offerDefault) CORB.voices.offerDefault();   // Amber, the default, is not here yet: ask once
     if (app) {
       var mine = ++queueId; try { if (synth) synth.cancel(); } catch (e) {}
       sp.speaking = true; CORB.emit('speech', { speaking: true });

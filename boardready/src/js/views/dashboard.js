@@ -401,7 +401,7 @@
         ['Work through every ' + w0 + ' question (' + cnt(w0) + ')', 'library', { domain: w0 }],
         hasPrimers ? ['Read the ' + w0 + ' primer', 'primers', { domain: w0 }] : ['Write a one-page summary of ' + w0 + ' in your notes', 'library', { domain: w0 }],
         ['Clear due flashcards every day this week', 'flashcards'],
-        ['Ask the mentor to probe you on ' + w0, 'mentor', { q: 'Probe me with three board questions on ' + w0 + ' and critique my answers.' }]] },
+        ['Ask Mentor to probe you on ' + w0, 'mentor', { q: 'Probe me with three board questions on ' + w0 + ' and critique my answers.' }]] },
       { title: w1 === w2 ? 'Deep dive: ' + w1 : 'Deep dive: ' + w1 + ' and ' + w2, tasks: [
         ['Open every ' + w1 + ' question (' + cnt(w1) + ')', 'library', { domain: w1 }],
         w1 === w2 ? ['Quiz yourself on ' + w1 + ' twice', 'quiz', { domain: w1, n: 10 }] : ['Open every ' + w2 + ' question (' + cnt(w2) + ')', 'library', { domain: w2 }],

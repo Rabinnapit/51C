@@ -214,3 +214,14 @@ a.cite:hover { border-color: var(--accent); color: var(--accent); }
   .switch { min-height: 44px; }
   .rate button { width: 44px; height: 44px; }
 }
+
+/* ---- "Ask an AI" (core/06b-connector-network.js): one block, the same look and words under Mentor's answers in the
+   Ask Mentor bubble and under every answer and critique on the Mentor page ---- */
+.ask-ai { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-lg); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.ask-ai-lbl { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: var(--fs-sm); font-weight: 800; color: var(--ink); }
+.ask-ai-lbl svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
+.ask-ai-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.ask-ai-btn { gap: 6px; }
+.ask-ai-btn svg { width: 13px; height: 13px; opacity: .7; }
+.ask-ai-note { margin: 8px 0 0; font-size: var(--fs-xs); line-height: 1.45; color: var(--muted); }
+@media print { .ask-ai { display: none !important; } }

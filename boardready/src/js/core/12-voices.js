@@ -26,7 +26,32 @@
     { id: 'en_GB-northern_english_male-medium', name: 'Leo', who: 'UK · man', mb: 63, license: 'CC BY-SA 4.0' }];
   V.list = function () { return LIST.slice(); };
   V.get = function (id) { return LIST.filter(function (v) { return v.id === id; })[0] || null; };
-  V.selected = function () { var s = CORB.get('settings.voice', ''); return s && s.indexOf('app:') === 0 ? V.get(s.slice(4)) : null; };
+  // Amber is the default voice (the owner's choice, December 2026): a reader who has never picked a voice hears her once
+  // she is on this device. Until then this device's own voice reads, and the first Read aloud asks once whether to
+  // download her (V.offerDefault, called by core/05-speech.js): about 94 MB is never fetched without a yes.
+  V.DEFAULT_ID = 'en_US-hfc_female-medium';
+  var have = null;   // the voices on this device, once known
+  function refreshHave() { if (V.available) V.downloaded().then(function (ids) { have = ids; }, function () { have = []; }); }
+  V.unset = function () { var s = CORB.get('settings.voice'); return s === undefined || s === null; };
+  V.selected = function () {
+    var s = CORB.get('settings.voice');
+    if (s === undefined || s === null) return V.available && have && have.indexOf(V.DEFAULT_ID) >= 0 ? V.get(V.DEFAULT_ID) : null;
+    return s && s.indexOf('app:') === 0 ? V.get(s.slice(4)) : null;
+  };
+  var offered = false;
+  V.offerDefault = function () {
+    if (offered || !V.available || !V.unset() || !have || have.indexOf(V.DEFAULT_ID) >= 0 || !navigator.onLine) return;
+    offered = true;
+    var v = V.get(V.DEFAULT_ID), need = v.mb + (have.length ? 0 : V.RUNTIME_MB);
+    CORB.ui.confirm('Board Ready reads with ' + v.name + ', a natural US voice, once she is on this device: a one-time download of about ' + need +
+      ' MB, then she works offline. Until then, and if you say not now, this device\'s own voice reads.', { title: 'Download ' + v.name + '?', ok: 'Download ' + v.name, cancel: 'Not now' })
+      .then(function (yes) {
+        if (!yes) { CORB.set('settings.voice', ''); CORB.ui.toast('This device\'s voice keeps reading. Settings → Voice can download ' + v.name + ' any time.', '', 5000); return; }
+        CORB.ui.toast('Downloading ' + v.name + ' (about ' + need + ' MB) in the background. Until she arrives, this device\'s own voice reads.', '', 5000);
+        V.download(v.id).then(function () { CORB.ui.toast(v.name + ' is ready. The next Read aloud uses her.', 'ok', 4000); },
+          function (e) { offered = false; CORB.ui.toast('Could not download ' + v.name + ': ' + (e && e.message || e), 'warn', 6000); });
+      });
+  };
   function url(p) { return BASE + p; }
   function files(id) { return RUNTIME.concat([id + '.onnx.json', id + '.onnx']); }
 
@@ -71,11 +96,13 @@
           });
         }, Promise.resolve());
       });
-    }).then(function () { delete downloads[id]; CORB.emit('voices-changed'); }, function (e) { delete downloads[id]; throw e; });
+    }).then(function () { delete downloads[id]; if (have && have.indexOf(id) < 0) have.push(id); CORB.emit('voices-changed'); }, function (e) { delete downloads[id]; throw e; });
     return downloads[id];
   };
   V.remove = function (id) { return cache().then(function (c) { return Promise.all([id + '.onnx', id + '.onnx.json'].map(function (p) { return c.delete(url(p)); })); }).then(function () { if (engine && engine.id === id) killEngine(); CORB.emit('voices-changed'); }); };
   V.removeAll = function () { return caches.delete(CACHE).then(function () { killEngine(); CORB.emit('voices-changed'); }); };
+  CORB.on('voices-changed', refreshHave);
+  refreshHave();
 
   // ---- the engine: a worker that holds ONNX Runtime, the phonemizer and one voice ----
   var WORKER_SRC = [

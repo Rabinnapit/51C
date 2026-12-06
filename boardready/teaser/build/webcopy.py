@@ -39,7 +39,7 @@ WRITTEN = {
             ["Then say it out loud:", "a timed mock board, scored on a practice rubric."]),
     "L11": ("Then the Arcade: eight games on the same content. In Threshold Run, you race into the lane of the class that can sign.",
             ["Then the Arcade: eight games on the same content.", "In Threshold Run, you race into the lane of the class that can sign."]),
-    "L12a": ("Ask Buddy.", ["Ask Buddy."]),
+    "L12a": ("Ask Mentor.", ["Ask Mentor."]),
     "L12b": ("What goes in the warrant packet?", ["“What goes in the warrant packet?”"]),
     "L12c": ("Answered from the app, on your device.", ["Answered from the app, on your device."]),
     "L13": ("Sign in, and your progress follows you.", ["Sign in, and your progress follows you."]),

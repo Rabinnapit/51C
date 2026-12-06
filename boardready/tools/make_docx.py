@@ -6,7 +6,7 @@ Produces in dist/docx/:
   1 - READ ME FIRST - How to install Board Ready.docx   (instructions)
   2 - BoardReady.html.docx                              (full edition: candidates, board members, facilitators)
   3 - BoardReady-Candidate.html.docx                    (candidate edition: study only)
-  4 - BoardReady-Candidate-Offline.html.docx            (candidate edition without the AI connector)
+  4 - BoardReady-Candidate-Offline.html.docx            (candidate edition without the Ask an AI links)
 Each code document holds the HTML source, one line per paragraph.
 Every code document is round-tripped: the text is read back out of the .docx and compared to the HTML
 character by character. The script fails loudly if anything differs.
@@ -28,7 +28,7 @@ OUT.mkdir(exist_ok=True)
 FILES = [
     ("BoardReady.html", "2 - BoardReady.html.docx", "Full version: candidates, board members and facilitators"),
     ("BoardReady-Candidate.html", "3 - BoardReady-Candidate.html.docx", "Candidate version: study only"),
-    ("BoardReady-Candidate-Offline.html", "4 - BoardReady-Candidate-Offline.html.docx", "Candidate version without the AI connector"),
+    ("BoardReady-Candidate-Offline.html", "4 - BoardReady-Candidate-Offline.html.docx", "Candidate version without the Ask an AI links"),
 ]
 
 
@@ -90,13 +90,13 @@ def readme_doc(out_path: Path, stats):
     doc.add_paragraph("Army email blocks .html attachments, so the app travels inside a Word document as plain text. "
                       "Word turns it back into a working file in about a minute. You need Microsoft Word and the Edge or Chrome browser. "
                       "No administrator rights and no internet connection are needed. The Arcade games are inside the same file.")
-    doc.add_paragraph("There are three versions. BoardReady-Candidate-Offline.html is for candidates and has no AI connector; "
-                      "it is the one to share widely. BoardReady-Candidate.html is the same study app with the "
-                      "optional AI connector. BoardReady.html is the full version, which adds the board room tools for board members and "
+    doc.add_paragraph("There are three versions. BoardReady-Candidate-Offline.html is for candidates and answers from the app only, with no links out to an AI; "
+                      "it is the one to share widely. BoardReady-Candidate.html is the same study app with Mentor's "
+                      "Ask an AI buttons (Google AI Mode, ChatGPT, Claude). BoardReady.html is the full version, which adds the board room tools for board members and "
                       "facilitators. Convert only the one you need.")
     doc.add_heading("Turn a code document back into a file", level=2)
     steps = [
-        "Open the Word document for the version you need: “4 - BoardReady-Candidate-Offline.html.docx” to share with candidates, “3 - BoardReady-Candidate.html.docx” for the candidate version with the AI connector, or “2 - BoardReady.html.docx” for the full version. It looks like hundreds of pages of code; that is expected. If a yellow Protected View bar appears, click Enable Editing. Do not change any text.",
+        "Open the Word document for the version you need: “4 - BoardReady-Candidate-Offline.html.docx” to share with candidates, “3 - BoardReady-Candidate.html.docx” for the candidate version with the Ask an AI buttons, or “2 - BoardReady.html.docx” for the full version. It looks like hundreds of pages of code; that is expected. If a yellow Protected View bar appears, click Enable Editing. Do not change any text.",
         "Choose File, then Save As, then Browse. If you only see Save a Copy, use that.",
         "Pick a folder you can find again, for example a new folder named Board Ready on your Desktop.",
         "Set “Save as type” to “Plain Text (*.txt)”.",

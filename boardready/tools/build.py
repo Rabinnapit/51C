@@ -1,15 +1,16 @@
 """Build the single-file app, in three files, and the web edition.
   python tools/build.py            -> dist/<AppName>.html                    full edition: candidates, board members, facilitators
                                       dist/<AppName>-Candidate.html          candidate edition: study only
-                                      dist/<AppName>-Candidate-Offline.html  candidate edition without the AI connector
+                                      dist/<AppName>-Candidate-Offline.html  candidate edition without the Ask an AI links
                                       dist/web/                               web edition for GitHub Pages: the candidate edition plus
                                                                               core/09-pwa.js (install page, service worker, update bar),
                                                                               manifest, icons, version.json and the files above as downloads
                                       src/index.dev.html                      multi-file full edition, for local preview
 The candidate edition leaves out the board console, study group projector, Board Jeopardy and content editor, and
 sets meta.edition = "candidate" so the app hides role switching, projector mode and the board room passcode.
-The offline candidate edition also leaves out core/06b-connector-network.js (the AI connector and the app's only fetch),
-so the app's own code makes no network requests; the mentor answers from the embedded content only.
+The offline candidate edition also leaves out core/06b-connector-network.js (Mentor's "Ask an AI" links, which open
+Google AI Mode, ChatGPT or Claude in a new tab), so Mentor answers from the embedded content only; the checks below
+confirm that file's own code has no fetch or other network call and no link to those sites.
 Checks: no external script/style/font references, size budget, every referenced file present.
 """
 import json, os, re, sys, datetime, hashlib, shutil
@@ -85,7 +86,7 @@ EDITIONS = {
                   "views_out": CANDIDATE_VIEWS_OUT, "css_out": CANDIDATE_CSS_OUT, "core_out": set()},
     "offline": {"file": f"{app_name}-Candidate-Offline.html", "edition": "candidate",
                 "views_out": CANDIDATE_VIEWS_OUT, "css_out": CANDIDATE_CSS_OUT, "core_out": {"06b-connector-network.js"}},
-    # the web edition: the candidate edition (with the AI connector) plus the install page, service worker and update bar
+    # the web edition: the candidate edition (with the Ask an AI links) plus the install page, service worker and update bar
     "web": {"file": "web/index.html", "edition": "candidate", "views_out": CANDIDATE_VIEWS_OUT, "css_out": CANDIDATE_CSS_OUT, "core_out": set(), "web": True},
 }
 
@@ -400,7 +401,7 @@ if __name__ == "__main__":
             if '"edition":"candidate"' not in ed_html.replace(" ", ""):
                 probs.append(f"{ed}: meta.edition is not set")
         if ed == "offline":   # the file must not be able to contact a server
-            for needle in ("fetch(", "XMLHttpRequest", "sendBeacon", "new WebSocket", "CORE-06B-CONNECTOR-NETWORK"):
+            for needle in ("fetch(", "XMLHttpRequest", "sendBeacon", "new WebSocket", "CORE-06B-CONNECTOR-NETWORK", "chatgpt.com", "claude.ai/new", "udm=50", "ask-ai.html"):
                 if needle in ed_html:
                     probs.append(f"offline: {needle} is still in the file")
         if ed == "web":

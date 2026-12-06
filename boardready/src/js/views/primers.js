@@ -148,7 +148,7 @@
   function goMentor(e) {
     var q = ('Coach me on "' + e.title + '" (' + e.domain + '). What will the board probe, and how should I answer?').slice(0, 200);
     if (has('mentor')) return CORB.go('mentor', { q: q });
-    ui.toast('The mentor is not in this copy yet.', 'warn');
+    ui.toast('Mentor is not in this copy yet.', 'warn');
   }
   function goLibrary(params) { if (has('library')) CORB.go('library', params || {}); else ui.toast('The question library is not in this copy yet.', 'warn'); }
 
@@ -181,7 +181,7 @@
         h('p', {}, 'Primers are mentor-voice explainers, one per topic, grouped by domain with the citations and board angles that matter. This build shipped without the primers module, or the facilitator has not added any. The question library, flashcards and mentor still work.'),
         h('div.row.p-empty-actions', {},
           h('button.btn.primary', { onclick: function () { goLibrary({}); } }, icon('book'), 'Open the question library'),
-          h('button.btn', { onclick: function () { if (has('mentor')) CORB.go('mentor'); else ui.toast('The mentor is not in this copy yet.', 'warn'); } }, icon('chat'), 'Ask the mentor')))));
+          h('button.btn', { onclick: function () { if (has('mentor')) CORB.go('mentor'); else ui.toast('Mentor is not in this copy yet.', 'warn'); } }, icon('chat'), 'Ask Mentor')))));
   }
   function renderMissing(root, id, all) {
     root.appendChild(h('div.p-empty-wrap', {},
@@ -367,7 +367,7 @@
       h('div.p-actions', {},
         readControl('lg'),
         h('button.btn', { onclick: function () { goQuiz(e.domain); } }, icon('quiz'), 'Quiz me on this domain'),
-        h('button.btn', { onclick: function () { goMentor(e); } }, icon('chat'), 'Ask the mentor about this'),
+        h('button.btn', { onclick: function () { goMentor(e); } }, icon('chat'), 'Ask Mentor about this'),
         speechBtn));
 
     var callout = null;
@@ -387,7 +387,7 @@
         secWrap.appendChild(sec);
       });
     } else {
-      secWrap.appendChild(h('div.callout.info', {}, icon('info'), h('div', {}, h('b', {}, 'This primer has no sections yet'), 'Use the board angles and related questions below, and ask the mentor for the explanation.')));
+      secWrap.appendChild(h('div.callout.info', {}, icon('info'), h('div', {}, h('b', {}, 'This primer has no sections yet'), 'Use the board angles and related questions below, and ask Mentor for the explanation.')));
     }
 
     // key cites
@@ -477,7 +477,7 @@
       h('div.p-toc', {},
         h('div.p-toc-head', {}, h('span.eyebrow', {}, 'On this page'), h('span.muted.small.p-toc-time', {}, icon('clock'), e.minutes + ' min')),
         toc.length ? tocList : h('p.muted.small', {}, 'Nothing to navigate yet.'),
-        h('div.p-toc-foot', {}, readControl('sm'), h('button.btn.sm.ghost', { onclick: function () { goMentor(e); } }, icon('chat'), 'Ask mentor'))));
+        h('div.p-toc-foot', {}, readControl('sm'), h('button.btn.sm.ghost', { onclick: function () { goMentor(e); } }, icon('chat'), 'Ask Mentor'))));
 
     // assemble
     var bar = h('div.p-progress', { 'aria-hidden': 'true' }, h('span'));

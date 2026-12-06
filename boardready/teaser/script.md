@@ -1,4 +1,7 @@
-# Board Ready intro video: script, claims, shots and build (v1.2, 5 December 2026)
+# Board Ready intro video: script, claims, shots and build (v1.3, 6 December 2026)
+
+v1.3 (6 December 2026, with Board Ready 1.6.0): the chat bubble is "Ask Mentor" now (line L12a and its caption card
+say so), and the whole cut was filmed again on 1.6.0. Same timeline, 119.2 s.
 
 v1.2 (5 December 2026, with Board Ready 1.5.0): after the crosswalk, a new shot ("source", 4.8 s, line L07b) opens the
 new number's link: acquisition.gov's RFO Part 6 comes up at FAR 6.103-1, under an address bar. Everything after it is
@@ -9,7 +12,7 @@ thresholds left the regulation shot (2.4 s shorter), so the film still runs 114.
 29 November 2026 with Board Ready 1.4.0.
 
 A 119-second introduction, made the same way as the B2B Exam Prep teaser (`<repo>/teaser/`): real screens of the app
-(1.5.0) driven by a visible cursor (or taps), one narrator, captions, three title cards, and a procedural music bed
+(1.6.0) driven by a visible cursor (or taps), one narrator, captions, three title cards, and a procedural music bed
 whose hits land on the cuts. There are two cuts of one film, on one timeline, with one sound mix and one captions file:
 
 - **wide**, 1920 x 1080: the app in a 1280 x 720 window filmed at 2x, captions at the lower left.
@@ -67,7 +70,7 @@ or the DoW. No other person is named anywhere.
 | 1:03 | L09 | A quiz that explains every choice, right or wrong. |
 | 1:10 | L10 | Then say it out loud: a timed mock board, scored on a practice rubric. |
 | 1:17 | L11 | Then the Arcade: eight games on the same content. In Threshold Run, you race into the lane of the class that can sign. |
-| 1:27 | L12 | Ask Buddy. — What goes in the warrant packet? — Answered from the app, on your device. |
+| 1:27 | L12 | Ask Mentor. — What goes in the warrant packet? — Answered from the app, on your device. |
 | 1:34 | L13 | Sign in, and your progress follows you. |
 | 1:39 | L14 | On your phone, your laptop, or your tablet. New versions arrive by themselves. No app store. Free. |
 | 1:49 | L15 | Built by a 51C, for warrant board candidates. Board Ready. Sign with authority. |
@@ -91,7 +94,7 @@ The voice says FAR as a word, so its line is spelled "far". The written captions
 | 1:02 | quiz | what an indefinite-quantity award must obligate; the right choice; a reason for every choice |
 | 1:10 | mock | Q0130 (allowable and allocable costs); the clock; the model answer; a score on the rubric |
 | 1:17 | arcade | HIT · the lobby; Threshold Run, a $92K action: from lane II into lane I, the gate opens. In the tall cut, the action and the four classes are also written large under the game, read live from the game |
-| 1:26 | buddy | the bubble; the question typed; the packet as a numbered list |
+| 1:26 | buddy | the Ask Mentor bubble; the question typed; the packet as a numbered list |
 | 1:34 | signin | Sign in, and the account screen |
 | 1:38 | phone | "On your phone. On your laptop. On your tablet." / "New versions arrive by themselves." / "Free. No app store." with a phone showing the dashboard, a flashcard and the Arcade |
 | 1:48 | c_end | HIT · Board Ready, "Sign with authority.", the QR code of the app's address; fade out |

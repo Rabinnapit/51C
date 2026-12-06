@@ -1,5 +1,6 @@
-/* Buddy, the study buddy (core/11-buddy.js): the chat bubble on every page of the shell and the chat panel.
-   The same look as B2B Exam Prep's Buddy. */
+/* The Ask Mentor chat bubble (core/11-buddy.js): the bubble on every page of the shell and the chat panel. The class
+   names keep the old name (buddy); the reader sees Mentor. The same look as B2B Exam Prep's Buddy. The "Ask an AI"
+   block under an answer is styled in 03-components.css (.ask-ai), the same as on the Mentor page. */
 .buddy-fab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 90;
   display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px 12px 14px; border: 0; border-radius: var(--r-pill); cursor: pointer;
   background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 800; box-shadow: var(--shadow-lg); }

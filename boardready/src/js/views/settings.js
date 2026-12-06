@@ -1,12 +1,12 @@
 /* VIEW: settings — every preference in the app, on one page.
    Layout: page head, storage banner, sticky section index beside a stack of setting cards
-   (Profile, Appearance, Voice, AI connector, Board room, Data). Version and sources live on the About page.
-   Data: CORB.DATA.units, CORB.DATA.meta, CORB.DATA.process.warrant_classes, CORB.connector.PROVIDERS.
+   (Your account, Profile, Appearance, Get the app, Voice, Board room, Data). Version and sources live on the About page.
+   There is no AI setting: Mentor's "Ask an AI" buttons (core/06b-connector-network.js) need no key and no setup.
+   Data: CORB.DATA.units, CORB.DATA.meta, CORB.DATA.process.warrant_classes.
    Every card degrades on its own: a missing data module only removes its own control, never throws.
    Persists: profile.name/role/unit/targetClass/started/theme, settings.* (hideAnswersDefault,
-   showDrafts, tts, ttsRate, ttsTone, voice, projector, boardPasscode, connector.*). The Voice card's list and its app
-   voice downloads (CORB.voices, web edition only) are B2B Exam Prep's Read aloud picker in this page's look.
-   The API key lives only in this browser (CORB.store writes it to its own key) and is stripped from every exported file. */
+   showDrafts, tts, ttsRate, ttsTone, voice, projector, boardPasscode). The Voice card's list and its app
+   voice downloads (CORB.voices, web edition only) are B2B Exam Prep's Read aloud picker in this page's look. */
 (function () {
   'use strict';
   var CORB = window.CORB, ui = CORB.ui, h = ui.h, icon = ui.icon, util = CORB.util;
@@ -17,13 +17,11 @@
     { id: 'appearance', title: 'Appearance', icon: 'sun', blurb: CORB.isCandidateEdition() ? 'Theme, text size and answers' : 'Theme, text size, projector mode and answers' },
     { id: 'app', title: 'Get the app', icon: 'download', blurb: (CORB.isWeb && CORB.isWeb()) ? 'Install it on a phone or computer, or download a copy for computers without internet' : 'The newest version is on the website, where it installs as an app' },
     { id: 'voice', title: 'Voice', icon: 'volume', blurb: 'Read questions aloud' },
-    { id: 'ai', title: 'AI connector', icon: 'spark', blurb: 'Optional endpoint for the mentor and mock-board feedback' },
     { id: 'boardroom', title: 'Board room', icon: 'key', blurb: 'Keep candidates out of the scoring views' },
     { id: 'data', title: 'Your data', icon: 'download', blurb: 'Save notes, export, import, reset' }
   ];
 
   var R = null;            // live DOM references for the current render
-  var testResult = null;   // {kind, title, detail} kept across re-renders (theme/role toggles re-render)
   var pendingScroll = null;// section to scroll back to after a re-render we caused
   var fieldId = 0;
 
@@ -32,11 +30,10 @@
   function hasView(id) { return !!(CORB.views && CORB.views[id]); }
   function sec(id) { for (var i = 0; i < SECTIONS.length; i++) { if (SECTIONS[i].id === id) return SECTIONS[i]; } return SECTIONS[0]; }
   function cand() { return CORB.isCandidateEdition(); }
-  function online() { return CORB.hasConnector(); }
   // accounts exist on the website and the installed app only (core/10-account.js is left out of the single files)
   function accounts() { return !!safe(function () { return CORB.account && CORB.account.ready(); }, false); }
   function signedIn() { return accounts() && !!safe(function () { return CORB.account.signedIn(); }, false); }
-  function shown(id) { return !(cand() && id === 'boardroom') && !(!online() && id === 'ai') && !(id === 'app' && !meta().site_url && !(CORB.isWeb && CORB.isWeb())) && !(id === 'account' && !accounts()); }
+  function shown(id) { return !(cand() && id === 'boardroom')  && !(id === 'app' && !meta().site_url && !(CORB.isWeb && CORB.isWeb())) && !(id === 'account' && !accounts()); }
   function arr(v) { return Array.isArray(v) ? v : []; }
   function str(v) { return v == null ? '' : String(v); }
   function meta() { return (CORB.DATA && CORB.DATA.meta) || {}; }
@@ -190,12 +187,14 @@
     var dlBar = h('div.bar', { role: 'progressbar', 'aria-label': 'Download progress', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, dlFill);
     var dl = h('div.set-dl', { hidden: true }, dlText, dlBar);
     function progress(pct) { pct = Math.max(0, Math.min(100, Math.round(Number(pct) || 0))); dlFill.style.width = pct + '%'; dlBar.setAttribute('aria-valuenow', String(pct)); }
+    // a reader who never picked a voice has Amber, the default (core/12-voices.js): the list shows her as chosen
+    function current() { var raw = CORB.get('settings.voice'); return (raw === undefined || raw === null) && AV && AV.DEFAULT_ID ? 'app:' + AV.DEFAULT_ID : str(raw); }
     function fill() {
-      var list = safe(function () { return CORB.speech.voices ? CORB.speech.voices() : []; }, []) || [], cur = str(CORB.get('settings.voice', ''));
+      var list = safe(function () { return CORB.speech.voices ? CORB.speech.voices() : []; }, []) || [], cur = current();
       sel.innerHTML = '';
       sel.appendChild(h('option', { value: '' }, 'Best voice on this device' + (list[0] ? ': ' + list[0].name : '')));
       function group(label, items) { if (!items.length) return; var g = h('optgroup', { label: label }); items.forEach(function (v) { g.appendChild(h('option', { value: v.id }, v.name)); }); sel.appendChild(g); }
-      if (AV) group('App voices: download once, then offline', AV.list().map(function (v) { return { id: 'app:' + v.id, name: v.name + ' · ' + v.who + (haveIds.indexOf(v.id) >= 0 ? ' · downloaded' : ' · ' + v.mb + ' MB') }; }));
+      if (AV) group('App voices: download once, then offline', AV.list().map(function (v) { return { id: 'app:' + v.id, name: v.name + ' · ' + v.who + (v.id === AV.DEFAULT_ID ? ' · default' : '') + (haveIds.indexOf(v.id) >= 0 ? ' · downloaded' : ' · ' + v.mb + ' MB') }; }));
       group(AV ? 'Natural voices on this device' : 'Natural voices', list.filter(function (v) { return v.natural; }));
       group(AV ? 'Standard voices on this device' : 'Standard voices', list.filter(function (v) { return !v.natural; }));
       var isApp = cur.indexOf('app:') === 0 && AV && AV.get(cur.slice(4));
@@ -206,8 +205,12 @@
     var offChanged = CORB.on('voices-changed', function () { if (!sel.isConnected) { offChanged(); return; } if (AV) AV.downloaded().then(function (ids) { haveIds = ids; fill(); paintManage(); }); });
     function pick(val) { safe(function () { CORB.speech.setVoice(val); }, null); toastSaved(); sample(); }
     sel.addEventListener('change', function () {
-      var val = sel.value, prev = str(CORB.get('settings.voice', ''));
+      var val = sel.value, prev = current();
       if (val.indexOf('app:') !== 0 || !AV) { pick(val); return; }
+      getApp(val, prev);
+    });
+    // an app voice: chosen at once when it is on this device, downloaded first (with the bar) when it is not
+    function getApp(val, prev) {
       var v = AV.get(val.slice(4)); if (!v) { sel.value = prev; return; }
       AV.ready(v.id).then(function (ready) {
         if (ready) { pick(val); return; }
@@ -218,14 +221,20 @@
           .then(function () { dl.hidden = true; sel.disabled = false; safe(function () { CORB.speech.setVoice(val); }, null); ui.toast(v.name + ' is ready and works offline from now on.', 'ok', 4000); if (sel.isConnected) sample(); },
             function (err) { dl.hidden = true; sel.disabled = false; sel.value = prev; ui.toast('Could not download ' + v.name + ': ' + str(err && err.message || err), 'danger', 6000); });
       });
-    });
+    }
     // the downloaded app voices, each with its Remove button; the files are shared with B2B Exam Prep in this browser
     var manage = h('div.set-voice-manage', {});
+    var getDefault = h('div.set-voice-get', { hidden: true });   // "Download Amber" while the default is not on this device
     function paintManage() {
       if (!AV) return;
       AV.downloaded().then(function (ids) {
         haveIds = ids;
         manage.innerHTML = '';
+        var cur = current(), want = cur.indexOf('app:') === 0 ? AV.get(cur.slice(4)) : null;
+        getDefault.innerHTML = ''; getDefault.hidden = !(want && ids.indexOf(want.id) < 0);
+        if (!getDefault.hidden) getDefault.appendChild(h('button.btn.sm.primary', { type: 'button', onclick: function () { getApp('app:' + want.id, ''); } },
+          icon('download'), 'Download ' + want.name + ' (about ' + (want.mb + (ids.length ? 0 : AV.RUNTIME_MB)) + ' MB, once)'),
+          h('span.small.muted', {}, ' Until then this device\'s own voice reads.'));
         if (!ids.length) { manage.appendChild(h('span.small.muted', {}, 'No app voice is downloaded yet. Pick one in the list to download it.')); return; }
         ids.forEach(function (id) {
           var v = AV.get(id); if (!v) return;
@@ -247,10 +256,10 @@
     }
     paintManage();
     var about = AV ? h('details.set-more', {}, h('summary', {}, 'About the app voices'),
-      h('p.small.muted', {}, 'Four voices that run inside the app: Amber and Joe (US), Cori and Leo (UK); Joe and Leo are men. Each is a one-time download of about 63 MB, plus 31 MB for the speech engine the first time; after that they work offline and sound the same on every phone. Download on Wi-Fi. They come from the owner\'s GitHub page, not from a cloud service: nothing you read is sent anywhere. B2B Exam Prep uses the same downloads, so in this browser a voice downloaded in one app is ready in the other.'),
+      h('p.small.muted', {}, 'Four voices that run inside the app: Amber (the default) and Joe (US), Cori and Leo (UK); Joe and Leo are men. Each is a one-time download of about 63 MB, plus 31 MB for the speech engine the first time; after that they work offline and sound the same on every phone. Download on Wi-Fi. They come from the owner\'s GitHub page, not from a cloud service: nothing you read is sent anywhere. B2B Exam Prep uses the same downloads, so in this browser a voice downloaded in one app is ready in the other.'),
       manage) : null;
     var tip = safe(function () { return CORB.speech.ios; }, false) ? h('div.hint', {}, 'No sound on an iPhone or iPad? Turn the volume up and check Silent mode (the switch or Action button on the side).') : null;
-    return { select: sel, progress: dl, tip: tip, about: about, app: !!AV };
+    return { select: sel, progress: dl, getDefault: getDefault, tip: tip, about: about, app: !!AV };
   }
 
   function voiceCard() {
@@ -295,7 +304,7 @@
         onchange: function (v) { if (!v) safe(function () { CORB.speech.stop(); }, null); save('settings.tts', v, { message: v ? 'Read aloud on' : 'Read aloud off' }); }
       })),
       h('div.field.set-field', {},
-        h('label', { 'for': voiceSel.id = fid() }, 'Voice'), voiceSel, pk.progress,
+        h('label', { 'for': voiceSel.id = fid() }, 'Voice'), voiceSel, pk.progress, pk.getDefault,
         h('div.hint', {}, (pk.app ? 'App voices run inside the app and sound the same on every phone, after a one-time download. The other voices come from your phone or computer; natural ones sound like a person. ' : 'Voices come from your phone or computer; natural ones sound like a person. ') + 'The list shows the best first.'),
         pk.tip, pk.about),
       h('div.field.set-field', {},
@@ -363,143 +372,6 @@
             h('a.btn', { href: 'handout/Board_Ready_Install_Sheet.html', target: '_blank', rel: 'noopener' }, icon('print'), 'Print the install sheet'),
             h('button.btn', { type: 'button', onclick: function () { ui.copyText(m.site_url); } }, icon('copy'), 'Copy the link'))))) : null;
     return cardShell(sec('app'), [install, share, h('h3.set-sub', {}, 'Copies for computers without internet'), files]);
-  }
-
-  // ------------------------------------------------------------- ai connector
-  function providers() {
-    var p = arr(safe(function () { return CORB.connector.PROVIDERS; }, []));
-    return p.length ? p : [{ id: 'openai', name: 'OpenAI-compatible endpoint', hint: 'Base URL ends before /chat/completions', defaultModel: '' }];
-  }
-  function providerById(id) { var list = providers(); for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i]; } return list[0]; }
-
-  function connectorCard() {
-    var cs = safe(function () { return CORB.connector.settings() || {}; }, {}) || {};
-    var body = [];
-
-    body.push(h('div.callout.info.set-key-note', {}, icon('shield'), h('div', {},
-      h('b', {}, 'Your key stays in this browser'),
-      'The API key is written only to this browser\'s local storage on this machine. It is stripped from every progress file you export and from every copy of the app you save, so a file you email carries no credential. On a network with no internet route the connector simply fails and the offline mentor answers from the embedded repository instead.')));
-
-    var provSel = h('select.select', { onchange: function (e) {
-      var p = providerById(e.target.value);
-      save('settings.connector.provider', p.id);
-      if (R.provHint) R.provHint.textContent = p.hint || '';
-      if (R.modelIn && !R.modelIn.value && p.defaultModel) { R.modelIn.value = p.defaultModel; save('settings.connector.model', p.defaultModel); }
-      if (R.modelIn) R.modelIn.placeholder = p.defaultModel || 'model name';
-      clearTest();
-    } }, providers().map(function (p) { return h('option', { value: p.id, selected: p.id === (cs.provider || 'openai') }, p.name || p.id); }));
-    R.provHint = h('div.hint', {}, providerById(cs.provider || 'openai').hint || '');
-    body.push(h('div.field.set-field', {}, h('label', { 'for': provSel.id = fid() }, 'Provider'), provSel, R.provHint));
-
-    var preset = h('button.btn.sm.set-preset', { type: 'button', onclick: function () {
-      save('settings.connector.provider', 'openai', { message: 'Preset applied — paste the chat.genai base URL' });
-      try { provSel.value = 'openai'; } catch (e) {}
-      if (R.provHint) R.provHint.textContent = providerById('openai').hint || '';
-      clearTest();
-      if (R.baseIn) { try { R.baseIn.focus(); R.baseIn.select(); } catch (e) {} }
-    } }, icon('zap'), 'Army chat.genai (OpenAI-compatible)');
-    body.push(h('div.set-preset-row', {}, preset, h('span.muted.small', {}, 'Sets the provider to OpenAI-compatible and puts the cursor in the base URL. Ask your organization for the current host, model name and key — this app ships none.')));
-
-    R.baseIn = h('input.input', { type: 'url', spellcheck: 'false', autocomplete: 'off', value: str(cs.baseUrl), placeholder: 'https://host/v1',
-      oninput: function (e) { save('settings.connector.baseUrl', e.target.value.trim()); clearTest(); paintStatus(); } });
-    body.push(field('Base URL', R.baseIn, 'Everything before the path the provider adds. For an OpenAI-compatible endpoint that is usually the address ending in /v1.'));
-
-    R.modelIn = h('input.input', { type: 'text', spellcheck: 'false', autocomplete: 'off', value: str(cs.model), placeholder: providerById(cs.provider || 'openai').defaultModel || 'model name',
-      oninput: function (e) { save('settings.connector.model', e.target.value.trim()); clearTest(); paintStatus(); } });
-    body.push(field('Model', R.modelIn, 'Exactly as the endpoint names it. A wrong model name is the most common cause of a failed test.'));
-
-    R.keyIn = h('input.input.set-key-input', { type: 'password', autocomplete: 'off', spellcheck: 'false', value: str(cs.apiKey), placeholder: 'Paste the key — it is never shown in exports',
-      oninput: function (e) { save('settings.connector.apiKey', e.target.value.trim()); clearTest(); paintStatus(); } });
-    var reveal = h('button.btn.icon.sm.ghost.set-key-eye', { type: 'button', 'aria-pressed': 'false', 'aria-label': 'Show the API key', onclick: function () {
-      var showing = R.keyIn.type === 'text';
-      R.keyIn.type = showing ? 'password' : 'text';
-      this.setAttribute('aria-pressed', showing ? 'false' : 'true');
-      this.setAttribute('aria-label', showing ? 'Show the API key' : 'Hide the API key');
-      this.innerHTML = ''; this.appendChild(icon(showing ? 'eye' : 'eye-off'));
-    } }, icon('eye'));
-    var keyRow = h('div.set-key-row', {}, R.keyIn, reveal);
-    R.keyIn.id = fid();
-    body.push(h('div.field.set-field', {}, h('label', { 'for': R.keyIn.id }, 'API key'), keyRow,
-      h('div.hint', {}, 'Stored on this machine only. Clear the box to remove it. If your endpoint needs no key, turn on the switch below.')));
-
-    body.push(h('div.set-toggles', {}, toggleRow({
-      name: 'This endpoint needs no key', checked: !!cs.noKey,
-      note: 'For a local model server such as Ollama or vLLM running on your own machine.',
-      onchange: function (v) { save('settings.connector.noKey', v); clearTest(); paintStatus(); }
-    })));
-
-    R.headersIn = h('textarea.textarea.set-headers', { spellcheck: 'false', rows: '3', placeholder: '{"X-Api-Group": "contracting"}',
-      oninput: function (e) { onHeaders(e.target.value); } });
-    R.headersIn.value = str(cs.headers);
-    R.headersHint = h('div.hint', {}, 'Optional. A JSON object of extra request headers, if your gateway needs one. Leave empty for a normal endpoint.');
-    R.headersIn.id = fid();
-    body.push(h('div.field.set-field', {}, h('label', { 'for': R.headersIn.id }, 'Extra headers (JSON)'), R.headersIn, R.headersHint));
-
-    R.testBtn = h('button.btn.primary', { type: 'button', onclick: runTest }, icon('zap'), 'Test connection');
-    R.status = h('div.set-conn-status', { 'aria-live': 'polite' });
-    R.result = h('div.set-conn-result', { 'aria-live': 'polite' });
-    body.push(h('div.set-actions', {}, R.testBtn,
-      hasView('mentor') ? h('button.btn.ghost', { type: 'button', onclick: function () { CORB.go('mentor'); } }, icon('chat'), 'Open the mentor') : null,
-      R.status));
-    body.push(R.result);
-    paintStatus(); paintResult();
-
-    body.push(h('p.small.muted.set-foot-note', {}, 'The connector is optional. With no endpoint the mentor still answers from the embedded question bank, primers, glossary and thresholds — it retrieves instead of generating, and says so.'));
-
-    return cardShell(sec('ai'), body);
-  }
-
-  function onHeaders(v) {
-    var t = String(v == null ? '' : v).trim();
-    var ok = true;
-    if (t) { try { var o = JSON.parse(t); ok = !!o && typeof o === 'object' && !Array.isArray(o); } catch (e) { ok = false; } }
-    if (R.headersIn) R.headersIn.classList.toggle('invalid', !ok);
-    if (R.headersHint) {
-      R.headersHint.classList.toggle('bad', !ok);
-      R.headersHint.textContent = ok
-        ? 'Optional. A JSON object of extra request headers, if your gateway needs one. Leave empty for a normal endpoint.'
-        : 'That is not a JSON object yet — it must look like {"Header-Name": "value"}. It will be ignored until it parses.';
-    }
-    if (ok) { save('settings.connector.headers', t); clearTest(); }
-  }
-
-  function clearTest() { if (testResult) { testResult = null; paintResult(); } }
-  function paintStatus() {
-    var el = R && R.status; if (!el) return;
-    var ready = safe(function () { return CORB.connector.configured(); }, false);
-    el.innerHTML = '';
-    el.appendChild(h('span.set-dot' + (ready ? '.ok' : ''), {}));
-    el.appendChild(h('span', {}, ready ? 'Ready to test' : 'Base URL, model and key (or no-key) are needed'));
-  }
-  function paintResult() {
-    var el = R && R.result; if (!el) return;
-    el.innerHTML = '';
-    if (!testResult) return;
-    el.appendChild(h('div.callout.' + testResult.kind, {}, icon(testResult.kind === 'ok' ? 'check' : testResult.kind === 'danger' ? 'alert' : 'info'),
-      h('div', {}, h('b', {}, testResult.title), testResult.detail)));
-  }
-  function runTest() {
-    if (!safe(function () { return CORB.connector.configured(); }, false)) {
-      testResult = { kind: 'warn', title: 'Not enough to test yet', detail: 'Fill in the base URL and the model name, and either paste a key or turn on "this endpoint needs no key".' };
-      paintResult(); return;
-    }
-    var btn = R.testBtn;
-    btn.disabled = true; btn.innerHTML = ''; btn.appendChild(icon('refresh')); btn.appendChild(document.createTextNode(' Testing…'));
-    testResult = { kind: 'info', title: 'Contacting the endpoint…', detail: 'One short request is sent and the reply is discarded. This times out after 60 seconds.' };
-    paintResult();
-    var p = safe(function () { return CORB.connector.test(); }, null);
-    if (!p || typeof p.then !== 'function') { finishTest({ kind: 'danger', title: 'The connector is not available in this copy', detail: 'Rebuild the app with the connector module, or use the offline mentor.' }); return; }
-    p.then(function (text) {
-      var got = str(text).trim().slice(0, 160);
-      finishTest({ kind: 'ok', title: 'Connected', detail: 'The endpoint answered' + (got ? ' with “' + got + '”' : '') + '. The mentor, mock-board feedback and answer coaching can now use it.' });
-    }).catch(function (e) {
-      finishTest({ kind: 'danger', title: 'No answer from that endpoint', detail: str(e && e.message || e) || 'The request failed.' });
-    });
-  }
-  function finishTest(res) {
-    testResult = res; paintResult();
-    var btn = R && R.testBtn;
-    if (btn) { btn.disabled = false; btn.innerHTML = ''; btn.appendChild(icon('zap')); btn.appendChild(document.createTextNode(' Test connection')); }
   }
 
   // ------------------------------------------------------------- board room
@@ -578,7 +450,7 @@
           var name = safe(function () { return CORB.store.exportProgress(); }, null);
           if (name) ui.toast('Exported ' + name, 'ok'); else ui.toast('The browser blocked the download', 'danger');
         } }, icon('download'), 'Export')),
-      dataAction('upload', 'Import a progress file', 'Adds a file you exported earlier to this copy.' + (online() ? ' Your API key is left alone.' : ''),
+      dataAction('upload', 'Import a progress file', 'Adds a file you exported earlier to this copy.',
         h('button.btn', { type: 'button', onclick: function () { try { fileIn.click(); } catch (e) { ui.toast('The browser blocked the file picker', 'danger'); } } }, icon('upload'), 'Choose a file')),
       dataAction('refresh', 'Reset my progress', 'Clears your progress, bookmarks and notes' + (inAccount ? ', here and in your account' : '') + '. Your profile and settings stay. This cannot be undone, so export first.',
         h('button.btn.danger', { type: 'button', onclick: function () {
@@ -598,7 +470,7 @@
       : accounts() ? { kind: 'ok', title: 'Your progress stays on this device', detail: 'It is saved in this browser only. Create an account (top of this page) and it follows you to any phone or computer.' }
       : { kind: 'ok', title: 'Your progress stays on this computer', detail: 'It is saved in this browser only. A different browser or computer starts fresh, so export your progress to move it.' };
     body.push(h('div.callout.' + storageNote.kind, {}, icon(storageNote.kind === 'ok' ? 'check' : 'alert'), h('div', {}, h('b', {}, storageNote.title), storageNote.detail)));
-    body.push(h('p.small.muted.set-foot-note', {}, (online() ? 'Exported files never contain your API key. ' : '') + 'Do not put personal information, real board results or anyone\'s name in a file you share.'));
+    body.push(h('p.small.muted.set-foot-note', {}, 'Do not put personal information, real board results or anyone\'s name in a file you share.'));
 
     return cardShell(sec('data'), body);
   }
@@ -636,7 +508,7 @@
       })));
 
     var main = h('div.set-main', {});
-    var cards = [['account', accountCard], ['profile', profileCard], ['appearance', appearanceCard], ['app', appCard], ['voice', voiceCard], ['ai', connectorCard], ['boardroom', boardRoomCard], ['data', dataCard]]
+    var cards = [['account', accountCard], ['profile', profileCard], ['appearance', appearanceCard], ['app', appCard], ['voice', voiceCard], ['boardroom', boardRoomCard], ['data', dataCard]]
       .filter(function (c) { return shown(c[0]); });
     cards.forEach(function (pair, i) {
       var card, fn = pair[1];

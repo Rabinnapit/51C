@@ -29,7 +29,7 @@
        "ref": "FAR 1.304",
        "title": "Class deviations",
        "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-1",
-       "note": "How DoD issues the DFARS RFO class deviations you are working under today."
+       "note": "How DoW issues the DFARS RFO class deviations you are working under today."
       },
       {
        "ref": "FAR 1.402-1",
@@ -272,7 +272,7 @@
        "ref": "FAR 6.104",
        "title": "Justification and approval",
        "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-6",
-       "note": "Formerly 6.303/6.304. 6.104-1 is content, 6.104-2 is the approval table; DFARS 206.104-71 sets the DoD tiers."
+       "note": "Formerly 6.303/6.304. 6.104-1 is content, 6.104-2 is the approval table; DFARS 206.104-71 sets the DoW tiers."
       },
       {
        "ref": "FAR 6.301",
@@ -500,7 +500,7 @@
      "title": "Acquisition of Commercial Products and Commercial Services",
      "status": "overhauled",
      "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-12",
-     "summary": "Part 12 is the commercial part and the RFO expanded its role: the old FAR 13.5 simplified procedures for commercial items now live at 12.201-1 with a $9 million ceiling, and contract type moved from 12.207 to 12.104. Commercial terminations are still at 12.304 and are settled by agreement, not by Part 49 procedures. For a Class II warrant, know the 12.102 restriction rule and the SaP ceiling cold.",
+     "summary": "Part 12 is the commercial part and the RFO expanded its role: the old FAR 13.5 simplified procedures for commercial products and services now live at 12.201-1 with a $9 million ceiling, and contract type moved from 12.207 to 12.104. Commercial terminations are still at 12.304 and are settled by agreement, not by Part 49 procedures. For a Class II warrant, know the 12.102 restriction rule and the SaP ceiling cold.",
      "key_sections": [
       {
        "ref": "FAR 12.101",
@@ -701,7 +701,7 @@
        "ref": "FAR 15.403-3",
        "title": "Certified cost or pricing data",
        "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-15",
-       "note": "Formerly 15.403-4; the TINA threshold and required actions. DoD's threshold is set by class deviation."
+       "note": "Formerly 15.403-4; the TINA threshold and required actions. DoW's threshold is set by class deviation."
       },
       {
        "ref": "FAR 15.404-1",
@@ -758,7 +758,7 @@
        "ref": "FAR 16.508",
        "title": "Protests of orders",
        "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-16",
-       "note": "Order protest jurisdiction; DoD's floor is set by statute and class deviation."
+       "note": "Order protest jurisdiction; DoW's floor is set by statute and class deviation."
       },
       {
        "ref": "FAR 16.601",
@@ -1097,7 +1097,7 @@
      "title": "Foreign Acquisition",
      "status": "overhauled",
      "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-25",
-     "summary": "Part 25 is the domestic preference and overseas performance part - Buy American, trade agreements, contracts performed outside the United States, and international agreements. For 411th CSB candidates this is the FAR side of the SOFA and host-nation questions, with the DoD-specific restrictions in DFARS Part 225. Confirm any Korea-specific restriction against your local C&P guidance before you rely on it.",
+     "summary": "Part 25 is the domestic preference and overseas performance part - Buy American, trade agreements, contracts performed outside the United States, and international agreements. For 411th CSB candidates this is the FAR side of the SOFA and host-nation questions, with the DoW-specific restrictions in DFARS Part 225. Confirm any Korea-specific restriction against your local C&P guidance before you rely on it.",
      "key_sections": [
       {
        "ref": "FAR 25.1",
@@ -1193,7 +1193,7 @@
      "title": "Patents, Data, and Copyrights",
      "status": "overhauled",
      "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-27",
-     "summary": "Part 27 allocates intellectual property between the Government and the contractor - patent rights, rights in technical data and computer software, and copyright. DoD candidates should pair it with DFARS Part 227, which carries the data rights framework the Army actually uses. Agreements Officer candidates need this because data rights are a standing negotiation issue in OTAs.",
+     "summary": "Part 27 allocates intellectual property between the Government and the contractor - patent rights, rights in technical data and computer software, and copyright. DoW candidates should pair it with DFARS Part 227, which carries the data rights framework the Army actually uses. Agreements Officer candidates need this because data rights are a standing negotiation issue in OTAs.",
      "key_sections": [
       {
        "ref": "FAR 27.201",
@@ -2396,7 +2396,7 @@
   {
    "id": "dfars",
    "name": "Defense Federal Acquisition Regulation Supplement (DFARS) - with RFO class deviations",
-   "description": "DoD's supplement to the FAR. The codified DFARS on acquisition.gov is at DFARS Change 5/7/2026, but the operative text while the FAR is being overhauled is the set of DFARS RFO class deviations issued by DPC, one per DFARS part, each with a deviation memo, revised text, a line-out version and updated PGI.\n- Army Warranting Program Policy v12 states the DFARS RFO class deviations are effective from 1 February 2026.\n- Cite the deviation number as well as the DFARS section when the number moved, for example DFARS 201.404-70 under Class Deviation 2026-O0002, Rev. 1.\n- Deviations are revised often. Check the deviation index for the current revision before you brief a dollar threshold.",
+   "description": "DoW's supplement to the FAR. The codified DFARS on acquisition.gov is at DFARS Change 5/7/2026, but the operative text while the FAR is being overhauled is the set of DFARS RFO class deviations issued by DPCAP, one per DFARS part, each with a deviation memo, revised text, a line-out version and updated PGI.\n- Army Warranting Program Policy v12 states the DFARS RFO class deviations are effective from 1 February 2026.\n- Cite the deviation number as well as the DFARS section when the number moved, for example DFARS 201.404-70 under Class Deviation 2026-O0002, Rev. 1.\n- Deviations are revised often. Check the deviation index for the current revision before you brief a dollar threshold.",
    "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
    "parts": [
     {
@@ -2404,7 +2404,7 @@
      "title": "Federal Acquisition Regulations System (Class Deviation 2026-O0002, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-201/2026-O0002_Rev1_TAB_A_Deviation_Memo.pdf",
-     "summary": "DFARS Part 201 sets DoD's acquisition system rules - who may deviate, KO qualification requirements and the contracting officer's representative framework. The RFO class deviation renumbered the COR coverage from 201.602-2 to 201.404-70. This is the DoD half of the authority questions a warrant board asks.",
+     "summary": "DFARS Part 201 sets DoW's acquisition system rules - who may deviate, KO qualification requirements and the contracting officer's representative framework. The RFO class deviation renumbered the COR coverage from 201.602-2 to 201.404-70. This is the DoW half of the authority questions a warrant board asks.",
      "key_sections": [
       {
        "ref": "DFARS 201.403",
@@ -2422,7 +2422,7 @@
        "ref": "DFARS 201.304",
        "title": "Agency control and compliance procedures",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "How DoD issues class deviations such as the RFO series."
+       "note": "How DoW issues class deviations such as the RFO series."
       },
       {
        "ref": "Class Deviation 2026-O0002, Rev. 1",
@@ -2437,19 +2437,19 @@
      "title": "Administrative and Information Matters (Class Deviation 2026-O0043)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 204 carries DoD's contract file, unique identifier, safeguarding and reporting rules. It is where the covered defense information and cyber incident reporting requirements attach. Boards ask what has to be in a DoD contract file and what happens on a cyber incident report.",
+     "summary": "DFARS Part 204 carries DoW's contract file, unique identifier, safeguarding and reporting rules. It is where the covered defense information and cyber incident reporting requirements attach. Boards ask what has to be in a DoW contract file and what happens on a cyber incident report.",
      "key_sections": [
       {
        "ref": "DFARS 204.73",
        "title": "Safeguarding covered defense information and cyber incident reporting",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "The DoD safeguarding and 72-hour reporting framework."
+       "note": "The DoW safeguarding and 72-hour reporting framework."
       },
       {
        "ref": "DFARS 204.1",
        "title": "Contract execution",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD-specific signature and execution rules."
+       "note": "DoW-specific signature and execution rules."
       },
       {
        "ref": "Class Deviation 2026-O0043",
@@ -2464,19 +2464,19 @@
      "title": "Publicizing Contract Actions (Class Deviation 2026-O0003, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 205 supplements the FAR publicizing rules for DoD, including the announcement of contract awards over the DoD public announcement threshold. It also carries the synopsis exemptions particular to defense. Keep it in mind when an award will draw public or congressional attention.",
+     "summary": "DFARS Part 205 supplements the FAR publicizing rules for DoW, including the announcement of contract awards over the DoW public announcement threshold. It also carries the synopsis exemptions particular to defense. Keep it in mind when an award will draw public or congressional attention.",
      "key_sections": [
       {
        "ref": "DFARS 205.303",
        "title": "Announcement of contract awards",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD public announcement threshold and the daily contract announcement process."
+       "note": "DoW public announcement threshold and the daily contract announcement process."
       },
       {
        "ref": "DFARS 205.2",
        "title": "Synopses of proposed contract actions",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD-specific synopsis rules."
+       "note": "DoW-specific synopsis rules."
       },
       {
        "ref": "Class Deviation 2026-O0003, Rev. 1",
@@ -2491,19 +2491,19 @@
      "title": "Competition Requirements (Class Deviation 2026-O0017, Rev. 2)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 206 sets DoD's justification and approval tiers, which differ from the FAR table and are the numbers a DoD board expects you to know. Under the RFO deviation the approval tiers sit in Table 206-1 at DFARS 206.104-71. Confirm current dollar tiers against the deviation before you quote them.",
+     "summary": "DFARS Part 206 sets DoW's justification and approval tiers, which differ from the FAR table and are the numbers a DoW board expects you to know. Under the RFO deviation the approval tiers sit in Table 206-1 at DFARS 206.104-71. Confirm current dollar tiers against the deviation before you quote them.",
      "key_sections": [
       {
        "ref": "DFARS 206.104-71",
        "title": "Justification approval tiers (Table 206-1)",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "KO tier, competition advocate tier, HCA tier and SPE tier for DoD justifications; the competition advocate tier is not delegable."
+       "note": "KO tier, competition advocate tier, HCA tier and SPE tier for DoW justifications; the competition advocate tier is not delegable."
       },
       {
        "ref": "DFARS 206.103-170",
        "title": "Full and open competition after exclusion of sources",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD supplement to the FAR 6.102 authorities."
+       "note": "DoW supplement to the FAR 6.102 authorities."
       },
       {
        "ref": "DFARS 206.104-71(d)",
@@ -2524,25 +2524,25 @@
      "title": "Acquisition Planning (Class Deviation 2026-O0020, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 207 adds DoD acquisition planning requirements, including planning for services and the DoD-specific bundling and consolidation approvals. It hooks directly into AFARS Part 5107 and the Army's independent government estimate policy. A services warrant candidate should know the planning chain end to end.",
+     "summary": "DFARS Part 207 adds DoW acquisition planning requirements, including planning for services and the DoW-specific bundling and consolidation approvals. It hooks directly into AFARS Part 5107 and the Army's independent government estimate policy. A services warrant candidate should know the planning chain end to end.",
      "key_sections": [
       {
        "ref": "DFARS 207.1",
        "title": "Acquisition plans",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD plan content and approval levels."
+       "note": "DoW plan content and approval levels."
       },
       {
        "ref": "DFARS 207.170",
        "title": "Consolidation of contract requirements",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD approval for consolidation above the statutory threshold."
+       "note": "DoW approval for consolidation above the statutory threshold."
       },
       {
        "ref": "DFARS 207.5",
        "title": "Inherently governmental functions",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD supplement to FAR 7.5."
+       "note": "DoW supplement to FAR 7.5."
       },
       {
        "ref": "Class Deviation 2026-O0020, Rev. 1",
@@ -2557,19 +2557,19 @@
      "title": "Contractor Qualifications (Class Deviation 2026-O0042)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 209 supplements responsibility, debarment and suspension for DoD, including the DoD-unique prohibitions on contracting with certain foreign entities. It is the DoD layer over FAR Part 9. Boards use it to test what you check in SAM and what you do with an adverse finding.",
+     "summary": "DFARS Part 209 supplements responsibility, debarment and suspension for DoW, including the DoW-unique prohibitions on contracting with certain foreign entities. It is the DoW layer over FAR Part 9. Boards use it to test what you check in SAM and what you do with an adverse finding.",
      "key_sections": [
       {
        "ref": "DFARS 209.104",
        "title": "Standards of responsibility",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD additions to the FAR responsibility standards."
+       "note": "DoW additions to the FAR responsibility standards."
       },
       {
        "ref": "DFARS 209.4",
        "title": "Debarment, suspension and ineligibility",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD debarring and suspending official procedures."
+       "note": "DoW debarring and suspending official procedures."
       },
       {
        "ref": "Class Deviation 2026-O0042",
@@ -2584,19 +2584,19 @@
      "title": "Describing Agency Needs (Class Deviation 2026-O0013)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-211/2026-O0013_TAB_A_Deviation_Memo_DFARS_211.pdf",
-     "summary": "DFARS Part 211 carries DoD's brand-name rule, which the RFO deviation moved from 211.104 to 211.204. It requires a justification when a description is peculiar to one manufacturer. Pair it with FAR 11.204 and FAR 6.103-1(d) in your answer.",
+     "summary": "DFARS Part 211 carries DoW's brand-name rule, which the RFO deviation moved from 211.104 to 211.204. It requires a justification when a description is peculiar to one manufacturer. Pair it with FAR 11.204 and FAR 6.103-1(d) in your answer.",
      "key_sections": [
       {
        "ref": "DFARS 211.204",
        "title": "Items peculiar to one manufacturer",
        "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-211/2026-O0013_TAB_A_Deviation_Memo_DFARS_211.pdf",
-       "note": "Formerly 211.104; the DoD brand name or equal justification requirement."
+       "note": "Formerly 211.104; the DoW brand name or equal justification requirement."
       },
       {
        "ref": "DFARS 211.2",
        "title": "Using and maintaining requirements documents",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD standardization and specification rules."
+       "note": "DoW standardization and specification rules."
       },
       {
        "ref": "Class Deviation 2026-O0013",
@@ -2611,19 +2611,19 @@
      "title": "Acquisition of Commercial Products and Commercial Services (Class Deviation 2026-O0028)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 212 tailors the commercial rules for DoD, including commercial determinations and the DoD clause set for commercial buys. With the RFO moving the old FAR 13.5 authority into FAR 12.201-1, this part is where DoD-specific limits on that authority now attach. Verify the DoD clause list against the deviation.",
+     "summary": "DFARS Part 212 tailors the commercial rules for DoW, including commercial determinations and the DoW clause set for commercial buys. With the RFO moving the old FAR 13.5 authority into FAR 12.201-1, this part is where DoW-specific limits on that authority now attach. Verify the DoW clause list against the deviation.",
      "key_sections": [
       {
        "ref": "DFARS 212.1",
        "title": "Acquisition of commercial products and commercial services - General",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD commercial acquisition policy under the RFO deviation."
+       "note": "DoW commercial acquisition policy under the RFO deviation."
       },
       {
        "ref": "DFARS 212.301",
        "title": "Solicitation provisions and contract clauses for commercial acquisitions",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "The DoD clause set added to commercial solicitations."
+       "note": "The DoW clause set added to commercial solicitations."
       },
       {
        "ref": "Class Deviation 2026-O0028",
@@ -2638,19 +2638,19 @@
      "title": "Simplified Acquisition Procedures (Class Deviation 2026-O0029)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 213 carries DoD's simplified acquisition and Government purchase card rules, including the overseas commercial purchase limit above the micro-purchase threshold. The RFO deviation points back to FAR Part 13 for the underlying GPC rules. Confirm the current OCONUS GPC limit with your agency program coordinator before you rely on it.",
+     "summary": "DFARS Part 213 carries DoW's simplified acquisition and Government purchase card rules, including the overseas commercial purchase limit above the micro-purchase threshold. The RFO deviation points back to FAR Part 13 for the underlying GPC rules. Confirm the current OCONUS GPC limit with your agency program coordinator before you rely on it.",
      "key_sections": [
       {
        "ref": "DFARS 213.301",
        "title": "Governmentwide commercial purchase card",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD GPC rules, including the overseas commercial purchase limit above the MPT."
+       "note": "DoW GPC rules, including the overseas commercial purchase limit above the MPT."
       },
       {
        "ref": "DFARS 213.2",
        "title": "Actions at or below the micro-purchase threshold",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD micro-purchase supplements."
+       "note": "DoW micro-purchase supplements."
       },
       {
        "ref": "Class Deviation 2026-O0029",
@@ -2665,7 +2665,7 @@
      "title": "Contracting by Negotiation (Class Deviation 2026-O0048, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-215/2026-O0048_Rev_1_TAB_A_Deviation_Memo_Part_215.pdf",
-     "summary": "DFARS Part 215 carries DoD's source selection and pricing supplements, including the only-one-offer rule and the DoD certified cost or pricing data threshold. The RFO deviation moved the only-one-offer coverage from 215.371-3 to 215.202-71(c) and set the DoD TINA threshold at 215.403-3. This is a high-yield part for Class II and above.",
+     "summary": "DFARS Part 215 carries DoW's source selection and pricing supplements, including the only-one-offer rule and the DoW certified cost or pricing data threshold. The RFO deviation moved the only-one-offer coverage from 215.371-3 to 215.202-71(c) and set the DoW TINA threshold at 215.403-3. This is a high-yield part for Class II and above.",
      "key_sections": [
       {
        "ref": "DFARS 215.202-71(c)",
@@ -2677,7 +2677,7 @@
        "ref": "DFARS 215.403-3",
        "title": "Requiring certified cost or pricing data",
        "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-215/2026-O0048_Rev_1_TAB_A_Deviation_Memo_Part_215.pdf",
-       "note": "The DoD TINA threshold as set by the class deviation; verify the current dollar value."
+       "note": "The DoW TINA threshold as set by the class deviation; verify the current dollar value."
       },
       {
        "ref": "DFARS 215.404-4",
@@ -2698,25 +2698,25 @@
      "title": "Types of Contracts (Class Deviation 2026-O0045, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 216 supplements contract type selection and the multiple-award ordering rules, including the DoD task and delivery order debriefing requirement and the order protest clause. The RFO deviation carries the DoD order debriefing threshold at 216.507-5(c) with clause 252.216-7010. Know the DoD order protest floor and where it comes from.",
+     "summary": "DFARS Part 216 supplements contract type selection and the multiple-award ordering rules, including the DoW task and delivery order debriefing requirement and the order protest clause. The RFO deviation carries the DoW order debriefing threshold at 216.507-5(c) with clause 252.216-7010. Know the DoW order protest floor and where it comes from.",
      "key_sections": [
       {
        "ref": "DFARS 216.507-5(c)",
        "title": "Postaward debriefing for task and delivery orders",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD order debriefing requirement; implemented by clause 252.216-7010."
+       "note": "DoW order debriefing requirement; implemented by clause 252.216-7010."
       },
       {
        "ref": "DFARS 252.216-7010",
        "title": "Postaward debriefings for task and delivery orders",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "The clause that carries the DoD order debriefing and protest jurisdiction floor."
+       "note": "The clause that carries the DoW order debriefing and protest jurisdiction floor."
       },
       {
        "ref": "DFARS 216.5",
        "title": "Indefinite-delivery contracts",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD supplements to fair opportunity and multiple-award preference."
+       "note": "DoW supplements to fair opportunity and multiple-award preference."
       },
       {
        "ref": "Class Deviation 2026-O0045, Rev. 1",
@@ -2731,13 +2731,13 @@
      "title": "Special Contracting Methods (Class Deviation 2026-O0027)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-217/2026-O0027_TAB_A_Deviation_Memo_DFARS_217.pdf",
-     "summary": "DFARS Part 217 carries DoD's option exercise rule and the undefinitized contract action framework. The RFO deviation keeps option exercise at 217.204-170, with matching PGI coverage. UCAs are heavily controlled - know the definitization schedule and the profit limitation.",
+     "summary": "DFARS Part 217 carries DoW's option exercise rule and the undefinitized contract action framework. The RFO deviation keeps option exercise at 217.204-170, with matching PGI coverage. UCAs are heavily controlled - know the definitization schedule and the profit limitation.",
      "key_sections": [
       {
        "ref": "DFARS 217.204-170",
        "title": "Exercise of options",
        "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-217/2026-O0027_TAB_A_Deviation_Memo_DFARS_217.pdf",
-       "note": "DoD requirements layered on FAR 17.204-1 before you exercise."
+       "note": "DoW requirements layered on FAR 17.204-1 before you exercise."
       },
       {
        "ref": "DFARS 217.74",
@@ -2749,7 +2749,7 @@
        "ref": "DFARS 217.5",
        "title": "Interagency acquisitions",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD limits on non-DoD contract vehicles."
+       "note": "DoW limits on non-DoW contract vehicles."
       },
       {
        "ref": "Class Deviation 2026-O0027",
@@ -2764,19 +2764,19 @@
      "title": "Small Business Programs (Class Deviation 2026-O0037, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 219 supplements the small business programs for DoD, including the DoD small business goals framework and the test program authorities. It tracks the FAR Part 19 renumbering. Coordinate every set-aside decision with your small business professional and document it.",
+     "summary": "DFARS Part 219 supplements the small business programs for DoW, including the DoW small business goals framework and the test program authorities. It tracks the FAR Part 19 renumbering. Coordinate every set-aside decision with your small business professional and document it.",
      "key_sections": [
       {
        "ref": "DFARS 219.1",
        "title": "Small business programs - General",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD small business policy and coordination."
+       "note": "DoW small business policy and coordination."
       },
       {
        "ref": "DFARS 219.8",
        "title": "Contracting with the Small Business Administration (the 8(a) Program)",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD 8(a) supplements and approval levels."
+       "note": "DoW 8(a) supplements and approval levels."
       },
       {
        "ref": "Class Deviation 2026-O0037, Rev. 1",
@@ -2791,7 +2791,7 @@
      "title": "Foreign Acquisition (Class Deviation 2026-O0041, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-225/2026-O0041_Rev_1_TAB_A_Deviation_Memo_Part_225.pdf",
-     "summary": "DFARS Part 225 is the DoD foreign acquisition part - Berry Amendment restrictions, specialty metals, contracts performed outside the United States and international agreements. For 411th CSB candidates this is the DoD layer over the Korea questions, alongside SOFA and the Special Measures Agreement. Anything Korea-specific must be confirmed with your local C&P office before you brief it as policy.",
+     "summary": "DFARS Part 225 is the DoW foreign acquisition part - Berry Amendment restrictions, specialty metals, contracts performed outside the United States and international agreements. For 411th CSB candidates this is the DoW layer over the Korea questions, alongside SOFA and the Special Measures Agreement. Anything Korea-specific must be confirmed with your local C&P office before you brief it as policy.",
      "key_sections": [
       {
        "ref": "DFARS 225.7002",
@@ -2830,19 +2830,19 @@
      "title": "Cost Accounting Standards Administration (Class Deviation 2026-O0006, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 230 carries DoD's CAS applicability and Disclosure Statement thresholds, which were changed substantially by the FY2026 NDAA and the follow-on class deviation. Treat every CAS dollar figure as needing verification before you quote it at a board. The deviation at 230.201-70 is the operative DoD text.",
+     "summary": "DFARS Part 230 carries DoW's CAS applicability and Disclosure Statement thresholds, which were changed substantially by the FY2026 NDAA and the follow-on class deviation. Treat every CAS dollar figure as needing verification before you quote it at a board. The deviation at 230.201-70 is the operative DoW text.",
      "key_sections": [
       {
        "ref": "DFARS 230.201-70",
        "title": "CAS applicability and Disclosure Statement thresholds",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "The DoD CAS thresholds as revised by class deviation; verify current values."
+       "note": "The DoW CAS thresholds as revised by class deviation; verify current values."
       },
       {
        "ref": "DFARS 230.2",
        "title": "CAS program requirements",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD CAS administration requirements."
+       "note": "DoW CAS administration requirements."
       },
       {
        "ref": "Class Deviation 2026-O0006, Rev. 1",
@@ -2857,19 +2857,19 @@
      "title": "Contract Financing (Class Deviation 2026-O0022)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 232 supplements contract financing for DoD - progress payment rates, performance-based payments and the electronic invoicing requirement through the DoD invoicing system. It is where the Wide Area Workflow style submission clauses attach. Payment questions at a board usually end here.",
+     "summary": "DFARS Part 232 supplements contract financing for DoW - progress payment rates, performance-based payments and the electronic invoicing requirement through the DoW invoicing system. It is where the Wide Area Workflow style submission clauses attach. Payment questions at a board usually end here.",
      "key_sections": [
       {
        "ref": "DFARS 232.5",
        "title": "Progress payments based on costs",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD customary progress payment rates."
+       "note": "DoW customary progress payment rates."
       },
       {
        "ref": "DFARS 232.10",
        "title": "Performance-based payments",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD preference and the PBP analysis tool."
+       "note": "DoW preference and the PBP analysis tool."
       },
       {
        "ref": "DFARS 232.70",
@@ -2890,13 +2890,13 @@
      "title": "Protests, Disputes, and Appeals (Class Deviation 2026-O0026, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 233 supplements protests and disputes for DoD, including agency protest handling and the Armed Services Board of Contract Appeals route. It pairs with AFARS Part 5133, which carries the Army's detailed appeal procedures. Know who your protest decision authority is and who notifies counsel.",
+     "summary": "DFARS Part 233 supplements protests and disputes for DoW, including agency protest handling and the Armed Services Board of Contract Appeals route. It pairs with AFARS Part 5133, which carries the Army's detailed appeal procedures. Know who your protest decision authority is and who notifies counsel.",
      "key_sections": [
       {
        "ref": "DFARS 233.1",
        "title": "Protests",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD agency protest procedures and the independent review option."
+       "note": "DoW agency protest procedures and the independent review option."
       },
       {
        "ref": "DFARS 233.2",
@@ -2917,19 +2917,19 @@
      "title": "Service Contracting (Class Deviation 2026-O0023, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 237 supplements services acquisition for DoD, including the services requirements review and approval structure and the limits on personal services. It pairs with AFARS 5137.890 oversight of services acquisition. A services warrant board will test the nonpersonal services certification.",
+     "summary": "DFARS Part 237 supplements services acquisition for DoW, including the services requirements review and approval structure and the limits on personal services. It pairs with AFARS 5137.890 oversight of services acquisition. A services warrant board will test the nonpersonal services certification.",
      "key_sections": [
       {
        "ref": "DFARS 237.1",
        "title": "Service contracts - General",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD services policy, including the prohibition on personal services absent statutory authority."
+       "note": "DoW services policy, including the prohibition on personal services absent statutory authority."
       },
       {
        "ref": "DFARS 237.102",
        "title": "Policy",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD services acquisition policy and review requirements."
+       "note": "DoW services acquisition policy and review requirements."
       },
       {
        "ref": "DFARS 237.503",
@@ -2950,7 +2950,7 @@
      "title": "Contract Administration and Audit Services (Class Deviation 2026-O0050)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 242 supplements post-award administration for DoD - DCMA and DCAA roles, contractor business systems, and novation and change-of-name processing. The contractor business systems rule with its payment withholding is the piece boards ask about. ACO warrant candidates should know which system deficiencies trigger withholding.",
+     "summary": "DFARS Part 242 supplements post-award administration for DoW - DCMA and DCAA roles, contractor business systems, and novation and change-of-name processing. The contractor business systems rule with its payment withholding is the piece boards ask about. ACO warrant candidates should know which system deficiencies trigger withholding.",
      "key_sections": [
       {
        "ref": "DFARS 242.70",
@@ -2962,7 +2962,7 @@
        "ref": "DFARS 242.12",
        "title": "Novation and change-of-name agreements",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD responsible office and processing."
+       "note": "DoW responsible office and processing."
       },
       {
        "ref": "DFARS 242.3",
@@ -2983,7 +2983,7 @@
      "title": "Contract Modifications (Class Deviation 2026-O0034, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 243 supplements modifications for DoD, including the change order definitization and profit rules for undefinitized change orders. Clause 252.243-7002 requires the contractor to submit a change proposal within a set period. Pair this with FAR 43.301(b) on the duty to continue performance.",
+     "summary": "DFARS Part 243 supplements modifications for DoW, including the change order definitization and profit rules for undefinitized change orders. Clause 252.243-7002 requires the contractor to submit a change proposal within a set period. Pair this with FAR 43.301(b) on the duty to continue performance.",
      "key_sections": [
       {
        "ref": "DFARS 252.243-7002",
@@ -3010,19 +3010,19 @@
      "title": "Government Property (Class Deviation 2026-O0046, Rev. 1)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 245 supplements Government property for DoD, including property accountability, the plant clearance process and reporting into the DoD property system. It sits on top of FAR Part 45 and clause 52.245-1. Loss of Government property reporting is the standard board scenario.",
+     "summary": "DFARS Part 245 supplements Government property for DoW, including property accountability, the plant clearance process and reporting into the DoW property system. It sits on top of FAR Part 45 and clause 52.245-1. Loss of Government property reporting is the standard board scenario.",
      "key_sections": [
       {
        "ref": "DFARS 245.1",
        "title": "General",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD property policy and the property administrator's role."
+       "note": "DoW property policy and the property administrator's role."
       },
       {
        "ref": "DFARS 245.6",
        "title": "Reporting, reutilization, and disposal",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "Plant clearance and the DoD disposal chain."
+       "note": "Plant clearance and the DoW disposal chain."
       },
       {
        "ref": "DFARS 245.105",
@@ -3043,19 +3043,19 @@
      "title": "Termination of Contracts (Class Deviation 2026-O0010)",
      "status": "overhauled",
      "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-     "summary": "DFARS Part 249 supplements terminations for DoD, including settlement authority and the termination contracting officer's role. It is short but it is where DoD-specific approvals on default terminations attach. A termination warrant candidate should know when the TCO function is separate from the PCO.",
+     "summary": "DFARS Part 249 supplements terminations for DoW, including settlement authority and the termination contracting officer's role. It is short but it is where DoW-specific approvals on default terminations attach. A termination warrant candidate should know when the TCO function is separate from the PCO.",
      "key_sections": [
       {
        "ref": "DFARS 249.1",
        "title": "General principles",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD termination authorities and responsibilities."
+       "note": "DoW termination authorities and responsibilities."
       },
       {
        "ref": "DFARS 249.4",
        "title": "Termination for default",
        "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-       "note": "DoD-specific default termination approvals and coordination."
+       "note": "DoW-specific default termination approvals and coordination."
       },
       {
        "ref": "Class Deviation 2026-O0010",
@@ -3096,7 +3096,7 @@
        "ref": "PGI 201.3",
        "title": "Agency acquisition regulations",
        "url": "https://www.acquisition.gov/dfarspgi",
-       "note": "Procedure for processing DoD deviations."
+       "note": "Procedure for processing DoW deviations."
       }
      ]
     },
@@ -3105,7 +3105,7 @@
      "title": "Administrative and Information Matters (PGI)",
      "status": "overhauled",
      "url": "https://www.acquisition.gov/dfarspgi",
-     "summary": "PGI Part 204 carries DoD's contract file content list, procurement instrument identifier construction and reporting procedures. When a board asks what documents belong in the file, this is the checklist behind the answer. It also covers closeout procedures.",
+     "summary": "PGI Part 204 carries DoW's contract file content list, procurement instrument identifier construction and reporting procedures. When a board asks what documents belong in the file, this is the checklist behind the answer. It also covers closeout procedures.",
      "key_sections": [
       {
        "ref": "PGI 204.1",
@@ -3117,13 +3117,13 @@
        "ref": "PGI 204.16",
        "title": "Uniform procurement instrument identifiers",
        "url": "https://www.acquisition.gov/dfarspgi",
-       "note": "How a DoD contract number is constructed."
+       "note": "How a DoW contract number is constructed."
       },
       {
        "ref": "PGI 204.8",
        "title": "Contract files",
        "url": "https://www.acquisition.gov/dfarspgi",
-       "note": "The DoD contract file content checklist."
+       "note": "The DoW contract file content checklist."
       }
      ]
     },
@@ -3132,7 +3132,7 @@
      "title": "Acquisition Planning (PGI)",
      "status": "overhauled",
      "url": "https://www.acquisition.gov/dfarspgi",
-     "summary": "PGI Part 207 gives the format and routing for DoD acquisition plans and the services requirements approval procedures. It is the procedural companion to DFARS Part 207 and AFARS Part 5107. Use it when you are building an acquisition plan for review.",
+     "summary": "PGI Part 207 gives the format and routing for DoW acquisition plans and the services requirements approval procedures. It is the procedural companion to DFARS Part 207 and AFARS Part 5107. Use it when you are building an acquisition plan for review.",
      "key_sections": [
       {
        "ref": "PGI 207.1",
@@ -3159,7 +3159,7 @@
      "title": "Contracting by Negotiation (PGI)",
      "status": "overhauled",
      "url": "https://www.acquisition.gov/dfarspgi",
-     "summary": "PGI Part 215 carries the procedures behind DoD source selection and pricing - proposal analysis, weighted guidelines profit development and documentation of the price negotiation memorandum. It is where the mechanics of a should-cost or a profit objective actually live. Expect to be asked how you document a fair and reasonable price determination.",
+     "summary": "PGI Part 215 carries the procedures behind DoW source selection and pricing - proposal analysis, weighted guidelines profit development and documentation of the price negotiation memorandum. It is where the mechanics of a should-cost or a profit objective actually live. Expect to be asked how you document a fair and reasonable price determination.",
      "key_sections": [
       {
        "ref": "PGI 215.404-4",
@@ -3231,7 +3231,7 @@
        "ref": "PGI 217.5",
        "title": "Interagency acquisitions",
        "url": "https://www.acquisition.gov/dfarspgi",
-       "note": "Determination and findings procedure for non-DoD vehicles."
+       "note": "Determination and findings procedure for non-DoW vehicles."
       }
      ]
     },
@@ -3959,7 +3959,7 @@
   {
    "id": "dodgars",
    "name": "DoD Grant and Agreement Regulations (DoDGARs) and the Uniform Guidance",
-   "description": "The assistance side of the house: grants, cooperative agreements and technology investment agreements, governed by 2 CFR Part 200 (the Uniform Guidance), DoD's adoption at 2 CFR Part 1108, and the DoDGARs at 32 CFR Chapter I Subchapter C.\n- Statutes and the CFR were not renumbered by the RFO. Only the FAR changed.\n- 31 U.S.C. 6304 and 6305 are the statutory tests that decide whether an instrument is a contract, a grant or a cooperative agreement.\n- Army Warranting Program Policy v12 cites 2 CFR 1108 for the Grants Officer definition and 32 CFR 3.4 for the Agreements Officer definition, with appointment authority at 32 CFR 21.425.\n- The DoDGARs have been in transition between 32 CFR and 2 CFR; confirm the current location of a part before citing it.",
+   "description": "The assistance side of the house: grants, cooperative agreements and technology investment agreements, governed by 2 CFR Part 200 (the Uniform Guidance), DoW's adoption at 2 CFR Part 1108, and the DoDGARs at 32 CFR Chapter I Subchapter C.\n- Statutes and the CFR were not renumbered by the RFO. Only the FAR changed.\n- 31 U.S.C. 6304 and 6305 are the statutory tests that decide whether an instrument is a contract, a grant or a cooperative agreement.\n- Army Warranting Program Policy v12 cites 2 CFR 1108 for the Grants Officer definition and 32 CFR 3.4 for the Agreements Officer definition, with appointment authority at 32 CFR 21.425.\n- The DoDGARs have been in transition between 32 CFR and 2 CFR; confirm the current location of a part before citing it.",
    "url": "https://www.law.cornell.edu/cfr/text/32/21.300",
    "parts": [
     {
@@ -4003,16 +4003,16 @@
     },
     {
      "num": "2 CFR 1108",
-     "title": "DoD adoption of the Uniform Guidance (Grants Officer definition)",
+     "title": "DoW adoption of the Uniform Guidance (Grants Officer definition)",
      "status": "overhauled",
      "url": "https://www.law.cornell.edu/cfr/text/32/21.300",
-     "summary": "2 CFR Part 1108 is DoD's adoption of the 2 CFR 200 Uniform Guidance. Army Warranting Program Policy v12 cites 2 CFR 1108 as the source of the Grants Officer definition. If a board asks where a GO's authority comes from, this plus 32 CFR 21.425 is the answer.",
+     "summary": "2 CFR Part 1108 is DoW's adoption of the 2 CFR 200 Uniform Guidance. Army Warranting Program Policy v12 cites 2 CFR 1108 as the source of the Grants Officer definition. If a board asks where a GO's authority comes from, this plus 32 CFR 21.425 is the answer.",
      "key_sections": [
       {
        "ref": "2 CFR 1108",
-       "title": "DoD implementation of 2 CFR 200",
+       "title": "DoW implementation of 2 CFR 200",
        "url": "https://www.law.cornell.edu/cfr/text/2/part-1108",
-       "note": "The DoD adoption regulation; source of the Grants Officer definition used by Army policy."
+       "note": "The DoW adoption regulation; source of the Grants Officer definition used by Army policy."
       },
       {
        "ref": "32 CFR 21.425",
@@ -4039,7 +4039,7 @@
        "ref": "32 CFR 21.200",
        "title": "What is the Defense Grant and Agreement Regulatory System (DGARS)?",
        "url": "https://www.law.cornell.edu/cfr/text/32/21.200",
-       "note": "The DoD system that governs assistance instruments."
+       "note": "The DoW system that governs assistance instruments."
       },
       {
        "ref": "32 CFR 21.300",
@@ -4066,13 +4066,13 @@
      "title": "DoD Grants and Agreements - Award and Administration",
      "status": "overhauled",
      "url": "https://www.law.cornell.edu/cfr/text/32/21.300",
-     "summary": "32 CFR Part 22 covers award and administration of DoD grants and cooperative agreements. It sits alongside 2 CFR 200 and carries the DoD-specific award and administration requirements. Grants Officer candidates use it for the mechanics of making and administering an assistance award.",
+     "summary": "32 CFR Part 22 covers award and administration of DoW grants and cooperative agreements. It sits alongside 2 CFR 200 and carries the DoW-specific award and administration requirements. Grants Officer candidates use it for the mechanics of making and administering an assistance award.",
      "key_sections": [
       {
        "ref": "32 CFR 22",
        "title": "Award and administration of grants and cooperative agreements",
        "url": "https://www.law.cornell.edu/cfr/text/32/part-22",
-       "note": "The DoD award and administration framework for assistance instruments."
+       "note": "The DoW award and administration framework for assistance instruments."
       },
       {
        "ref": "31 U.S.C. 6304",
@@ -4093,7 +4093,7 @@
      "title": "Transactions Other Than Contracts, Grants, or Cooperative Agreements for Prototype Projects",
      "status": "overhauled",
      "url": "https://www.law.cornell.edu/cfr/text/32/21.300",
-     "summary": "32 CFR Part 3 is the DoD regulation on prototype other transactions, and Army Warranting Program Policy v12 cites 32 CFR 3.4 as the source of the Agreements Officer definition. It is the regulatory bridge between the OTA statutes and an AO's warrant. Read it with 10 U.S.C. 4022.",
+     "summary": "32 CFR Part 3 is the DoW regulation on prototype other transactions, and Army Warranting Program Policy v12 cites 32 CFR 3.4 as the source of the Agreements Officer definition. It is the regulatory bridge between the OTA statutes and an AO's warrant. Read it with 10 U.S.C. 4022.",
      "key_sections": [
       {
        "ref": "32 CFR 3.4",
@@ -4105,7 +4105,7 @@
        "ref": "32 CFR 3",
        "title": "Prototype other transactions",
        "url": "https://www.law.cornell.edu/cfr/text/32/part-3",
-       "note": "DoD implementation of the prototype OT authority."
+       "note": "DoW implementation of the prototype OT authority."
       },
       {
        "ref": "10 U.S.C. 4022",
@@ -4147,7 +4147,7 @@
   {
    "id": "ota",
    "name": "Other Transaction Authority (OTA) statutes",
-   "description": "Other transactions are not contracts, grants or cooperative agreements, and they are not governed by the FAR. The two core DoD authorities are 10 U.S.C. 4021 for research and 10 U.S.C. 4022 for prototype projects, recodified from 10 U.S.C. 2371 and 2371b.\n- Cite the new section numbers. The recodification is older than the RFO but candidates still quote 2371b.\n- Army Warranting Program Policy v12 also names 10 U.S.C. 2808a and 33 U.S.C. 2313 as OT codifications.\n- An Agreements Officer warrant is the signatory authority for these instruments; see Policy v12 Sec. 3.6 for the qualification set.",
+   "description": "Other transactions are not contracts, grants or cooperative agreements, and they are not governed by the FAR. The two core DoW authorities are 10 U.S.C. 4021 for research and 10 U.S.C. 4022 for prototype projects, recodified from 10 U.S.C. 2371 and 2371b.\n- Cite the new section numbers. The recodification is older than the RFO but candidates still quote 2371b.\n- Army Warranting Program Policy v12 also names 10 U.S.C. 2808a and 33 U.S.C. 2313 as OT codifications.\n- An Agreements Officer warrant is the signatory authority for these instruments; see Policy v12 Sec. 3.6 for the qualification set.",
    "url": "https://www.law.cornell.edu/uscode/text/10/4022",
    "parts": [
     {
@@ -4155,7 +4155,7 @@
      "title": "10 U.S.C. 4021 - Research projects: transactions other than contracts and grants",
      "status": "overhauled",
      "url": "https://www.law.cornell.edu/uscode/text/10/4022",
-     "summary": "Section 4021 is the research other transaction authority, formerly 10 U.S.C. 2371. It lets the Secretary of Defense and the service secretaries enter into transactions that are not contracts, grants or cooperative agreements for basic, applied and advanced research. Subsection (e) sets the expectation that Government funds should not exceed the amount provided by the other parties, to the extent practicable.",
+     "summary": "Section 4021 is the research other transaction authority, formerly 10 U.S.C. 2371. It lets the Secretary of War and the service secretaries enter into transactions that are not contracts, grants or cooperative agreements for basic, applied and advanced research. Subsection (e) sets the expectation that Government funds should not exceed the amount provided by the other parties, to the extent practicable.",
      "key_sections": [
       {
        "ref": "10 U.S.C. 4021(a)",
@@ -4346,7 +4346,7 @@
      "title": "Qualification Requirements",
      "status": "overhauled",
      "url": "https://armyeitaas.sharepoint-mil.us/sites/ASA-ALT-PAM-PP/SitePages/Warrant.aspx",
-     "summary": "Section 3 covers candidate readiness, desirable characteristics, waivers and the qualification requirements for KOs, GOs and AOs. A KO warrant above the SAT requires the 10 U.S.C. 1724 and DFARS 201.403 requirements and an AT&L-designated position. Waivers are an HCA decision documented with a risk assessment and business case, must comply with 10 U.S.C. 1724(d) for KO qualification waivers, and must be in VCE-Warrants before the appointment.",
+     "summary": "Section 3 covers candidate readiness, desirable characteristics, waivers and the qualification requirements for KOs, GOs and AOs. A KO warrant above the SAT requires the 10 U.S.C. 1724 and DFARS 201.403 requirements and an acquisition-coded (AT&L-designated) position. Waivers are an HCA decision documented with a risk assessment and business case, must comply with 10 U.S.C. 1724(d) for KO qualification waivers, and must be in VCE-Warrants before the appointment.",
      "key_sections": [
       {
        "ref": "Policy v12 Sec. 3.1",
@@ -4370,7 +4370,7 @@
        "ref": "Policy v12 Sec. 3.4",
        "title": "KO qualifications",
        "url": "https://armyeitaas.sharepoint-mil.us/sites/ASA-ALT-PAM-PP/SitePages/Warrant.aspx",
-       "note": "Above the SAT: 10 U.S.C. 1724, DFARS 201.403, and an AT&L designated position; below the SAT, the same training expectation."
+       "note": "Above the SAT: 10 U.S.C. 1724, DFARS 201.403, and an acquisition-coded (AT&L-designated) position; below the SAT, the same training expectation."
       },
       {
        "ref": "Policy v12 Sec. 3.4.2",
@@ -4630,7 +4630,7 @@
    "old": "DFARS 215.371",
    "new": "DFARS 215.202-71",
    "title": "Only one offer",
-   "note": "Renumbered by DoD RFO Class Deviation 2026-O0048 Rev. 1 (DFARS Part 215). Codified DFARS on acquisition.gov still shows 215.371.",
+   "note": "Renumbered by DoW RFO Class Deviation 2026-O0048 Rev. 1 (DFARS Part 215). Codified DFARS on acquisition.gov still shows 215.371.",
    "confidence": "verified",
    "source_url": "https://www.acq.osd.mil/dpap/policy/policyvault/"
   },
@@ -4645,7 +4645,7 @@
   {
    "old": "DFARS 215.506",
    "new": "DFARS 215.301-70",
-   "title": "Postaward debriefings of offerors (DoD)",
+   "title": "Postaward debriefings of offerors (DoW)",
    "note": "Moved by Class Deviation 2026-O0048 Rev. 1; 215.506-70 became 215.301-71 and provision 252.215-7996 sits at 215.301-72. SSDD thresholds $15M/$150M restated in the deviation.",
    "confidence": "verified",
    "source_url": "https://www.acq.osd.mil/dpap/policy/policyvault/"
@@ -4653,7 +4653,7 @@
   {
    "old": "DFARS 215.506-70",
    "new": "DFARS 215.301-71",
-   "title": "Opportunity for follow-up questions (DoD enhanced postaward debriefings)",
+   "title": "Opportunity for follow-up questions (DoW enhanced postaward debriefings)",
    "note": "Moved by Class Deviation 2026-O0048 Rev. 1. Both sections are headed 'Opportunity for follow-up questions'; the source selection decision document thresholds sit in 215.301-70 (Class III reviewer, 14 Sep 2026).",
    "confidence": "verified",
    "source_url": "https://www.acq.osd.mil/dpap/policy/policyvault/"
@@ -4693,7 +4693,7 @@
   {
    "old": "DFARS 215.101-2-70",
    "new": "DFARS 215.103-2-70",
-   "title": "Limitations on the use of LPTA (DoD)",
+   "title": "Limitations on the use of LPTA (DoW)",
    "note": "Renumbered by Class Deviation 2026-O0048 (effective 16 Mar 2026); the acquisition.gov DFARS HTML still shows the legacy number.",
    "confidence": "verified",
    "source_url": "https://www.acq.osd.mil/dpap/policy/policyvault/"
@@ -4870,7 +4870,7 @@
    "old": "FAR 6.303",
    "new": "FAR 6.104",
    "title": "Justification and approval",
-   "note": "Old 6.303 (justifications) plus 6.303-1/-2 and old 6.304 (approval) are consolidated into 6.104 (general), 6.104-1 (justification content, 12 minimum elements including CO certification at (a)(12)) and 6.104-2 (approval of justification). RFO 6.104-2(a) Table 6-1 approval tiers as fetched 13 Sep 2026: $900,000 or below contracting officer (by the 6.104-1(a)(12) certification); above $900,000 to $20 million advocate for competition (not delegable); above $20 million to $90 million head of the procuring activity (for DoD, NASA and the Coast Guard the HPA tier runs to $150 million; delegable to a general/flag officer or civilian above GS-15); above $90 million (above $150 million for DoD, NASA and the Coast Guard) senior procurement executive (not delegable except USD(A&S) acting as DoD SPE). The $900K/$20M/$90M figures are not an RFO change: they are the statutory inflation adjustments effective 1 Oct 2025 (FAR final rule 90 FR, 27 Aug 2025, FAC 2025-06; old figures were $750K/$15M/$75M). ARMY CAUTION: DoD does not use Table 6-1. DoD Class Deviation 2026-O0017, Revision 2 (5 Aug 2026; DFARS 206.104-71, Table 206-1, 'in lieu of the thresholds at FAR 6.104-2(b) Table 6-1', 10 U.S.C. 3204(e)(1)(B)): $10 million or below contracting officer (by the 6.104-1(a)(12) certification); above $10 million to $100 million competition advocate (not delegable); above $100 million to $500 million head of the contracting activity (delegable per 206.104-71(a)); above $500 million senior procurement executive. Quote Table 206-1 at an Army board and the FAR figures only as the governmentwide baseline. Confirmed from the deviation PDF 13 Sep 2026 (source_url_dod); the pre-RFO DFARS cite was 206.304.",
+   "note": "Old 6.303 (justifications) plus 6.303-1/-2 and old 6.304 (approval) are consolidated into 6.104 (general), 6.104-1 (justification content, 12 minimum elements including KO certification at (a)(12)) and 6.104-2 (approval of justification). RFO 6.104-2(a) Table 6-1 approval tiers as fetched 13 Sep 2026: $900,000 or below contracting officer (by the 6.104-1(a)(12) certification); above $900,000 to $20 million advocate for competition (not delegable); above $20 million to $90 million head of the procuring activity (for DoW, NASA and the Coast Guard the HPA tier runs to $150 million; delegable to a general/flag officer or civilian above GS-15); above $90 million (above $150 million for DoW, NASA and the Coast Guard) senior procurement executive (not delegable except USD(A&S) acting as DoW SPE). The $900K/$20M/$90M figures are not an RFO change: they are the statutory inflation adjustments effective 1 Oct 2025 (FAR final rule 90 FR, 27 Aug 2025, FAC 2025-06; old figures were $750K/$15M/$75M). ARMY CAUTION: DoW does not use Table 6-1. DoW Class Deviation 2026-O0017, Revision 2 (5 Aug 2026; DFARS 206.104-71, Table 206-1, 'in lieu of the thresholds at FAR 6.104-2(b) Table 6-1', 10 U.S.C. 3204(e)(1)(B)): $10 million or below contracting officer (by the 6.104-1(a)(12) certification); above $10 million to $100 million competition advocate (not delegable); above $100 million to $500 million head of the contracting activity (delegable per 206.104-71(a)); above $500 million senior procurement executive. Quote Table 206-1 at an Army board and the FAR figures only as the governmentwide baseline. Confirmed from the deviation PDF 13 Sep 2026 (source_url_dod); the pre-RFO DFARS cite was 206.304.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-6",
    "source_url_thresholds": "https://www.federalregister.gov/documents/2025/08/27/2025-16412/federal-acquisition-regulation-inflation-adjustment-of-acquisition-related-thresholds",
@@ -4888,7 +4888,7 @@
    "old": "FAR 7.107-2",
    "new": "FAR 7.107-2",
    "title": "Consolidation, bundling, or substantial bundling - Policy",
-   "note": "Section number unchanged but the heading and scope are not: pre-RFO 7.107-2 was 'Consolidation' only; RFO 7.107-2 'Policy' merges old 7.107-2 consolidation, 7.107-3 bundling and 7.107-4 substantial bundling into one section. SPE/CAO may determine that consolidation or bundling is necessary and justified when benefits substantially exceed the alternatives identified under 7.107-1(a)(2); substantial-benefit tests at 7.107-2(c)(3): 10 percent of value at or below $94 million, or 5 percent or $9.4 million (whichever is greater) above $94 million; administrative savings alone are not enough (d); mission-critical exception decided non-delegably by the Deputy Secretary (for DoD, the SPE) at (e). The written-determination triggers moved to 7.107-1(b): consolidation above $2 million, any bundling, and substantial bundling at $8 million or more for DoD ($6 million NASA/GSA/DOE, $2.5 million other agencies); substantial-bundling documentation is 7.107-2(c)(6). Old 7.107-5 notifications are now 7.107-3 (30-day notice to incumbent small businesses; GPE notice within 7 days of the determination) and old 7.107-6 provision 52.207-6 is now 7.107-4. Text confirmed 13 Sep 2026.",
+   "note": "Section number unchanged but the heading and scope are not: pre-RFO 7.107-2 was 'Consolidation' only; RFO 7.107-2 'Policy' merges old 7.107-2 consolidation, 7.107-3 bundling and 7.107-4 substantial bundling into one section. SPE/CAO may determine that consolidation or bundling is necessary and justified when benefits substantially exceed the alternatives identified under 7.107-1(a)(2); substantial-benefit tests at 7.107-2(c)(3): 10 percent of value at or below $94 million, or 5 percent or $9.4 million (whichever is greater) above $94 million; administrative savings alone are not enough (d); mission-critical exception decided non-delegably by the Deputy Secretary (for DoW, the SPE) at (e). The written-determination triggers moved to 7.107-1(b): consolidation above $2 million, any bundling, and substantial bundling at $8 million or more for DoW ($6 million NASA/GSA/DOE, $2.5 million other agencies); substantial-bundling documentation is 7.107-2(c)(6). Old 7.107-5 notifications are now 7.107-3 (30-day notice to incumbent small businesses; GPE notice within 7 days of the determination) and old 7.107-6 provision 52.207-6 is now 7.107-4. Text confirmed 13 Sep 2026.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-7"
   },
@@ -4904,7 +4904,7 @@
    "old": "FAR 9.104",
    "new": "FAR 9.104",
    "title": "Responsible prospective contractors - Standards",
-   "note": "Section number and heading retained. Subsections 9.104-1 general standards, 9.104-3 application, 9.104-4 subcontractor responsibility, 9.104-5 representations, 9.104-6 FAPIIS (above SAT), 9.104-7 provisions/clauses; 9.104-2 reserved. Page updated 20 Apr 2026.",
+   "note": "Section number and heading retained. Subsections 9.104-1 general standards, 9.104-3 application, 9.104-4 subcontractor responsibility, 9.104-5 representations, 9.104-6 R/Q records in SAM.gov, formerly FAPIIS (above SAT), 9.104-7 provisions/clauses; 9.104-2 reserved. Page updated 20 Apr 2026.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-9"
   },
@@ -4944,7 +4944,7 @@
    "old": "FAR 9.504",
    "new": "FAR 9.504",
    "title": "Contracting officer responsibilities (OCI)",
-   "note": "Section number and heading retained: CO identifies, evaluates and resolves potential OCIs.",
+   "note": "Section number and heading retained: KO identifies, evaluates and resolves potential OCIs.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-9"
   },
@@ -5000,7 +5000,7 @@
    "old": "FAR 12.304",
    "new": "FAR 12.304",
    "title": "Terminations (commercial)",
-   "note": "Already RFO numbering (pre-RFO cite was 12.403). 12.304(a) do not use Part 49; (b) termination for cause including cure notice unless late delivery, written notice content, FAPIIS reporting; (c) termination for convenience by mutual agreement on documentation.",
+   "note": "Already RFO numbering (pre-RFO cite was 12.403). 12.304(a) do not use Part 49; (b) termination for cause including cure notice unless late delivery, written notice content, R/Q record reporting; (c) termination for convenience by mutual agreement on documentation.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-12"
   },
@@ -5024,7 +5024,7 @@
    "old": "FAR 13.106-1(b)",
    "new": "FAR 13.101(b)",
    "title": "Competition - soliciting from a single source",
-   "note": "Old 13.106-1(b) (CO may solicit from one source if only one is reasonably available) is now 13.101(b) and requires a determination and findings under subpart 1.5 (e.g., urgency, exclusive licensing, brand-name, industrial mobilization). For commercial buys at/below SAT use 12.102(a) instead.",
+   "note": "Old 13.106-1(b) (KO may solicit from one source if only one is reasonably available) is now 13.101(b) and requires a determination and findings under subpart 1.5 (e.g., urgency, exclusive licensing, brand-name, industrial mobilization). For commercial buys at/below SAT use 12.102(a) instead.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-13"
   },
@@ -5072,7 +5072,7 @@
    "old": "FAR 15.303",
    "new": "FAR 15.201",
    "title": "Source selection responsibilities",
-   "note": "Old 15.303 'Responsibilities' (agency head is SSA; CO is focal point) to 15.201.",
+   "note": "Old 15.303 'Responsibilities' (agency head is SSA; KO is focal point) to 15.201.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-15"
   },
@@ -5112,7 +5112,7 @@
    "old": "FAR 15.403-4",
    "new": "FAR 15.403-3",
    "title": "Certified cost or pricing data (threshold and actions)",
-   "note": "Old 15.403-4 'Requiring certified cost or pricing data' to 15.403-3. RFO 15.403-3(a) states the threshold as $2.5 million for prime contracts awarded on or after 1 Jul 2018 ($950,000 before). This is the statutory inflation adjustment effective 1 Oct 2025 (FAR final rule 90 FR, 27 Aug 2025, FAC 2025-06; previously $2 million), not an RFO change. Actions requiring data at (b); modifications not requiring data at (b)(3)(iii); HCA below-threshold authority at (e). ARMY CAUTION: for DoD the threshold is $10 million for a prime contract expected to exceed $10 million and awarded after 30 June 2026 (DFARS 215.403-3(a) 'in lieu of the requirements of FAR 15.403-3(a)', DoD Class Deviation 2026-O0048, Revision 1, 22 Jul 2026; 10 U.S.C. 3702); $2.5 million continues to apply to DoD prime contracts awarded on or before 30 June 2026 and to civilian agencies. Subcontracts follow the same date split (215.403-3(b)). Confirmed from the deviation PDF 13 Sep 2026 (source_url_dod). Quote $10 million at an Army board for new awards.",
+   "note": "Old 15.403-4 'Requiring certified cost or pricing data' to 15.403-3. RFO 15.403-3(a) states the threshold as $2.5 million for prime contracts awarded on or after 1 Jul 2018 ($950,000 before). This is the statutory inflation adjustment effective 1 Oct 2025 (FAR final rule 90 FR, 27 Aug 2025, FAC 2025-06; previously $2 million), not an RFO change. Actions requiring data at (b); modifications not requiring data at (b)(3)(iii); HCA below-threshold authority at (e). ARMY CAUTION: for DoW the threshold is $10 million for a prime contract expected to exceed $10 million and awarded after 30 June 2026 (DFARS 215.403-3(a) 'in lieu of the requirements of FAR 15.403-3(a)', DoW Class Deviation 2026-O0048, Revision 1, 22 Jul 2026; 10 U.S.C. 3702); $2.5 million continues to apply to DoW prime contracts awarded on or before 30 June 2026 and to civilian agencies. Subcontracts follow the same date split (215.403-3(b)). Confirmed from the deviation PDF 13 Sep 2026 (source_url_dod). Quote $10 million at an Army board for new awards.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-15",
    "source_url_thresholds": "https://www.federalregister.gov/documents/2025/08/27/2025-16412/federal-acquisition-regulation-inflation-adjustment-of-acquisition-related-thresholds",
@@ -5194,7 +5194,7 @@
    "old": "FAR 16.505(b)(2)",
    "new": "FAR 16.507-6(b)",
    "title": "Exceptions to fair opportunity",
-   "note": "Old 16.505(b)(2) exceptions to fair opportunity are now 16.507-6(b): (1) urgency, (2) only one awardee capable, (3) logical follow-on, (4) minimum guarantee, (5) statute (orders above SAT), and (6) for DoD, NASA and the Coast Guard, the order satisfies one of the other-than-full-and-open exceptions at 6.103 (10 U.S.C. 3406(c)(5); public-interest exception requires congressional notice). Justification content at 16.507-6(d) (documentation only for orders at/below SAT, full justification above SAT); approval at (e): CO certification to $900,000, advocate for competition to $20M, HPA to $90M ($150M for DoD, NASA and the Coast Guard), SPE above; posting at (f). ARMY CAUTION: DoD Class Deviation 2026-O0045, Revision 1 (DFARS 216) substitutes 'the approval authorities for exceptions to fair opportunity provided at DFARS 206.104 in lieu of the approval authorities at FAR 16.507(e)' - i.e. Table 206-1: $10M contracting officer / $100M competition advocate / $500M HCA / above that SPE (Class Deviation 2026-O0017 Rev 2; the 216 memo cites the section as 206.104-72, the Part 206 deviation numbers it 206.104-71). DFARS 216.507-6(b) also requires PGI 216.507-6 procedures for follow-on orders above the SAT citing 16.507-6(b)(2) or (3). Confirmed from the deviation PDFs 13 Sep 2026 (source_url_dod). Sole-source orders above the MPT need a justification even though part 6 does not apply, 16.507-6(a).",
+   "note": "Old 16.505(b)(2) exceptions to fair opportunity are now 16.507-6(b): (1) urgency, (2) only one awardee capable, (3) logical follow-on, (4) minimum guarantee, (5) statute (orders above SAT), and (6) for DoW, NASA and the Coast Guard, the order satisfies one of the other-than-full-and-open exceptions at 6.103 (10 U.S.C. 3406(c)(5); public-interest exception requires congressional notice). Justification content at 16.507-6(d) (documentation only for orders at/below SAT, full justification above SAT); approval at (e): KO certification to $900,000, advocate for competition to $20M, HPA to $90M ($150M for DoW, NASA and the Coast Guard), SPE above; posting at (f). ARMY CAUTION: DoW Class Deviation 2026-O0045, Revision 1 (DFARS 216) substitutes 'the approval authorities for exceptions to fair opportunity provided at DFARS 206.104 in lieu of the approval authorities at FAR 16.507(e)' - i.e. Table 206-1: $10M contracting officer / $100M competition advocate / $500M HCA / above that SPE (Class Deviation 2026-O0017 Rev 2; the 216 memo cites the section as 206.104-72, the Part 206 deviation numbers it 206.104-71). DFARS 216.507-6(b) also requires PGI 216.507-6 procedures for follow-on orders above the SAT citing 16.507-6(b)(2) or (3). Confirmed from the deviation PDFs 13 Sep 2026 (source_url_dod). Sole-source orders above the MPT need a justification even though part 6 does not apply, 16.507-6(a).",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-16",
    "source_url_dod": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-216/2026-O0045_Rev_1_TAB_A_Deviation_Memo_Part_216.pdf"
@@ -5211,7 +5211,7 @@
    "old": "FAR 17.204-1(b)",
    "new": "FAR 17.204-1(b)",
    "title": "Exercise of options - conditions",
-   "note": "Already RFO numbering (pre-RFO 17.207(c)). CO may exercise only after written notice within the contract's time, confirming funds are available, and determining: existing requirement, synopsized unless exempt, no active SAM exclusion, acceptable performance, option price fair and reasonable under current market conditions and in the Government's best interest, and Part 6 compliance (option evaluated in the original competition).",
+   "note": "Already RFO numbering (pre-RFO 17.207(c)). KO may exercise only after written notice within the contract's time, confirming funds are available, and determining: existing requirement, synopsized unless exempt, no active SAM exclusion, acceptable performance, option price fair and reasonable under current market conditions and in the Government's best interest, and Part 6 compliance (option evaluated in the original competition).",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-17"
   },
@@ -5283,7 +5283,7 @@
    "old": "FAR 7.107-4",
    "new": "FAR 7.107-2",
    "title": "Substantial bundling - policy (merged)",
-   "note": "Old 7.107-4 'Substantial bundling' merged into RFO 7.107-2(c)(6) (additional strategy documentation: expected benefits, barriers to small business, actions to maximize participation, alternatives). The substantial-bundling dollar thresholds now sit at 7.107-1(b)(3): $8 million or more for DoD, $6 million NASA/GSA/DOE, $2.5 million other agencies. Confirmed 13 Sep 2026.",
+   "note": "Old 7.107-4 'Substantial bundling' merged into RFO 7.107-2(c)(6) (additional strategy documentation: expected benefits, barriers to small business, actions to maximize participation, alternatives). The substantial-bundling dollar thresholds now sit at 7.107-1(b)(3): $8 million or more for DoW, $6 million NASA/GSA/DOE, $2.5 million other agencies. Confirmed 13 Sep 2026.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-7"
   },
@@ -5355,7 +5355,7 @@
    "old": "FAR 15.304",
    "new": "FAR 15.104",
    "title": "Establishing competitive evaluation factors and significant subfactors",
-   "note": "Old 15.304 'Evaluation factors and significant subfactors' to 15.104: factors tailored to the acquisition and stated clearly with relative importance in the RFP (10 U.S.C. 3206(b)(1) / 41 U.S.C. 3306(b)(1)); price or cost must be evaluated in every competitive source selection (b)(1)(i); DoD/NASA/Coast Guard 10 U.S.C. 3206(c) rule at (b)(1)(ii). Confirmed 13 Sep 2026.",
+   "note": "Old 15.304 'Evaluation factors and significant subfactors' to 15.104: factors tailored to the acquisition and stated clearly with relative importance in the RFP (10 U.S.C. 3206(b)(1) / 41 U.S.C. 3306(b)(1)); price or cost must be evaluated in every competitive source selection (b)(1)(i); DoW/NASA/Coast Guard 10 U.S.C. 3206(c) rule at (b)(1)(ii). Confirmed 13 Sep 2026.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-15"
   },
@@ -5411,7 +5411,7 @@
    "old": "FAR 19.4",
    "new": "FAR 19.102",
    "title": "Cooperation with the Small Business Administration (coordination, PCRs)",
-   "note": "Old subpart 19.4 to 19.102 'Coordination': OSDBU (for DoD, the Office of Small Business Programs) is the SBA focal point (a); SBA procurement center representatives and the Area Office when none is assigned (b); PCR access to contract information (c). Confirmed 13 Sep 2026.",
+   "note": "Old subpart 19.4 to 19.102 'Coordination': OSDBU (for DoW, the Office of Small Business Programs) is the SBA focal point (a); SBA procurement center representatives and the Area Office when none is assigned (b); PCR access to contract information (c). Confirmed 13 Sep 2026.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-19"
   },
@@ -5659,7 +5659,7 @@
    "old": "FAR 52.232-22",
    "new": "FAR 52.232-22",
    "title": "Limitation of Funds",
-   "note": "Clause retained in the RFO Part 52 index (DoD uses RFO Part 52 per DFARS Class Deviation 2026-O0038, effective 1 Feb 2026). Clause text not compared line by line. Q0070.",
+   "note": "Clause retained in the RFO Part 52 index (DoW uses RFO Part 52 per DFARS Class Deviation 2026-O0038, effective 1 Feb 2026). Clause text not compared line by line. Q0070.",
    "confidence": "verified",
    "source_url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-52"
   },
@@ -5813,7 +5813,7 @@
    "url": "https://www.acquisition.gov/far/2.101",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Read on acquisition.gov FAR 2.101 (page header FAC 2026-01, effective 03/13/2026) and confirmed retained in the RFO Part 2 model deviation text at https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-2. Raised from $10,000 by FAR Case 2024-001 (FAC 2025-06, inflation adjustment) effective 1 Oct 2025. Carve-outs in the same definition: $2,000 for construction subject to wage-rate (Davis-Bacon) requirements; $2,500 for services subject to the Service Contract Labor Standards statute. Board angle: purchases at or below the MPT may be awarded without soliciting competitive quotations if the KO or appointed cardholder considers the price reasonable - RFO FAR 12.402(b) (RFO moved micro-purchase procedures to Subpart 12.4; RFO FAR 13.401(a) simply says 'Follow the procedure in 12.4'). Verified 13 Sep 2026 on the RFO Part 12 and Part 13 pages. DoD note: Class Deviation 2024-O0011 lets combatant commanders authorize higher MPTs for covered operations through 30 Sep 2028 (carried forward by DFARS Part 213 deviation 2026-O0029). Verifier 13 Sep 2026: $15,000 and the $2,000 / $2,500 carve-outs re-read on FAR 2.101 (FAC 2026-01) and the RFO Part 2 page; the 2024-O0011 carry-forward sentence re-read in DFARS deviation 2026-O0029 Attachment A1 (and repeated in the DFARS 212 deviation 2026-O0028)."
+   "notes": "Read on acquisition.gov FAR 2.101 (page header FAC 2026-01, effective 03/13/2026) and confirmed retained in the RFO Part 2 model deviation text at https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-2. Raised from $10,000 by FAR Case 2024-001 (FAC 2025-06, inflation adjustment) effective 1 Oct 2025. Carve-outs in the same definition: $2,000 for construction subject to wage-rate (Davis-Bacon) requirements; $2,500 for services subject to the Service Contract Labor Standards statute. Board angle: purchases at or below the MPT may be awarded without soliciting competitive quotations if the KO or appointed cardholder considers the price reasonable - RFO FAR 12.402(b) (RFO moved micro-purchase procedures to Subpart 12.4; RFO FAR 13.401(a) simply says 'Follow the procedure in 12.4'). Verified 13 Sep 2026 on the RFO Part 12 and Part 13 pages. DoW note: Class Deviation 2024-O0011 lets combatant commanders authorize higher MPTs for covered operations through 30 Sep 2028 (carried forward by DFARS Part 213 deviation 2026-O0029). Verifier 13 Sep 2026: $15,000 and the $2,000 / $2,500 carve-outs re-read on FAR 2.101 (FAC 2026-01) and the RFO Part 2 page; the 2024-O0011 carry-forward sentence re-read in DFARS deviation 2026-O0029 Attachment A1 (and repeated in the DFARS 212 deviation 2026-O0028)."
   },
   {
    "id": "mpt_contingency_us",
@@ -5913,22 +5913,22 @@
   },
   {
    "id": "tina_dod",
-   "name": "Certified cost or pricing data (TINA / Truthful Cost or Pricing Data) threshold - DoD prime contracts awarded after 30 June 2026",
+   "name": "Certified cost or pricing data (TINA / Truthful Cost or Pricing Data) threshold - DoW prime contracts awarded after 30 June 2026",
    "value": "$10,000,000",
    "value_number": 10000000,
-   "applies": "DoD (prime contracts awarded after 30 Jun 2026; modifications use the same criteria as the prime)",
-   "cite": "10 U.S.C. 3702(a)(1) as amended by FY2026 NDAA (Pub. L. 119-60) sec. 1804; DFARS 215.403-3(a) per DoD Class Deviation 2026-O0048, Rev. 1 (22 Jul 2026)",
+   "applies": "DoW (prime contracts awarded after 30 Jun 2026; modifications use the same criteria as the prime)",
+   "cite": "10 U.S.C. 3702(a)(1) as amended by FY2026 NDAA (Pub. L. 119-60) sec. 1804; DFARS 215.403-3(a) per DoW Class Deviation 2026-O0048, Rev. 1 (22 Jul 2026)",
    "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-215/2026-O0048_Rev_1_TAB_A_Deviation_Memo_Part_215.pdf",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Deviation text extracted from the PDF: '215.403-3 Certified cost or pricing data. (a) Threshold. In lieu of the requirements of FAR 15.403-3(a), obtain certified cost or pricing data when a prime contract is expected to exceed $10 million and is awarded after June 30, 2026, unless an exception at FAR 15.403-2 or 215.403-71 applies. The threshold is $2.5 million when the prime contract is awarded on or before June 30, 2026, unless otherwise stated in the contract (10 U.S.C. 3702).' Statute confirmed at law.cornell.edu/uscode/text/10/3702 ('in the case of a prime contract entered into after June 30, 2026 ... expected to exceed $10,000,000'). The deviation memo says it implements NDAA FY2026 sections 811(a)(5), 812(c) and 1826; the $10M change itself is NDAA sec. 1804 per statute notes and trade press (governmentcontractslaw.com and insidegovernmentcontracts.com returned HTTP 403 so those were not read directly). Board answer: for an Army KO today the DoD threshold is $10 million; cite the statute and the DFARS deviation, and note the FAR text still says $2.5 million. Subcontract flow-down figures in the same deviation still show $2.5 million in places - read 215.403-3(a)(2) before quoting a subcontract number. The deviation index is at https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html. Verifier 13 Sep 2026: deviation PDF re-downloaded and text re-extracted - 215.403-3(a) wording confirmed exactly, including '(2) ... subcontract ... (i) After June 30, 2026, and the price of the subcontract is expected to exceed $10 million'. Statute re-read at law.cornell.edu: 10 U.S.C. 3702(a)(1)(A) '$10,000,000' for prime contracts entered into after June 30, 2026, (a)(1)(B) '$2,000,000' on or before that date (the $2.5 million in the deviation is the inflation-adjusted figure), amendment note 'Pub. L. 119-60, div. A, title XVIII, sec. 1804(c)(1)(B)', enacted 18 Dec 2025. Memo's reference to NDAA sections 811(a)(5), 812(c) and 1826(8)-(9) confirmed."
+   "notes": "Deviation text extracted from the PDF: '215.403-3 Certified cost or pricing data. (a) Threshold. In lieu of the requirements of FAR 15.403-3(a), obtain certified cost or pricing data when a prime contract is expected to exceed $10 million and is awarded after June 30, 2026, unless an exception at FAR 15.403-2 or 215.403-71 applies. The threshold is $2.5 million when the prime contract is awarded on or before June 30, 2026, unless otherwise stated in the contract (10 U.S.C. 3702).' Statute confirmed at law.cornell.edu/uscode/text/10/3702 ('in the case of a prime contract entered into after June 30, 2026 ... expected to exceed $10,000,000'). The deviation memo says it implements NDAA FY2026 sections 811(a)(5), 812(c) and 1826; the $10M change itself is NDAA sec. 1804 per statute notes and trade press (governmentcontractslaw.com and insidegovernmentcontracts.com returned HTTP 403 so those were not read directly). Board answer: for an Army KO today the DoW threshold is $10 million; cite the statute and the DFARS deviation, and note the FAR text still says $2.5 million. Subcontract flow-down figures in the same deviation still show $2.5 million in places - read 215.403-3(a)(2) before quoting a subcontract number. The deviation index is at https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html. Verifier 13 Sep 2026: deviation PDF re-downloaded and text re-extracted - 215.403-3(a) wording confirmed exactly, including '(2) ... subcontract ... (i) After June 30, 2026, and the price of the subcontract is expected to exceed $10 million'. Statute re-read at law.cornell.edu: 10 U.S.C. 3702(a)(1)(A) '$10,000,000' for prime contracts entered into after June 30, 2026, (a)(1)(B) '$2,000,000' on or before that date (the $2.5 million in the deviation is the inflation-adjusted figure), amendment note 'Pub. L. 119-60, div. A, title XVIII, sec. 1804(c)(1)(B)', enacted 18 Dec 2025. Memo's reference to NDAA sections 811(a)(5), 812(c) and 1826(8)-(9) confirmed."
   },
   {
    "id": "tina_civilian",
-   "name": "Certified cost or pricing data threshold - governmentwide FAR (civilian agencies; DoD prime contracts awarded on or before 30 Jun 2026)",
+   "name": "Certified cost or pricing data threshold - governmentwide FAR (civilian agencies; DoW prime contracts awarded on or before 30 Jun 2026)",
    "value": "$2,500,000",
    "value_number": 2500000,
-   "applies": "standard (governmentwide FAR; DoD only for prime contracts awarded on or before 30 Jun 2026)",
+   "applies": "standard (governmentwide FAR; DoW only for prime contracts awarded on or before 30 Jun 2026)",
    "cite": "RFO FAR 15.403-3 (legacy FAR 15.403-4(a)(1)); 41 U.S.C. 3502; 10 U.S.C. 3702 (pre-1 Jul 2026)",
    "url": "https://www.acquisition.gov/far/15.403-4",
    "status": "verify",
@@ -5945,19 +5945,19 @@
    "url": "https://www.federalregister.gov/documents/2026/09/01/2026-17901/increase-of-monetary-thresholds-and-other-matters-related-to-cost-accounting-standards-program",
    "status": "verify",
    "confidence": "verified",
-   "notes": "What was verified: (1) DoD deviation 2026-O0006 Rev. 1 text (PDF extracted) - 'the threshold for determining the tentative applicability of CAS at the contract level is the amount set forth in 41 U.S.C. 1502(b)(1)(B)' and the memo states it implements NDAA FY2026 sec. 1806; (2) acquisition.gov news item dated 2 Sep 2026 confirming the CAS Board published 'Increase of Monetary Thresholds and Other Matters Related to Cost Accounting Standards Program Requirements' at 91 FR 56056 on 1 Sep 2026. What was NOT read directly: the $35 million figure and the 1 Oct 2026 effective date come from web-search summaries of natlawreview.com, hunton.com, bmss.com, insidegovernmentcontracts.com and the Federal Register (federalregister.gov and ecfr.gov redirected to an unblock page; the CFR text at law.cornell.edu still shows the pre-rule 'TINA threshold, as adjusted for inflation' language and a $7.5 million (b)(7) trigger). Board answer as of 13 Sep 2026: the statutory exemption threshold is $35 million per the FY2026 NDAA; the CAS Board rule implementing it in 48 CFR 9903 is published and takes effect 1 Oct 2026; before that the regulation still ties the exemption to the TINA threshold. Confirm the effective-date wording in 91 FR 56056 before release. Verifier 13 Sep 2026 - PRIMARY SOURCES NOW READ: (1) Federal Register final rule 91 FR 56056-56060, document 2026-17901, published 1 Sep 2026, 'Effective October 1, 2026' (read via the FR API and the full-text .txt endpoint; the HTML page redirects to an unblock page). Amended 48 CFR 9903.201-1(b)(2) reads 'Negotiated contracts and subcontracts not in excess of $35 million. For purposes of this paragraph (b)(2), an order issued by one segment to another segment shall be treated as a subcontract.' (2) 41 U.S.C. 1502(b)(1)(B) at law.cornell.edu now reads 'in excess of $35,000,000, as adjusted in accordance with applicable requirements of law, including requirements relating to inflation in section 1908', amendment note Pub. L. 119-60 sec. 1806(d)(1)(A). (3) DoD deviation 2026-O0006 Rev. 1 230.201-70(b) re-read. Upgraded from probable to verified. Update 29 Oct 2026: the rule is now in force; the board answer is the single $35 million applicability threshold. Update 29 Oct 2026: the rule is now in force; the board answer is the single $35 million applicability threshold."
+   "notes": "What was verified: (1) DoW deviation 2026-O0006 Rev. 1 text (PDF extracted) - 'the threshold for determining the tentative applicability of CAS at the contract level is the amount set forth in 41 U.S.C. 1502(b)(1)(B)' and the memo states it implements NDAA FY2026 sec. 1806; (2) acquisition.gov news item dated 2 Sep 2026 confirming the CAS Board published 'Increase of Monetary Thresholds and Other Matters Related to Cost Accounting Standards Program Requirements' at 91 FR 56056 on 1 Sep 2026. What was NOT read directly: the $35 million figure and the 1 Oct 2026 effective date come from web-search summaries of natlawreview.com, hunton.com, bmss.com, insidegovernmentcontracts.com and the Federal Register (federalregister.gov and ecfr.gov redirected to an unblock page; the CFR text at law.cornell.edu still shows the pre-rule 'TINA threshold, as adjusted for inflation' language and a $7.5 million (b)(7) trigger). Board answer as of 13 Sep 2026: the statutory exemption threshold is $35 million per the FY2026 NDAA; the CAS Board rule implementing it in 48 CFR 9903 is published and takes effect 1 Oct 2026; before that the regulation still ties the exemption to the TINA threshold. Confirm the effective-date wording in 91 FR 56056 before release. Verifier 13 Sep 2026 - PRIMARY SOURCES NOW READ: (1) Federal Register final rule 91 FR 56056-56060, document 2026-17901, published 1 Sep 2026, 'Effective October 1, 2026' (read via the FR API and the full-text .txt endpoint; the HTML page redirects to an unblock page). Amended 48 CFR 9903.201-1(b)(2) reads 'Negotiated contracts and subcontracts not in excess of $35 million. For purposes of this paragraph (b)(2), an order issued by one segment to another segment shall be treated as a subcontract.' (2) 41 U.S.C. 1502(b)(1)(B) at law.cornell.edu now reads 'in excess of $35,000,000, as adjusted in accordance with applicable requirements of law, including requirements relating to inflation in section 1908', amendment note Pub. L. 119-60 sec. 1806(d)(1)(A). (3) DoW deviation 2026-O0006 Rev. 1 230.201-70(b) re-read. Upgraded from probable to verified. Update 29 Oct 2026: the rule is now in force; the board answer is the single $35 million applicability threshold. Update 29 Oct 2026: the rule is now in force; the board answer is the single $35 million applicability threshold."
   },
   {
    "id": "cas_full_coverage",
    "name": "CAS full coverage / Disclosure Statement threshold",
    "value": "$100,000,000",
    "value_number": 100000000,
-   "applies": "DoD-only business units now (deviation); governmentwide from 1 Oct 2026 (CAS Board rule); legacy value $50,000,000",
+   "applies": "DoW-only business units now (deviation); governmentwide from 1 Oct 2026 (CAS Board rule); legacy value $50,000,000",
    "cite": "DFARS 230.201-70(a)(1) per Class Deviation 2026-O0006 Rev. 1 (30 Jul 2026), implementing FY2026 NDAA sec. 1806(a)(2); 48 CFR 9903.201-2(a) and 9903.202-1 as amended by 91 FR 56056 (effective 1 Oct 2026)",
    "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-230/2026-O0006_Rev1_TAB_A_Deviation_Memo_DFARS_230.pdf",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Deviation text extracted verbatim: 'full Cost Accounting Standards (CAS) coverage applies to contractor business units that have only DoD contracts and subcontracts and that (i) Receive a single CAS-covered contract award of $100 million or more; or (ii) Received CAS-covered contracts during its preceding cost accounting period with a net value of $100 million or more' and, for Disclosure Statement requirements, 'replace $50 million with $100 million wherever it appears'. Business units with mixed DoD and other federal work stay on FAR 30.201(b)/48 CFR 9903.201-2 ($50 million) until the CAS Board rule takes effect; the $100 million governmentwide figure and 1 Oct 2026 date are from secondary summaries (Federal Register not fetched). 48 CFR 9903.201-2 at law.cornell.edu still shows $50 million (last amended 76 FR 40819, 2011). Modified coverage (Disclosure and Consistency, 52.230-3): RFO FAR 30.205(b)(1) reads 'over $2.5 million but less than $50 million'; DoD deviation substitutes $100 million for $50 million. Verifier 13 Sep 2026: FR final rule 2026-17901 (91 FR 56056, effective 1 Oct 2026) read via the full-text endpoint: 9903.201-2 and 9903.202-1 are amended by 'Removing $50 million, wherever it appears, and adding, in its place, the text $100 million'; 9903.201-5(a) agency-head waiver authority raised from $15 million to $100 million. Deviation 2026-O0006 Rev. 1 230.201-70(a)(1) and (d)(1) text re-read from the PDF. Upgraded from probable to verified. RFO FAR 30.205(b)(1) still prints 'over $2.5 million but less than $50 million' (page last updated 07/28/2026) - expect a FAR Part 30 update after 1 Oct 2026."
+   "notes": "Deviation text extracted verbatim: 'full Cost Accounting Standards (CAS) coverage applies to contractor business units that have only DoW contracts and subcontracts and that (i) Receive a single CAS-covered contract award of $100 million or more; or (ii) Received CAS-covered contracts during its preceding cost accounting period with a net value of $100 million or more' and, for Disclosure Statement requirements, 'replace $50 million with $100 million wherever it appears'. Business units with mixed DoW and other federal work stay on FAR 30.201(b)/48 CFR 9903.201-2 ($50 million) until the CAS Board rule takes effect; the $100 million governmentwide figure and 1 Oct 2026 date are from secondary summaries (Federal Register not fetched). 48 CFR 9903.201-2 at law.cornell.edu still shows $50 million (last amended 76 FR 40819, 2011). Modified coverage (Disclosure and Consistency, 52.230-3): RFO FAR 30.205(b)(1) reads 'over $2.5 million but less than $50 million'; DoW deviation substitutes $100 million for $50 million. Verifier 13 Sep 2026: FR final rule 2026-17901 (91 FR 56056, effective 1 Oct 2026) read via the full-text endpoint: 9903.201-2 and 9903.202-1 are amended by 'Removing $50 million, wherever it appears, and adding, in its place, the text $100 million'; 9903.201-5(a) agency-head waiver authority raised from $15 million to $100 million. Deviation 2026-O0006 Rev. 1 230.201-70(a)(1) and (d)(1) text re-read from the PDF. Upgraded from probable to verified. RFO FAR 30.205(b)(1) still prints 'over $2.5 million but less than $50 million' (page last updated 07/28/2026) - expect a FAR Part 30 update after 1 Oct 2026."
   },
   {
    "id": "cas_trigger_exemption",
@@ -5981,7 +5981,7 @@
    "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-19",
    "status": "verify",
    "confidence": "verified",
-   "notes": "REFUTED IN PART by verifier 13 Sep 2026. Legacy FAR 19.502-2 (FAC 2026-01) re-read verbatim and matches the original notes: (a) above the MPT but not over the SAT 'shall be set aside for small business unless' no reasonable expectation of two or more responsible small businesses competitive on fair market price, quality and delivery; (b) over the SAT, set aside when there is a reasonable expectation of at least two responsible small business offers and award at fair market prices. BUT the RFO text a KO must now use (RFO Part 19 page; DoD deviation 2026-O0037 Rev. 1 directs use of the RFO Part 19 'in lieu of the text codified at 48 CFR chapter 1') collapses the two tiers: 19.104-1(a) read verbatim - 'For contracts above the micro-purchase threshold, the contracting officer must set the contract aside for small business if there is a reasonable expectation of obtaining offers- (1) From two or more responsible small business concerns; and (2) That are competitive in terms of fair market prices, quality, and delivery.' 19.104-1(b)(1): 'The contracting officer must document the reason when a contract is not set aside for small business as required.' 19.104-1(c): the requirement 'does not apply to purchases at or below the micro-purchase threshold or purchases from required sources under part 8.' So under RFO numbering there is no MPT-to-SAT 'automatic reservation' band distinct from the over-SAT rule of two; the original value string described the legacy band only. Korea: FAR 19.000(b) re-read verbatim ('shall apply this part in the United States and its outlying areas' / 'may apply this part outside'), so Part 19 set-asides remain discretionary for 411th CSB awards in the ROK. Correction to the original note on DFARS 219: the Status-of-Forces-Agreement and 'both awarded and performed outside the United States' items in Class Deviation 2026-O0037 Rev. 1 are at 219.102-70(a)(4)-(5) and are exceptions to SBA procurement center representative REVIEW, not exemptions from set-asides. korea-verify-cp before stating any local 411th set-aside practice."
+   "notes": "REFUTED IN PART by verifier 13 Sep 2026. Legacy FAR 19.502-2 (FAC 2026-01) re-read verbatim and matches the original notes: (a) above the MPT but not over the SAT 'shall be set aside for small business unless' no reasonable expectation of two or more responsible small businesses competitive on fair market price, quality and delivery; (b) over the SAT, set aside when there is a reasonable expectation of at least two responsible small business offers and award at fair market prices. BUT the RFO text a KO must now use (RFO Part 19 page; DoW deviation 2026-O0037 Rev. 1 directs use of the RFO Part 19 'in lieu of the text codified at 48 CFR chapter 1') collapses the two tiers: 19.104-1(a) read verbatim - 'For contracts above the micro-purchase threshold, the contracting officer must set the contract aside for small business if there is a reasonable expectation of obtaining offers- (1) From two or more responsible small business concerns; and (2) That are competitive in terms of fair market prices, quality, and delivery.' 19.104-1(b)(1): 'The contracting officer must document the reason when a contract is not set aside for small business as required.' 19.104-1(c): the requirement 'does not apply to purchases at or below the micro-purchase threshold or purchases from required sources under part 8.' So under RFO numbering there is no MPT-to-SAT 'automatic reservation' band distinct from the over-SAT rule of two; the original value string described the legacy band only. Korea: FAR 19.000(b) re-read verbatim ('shall apply this part in the United States and its outlying areas' / 'may apply this part outside'), so Part 19 set-asides remain discretionary for 411th CSB awards in the ROK. Correction to the original note on DFARS 219: the Status-of-Forces-Agreement and 'both awarded and performed outside the United States' items in Class Deviation 2026-O0037 Rev. 1 are at 219.102-70(a)(4)-(5) and are exceptions to SBA procurement center representative REVIEW, not exemptions from set-asides. korea-verify-cp before stating any local 411th set-aside practice."
   },
   {
    "id": "sb_8a_competitive_thresholds",
@@ -5993,39 +5993,39 @@
    "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-19",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Read on legacy FAR 19.805-1 (FAC 2026-01): competitive 8(a) applies when the anticipated award value exceeds $8.5 million for manufacturing NAICS codes or $5.5 million for all others (raised from $7.5M/$4.5M by FAR Case 2024-001). DoD add-on verified from Class Deviation 2026-O0017 Rev. 2 (DFARS 206): a sole-source 8(a) contract exceeding $100 million requires a written justification with the FAR 6.104-1(b) information, approved by the HCA - DFARS 206.104-71(d) per section 823 of the FY2020 NDAA (Pub. L. 116-92), delegable per 206.104-71(a); the earlier '206.304 S-71' reference was not found in the deviation and is removed.  Verifier 13 Sep 2026: RFO Part 19 page read - 19.108-7(a)(2): 'The anticipated total value of the contract, including options, will exceed $8.5 million for acquisitions assigned manufacturing ... NAICS codes and $5.5 million for all other acquisitions' (same figures also appear as sole-source ceilings at RFO 19.105-3(a)(2) HUBZone, 19.106-3(a)(2) SDVOSB and 19.107-3(c)(1) WOSB). Legacy 19.805-1(a)(2) re-read verbatim. Crosswalk 19.805-1 -> 19.108-7. Upgraded probable -> verified."
+   "notes": "Read on legacy FAR 19.805-1 (FAC 2026-01): competitive 8(a) applies when the anticipated award value exceeds $8.5 million for manufacturing NAICS codes or $5.5 million for all others (raised from $7.5M/$4.5M by FAR Case 2024-001). DoW add-on verified from Class Deviation 2026-O0017 Rev. 2 (DFARS 206): a sole-source 8(a) contract exceeding $100 million requires a written justification with the FAR 6.104-1(b) information, approved by the HCA - DFARS 206.104-71(d) per section 823 of the FY2020 NDAA (Pub. L. 116-92), delegable per 206.104-71(a); the earlier '206.304 S-71' reference was not found in the deviation and is removed.  Verifier 13 Sep 2026: RFO Part 19 page read - 19.108-7(a)(2): 'The anticipated total value of the contract, including options, will exceed $8.5 million for acquisitions assigned manufacturing ... NAICS codes and $5.5 million for all other acquisitions' (same figures also appear as sole-source ceilings at RFO 19.105-3(a)(2) HUBZone, 19.106-3(a)(2) SDVOSB and 19.107-3(c)(1) WOSB). Legacy 19.805-1(a)(2) re-read verbatim. Crosswalk 19.805-1 -> 19.108-7. Upgraded probable -> verified."
   },
   {
    "id": "ja_far_table",
    "name": "Justification approval tiers - governmentwide FAR Table 6-1 (other than full and open competition / limited competition)",
-   "value": "$900,000 (KO certification) / >$900K-$20M (competition advocate) / >$20M-$90M (HCA; $150M for DoD, NASA, Coast Guard) / >$90M ($150M DoD) SPE",
+   "value": "$900,000 (KO certification) / >$900K-$20M (competition advocate) / >$20M-$90M (HCA; $150M for DoW, NASA, Coast Guard) / >$90M ($150M DoW) SPE",
    "value_number": 900000,
-   "applies": "governmentwide FAR; superseded for DoD by DFARS 206.104-71 (see ja_dod_* items)",
+   "applies": "governmentwide FAR; superseded for DoW by DFARS 206.104-71 (see ja_dod_* items)",
    "cite": "RFO FAR 6.104-2(b) Table 6-1 (legacy FAR 6.304); 41 U.S.C. 3304(e); 10 U.S.C. 3204(e)",
    "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-6",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Both the legacy FAR 6.304 page (FAC 2026-01) and the RFO Part 6 page (last updated 28 Jul 2026) show the same tiers: not exceeding $900,000 - the KO's certification at (RFO) 6.104-1(a)(12) serves as approval unless agency procedures set a higher level; over $900,000 to $20 million - competition advocate for the procuring activity (non-delegable); over $20 million to $90 million (or $150 million for DoD, NASA and the Coast Guard) - head of the procuring activity or a general/flag officer or GS-15-equivalent designee; over $90 million (or $150 million for DoD/NASA/Coast Guard) - senior procurement executive. Raised from $750K/$15M/$75M/$100M by FAR Case 2024-001. RFO crosswalk: 6.302-1 -> 6.103-1 (brand name / only one responsible source); 6.303 -> 6.104-1 (justification content); 6.304 -> 6.104-2 (approval). For an Army KO the operative table is the DoD one in DFARS 206.104-71 - see next items; commercial acquisitions over the SAT reach the same approvals through RFO FAR 12.102 ('prepare a written justification and obtain approval of the justification as described in 6.104'). Verifier 13 Sep 2026: RFO Part 6 page (last updated 07/28/2026) Table 6-1 re-read - rows '$900,000 or below', '>$900,000 - $20,000,000', '>$20,000,000 - $90,000,000 (>$20,000,000 - $150,000,000 for DoD, NASA, and the Coast Guard)', '>$90,000,000 (>$150,000,000 for DoD, NASA, and the Coast Guard)'; legacy 6.304 re-read with the same tiers. Note the RFO table's first row prints the certification reference as '6.104(a)(12)' while the justification-content list is at 6.104-1(a)(12) (the DFARS deviation cites 'FAR 6.104-1(a)(12)') - treat the RFO page text as a typo. Statute: 10 U.S.C. 3204(e)(1)(B) at law.cornell.edu now reads $10,000,000 / $100,000,000 / $500,000,000 (Pub. L. 119-60, 18 Dec 2025, replacing $500,000 / $10,000,000 / $75,000,000), so even the DoD $150M rows in Table 6-1 are stale for DoD - use Table 206-1."
+   "notes": "Both the legacy FAR 6.304 page (FAC 2026-01) and the RFO Part 6 page (last updated 28 Jul 2026) show the same tiers: not exceeding $900,000 - the KO's certification at (RFO) 6.104-1(a)(12) serves as approval unless agency procedures set a higher level; over $900,000 to $20 million - competition advocate for the procuring activity (non-delegable); over $20 million to $90 million (or $150 million for DoW, NASA and the Coast Guard) - head of the procuring activity or a general/flag officer or GS-15-equivalent designee; over $90 million (or $150 million for DoW/NASA/Coast Guard) - senior procurement executive. Raised from $750K/$15M/$75M/$100M by FAR Case 2024-001. RFO crosswalk: 6.302-1 -> 6.103-1 (brand name / only one responsible source); 6.303 -> 6.104-1 (justification content); 6.304 -> 6.104-2 (approval). For an Army KO the operative table is the DoW one in DFARS 206.104-71 - see next items; commercial acquisitions over the SAT reach the same approvals through RFO FAR 12.102 ('prepare a written justification and obtain approval of the justification as described in 6.104'). Verifier 13 Sep 2026: RFO Part 6 page (last updated 07/28/2026) Table 6-1 re-read - rows '$900,000 or below', '>$900,000 - $20,000,000', '>$20,000,000 - $90,000,000 (>$20,000,000 - $150,000,000 for DoW, NASA, and the Coast Guard)', '>$90,000,000 (>$150,000,000 for DoW, NASA, and the Coast Guard)'; legacy 6.304 re-read with the same tiers. Note the RFO table's first row prints the certification reference as '6.104(a)(12)' while the justification-content list is at 6.104-1(a)(12) (the DFARS deviation cites 'FAR 6.104-1(a)(12)') - treat the RFO page text as a typo. Statute: 10 U.S.C. 3204(e)(1)(B) at law.cornell.edu now reads $10,000,000 / $100,000,000 / $500,000,000 (Pub. L. 119-60, 18 Dec 2025, replacing $500,000 / $10,000,000 / $75,000,000), so even the DoW $150M rows in Table 6-1 are stale for DoW - use Table 206-1."
   },
   {
    "id": "ja_dod_tier1",
-   "name": "DoD justification approval - contracting officer tier (Table 206-1)",
+   "name": "DoW justification approval - contracting officer tier (Table 206-1)",
    "value": "$10,000,000 or below - contracting officer (certification at FAR 6.104-1(a)(12))",
    "value_number": 10000000,
-   "applies": "DoD (Army) - value including options",
-   "cite": "DFARS 206.104-71 Table 206-1 per DoD Class Deviation 2026-O0017, Rev. 2 (5 Aug 2026); 10 U.S.C. 3204(e)(1)(B)",
+   "applies": "DoW (Army) - value including options",
+   "cite": "DFARS 206.104-71 Table 206-1 per DoW Class Deviation 2026-O0017, Rev. 2 (5 Aug 2026); 10 U.S.C. 3204(e)(1)(B)",
    "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-206/2026-O0017_Rev2_TAB_A_Class_Deviation_USA002119-26.pdf",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Extracted verbatim from the deviation PDF: '206.104-71 Approval of justification. In lieu of the thresholds at FAR 6.104-2(b) Table 6-1 and in accordance with 10 U.S.C. 3204(e)(1)(B), approval levels are as follows: Table 206-1 ... $10 million or below - Contracting officer - Accomplished by certification required at FAR 6.104-1(a)(12)'. This DoD table replaces the FAR $900K/$20M/$90M/$150M tiers for Army J&As. Local Army/ACC/411th routing (e.g., legal review, Chief C&P, PARC) is not in the deviation - describe roles only and confirm with C&P; do not state a local threshold. Verifier 13 Sep 2026: deviation PDF re-downloaded and Table 206-1 text re-extracted - matches verbatim ('In lieu of the thresholds at FAR 6.104-2(b) Table 6-1 and in accordance with 10 U.S.C. 3204(e)(1)(B)'); memo header 'Revision 2 ... revises and supersedes Class Deviation 2026-O0017, Revision 1, issued on January 23, 2026' confirmed; statute 10 U.S.C. 3204(e)(1)(B)(i)-(iii) read at law.cornell.edu with the same $10M / $100M / $500M breakpoints (Pub. L. 119-60)."
+   "notes": "Extracted verbatim from the deviation PDF: '206.104-71 Approval of justification. In lieu of the thresholds at FAR 6.104-2(b) Table 6-1 and in accordance with 10 U.S.C. 3204(e)(1)(B), approval levels are as follows: Table 206-1 ... $10 million or below - Contracting officer - Accomplished by certification required at FAR 6.104-1(a)(12)'. This DoW table replaces the FAR $900K/$20M/$90M/$150M tiers for Army J&As. Local Army/ACC/411th routing (e.g., legal review, Chief C&P, PARC) is not in the deviation - describe roles only and confirm with C&P; do not state a local threshold. Verifier 13 Sep 2026: deviation PDF re-downloaded and Table 206-1 text re-extracted - matches verbatim ('In lieu of the thresholds at FAR 6.104-2(b) Table 6-1 and in accordance with 10 U.S.C. 3204(e)(1)(B)'); memo header 'Revision 2 ... revises and supersedes Class Deviation 2026-O0017, Revision 1, issued on January 23, 2026' confirmed; statute 10 U.S.C. 3204(e)(1)(B)(i)-(iii) read at law.cornell.edu with the same $10M / $100M / $500M breakpoints (Pub. L. 119-60)."
   },
   {
    "id": "ja_dod_tier2",
-   "name": "DoD justification approval - competition advocate tier (Table 206-1)",
+   "name": "DoW justification approval - competition advocate tier (Table 206-1)",
    "value": "Exceeding $10,000,000 but not more than $100,000,000 - competition advocate (not delegable)",
    "value_number": 100000000,
-   "applies": "DoD (Army) - value including options",
-   "cite": "DFARS 206.104-71 Table 206-1 per DoD Class Deviation 2026-O0017, Rev. 2 (5 Aug 2026); 10 U.S.C. 3204(e)(1)(B)",
+   "applies": "DoW (Army) - value including options",
+   "cite": "DFARS 206.104-71 Table 206-1 per DoW Class Deviation 2026-O0017, Rev. 2 (5 Aug 2026); 10 U.S.C. 3204(e)(1)(B)",
    "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-206/2026-O0017_Rev2_TAB_A_Class_Deviation_USA002119-26.pdf",
    "status": "verify",
    "confidence": "verified",
@@ -6033,11 +6033,11 @@
   },
   {
    "id": "ja_dod_tier3",
-   "name": "DoD justification approval - HCA and SPE tiers (Table 206-1)",
+   "name": "DoW justification approval - HCA and SPE tiers (Table 206-1)",
    "value": "Exceeding $100,000,000 but not more than $500,000,000 - head of the contracting activity (delegable per 206.104-71(a)); exceeding $500,000,000 - senior procurement executive",
    "value_number": 500000000,
-   "applies": "DoD (Army) - value including options",
-   "cite": "DFARS 206.104-71 Table 206-1 per DoD Class Deviation 2026-O0017, Rev. 2 (5 Aug 2026); 10 U.S.C. 3204(e)(1)(B)",
+   "applies": "DoW (Army) - value including options",
+   "cite": "DFARS 206.104-71 Table 206-1 per DoW Class Deviation 2026-O0017, Rev. 2 (5 Aug 2026); 10 U.S.C. 3204(e)(1)(B)",
    "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-206/2026-O0017_Rev2_TAB_A_Class_Deviation_USA002119-26.pdf",
    "status": "verify",
    "confidence": "verified",
@@ -6045,27 +6045,27 @@
   },
   {
    "id": "task_order_protest_dod",
-   "name": "Task/delivery order protest jurisdiction floor - DoD, NASA, Coast Guard (GAO exclusive)",
+   "name": "Task/delivery order protest jurisdiction floor - DoW, NASA, Coast Guard (GAO exclusive)",
    "value": "$35,000,000",
    "value_number": 35000000,
-   "applies": "DoD (orders under IDIQ contracts; protest permitted only at GAO, on any ground, when the order value exceeds this amount)",
-   "cite": "10 U.S.C. 3406(f)(1)(B) as amended by FY2025 NDAA (Pub. L. 118-159) sec. 885(f), 23 Dec 2024; DFARS 252.216-7010(b)(1) per DoD Class Deviation 2026-O0045 Rev. 1 (15 Jul 2026); RFO FAR 16.508 (legacy FAR 16.505(a)(10))",
+   "applies": "DoW (orders under IDIQ contracts; protest permitted only at GAO, on any ground, when the order value exceeds this amount)",
+   "cite": "10 U.S.C. 3406(f)(1)(B) as amended by FY2025 NDAA (Pub. L. 118-159) sec. 885(f), 23 Dec 2024; DFARS 252.216-7010(b)(1) per DoW Class Deviation 2026-O0045 Rev. 1 (15 Jul 2026); RFO FAR 16.508 (legacy FAR 16.505(a)(10))",
    "url": "https://www.law.cornell.edu/uscode/text/10/3406",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Statute read at law.cornell.edu: 3406(f)(1)(B) 'a protest of an order valued in excess of $35,000,000', with the amendment note that Pub. L. 118-159 sec. 885(f) substituted $35,000,000 for $25,000,000. DoD deviation 2026-O0045 Rev. 1 (DFARS 216, PDF text extracted) carries the same figure in the clause: 'Within 10 days after the date a task order or delivery order is issued, where the value exceeds $35 million, and the protest is on the grounds that the order increases the scope, period, or maximum value of the contract under which the order is issued (10 U.S.C. 3406(f))'. WARNING: the legacy FAR 16.505(a)(10)(i)(B)(2) page on acquisition.gov (FAC 2026-01) still prints '$25 million' - it is stale for DoD; the RFO Part 16 page lists '16.508 Protests of orders' but the body text was not returned. Forum rule for the board: (1) an order protest on the ground that it increases the scope, period or maximum value of the contract may be heard by GAO or the Court of Federal Claims; (2) any other ground is heard ONLY by GAO and ONLY when the order value exceeds $35 million (3406(f)(2) gives GAO exclusive jurisdiction) - COFC has no jurisdiction over DoD task-order protests on other grounds regardless of value. RFO protest cites from the brief (33.104-3 agency, 33.105 GAO) were not re-verified here. Verifier 13 Sep 2026: statute re-read at law.cornell.edu - (f)(1)(B) '$35,000,000', amendment note '2024-Subsec. (f)(1)(B). Pub. L. 118-159 substituted $35,000,000 for $25,000,000', and (f)(2) 'the Comptroller General of the United States shall have exclusive jurisdiction of a protest authorized under paragraph (1)(B)'. The $35 million clause sentence is in DFARS clause 252.216-7010, Postaward Debriefings for Task Orders and Delivery Orders (OCT 2025), paragraph (b)(1), prescribed at 216.505-70 - the deviation does not restate FAR 16.508 itself. Legacy FAR 16.505(a)(10)(i)(B)(2) re-read: still '$25 million' for DoD, NASA and the Coast Guard (stale). RFO Part 16 page: the '16.508 Protests of orders' heading is the last item served and no body text follows it, so the RFO section body remains unread. Memo: Rev. 1 supersedes the 20 Feb 2026 original. Class IV reviewer 14 Sep 2026: RFO FAR 16.508(a)(2)(ii) and DFARS 233.105-70(b) read; both give $35,000,000."
+   "notes": "Statute read at law.cornell.edu: 3406(f)(1)(B) 'a protest of an order valued in excess of $35,000,000', with the amendment note that Pub. L. 118-159 sec. 885(f) substituted $35,000,000 for $25,000,000. DoW deviation 2026-O0045 Rev. 1 (DFARS 216, PDF text extracted) carries the same figure in the clause: 'Within 10 days after the date a task order or delivery order is issued, where the value exceeds $35 million, and the protest is on the grounds that the order increases the scope, period, or maximum value of the contract under which the order is issued (10 U.S.C. 3406(f))'. WARNING: the legacy FAR 16.505(a)(10)(i)(B)(2) page on acquisition.gov (FAC 2026-01) still prints '$25 million' - it is stale for DoW; the RFO Part 16 page lists '16.508 Protests of orders' but the body text was not returned. Forum rule for the board: (1) an order protest on the ground that it increases the scope, period or maximum value of the contract may be heard by GAO or the Court of Federal Claims; (2) any other ground is heard ONLY by GAO and ONLY when the order value exceeds $35 million (3406(f)(2) gives GAO exclusive jurisdiction) - COFC has no jurisdiction over DoW task-order protests on other grounds regardless of value. RFO protest cites from the brief (33.104-3 agency, 33.105 GAO) were not re-verified here. Verifier 13 Sep 2026: statute re-read at law.cornell.edu - (f)(1)(B) '$35,000,000', amendment note '2024-Subsec. (f)(1)(B). Pub. L. 118-159 substituted $35,000,000 for $25,000,000', and (f)(2) 'the Comptroller General of the United States shall have exclusive jurisdiction of a protest authorized under paragraph (1)(B)'. The $35 million clause sentence is in DFARS clause 252.216-7010, Postaward Debriefings for Task Orders and Delivery Orders (OCT 2025), paragraph (b)(1), prescribed at 216.505-70 - the deviation does not restate FAR 16.508 itself. Legacy FAR 16.505(a)(10)(i)(B)(2) re-read: still '$25 million' for DoW, NASA and the Coast Guard (stale). RFO Part 16 page: the '16.508 Protests of orders' heading is the last item served and no body text follows it, so the RFO section body remains unread. Memo: Rev. 1 supersedes the 20 Feb 2026 original. Class IV reviewer 14 Sep 2026: RFO FAR 16.508(a)(2)(ii) and DFARS 233.105-70(b) read; both give $35,000,000."
   },
   {
    "id": "task_order_protest_civilian",
    "name": "Task/delivery order protest jurisdiction floor - civilian agencies",
    "value": "$10,000,000",
    "value_number": 10000000,
-   "applies": "civilian agencies (not DoD, NASA, Coast Guard)",
+   "applies": "civilian agencies (not DoW, NASA, Coast Guard)",
    "cite": "41 U.S.C. 4106(f); FAR 16.505(a)(10)(i)(B)(1) (RFO FAR 16.508)",
    "url": "https://www.acquisition.gov/far/16.505",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Read on legacy FAR 16.505 (FAC 2026-01): orders 'valued in excess of $10 million' are protestable at GAO for civilian agencies under 41 U.S.C. 4106(f). Included as a contrast question ('why is the DoD number different?'). Not adjusted by FAR Case 2024-001 (statutory figure not on the inflation list) - confidence in the number is high; the RFO 16.508 body text was not read. Verifier 13 Sep 2026: 41 U.S.C. 4106(f)(1)(B) read at law.cornell.edu - 'a protest of an order valued in excess of $10,000,000'; (f)(2) gives the Comptroller General exclusive jurisdiction; the former sunset paragraph (f)(3) was struck in 2016. Legacy FAR 16.505(a)(10) re-read. Class III reviewer 14 Sep 2026: RFO FAR 16.508 read; it gives $10,000,000 for civilian agencies and $35,000,000 for DoD, NASA and the Coast Guard."
+   "notes": "Read on legacy FAR 16.505 (FAC 2026-01): orders 'valued in excess of $10 million' are protestable at GAO for civilian agencies under 41 U.S.C. 4106(f). Included as a contrast question ('why is the DoW number different?'). Not adjusted by FAR Case 2024-001 (statutory figure not on the inflation list) - confidence in the number is high; the RFO 16.508 body text was not read. Verifier 13 Sep 2026: 41 U.S.C. 4106(f)(1)(B) read at law.cornell.edu - 'a protest of an order valued in excess of $10,000,000'; (f)(2) gives the Comptroller General exclusive jurisdiction; the former sunset paragraph (f)(3) was struck in 2016. Legacy FAR 16.505(a)(10) re-read. Class III reviewer 14 Sep 2026: RFO FAR 16.508 read; it gives $10,000,000 for civilian agencies and $35,000,000 for DoW, NASA and the Coast Guard."
   },
   {
    "id": "fair_opportunity_7_5m",
@@ -6077,15 +6077,15 @@
    "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-16",
    "status": "verify",
    "confidence": "verified",
-   "notes": "RFO Part 16 page (updated 1 Jul 2026) headings read: '16.507-1 Placement of orders valued at or below the micro-purchase threshold', '16.507-3 Orders valued above the micro purchase threshold but not above the SAT', '16.507-4 Orders valued above the SAT but not above $7.5 million', '16.507-5 Orders valued above $7.5 million'; the DoD 216 deviation mirrors '216.507-5 Orders valued above $7.5 million'. Legacy 16.505(b)(1)(iv) shows the same $7.5 million (raised from $6 million by FAR Case 2024-001). DoD add-on verified from the DFARS 216 deviation and DFARS 216.505(b)(6): a written or oral postaward debriefing is required for task/delivery orders valued at $15 million or more. Verifier 13 Sep 2026: RFO Part 16 headings 16.507-1 through 16.507-5 and 16.508 re-read; legacy 16.505(b)(1)(iv) 'in excess of $7.5 million' re-read. Cite corrected: the enhanced-fair-opportunity requirement is 10 U.S.C. 3406(d) ('Enhanced competition for orders in excess of $5,000,000' - 'In the case of a task or delivery order in excess of $5,000,000, the requirement to provide all contractors a fair opportunity to be considered under subsection (c) is not met unless...'), not 3406(c), which is the basic fair-opportunity rule for orders over $2,500; the $7.5 million in the FAR is the inflation-adjusted statutory $5 million. DoD add-on re-read from the deviation: 216.507-5(c) 'a written or oral postaward debriefing of successful and unsuccessful awardees is required for task orders and delivery orders valued at $15 million or more (section 818 of the NDAA for FY 2018)'."
+   "notes": "RFO Part 16 page (updated 1 Jul 2026) headings read: '16.507-1 Placement of orders valued at or below the micro-purchase threshold', '16.507-3 Orders valued above the micro purchase threshold but not above the SAT', '16.507-4 Orders valued above the SAT but not above $7.5 million', '16.507-5 Orders valued above $7.5 million'; the DoW 216 deviation mirrors '216.507-5 Orders valued above $7.5 million'. Legacy 16.505(b)(1)(iv) shows the same $7.5 million (raised from $6 million by FAR Case 2024-001). DoW add-on verified from the DFARS 216 deviation and DFARS 216.505(b)(6): a written or oral postaward debriefing is required for task/delivery orders valued at $15 million or more. Verifier 13 Sep 2026: RFO Part 16 headings 16.507-1 through 16.507-5 and 16.508 re-read; legacy 16.505(b)(1)(iv) 'in excess of $7.5 million' re-read. Cite corrected: the enhanced-fair-opportunity requirement is 10 U.S.C. 3406(d) ('Enhanced competition for orders in excess of $5,000,000' - 'In the case of a task or delivery order in excess of $5,000,000, the requirement to provide all contractors a fair opportunity to be considered under subsection (c) is not met unless...'), not 3406(c), which is the basic fair-opportunity rule for orders over $2,500; the $7.5 million in the FAR is the inflation-adjusted statutory $5 million. DoW add-on re-read from the deviation: 216.507-5(c) 'a written or oral postaward debriefing of successful and unsuccessful awardees is required for task orders and delivery orders valued at $15 million or more (section 818 of the NDAA for FY 2018)'."
   },
   {
    "id": "dod_order_debriefing_15m",
-   "name": "DoD postaward debriefing requirement for task/delivery orders",
+   "name": "DoW postaward debriefing requirement for task/delivery orders",
    "value": "$15,000,000 or more",
    "value_number": 15000000,
-   "applies": "DoD (orders under multiple-award contracts)",
-   "cite": "DFARS 216.507-5(c) and clause 252.216-7010 (prescribed at 216.505-70) per DoD Class Deviation 2026-O0045 Rev. 1 (15 Jul 2026); codified DFARS 216.505(b)(6) (DFARS Change 5/7/2026); 10 U.S.C. 3305 / NDAA FY2018 sec. 818",
+   "applies": "DoW (orders under multiple-award contracts)",
+   "cite": "DFARS 216.507-5(c) and clause 252.216-7010 (prescribed at 216.505-70) per DoW Class Deviation 2026-O0045 Rev. 1 (15 Jul 2026); codified DFARS 216.505(b)(6) (DFARS Change 5/7/2026); 10 U.S.C. 3305 / NDAA FY2018 sec. 818",
    "url": "https://www.acquisition.gov/dfars/part-216-types-contracts",
    "status": "verify",
    "confidence": "verified",
@@ -6132,12 +6132,12 @@
    "name": "Governmentwide commercial purchase card - overseas commercial purchase limit above the MPT",
    "value": "$25,000",
    "value_number": 25000,
-   "applies": "DoD, outside the United States - legacy codified DFARS 213.301 rule; NOT restated in the operative RFO deviation text (2026-O0029 replaced DFARS Part 213 in full; the DFARS 212 deviation 2026-O0028 at 212.403(a)(1) does not restate it)",
+   "applies": "DoW, outside the United States - legacy codified DFARS 213.301 rule; NOT restated in the operative RFO deviation text (2026-O0029 replaced DFARS Part 213 in full; the DFARS 212 deviation 2026-O0028 at 212.403(a)(1) does not restate it)",
    "cite": "DFARS 213.301 (codified text, DFARS Change 5/7/2026); RFO DFARS Part 213 deviation 2026-O0029 points to FAR Part 13 for GPC rules",
    "url": "https://www.acquisition.gov/dfars/part-213-simplified-acquisition-procedures",
    "status": "verify",
    "confidence": "unverified",
-   "notes": "acquisition.gov DFARS Part 213 (DFARS Change 5/7/2026) summary: an individual may use the GPC for a purchase 'that exceeds the micro-purchase threshold but does not exceed $25,000' for overseas commercial acquisitions meeting the section's criteria (purchase made outside the US for use outside the US, commercial, not a Berry/BAA issue, etc.); contingency operations allow card use up to the SAT. The RFO DFARS Part 213 class deviation (2026-O0029, effective 1 Feb 2026) replaced codified DFARS Part 213 with a single paragraph pointing to Class Deviation 2024-O0011 and did not restate this $25,000 rule, so confirm whether 213.301 survives in current DoD GPC policy (DoD GPC Guidebook) before teaching it. Korea-relevant (411th GPC program) - korea-verify-cp. Verifier 13 Sep 2026 - DOWNGRADED probable -> unverified. The $25,000 sentence was re-read in the codified DFARS 213.301 on acquisition.gov (DFARS Change 05/07/2026). However Class Deviation 2026-O0029 (effective 1 Feb 2026) directs KOs to use its attached DFARS Part 213 'in lieu of the text codified at 48 CFR chapter 2', and that attachment is a single paragraph pointing to Class Deviation 2024-O0011 (combatant-commander special authorities through 30 Sep 2028). The DFARS 212 deviation (2026-O0028, PDF read) moves purchase-card rules to 212.403(a)(1) and PGI 212.403 and contains no '$25,000' figure. So the codified $25K overseas GPC authority is displaced for as long as the deviations are in effect and its survival depends on DoD GPC policy (DoD GPC Guidebook) and PGI 212.403, neither read here. Do not teach $25,000 as current DoD text without confirming with the 411th GPC program (korea-verify-cp)."
+   "notes": "acquisition.gov DFARS Part 213 (DFARS Change 5/7/2026) summary: an individual may use the GPC for a purchase 'that exceeds the micro-purchase threshold but does not exceed $25,000' for overseas commercial acquisitions meeting the section's criteria (purchase made outside the US for use outside the US, commercial, not a Berry/BAA issue, etc.); contingency operations allow card use up to the SAT. The RFO DFARS Part 213 class deviation (2026-O0029, effective 1 Feb 2026) replaced codified DFARS Part 213 with a single paragraph pointing to Class Deviation 2024-O0011 and did not restate this $25,000 rule, so confirm whether 213.301 survives in current DoW GPC policy (DoD GPC Guidebook) before teaching it. Korea-relevant (411th GPC program) - korea-verify-cp. Verifier 13 Sep 2026 - DOWNGRADED probable -> unverified. The $25,000 sentence was re-read in the codified DFARS 213.301 on acquisition.gov (DFARS Change 05/07/2026). However Class Deviation 2026-O0029 (effective 1 Feb 2026) directs KOs to use its attached DFARS Part 213 'in lieu of the text codified at 48 CFR chapter 2', and that attachment is a single paragraph pointing to Class Deviation 2024-O0011 (combatant-commander special authorities through 30 Sep 2028). The DFARS 212 deviation (2026-O0028, PDF read) moves purchase-card rules to 212.403(a)(1) and PGI 212.403 and contains no '$25,000' figure. So the codified $25K overseas GPC authority is displaced for as long as the deviations are in effect and its survival depends on DoW GPC policy (DoD GPC Guidebook) and PGI 212.403, neither read here. Do not teach $25,000 as current DoW text without confirming with the 411th GPC program (korea-verify-cp)."
   },
   {
    "id": "warrant_class_1",
@@ -6149,7 +6149,7 @@
    "url": "content/sources/warrant_thresholds_table_mar2026.txt",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Read from the local source table and the policy text: 'Class I | SAT'. Policy v12 changed Class I to be at the SAT and states that appointments written as 'SAT' or 'SaP' do not need reappointment when those values change. Section 4.2 (instrument value): the warrant must be greater than or equal to the cumulative instrument value - base plus all options plus anticipated/actual ceiling plus the absolute value of a modification - regardless of when funds are obligated. Verified against the local Army policy, not a web source. Verifier 13 Sep 2026: Table 1 rows re-read in content/sources/warrant_thresholds_table_mar2026.txt and army_warranting_policy_v12_mar2026.txt (lines 125-128); supporting statements confirmed in the policy text (change log items on SAT/SaP and reappointment; 4.2 cumulative value; KO qualifications above SAT - 10 U.S.C. 1724, DFARS 201.403, AT&L position; legacy warrant increases within a class vs. across classes; 'Warrant thresholds of each warrant type may vary and are determined based on an individual's qualifications, experience, abilities, and agency requirements'). No web source exists for this table; the policy is a local source."
+   "notes": "Read from the local source table and the policy text: 'Class I | SAT'. Policy v12 changed Class I to be at the SAT and states that appointments written as 'SAT' or 'SaP' do not need reappointment when those values change. Section 4.2 (instrument value): the warrant must be greater than or equal to the cumulative instrument value - base plus all options plus anticipated/actual ceiling plus the absolute value of a modification - regardless of when funds are obligated. Verified against the local Army policy, not a web source. Verifier 13 Sep 2026: Table 1 rows re-read in content/sources/warrant_thresholds_table_mar2026.txt and army_warranting_policy_v12_mar2026.txt (lines 125-128); supporting statements confirmed in the policy text (change log items on SAT/SaP and reappointment; 4.2 cumulative value; KO qualifications above SAT - 10 U.S.C. 1724, DFARS 201.403, acquisition-coded (AT&L) position; legacy warrant increases within a class vs. across classes; 'Warrant thresholds of each warrant type may vary and are determined based on an individual's qualifications, experience, abilities, and agency requirements'). No web source exists for this table; the policy is a local source."
   },
   {
    "id": "warrant_class_2",
@@ -6161,7 +6161,7 @@
    "url": "content/sources/warrant_thresholds_table_mar2026.txt",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Read from the local source: 'Class II | $500K, $1M, $5M and SaP'. Policy v12 changed the top fixed Class II threshold to SaP (Simplified Procedures - Commercial Products and Commercial Services), i.e., the RFO FAR 12.201-1 ceiling ($9 million; $15 million under a contingency determination). A candidate applying above the SAT must meet 10 U.S.C. 1724 and DFARS 201.403 requirements and be in an AT&L position (Policy v12 text). Whether a SaP warrant automatically covers the $15 million contingency ceiling is not stated in the source - flag for the user. Verifier 13 Sep 2026: Table 1 rows re-read in content/sources/warrant_thresholds_table_mar2026.txt and army_warranting_policy_v12_mar2026.txt (lines 125-128); supporting statements confirmed in the policy text (change log items on SAT/SaP and reappointment; 4.2 cumulative value; KO qualifications above SAT - 10 U.S.C. 1724, DFARS 201.403, AT&L position; legacy warrant increases within a class vs. across classes; 'Warrant thresholds of each warrant type may vary and are determined based on an individual's qualifications, experience, abilities, and agency requirements'). No web source exists for this table; the policy is a local source."
+   "notes": "Read from the local source: 'Class II | $500K, $1M, $5M and SaP'. Policy v12 changed the top fixed Class II threshold to SaP (Simplified Procedures - Commercial Products and Commercial Services), i.e., the RFO FAR 12.201-1 ceiling ($9 million; $15 million under a contingency determination). A candidate applying above the SAT must meet 10 U.S.C. 1724 and DFARS 201.403 requirements and be in an acquisition-coded (AT&L) position (Policy v12 text). Whether a SaP warrant automatically covers the $15 million contingency ceiling is not stated in the source - flag for the user. Verifier 13 Sep 2026: Table 1 rows re-read in content/sources/warrant_thresholds_table_mar2026.txt and army_warranting_policy_v12_mar2026.txt (lines 125-128); supporting statements confirmed in the policy text (change log items on SAT/SaP and reappointment; 4.2 cumulative value; KO qualifications above SAT - 10 U.S.C. 1724, DFARS 201.403, acquisition-coded (AT&L) position; legacy warrant increases within a class vs. across classes; 'Warrant thresholds of each warrant type may vary and are determined based on an individual's qualifications, experience, abilities, and agency requirements'). No web source exists for this table; the policy is a local source."
   },
   {
    "id": "warrant_class_3",
@@ -6173,7 +6173,7 @@
    "url": "content/sources/warrant_thresholds_table_mar2026.txt",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Read from the local source: 'Class III | $10M, $25M, $50M, and $100M'. Moving up a class requires a new test or warranting review board and reappointment; increases within the same class do not (Policy v12 text in content/sources/army_warranting_policy_v12_mar2026.txt). Verifier 13 Sep 2026: Table 1 rows re-read in content/sources/warrant_thresholds_table_mar2026.txt and army_warranting_policy_v12_mar2026.txt (lines 125-128); supporting statements confirmed in the policy text (change log items on SAT/SaP and reappointment; 4.2 cumulative value; KO qualifications above SAT - 10 U.S.C. 1724, DFARS 201.403, AT&L position; legacy warrant increases within a class vs. across classes; 'Warrant thresholds of each warrant type may vary and are determined based on an individual's qualifications, experience, abilities, and agency requirements'). No web source exists for this table; the policy is a local source."
+   "notes": "Read from the local source: 'Class III | $10M, $25M, $50M, and $100M'. Moving up a class requires a new test or warranting review board and reappointment; increases within the same class do not (Policy v12 text in content/sources/army_warranting_policy_v12_mar2026.txt). Verifier 13 Sep 2026: Table 1 rows re-read in content/sources/warrant_thresholds_table_mar2026.txt and army_warranting_policy_v12_mar2026.txt (lines 125-128); supporting statements confirmed in the policy text (change log items on SAT/SaP and reappointment; 4.2 cumulative value; KO qualifications above SAT - 10 U.S.C. 1724, DFARS 201.403, acquisition-coded (AT&L) position; legacy warrant increases within a class vs. across classes; 'Warrant thresholds of each warrant type may vary and are determined based on an individual's qualifications, experience, abilities, and agency requirements'). No web source exists for this table; the policy is a local source."
   },
   {
    "id": "warrant_class_4",
@@ -6185,7 +6185,7 @@
    "url": "content/sources/warrant_thresholds_table_mar2026.txt",
    "status": "verify",
    "confidence": "verified",
-   "notes": "Read from the local source: 'Class IV | $250M, $500M and Unlimited'. The HCA grants every warrant at one of the fixed Table 1 values; warrant type thresholds vary with the individual's qualifications, experience, abilities and agency requirements. Verifier 13 Sep 2026: Table 1 rows re-read in content/sources/warrant_thresholds_table_mar2026.txt and army_warranting_policy_v12_mar2026.txt (lines 125-128); supporting statements confirmed in the policy text (change log items on SAT/SaP and reappointment; 4.2 cumulative value; KO qualifications above SAT - 10 U.S.C. 1724, DFARS 201.403, AT&L position; legacy warrant increases within a class vs. across classes; 'Warrant thresholds of each warrant type may vary and are determined based on an individual's qualifications, experience, abilities, and agency requirements'). No web source exists for this table; the policy is a local source."
+   "notes": "Read from the local source: 'Class IV | $250M, $500M and Unlimited'. The HCA grants every warrant at one of the fixed Table 1 values; warrant type thresholds vary with the individual's qualifications, experience, abilities and agency requirements. Verifier 13 Sep 2026: Table 1 rows re-read in content/sources/warrant_thresholds_table_mar2026.txt and army_warranting_policy_v12_mar2026.txt (lines 125-128); supporting statements confirmed in the policy text (change log items on SAT/SaP and reappointment; 4.2 cumulative value; KO qualifications above SAT - 10 U.S.C. 1724, DFARS 201.403, acquisition-coded (AT&L) position; legacy warrant increases within a class vs. across classes; 'Warrant thresholds of each warrant type may vary and are determined based on an individual's qualifications, experience, abilities, and agency requirements'). No web source exists for this table; the policy is a local source."
   },
   {
    "id": "inflation_adjustment_cycle",
@@ -6201,7 +6201,7 @@
   }
  ],
  "verified_on": "2026-10-29",
- "notes": "Regulation explorer map for the CORB prep app. Built 14 September 2026 against the Revolutionary FAR Overhaul (RFO) numbering that is in effect in FAR, DFARS and AFARS from 1 February 2026 per Army Warranting Program Policy v12 (MAR 2026).\n\nHow this was built:\n- FAR part titles, statuses and section numbers were read off the RFO Part and Deviations Guide on acquisition.gov, one per-part page at a time, on 14 September 2026. Parts 20 and 21 have no page (HTTP 404) and are reserved. Parts 38 and 51 return pages that read 'Reserved'.\n- Where a section number changed, the verified crosswalk in app/src/data/regulations.json was used rather than a fresh fetch. Every 'formerly' note in this file traces to a crosswalk entry marked verified or probable.\n- DFARS part list and class deviation numbers and effective dates came from the DPC DFARS RFO class deviations index.\n- AFARS part titles and section numbers came from the combined AFARS PDF on army.mil, revised 1 February 2026.\n- Army Warranting Program Policy v12 sections were summarized from content/sources/army_warranting_policy_v12_mar2026.txt.\n- ACC Contracting Note 26-03 was summarized from content/sources/acc_contracting_note_26-03_reciprocity.txt. Named points of contact in that source were deliberately omitted (no PII in the bundle).\n\nCautions for the reader:\n- This is a training aid, not authoritative text. Verify any citation against acquisition.gov, the current class deviation, or PAM before you rely on it in a contract action.\n- Dollar thresholds move. Use the thresholds list in regulations.json and confirm the current value with your Chief, Contracting and Policy. Nothing in this file states a local 411th CSB approval level.\n- DFARS section numbers under the RFO class deviations are revised frequently; check the deviation index for the current revision.\n- The AFARS copy on acquisition.gov is stale (Change 2025-0711, pre-RFO). Use the army.mil combined PDF or PAM.\n- The DoDGARs have been in transition between 32 CFR Chapter I Subchapter C and 2 CFR; 32 CFR Parts 3, 22 and 37 are listed here at medium confidence and should be confirmed before citing.\n- Korea-specific practice (LCS, SMA, SOFA Article XV Invited Contractor) is not stated as policy anywhere in this file. Confirm anything Korea-specific with C&P. 29 Oct 2026: acquisition.gov/far-overhaul and the DPCAP class deviations page re-checked; thresholds unchanged apart from the CAS rows; the PAM-hosted Army policy and AFARS not re-checked (CAC needed). 29 Oct 2026: acquisition.gov/far-overhaul and the DPCAP class deviations page re-checked; thresholds unchanged apart from the CAS rows; the PAM-hosted Army policy and AFARS not re-checked (CAC needed).",
+ "notes": "Regulation explorer map for the CORB prep app. Built 14 September 2026 against the Revolutionary FAR Overhaul (RFO) numbering that is in effect in FAR, DFARS and AFARS from 1 February 2026 per Army Warranting Program Policy v12 (MAR 2026).\n\nHow this was built:\n- FAR part titles, statuses and section numbers were read off the RFO Part and Deviations Guide on acquisition.gov, one per-part page at a time, on 14 September 2026. Parts 20 and 21 have no page (HTTP 404) and are reserved. Parts 38 and 51 return pages that read 'Reserved'.\n- Where a section number changed, the verified crosswalk in app/src/data/regulations.json was used rather than a fresh fetch. Every 'formerly' note in this file traces to a crosswalk entry marked verified or probable.\n- DFARS part list and class deviation numbers and effective dates came from the DPCAP DFARS RFO class deviations index.\n- AFARS part titles and section numbers came from the combined AFARS PDF on army.mil, revised 1 February 2026.\n- Army Warranting Program Policy v12 sections were summarized from content/sources/army_warranting_policy_v12_mar2026.txt.\n- ACC Contracting Note 26-03 was summarized from content/sources/acc_contracting_note_26-03_reciprocity.txt. Named points of contact in that source were deliberately omitted (no PII in the bundle).\n\nCautions for the reader:\n- This is a training aid, not authoritative text. Verify any citation against acquisition.gov, the current class deviation, or PAM before you rely on it in a contract action.\n- Dollar thresholds move. Use the thresholds list in regulations.json and confirm the current value with your Chief, Contracting and Policy. Nothing in this file states a local 411th CSB approval level.\n- DFARS section numbers under the RFO class deviations are revised frequently; check the deviation index for the current revision.\n- The AFARS copy on acquisition.gov is stale (Change 2025-0711, pre-RFO). Use the army.mil combined PDF or PAM.\n- The DoDGARs have been in transition between 32 CFR Chapter I Subchapter C and 2 CFR; 32 CFR Parts 3, 22 and 37 are listed here at medium confidence and should be confirmed before citing.\n- Korea-specific practice (LCS, SMA, SOFA Article XV Invited Contractor) is not stated as policy anywhere in this file. Confirm anything Korea-specific with C&P. 29 Oct 2026: acquisition.gov/far-overhaul and the DPCAP class deviations page re-checked; thresholds unchanged apart from the CAS rows; the PAM-hosted Army policy and AFARS not re-checked (CAC needed). 29 Oct 2026: acquisition.gov/far-overhaul and the DPCAP class deviations page re-checked; thresholds unchanged apart from the CAS rows; the PAM-hosted Army policy and AFARS not re-checked (CAC needed).",
  "updates": [
   {
    "id": "rfo-status-2026-10",
@@ -6215,7 +6215,7 @@
   {
    "id": "dod-deviations-2026-10",
    "date": "2026-10-29",
-   "title": "DoD class deviations since the September check",
+   "title": "DoW class deviations since the September check",
    "status": "verify",
    "text": "2026-O0025 Revision 3 (3 September 2026) implements RFO FAR Part 40, information security and supply-chain security, in the DFARS. 2024-O0006 Revision 2 (7 October 2026) revises the prohibition on Russian fossil fuel business operations. Nothing new on warrants, justification and approval tiers, protests, claims or debriefings.",
    "url": "https://www.acq.osd.mil/dpap/dars/class_deviations.html",
@@ -6238,6 +6238,15 @@
    "text": "An ASA(ALT) memorandum signed by the Deputy Assistant Secretary of the Army (Procurement) on 7 April 2026 directs Army contracting activities to use competitive procedures as the preference over 8(a) sole source to the maximum extent practicable. Emergency acquisitions under FAR Part 18 are not barred, and small business sole-source and set-aside awards above $20 million go to a senior-level review. Statutory sole-source authority for Alaska Native Corporations, tribes and Native Hawaiian Organizations is unchanged. Added to the small-business primer; confirm the memo on PAM before citing it.",
    "url": "",
    "source": "Schwabe, Williamson & Wyatt summary of the memorandum (secondary source); the memo itself is on PAM"
+  },
+  {
+   "id": "rq-records-2026-11",
+   "date": "2026-11-17",
+   "title": "FAPIIS name retired: integrity records are created in SAM.gov",
+   "status": "verified",
+   "text": "From 17 November 2026 Government users create integrity records in SAM.gov and no longer in CPARS.gov. The FAR Council changed the model deviation text in FAR Part 9 and subpart 42.11 to match: the KO still reviews the records before an award above the SAT and weighs them in the responsibility determination, but the FAR now calls them the responsibility/qualification (R/Q) records in SAM.gov, not FAPIIS. Each agency adopts the change in its own deviation, so DoW's wording may follow later. Older slides and questions that say FAPIIS mean the same records.",
+   "url": "https://www.acquisition.gov/content/far-updates-align-integrity-records-transition-sam.gov",
+   "source": "FAR Council, FAR Updates to Align with Integrity Records Transition to SAM.gov (18 Nov 2026), read live 6 Dec 2026"
   }
  ]
 }

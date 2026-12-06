@@ -248,10 +248,12 @@ async function syncTests() {
   const EMAIL = 'candidate@example.com', PW = 'correct-horse-1';
 
   // 1. a candidate with progress from before accounts existed makes an account
-  const A = makeDevice(server);
+  // this device still holds the removed AI connector's key and address from an older version: loading deletes both
+  const A = makeDevice(server, { storage: { 'corb.secret.v1': JSON.stringify({ apiKey: SECRET_KEY }),
+    'corb.state.v1': JSON.stringify({ version: 'corb-state-1', settings: { connector: { provider: 'openai', baseUrl: 'https://endpoint.example/v1', model: 'm' } } }) } });
+  ok(!('corb.secret.v1' in A.ls) && !('connector' in A.CORB.state.settings) && String(A.ls['corb.state.v1']).indexOf('endpoint.example') < 0, 'an old AI connector key and address are deleted from the device on load');
   A.CORB.state.progress.seen = { q1: '2026-11-01' };               // no date on it: made before 1.3.0
   A.CORB.state.progress.notes = { q1: 'legacy note' };
-  A.CORB.state.settings.connector.apiKey = SECRET_KEY; A.CORB.state.settings.connector.baseUrl = 'https://endpoint.example/v1';
   A.CORB.state.settings.boardPasscode = PASSCODE; A.CORB.state.settings.voice = 'Microsoft Aria'; A.CORB.state.settings.theme = 'dark';
   A.CORB.state.progress.boards_live = { secretRoom: 1 };
   let r = await A.acct.signUp('Casey Candidate', EMAIL, PW);
@@ -267,7 +269,7 @@ async function syncTests() {
   ok(r === 'restored', 'a fresh device takes the account\'s progress (got ' + r + ')');
   ok(seen(B) === 'q1' && B.CORB.state.progress.notes.q1 === 'legacy note', 'the second device has the progress and the notes');
   ok(B.redraws === 1 && B.modals.length === 0, 'the page is redrawn once and no question is asked');
-  ok(B.CORB.state.settings.voice === undefined && !B.CORB.state.settings.connector.apiKey && !B.CORB.state.settings.boardPasscode, 'voice, AI connector and passcode did not travel');
+  ok(B.CORB.state.settings.voice === undefined && !B.CORB.state.settings.connector && !B.CORB.state.settings.boardPasscode, 'voice, AI connector and passcode did not travel');
 
   // 3. a change is saved a few seconds later, and the other device gets it on opening
   B.CORB.set('progress.seen.q2', '2026-11-29');
@@ -282,7 +284,7 @@ async function syncTests() {
   A.open(); await settle();
   ok(seen(A) === 'q1,q2', 'the first device gets the change when the app is opened');
   ok(A.toasts.some(function (t) { return /progress from your account/i.test(t); }), 'and says so');
-  ok(A.CORB.state.settings.connector.apiKey === SECRET_KEY && A.CORB.state.settings.boardPasscode === PASSCODE && A.CORB.state.progress.boards_live, 'this device\'s key, passcode and live board stay where they are');
+  ok(A.CORB.state.settings.boardPasscode === PASSCODE && A.CORB.state.progress.boards_live, 'this device\'s passcode and live board stay where they are');
 
   // 4. both devices study while one is offline: nothing is lost
   A.offline();

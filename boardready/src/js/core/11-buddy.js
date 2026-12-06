@@ -1,12 +1,14 @@
-/* CORE-11-BUDDY — Buddy, the study buddy (name and tagline in meta.buddy). A chat bubble on every page of the shell: the
-   reader asks in plain words and Buddy answers from the app's own content, on this device, with no internet and no AI
+/* CORE-11-BUDDY — the "Ask Mentor" chat bubble (the reader sees one name, Mentor, here and on the Mentor page; the name
+   and tagline are in meta.buddy; the code keeps its old name, CORB.buddy). A chat bubble on every page of the shell: the
+   reader asks in plain words and Mentor answers from the app's own content, on this device, with no internet and no AI
    account. It is not an AI: it finds the passage that answers the question (the glossary, dollar thresholds, the old-to-
    new citation crosswalk, the regulation map, what changed, the study primers, the warrant process and packet, the
    board and its rubric, the board questions and the links), shows it with the same labels the pages use (official
    answer, AI draft, verify locally) and an Open button, and lists related passages.
-   For more depth: "Ask the mentor" opens the Mentor page with the question, and, in the editions that have the AI
-   connector, one tap sends the question to Google AI Mode, ChatGPT or Claude in the reader's own account
-   (CORB.connector.askOnline, core/06b-connector-network.js; the offline edition has neither that file nor those links).
+   For more depth: in the editions that have core/06b-connector-network.js, the "Ask an AI" block under each answer
+   sends the question, with the board's context, to Google AI Mode, ChatGPT or Claude in the reader's own account
+   (CORB.connector.askBlock; the offline edition has neither that file nor the block), and "Open the Mentor page"
+   carries the question to the Mentor page in every edition.
    No network code here, so this file is in every edition. The shell draws the bubble (core/02-router.js); the panel
    lives on body and survives page changes. The same engine as B2B Exam Prep's Buddy, over Board Ready's content. */
 (function () {
@@ -15,7 +17,7 @@
   var buddy = CORB.buddy = {};
   function meta() { return (CORB.DATA && CORB.DATA.meta) || {}; }
   function cfg() { return meta().buddy || {}; }
-  function name() { return cfg().name || 'Buddy'; }
+  function name() { return cfg().name || 'Mentor'; }
   function app() { return CORB.appName ? CORB.appName() : 'Board Ready'; }
   buddy.name = name;
   function arr(a) { return Array.isArray(a) ? a : []; }
@@ -244,7 +246,7 @@
   function h() { return CORB.ui.h.apply(null, arguments); }
   function icon(n) { return CORB.ui.icon(n); }
   function narrow() { return window.innerWidth <= 860; }
-  function online() { return !!(CORB.connector && CORB.connector.askOnline); }
+  function online() { return !!(CORB.connector && CORB.connector.askBlock); }
   // The reader's question goes to the bottom of the log; an answer is shown from its top (with the question above it),
   // because a long answer scrolled to its end shows the links and hides the answer.
   function say(node, who) {
@@ -255,12 +257,14 @@
   }
   function openIt(it) { CORB.go(it.view, it.params); if (narrow()) buddy.close(); }
   function mentor(q) { CORB.go('mentor', { q: String(q).slice(0, 200) }); if (narrow()) buddy.close(); }
-  // more depth: the Mentor page (in every edition), and the reader's own AI where the edition has the connector
-  function deeper(q) {
-    var links = online() ? CORB.connector.askOnline(q) : [];
-    return h('div.buddy-ai', {}, h('span', {}, 'More depth?'),
-      CORB.views && CORB.views.mentor ? h('button.btn.sm.ghost', { type: 'button', onclick: function () { mentor(q); } }, icon('chat'), 'Ask the mentor') : null,
-      links.map(function (a) { return h('a.btn.sm.ghost', { href: a.url, target: '_blank', rel: 'noopener' }, icon('external'), a.label); }));
+  // more depth: the "Ask an AI" block right under the answer, where it is seen (the same block as on the Mentor page;
+  // only in the editions that have core/06b-connector-network.js) ...
+  function askAI(q) { return online() ? CORB.connector.askBlock(CORB.connector.explainPrompt(q)) : null; }
+  // ... and the Mentor page, in every edition
+  function mentorRow(q) {
+    if (!(CORB.views && CORB.views.mentor)) return null;
+    return h('div.buddy-ai', {}, online() ? null : h('span', {}, 'More depth?'),
+      h('button.btn.sm.ghost', { type: 'button', onclick: function () { mentor(q); } }, icon('chat'), 'Open the Mentor page'));
   }
   function card(it) {
     var speakable = CORB.speech && CORB.speech.available, q = it.q;
@@ -284,9 +288,9 @@
     var s = q.toLowerCase().trim();
     if (/^(hi|hello|hey|yo|sup|good (morning|afternoon|evening)|hola)\b/.test(s)) return 'Hi! Ask me anything about the warrant board, the packet or the regulations, in plain words. Try one of the questions below.';
     if (/\bthank/.test(s)) return 'Any time. Ask me another one.';
-    if (/\b(who|what) (are|r) (you|u)\b|who made you|are you (an? )?(ai|robot|bot)/.test(s)) return 'I am ' + name() + ', the study buddy built into ' + app() + (meta().owner ? ' by ' + meta().owner : '') + '. I am not an AI: I find the part of the app that answers you, right on this device, so I work with no signal. Every answer keeps its label (official, AI draft, verify locally). For a longer, coached answer, tap Ask the mentor under my answers.';
+    if (/\b(who|what) (are|r) (you|u)\b|who made you|are you (an? )?(ai|robot|bot)/.test(s)) return 'I am ' + name() + ', built into ' + app() + (meta().owner ? ' by ' + meta().owner : '') + '. I am not an AI: I find the part of the app that answers you, right on this device, so I work with no signal. Every answer keeps its label (official, AI draft, verify locally).' + (online() ? ' Need more depth? Under my answers, one tap asks Google AI Mode, ChatGPT or Claude.' : ' For more practice, open the Mentor page.');
     if (/\b(voice|voices|accent|read aloud|read-aloud|listen button|robotic)\b/.test(s)) return 'Pick a voice in Settings → Voice. ' + (CORB.voices && CORB.voices.available ? 'The App voices (Amber and Joe for US English, Cori and Leo for UK English; Joe and Leo are men) download once, about 63 MB each plus 31 MB the first time, and then work offline on any phone; B2B Exam Prep shares the same downloads. ' : '') + 'The list also shows the voices your phone or computer already has, the natural ones first; on an iPhone the Apple Enhanced and Premium voices sound best. Speed and Tone are on the same card.';
-    if (/^(help|\?)$/.test(s)) return 'Ask like you would ask a mentor: "what is a J&A", "how much is the SAT", "what goes in the packet", "how is the board scored", "where did FAR 15.403 go", "what does a Class II sign". I answer from the app and show where to read more.';
+    if (/^(help|\?)$/.test(s)) return 'Ask in plain words: "what is a J&A", "how much is the SAT", "what goes in the packet", "how is the board scored", "where did FAR 15.403 go", "what does a Class II sign". I answer from the app and show where to read more.';
     return null;
   }
   function reply(q) {
@@ -297,14 +301,15 @@
     else { res = buddy.search(q, 8); lastQ = q; shown = 0; }
     var top = res[0], good = top && top.hits >= Math.ceil(top.n / 2) && top.s >= 4;
     if (!good) {
-      say(h('div.bcard.plain', {}, h('p', {}, 'I could not find that in the app. Try other words or an acronym (KO, COR, J&A, SAT), or go deeper:'), deeper(q),
-        top ? h('p.small.muted', {}, 'Closest I have: ', h('button.linkish', { type: 'button', onclick: function () { openIt(top.it); } }, clip(top.it.title, 110))) : null), 'bot');
+      say(h('div', {}, h('div.bcard.plain', {}, h('p', {}, 'I could not find that in the app. Try other words or an acronym (KO, COR, J&A, SAT).'),
+        top ? h('p.small.muted', {}, 'Closest I have: ', h('button.linkish', { type: 'button', onclick: function () { openIt(top.it); } }, clip(top.it.title, 110))) : null),
+        askAI(q), mentorRow(q)), 'bot');
       return;
     }
     shown += 1;
     var rest = res.slice(1, 4).filter(function (r) { return r.s >= top.s * 0.35; });
     shown += rest.length;
-    say(h('div', {}, card(top.it), more(rest), deeper(q), shown < res.length ? h('p.small.muted', {}, 'Say "more" for other matches.') : null), 'bot');
+    say(h('div', {}, card(top.it), askAI(q), more(rest), mentorRow(q), shown < res.length ? h('p.small.muted', {}, 'Say "more" for other matches.') : null), 'bot');
   }
   buddy.ask = function (q) {
     q = String(q || '').replace(/\s+/g, ' ').trim(); if (!q) return;
@@ -321,12 +326,12 @@
       chips = h('div.buddy-chips', {}, STARTERS.map(function (s) { return h('button.chip', { type: 'button', onclick: function () { buddy.ask(s); } }, s); }));
       panel = h('div.buddy', { role: 'dialog', 'aria-label': n, onkeydown: function (e) { if (e.key === 'Escape') { e.stopPropagation(); buddy.close(); } } },
         h('div.buddy-head', {}, h('span.buddy-avatar', {}, n.charAt(0)),
-          h('div.grow', {}, h('b', {}, n), h('span', {}, cfg().tagline || 'Your study buddy')),
+          h('div.grow', {}, h('b', {}, n), h('span', {}, cfg().tagline || 'Answers from the app')),
           h('button.btn.icon.sm.ghost', { type: 'button', 'aria-label': 'Close', onclick: buddy.close }, icon('x'))),
         log,
         h('form.buddy-ask', { onsubmit: function (e) { e.preventDefault(); var v = input.value; input.value = ''; buddy.ask(v); input.focus(); } },
           input, h('button.btn.primary.icon', { type: 'submit', 'aria-label': 'Send' }, icon('arrow-right'))),
-        h('p.buddy-foot', {}, n + ' answers from the app, on this device. Training aid: verify before you rely on it.' + (online() ? ' Your question leaves the device only when you tap Google AI Mode, ChatGPT or Claude.' : '')));
+        h('p.buddy-foot', {}, n + ' answers from the app, on this device. Training aid: verify before you rely on it.' + (online() ? ' Your question leaves the device only if you tap Google AI Mode, ChatGPT or Claude.' : '')));
       say(h('div.bcard.plain', {}, h('p', {}, 'Hi, I am ' + n + '. Ask me anything in the app: a term, a dollar threshold, an old or new citation, the packet, the board, or a board question.'), chips), 'bot');
       document.body.appendChild(panel);
     }

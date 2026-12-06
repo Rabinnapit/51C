@@ -218,7 +218,7 @@
   "id": "severable-crossfy",
   "title": "Severable Services and Crossing the Fiscal Year",
   "domain": "Fiscal Law & Funding",
-  "summary": "Whether a service is severable or non-severable decides which year's money pays for it, and that single determination drives more board questions than any other fiscal topic. Severable services are bona fide needs of the year performed; non-severable services are funded entirely with the money current at award. On top of that, a statutory 12-month authority lets DoD fund a severable services contract that crosses fiscal years, and lead-time and stock-level exceptions let supplies cross the year end.",
+  "summary": "Whether a service is severable or non-severable decides which year's money pays for it, and that single determination drives more board questions than any other fiscal topic. Severable services are bona fide needs of the year performed; non-severable services are funded entirely with the money current at award. On top of that, a statutory 12-month authority lets DoW fund a severable services contract that crosses fiscal years, and lead-time and stock-level exceptions let supplies cross the year end.",
   "sections": [
    {
     "heading": "The test: severable or non-severable",
@@ -226,7 +226,7 @@
    },
    {
     "heading": "The 12-month cross-fiscal-year authority",
-    "body": "Congress gave DoD a targeted exception so that recurring services do not have to start and stop on 30 September. A severable services contract - or an option or order under one - may begin in one fiscal year and end in the next, so long as the total period does not exceed one year, and the whole period may be funded with the appropriation current at the time of award.\n\nWhat this authority is:\n- Discretionary, not mandatory. You may use it; you are not required to.\n- Limited to 12 months total. A 15-month severable period does not fit.\n- Applied at the funding action, so an option exercised in September for a 12-month period may be funded entirely with that year's money.\n\nWhat it is not:\n- A way to buy 24 months of services with one year's money.\n- An exception to the purpose test. It is a time-rule exception only.\n- A way to convert severable services into non-severable services.\n\nCite: 10 U.S.C. 3133 (formerly 2410a) for DoD; 41 U.S.C. 3902 generally. Verify the recodified number before quoting it - it is not in the verified RFO crosswalk."
+    "body": "Congress gave DoW a targeted exception so that recurring services do not have to start and stop on 30 September. A severable services contract - or an option or order under one - may begin in one fiscal year and end in the next, so long as the total period does not exceed one year, and the whole period may be funded with the appropriation current at the time of award.\n\nWhat this authority is:\n- Discretionary, not mandatory. You may use it; you are not required to.\n- Limited to 12 months total. A 15-month severable period does not fit.\n- Applied at the funding action, so an option exercised in September for a 12-month period may be funded entirely with that year's money.\n\nWhat it is not:\n- A way to buy 24 months of services with one year's money.\n- An exception to the purpose test. It is a time-rule exception only.\n- A way to convert severable services into non-severable services.\n\nCite: 10 U.S.C. 3133 (formerly 2410a) for DoW; 41 U.S.C. 3902 generally. Verify the recodified number before quoting it - it is not in the verified RFO crosswalk."
    },
    {
     "heading": "Lead-time and stock-level exceptions for supplies",
@@ -254,7 +254,7 @@
    {
     "ref": "10 U.S.C. 3133 (formerly 10 U.S.C. 2410a)",
     "url": "",
-    "note": "DoD authority to fund a severable services contract or option crossing fiscal years, period not to exceed one year. NOT in the verified RFO crosswalk - confirm the current recodified section before citing it at a board."
+    "note": "DoW authority to fund a severable services contract or option crossing fiscal years, period not to exceed one year. NOT in the verified RFO crosswalk - confirm the current recodified section before citing it at a board."
    },
    {
     "ref": "41 U.S.C. 3902",
@@ -284,7 +284,7 @@
    },
    {
     "q": "Can you fund a 12-month janitorial contract starting 1 August with current-year money?",
-    "a": "Yes - DoD may fund a severable services contract that begins in one fiscal year and ends in the next with the appropriation current at award, provided the total period does not exceed one year."
+    "a": "Yes - DoW may fund a severable services contract that begins in one fiscal year and ends in the next with the appropriation current at award, provided the total period does not exceed one year."
    },
    {
     "q": "What if the period is 15 months?",
@@ -315,7 +315,7 @@
    "ai-drafted"
   ],
   "confidence": "medium",
-  "confidence_reason": "The severability test, the bona fide needs rule and the FAR 52.232-22 cite are solid - 31 U.S.C. 1502 is in the 'unchanged' list and 52.232-22 is a verified crosswalk entry. Confidence is held at medium because the DoD cross-fiscal-year severable services authority (10 U.S.C. 3133, formerly 2410a) is not covered by the verified crosswalk in regulations.json and the recodified section number was not fetched; treat that number as unverified and confirm before quoting it."
+  "confidence_reason": "The severability test, the bona fide needs rule and the FAR 52.232-22 cite are solid - 31 U.S.C. 1502 is in the 'unchanged' list and 52.232-22 is a verified crosswalk entry. Confidence is held at medium because the DoW cross-fiscal-year severable services authority (10 U.S.C. 3133, formerly 2410a) is not covered by the verified crosswalk in regulations.json and the recodified section number was not fetched; treat that number as unverified and confirm before quoting it."
  },
  {
   "id": "uac-ratification",
@@ -536,11 +536,11 @@
    },
    {
     "heading": "The justification, the approvals, and the numbers",
-    "body": "The written justification is what makes a limited-competition award defensible. Required content includes the action and its value, the statutory authority and why it applies, why the contractor's unique qualifications or the nature of the acquisition requires that authority, the efforts made to solicit as many sources as practicable, a fair and reasonable cost determination, the market research conducted, interested sources, the actions taken to remove barriers for future acquisitions, and the KO's certification that the justification is accurate and complete.\n\nGovernmentwide FAR tiers (Table 6-1 at RFO FAR 6.104-2(b)):\n- $900,000 or less: the contracting officer certifies.\n- Above $900,000 to $20 million: the competition advocate.\n- Above $20 million to $90 million ($150 million for DoD, NASA, Coast Guard): the HCA.\n- Above $90 million ($150 million DoD): the senior procurement executive.\n\nDoD tiers (DFARS 206.104-71 Table 206-1, Class Deviation 2026-O0017 Rev. 2):\n- At or below $10 million: the contracting officer.\n- Above $10 million to $100 million: the competition advocate, not delegable.\n- Above $100 million to $500 million: the HCA.\n- Above $500 million: the senior procurement executive.\n\nCite: RFO FAR 6.104 (was 6.303); DFARS 206.104-71."
+    "body": "The written justification is what makes a limited-competition award defensible. Required content includes the action and its value, the statutory authority and why it applies, why the contractor's unique qualifications or the nature of the acquisition requires that authority, the efforts made to solicit as many sources as practicable, a fair and reasonable cost determination, the market research conducted, interested sources, the actions taken to remove barriers for future acquisitions, and the KO's certification that the justification is accurate and complete.\n\nGovernmentwide FAR tiers (Table 6-1 at RFO FAR 6.104-2(b)):\n- $900,000 or less: the contracting officer certifies.\n- Above $900,000 to $20 million: the competition advocate.\n- Above $20 million to $90 million ($150 million for DoW, NASA, Coast Guard): the HCA.\n- Above $90 million ($150 million DoW): the senior procurement executive.\n\nDoW tiers (DFARS 206.104-71 Table 206-1, Class Deviation 2026-O0017 Rev. 2):\n- At or below $10 million: the contracting officer.\n- Above $10 million to $100 million: the competition advocate, not delegable.\n- Above $100 million to $500 million: the HCA.\n- Above $500 million: the senior procurement executive.\n\nCite: RFO FAR 6.104 (was 6.303); DFARS 206.104-71."
    },
    {
     "heading": "Brand name and peculiar-to-one-manufacturer",
-    "body": "A brand-name description is a restriction on competition, and it needs the same discipline as any other restriction.\n\nThe framework:\n- The requirement to describe the need in a way that permits full and open competition sits in Part 11. Items peculiar to one manufacturer are addressed at RFO FAR 11.204 (was 11.104), and DFARS 211.204 (was 211.104) carries the DoD justification requirement.\n- When only a brand-name item will satisfy the need, the application of the only-one-responsible-source authority to brand-name descriptions is at RFO FAR 6.103-1(d) (was 6.302-1(c)).\n- \"Brand name or equal\" is less restrictive than brand-name-only, but it still requires the KO to state the salient physical, functional or performance characteristics that an \"equal\" product must meet. Without salient characteristics, \"or equal\" is meaningless and the solicitation is effectively brand-name-only.\n\nFor commercial acquisitions, restricting competition to a brand name is governed by RFO FAR 12.102, and the justification requirement still applies.\n\nThe board's real question is whether you push back on a requiring activity that names a product because it is familiar rather than because it is necessary.\n\nCite: RFO FAR 6.103-1(d); RFO FAR 11.204; RFO FAR 12.102; DFARS 211.204."
+    "body": "A brand-name description is a restriction on competition, and it needs the same discipline as any other restriction.\n\nThe framework:\n- The requirement to describe the need in a way that permits full and open competition sits in Part 11. Items peculiar to one manufacturer are addressed at RFO FAR 11.204 (was 11.104), and DFARS 211.204 (was 211.104) carries the DoW justification requirement.\n- When only a brand-name item will satisfy the need, the application of the only-one-responsible-source authority to brand-name descriptions is at RFO FAR 6.103-1(d) (was 6.302-1(c)).\n- \"Brand name or equal\" is less restrictive than brand-name-only, but it still requires the KO to state the salient physical, functional or performance characteristics that an \"equal\" product must meet. Without salient characteristics, \"or equal\" is meaningless and the solicitation is effectively brand-name-only.\n\nFor commercial acquisitions, restricting competition to a brand name is governed by RFO FAR 12.102, and the justification requirement still applies.\n\nThe board's real question is whether you push back on a requiring activity that names a product because it is familiar rather than because it is necessary.\n\nCite: RFO FAR 6.103-1(d); RFO FAR 11.204; RFO FAR 12.102; DFARS 211.204."
    },
    {
     "heading": "Competition below the SAT",
@@ -548,7 +548,7 @@
    },
    {
     "heading": "How boards probe it",
-    "body": "Almost every CORB set contains a sole-source scenario. The stem is usually a customer insisting that only one product or one vendor will do - a specific four-wheeler, a specific power conditioner, a specific software brand.\n\nThe winning sequence:\n1. Do not accept the conclusion. Ask what the actual requirement is, in performance terms.\n2. Conduct or validate market research.\n3. If research confirms one responsible source, select the right authority by number - usually 6.103-1 - and say why it applies.\n4. Build the justification with all required content, get the technical data package and the requiring activity's technical certification, and confirm your market research section is honest.\n5. Route to the correct approval level, using the DoD table, and synopsize as required.\n6. State what you will do to remove the barrier for the next acquisition. Boards specifically listen for that element - it is a required content item and most candidates forget it.\n\nWatch the urgency trap: if the board's scenario includes \"we ran out of time,\" name it as a lack of advance planning and refuse to use urgency as the basis.\n\nCite: RFO FAR 6.103-2; RFO FAR 6.104."
+    "body": "Almost every CORB set contains a sole-source scenario. The stem is usually a customer insisting that only one product or one vendor will do - a specific four-wheeler, a specific power conditioner, a specific software brand.\n\nThe winning sequence:\n1. Do not accept the conclusion. Ask what the actual requirement is, in performance terms.\n2. Conduct or validate market research.\n3. If research confirms one responsible source, select the right authority by number - usually 6.103-1 - and say why it applies.\n4. Build the justification with all required content, get the technical data package and the requiring activity's technical certification, and confirm your market research section is honest.\n5. Route to the correct approval level, using the DoW table, and synopsize as required.\n6. State what you will do to remove the barrier for the next acquisition. Boards specifically listen for that element - it is a required content item and most candidates forget it.\n\nWatch the urgency trap: if the board's scenario includes \"we ran out of time,\" name it as a lack of advance planning and refuse to use urgency as the basis.\n\nCite: RFO FAR 6.103-2; RFO FAR 6.104."
    }
   ],
   "key_cites": [
@@ -575,7 +575,7 @@
    {
     "ref": "DFARS 206.104-71, Table 206-1",
     "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
-    "note": "DoD justification approval tiers per Class Deviation 2026-O0017 Rev. 2 (5 Aug 2026): KO at or below $10M; competition advocate above $10M to $100M, not delegable; HCA above $100M to $500M; SPE above $500M. Threshold status in regulations.json: 'verify'."
+    "note": "DoW justification approval tiers per Class Deviation 2026-O0017 Rev. 2 (5 Aug 2026): KO at or below $10M; competition advocate above $10M to $100M, not delegable; HCA above $100M to $500M; SPE above $500M. Threshold status in regulations.json: 'verify'."
    },
    {
     "ref": "RFO FAR 12.102",
@@ -585,7 +585,7 @@
    {
     "ref": "RFO FAR 11.204",
     "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-11",
-    "note": "Items peculiar to one manufacturer. Was FAR 11.104. Crosswalk confidence: verified. DoD counterpart DFARS 211.204 (was 211.104)."
+    "note": "Items peculiar to one manufacturer. Was FAR 11.104. Crosswalk confidence: verified. DoW counterpart DFARS 211.204 (was 211.104)."
    },
    {
     "ref": "RFO FAR 13.101(b)",
@@ -604,7 +604,7 @@
    },
    {
     "q": "Who approves your justification?",
-    "a": "Under the DoD table it is me at or below $10 million, the competition advocate above $10 million to $100 million on a non-delegable basis, the HCA above $100 million to $500 million, and the senior procurement executive above $500 million."
+    "a": "Under the DoW table it is me at or below $10 million, the competition advocate above $10 million to $100 million on a non-delegable basis, the HCA above $100 million to $500 million, and the senior procurement executive above $500 million."
    },
    {
     "q": "Your customer says they are out of time and need a sole source. Can you use urgency?",
@@ -631,7 +631,7 @@
    "ai-drafted"
   ],
   "confidence": "high",
-  "confidence_reason": "All seven exception renumberings and the 6.104 justification cite are 'verified' crosswalk entries with acquisition.gov source URLs, and both approval-tier tables come from regulations.json thresholds (ja_far_table, ja_dod_tier1-3) extracted from DoD Class Deviation 2026-O0017 Rev. 2. Those threshold records carry status 'verify', so confirm current approval levels with C&P before relying on a specific dollar tier."
+  "confidence_reason": "All seven exception renumberings and the 6.104 justification cite are 'verified' crosswalk entries with acquisition.gov source URLs, and both approval-tier tables come from regulations.json thresholds (ja_far_table, ja_dod_tier1-3) extracted from DoW Class Deviation 2026-O0017 Rev. 2. Those threshold records carry status 'verify', so confirm current approval levels with C&P before relying on a specific dollar tier."
  },
  {
   "id": "simplified-commercial",
@@ -657,7 +657,7 @@
    },
    {
     "heading": "Traps",
-    "body": "- Quoting old thresholds. The $150,000 SAT and the $6.5 million or $7 million commercial ceiling are out of date. Use $350,000 and $9,000,000.\n- Splitting a requirement into multiple actions to stay under a threshold. That is prohibited, and it is a warrant-level integrity issue.\n- Treating the SAT as a competition exemption. You still promote competition to the maximum extent practicable, and a single-source buy still needs written documentation of the circumstances.\n- Using simplified procedures for commercial items above the SaP ceiling. Above $9,000,000 the streamlined commercial simplified procedures are not available.\n- Skipping the price reasonableness determination because it is a small buy. Every action needs a basis, even if that basis is one sentence comparing the quote to a catalog price.\n- Assuming a commercial determination made by another activity binds you. You make and document your own.\n- Forgetting that combined synopsis/solicitation for commercial buys now sits at RFO FAR 12.202(b), not 12.603.\n\nCite: RFO FAR 12.202(b) (was 12.603); RFO FAR 13.101(b)."
+    "body": "- Quoting old thresholds. The $150,000 SAT and the $6.5 million or $7 million commercial ceiling are out of date. Use $350,000 and $9,000,000.\n- Splitting a requirement into multiple actions to stay under a threshold. That is prohibited, and it is a warrant-level integrity issue.\n- Treating the SAT as a competition exemption. You still promote competition to the maximum extent practicable, and a single-source buy still needs written documentation of the circumstances.\n- Using simplified procedures for commercial products and services above the SaP ceiling. Above $9,000,000 the streamlined commercial simplified procedures are not available.\n- Skipping the price reasonableness determination because it is a small buy. Every action needs a basis, even if that basis is one sentence comparing the quote to a catalog price.\n- Assuming a commercial determination made by another activity binds you. You make and document your own.\n- Forgetting that combined synopsis/solicitation for commercial buys now sits at RFO FAR 12.202(b), not 12.603.\n\nCite: RFO FAR 12.202(b) (was 12.603); RFO FAR 13.101(b)."
    },
    {
     "heading": "How boards probe it",
@@ -796,7 +796,7 @@
    {
     "ref": "RFO FAR 16.508",
     "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-16",
-    "note": "Task and delivery order protest jurisdiction. Was FAR 16.505(a)(10). DoD floor $35,000,000 per 10 U.S.C. 3406(f)(1)(B); civilian floor $10,000,000 per 41 U.S.C. 4106(f)."
+    "note": "Task and delivery order protest jurisdiction. Was FAR 16.505(a)(10). DoW floor $35,000,000 per 10 U.S.C. 3406(f)(1)(B); civilian floor $10,000,000 per 41 U.S.C. 4106(f)."
    },
    {
     "ref": "RFO FAR 17.204-1",
@@ -811,7 +811,7 @@
    {
     "ref": "DFARS 217.204-170",
     "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-217/2026-O0027_TAB_A_Deviation_Memo_DFARS_217.pdf",
-    "note": "DoD requirements for exercise of options, per RFO class deviation 2026-O0027. Crosswalk confidence: verified."
+    "note": "DoW requirements for exercise of options, per RFO class deviation 2026-O0027. Crosswalk confidence: verified."
    }
   ],
   "board_angles": [
@@ -988,7 +988,7 @@
    },
    {
     "heading": "Certified cost or pricing data: the numbers and the exceptions",
-    "body": "Certified cost or pricing data is required when the action exceeds the statutory threshold and no exception applies. Know both numbers and know which one is yours.\n\n- DoD prime contracts awarded after 30 June 2026: $10,000,000, per 10 U.S.C. 3702(a)(1) as amended by the FY2026 NDAA and DFARS 215.403-3 under DoD Class Deviation 2026-O0048 Rev. 1.\n- Governmentwide FAR figure, and DoD primes awarded on or before 30 June 2026: $2,500,000 (RFO FAR 15.403-3).\n- Old study decks still say $750K or $2M. Correct them out loud - that is a credibility point.\n\nThe exceptions are at RFO FAR 15.403-2 (legacy 15.403-1): adequate price competition; prices set by law or regulation; a commercial product or commercial service acquisition; a waiver granted by the head of the contracting activity; and modifications of a contract or subcontract for commercial products or services. Standards for these exceptions are at 15.403-2(c). Even when an exception applies you still must get data other than certified cost or pricing data - to the extent necessary - to determine the price fair and reasonable. Exception does not mean no analysis."
+    "body": "Certified cost or pricing data is required when the action exceeds the statutory threshold and no exception applies. Know both numbers and know which one is yours.\n\n- DoW prime contracts awarded after 30 June 2026: $10,000,000, per 10 U.S.C. 3702(a)(1) as amended by the FY2026 NDAA and DFARS 215.403-3 under DoW Class Deviation 2026-O0048 Rev. 1.\n- Governmentwide FAR figure, and DoW primes awarded on or before 30 June 2026: $2,500,000 (RFO FAR 15.403-3).\n- Old study decks still say $750K or $2M. Correct them out loud - that is a credibility point.\n\nThe exceptions are at RFO FAR 15.403-2 (legacy 15.403-1): adequate price competition; prices set by law or regulation; a commercial product or commercial service acquisition; a waiver granted by the head of the contracting activity; and modifications of a contract or subcontract for commercial products or services. Standards for these exceptions are at 15.403-2(c). Even when an exception applies you still must get data other than certified cost or pricing data - to the extent necessary - to determine the price fair and reasonable. Exception does not mean no analysis."
    },
    {
     "heading": "Certificate, defective pricing and CAS in one breath",
@@ -1048,7 +1048,7 @@
    {
     "ref": "DFARS 215.403-3 (Class Deviation 2026-O0048 Rev. 1)",
     "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-215/2026-O0048_Rev_1_TAB_A_Deviation_Memo_Part_215.pdf",
-    "note": "DoD certified cost or pricing data threshold $10M for primes awarded after 30 Jun 2026."
+    "note": "DoW certified cost or pricing data threshold $10M for primes awarded after 30 Jun 2026."
    },
    {
     "ref": "RFO FAR 14.306-3(g)",
@@ -1067,8 +1067,8 @@
     "a": "Price analysis evaluates the total price against outside benchmarks without looking at cost elements and is required on every action; cost analysis evaluates each separate cost element including profit and is used when price analysis alone cannot support the determination."
    },
    {
-    "q": "You receive a sole-source proposal at $12 million for a DoD non-commercial requirement. Walk me through fair and reasonable.",
-    "a": "No adequate price competition, over the $10M DoD threshold and no exception, so I require certified cost or pricing data, perform cost analysis of each element with any field pricing or DCAA support I need, negotiate against the IGE, obtain the Certificate at final agreement on price, and document it all in the price negotiation memorandum."
+    "q": "You receive a sole-source proposal at $12 million for a DoW non-commercial requirement. Walk me through fair and reasonable.",
+    "a": "No adequate price competition, over the $10M DoW threshold and no exception, so I require certified cost or pricing data, perform cost analysis of each element with any field pricing or DCAA support I need, negotiate against the IGE, obtain the Certificate at final agreement on price, and document it all in the price negotiation memorandum."
    },
    {
     "q": "Name the exceptions to certified cost or pricing data.",
@@ -1101,7 +1101,7 @@
    "ai-drafted"
   ],
   "confidence": "medium",
-  "confidence_reason": "Part 15 section numbers (15.403-2, 15.403-3, 15.403-4, 15.404, 15.404-1) come from verified crosswalk entries and the RFO Part 15 deviation guide page; the $10M DoD and $2,500,000 FAR certified-data figures and the CAS numbers come from regulations.json thresholds that are still marked status verify. RFO FAR 15.404-6 for unbalanced pricing is carried from the question bank and was not separately confirmed on the Part 15 page."
+  "confidence_reason": "Part 15 section numbers (15.403-2, 15.403-3, 15.403-4, 15.404, 15.404-1) come from verified crosswalk entries and the RFO Part 15 deviation guide page; the $10M DoW and $2,500,000 FAR certified-data figures and the CAS numbers come from regulations.json thresholds that are still marked status verify. RFO FAR 15.404-6 for unbalanced pricing is carried from the question bank and was not separately confirmed on the Part 15 page."
  },
  {
   "id": "responsibility",
@@ -1115,7 +1115,7 @@
    },
    {
     "heading": "How you actually build the determination",
-    "body": "Under RFO FAR 9.105-1 the contracting officer obtains information sufficient to be satisfied, promptly after bid opening or receipt of offers, and the burden is on the prospective contractor to demonstrate responsibility.\n\n- Check SAM: registration status and, critically, the exclusion records.\n- Check past performance in CPARS and PPIRS-type records, and talk to the losing and winning KOs if the record is thin.\n- Look at financial capacity - audited statements, Dun and Bradstreet data, bonding capacity for construction.\n- Check FAPIIS for integrity and performance information, terminations for default and non-responsibility determinations.\n- Request a preaward survey through the cognizant contract administration office when the risk warrants it - big dollar, new source, surge capacity questions.\n- In the Army, the DORA (Determination of Responsibility Assistant) bot at AFARS PGI 5109.103(b) pulls the standard checks together into one product. Treat it as a tool that supports my determination, not a substitute for my judgment, and confirm current use with the policy shop.\n\nDocument the determination in the file. The signed determination is the record."
+    "body": "Under RFO FAR 9.105-1 the contracting officer obtains information sufficient to be satisfied, promptly after bid opening or receipt of offers, and the burden is on the prospective contractor to demonstrate responsibility.\n\n- Check SAM: registration status and, critically, the exclusion records.\n- Check past performance in CPARS (which absorbed PPIRS), and talk to the losing and winning KOs if the record is thin.\n- Look at financial capacity - audited statements, Dun and Bradstreet data, bonding capacity for construction.\n- Check the R/Q records in SAM.gov (formerly FAPIIS) for integrity and performance information, terminations for default and non-responsibility determinations.\n- Request a preaward survey through the cognizant contract administration office when the risk warrants it - big dollar, new source, surge capacity questions.\n- In the Army, the DORA (Determination of Responsibility Assistant) bot at AFARS PGI 5109.103(b) pulls the standard checks together into one product. Treat it as a tool that supports my determination, not a substitute for my judgment, and confirm current use with the policy shop.\n\nDocument the determination in the file. The signed determination is the record."
    },
    {
     "heading": "Small business and the certificate of competency",
@@ -1209,7 +1209,7 @@
    },
    {
     "q": "How does the Army DORA tool fit into your determination?",
-    "a": "It assembles the standard responsibility checks - SAM, exclusions, FAPIIS, performance - into one staffed product under AFARS PGI 5109.103(b), but the determination and the signature are mine, and I confirm current use with the policy shop."
+    "a": "It assembles the standard responsibility checks - SAM, exclusions, R/Q records, performance - into one staffed product under AFARS PGI 5109.103(b), but the determination and the signature are mine, and I confirm current use with the policy shop."
    }
   ],
   "related_questions": [
@@ -1231,7 +1231,7 @@
   "id": "ordering-options",
   "title": "IDIQ Ordering, Fair Opportunity, BPAs and Exercising Options",
   "domain": "Acquisition Planning & Contract Types",
-  "summary": "Indefinite-delivery contracts move the competition from the base award to the order, so the contracting officer's discipline shifts to fair opportunity, scope and the guaranteed minimum. Blanket purchase agreements are not contracts - they are charge accounts against which calls are placed, and each call must stand on its own competition and funding. Option exercise is a determination, not an administrative act: notice, funds, need, synopsis, exclusions, performance, price and best interest, plus the DoD checks at DFARS 217.204-170.",
+  "summary": "Indefinite-delivery contracts move the competition from the base award to the order, so the contracting officer's discipline shifts to fair opportunity, scope and the guaranteed minimum. Blanket purchase agreements are not contracts - they are charge accounts against which calls are placed, and each call must stand on its own competition and funding. Option exercise is a determination, not an administrative act: notice, funds, need, synopsis, exclusions, performance, price and best interest, plus the DoW checks at DFARS 217.204-170.",
   "sections": [
    {
     "heading": "The three indefinite-delivery types",
@@ -1239,11 +1239,11 @@
    },
    {
     "heading": "Fair opportunity - the rule and the tiers",
-    "body": "Under RFO FAR 16.507 the contracting officer must give each awardee under a multiple-award contract a fair opportunity to be considered for each order exceeding the micro-purchase threshold, unless an exception applies. The procedures scale with dollars:\n\n- At or below the micro-purchase threshold, currently $15,000: the order may be placed with any awardee, and the KO should rotate to the extent practicable (RFO FAR 16.507-1).\n- Above the MPT up to the simplified acquisition threshold, currently $350,000: streamlined fair opportunity - give every awardee a fair notice of the requirement and a reasonable opportunity to respond.\n- Above the SAT but not above $7,500,000: the enhanced procedures of RFO FAR 16.507-4 apply - notice to all awardees, a statement of work, evaluation and price basis.\n- Above $7,500,000: RFO FAR 16.507-5 adds the statutory enhanced-competition requirements - a notice of the work with a clear statement of requirements, a reasonable response period, disclosure of the significant factors and subfactors including price and their relative importance, an award decision based on those factors, and an opportunity for a postaward debriefing.\n\nDoD adds a postaward debriefing requirement for orders of $15,000,000 or more."
+    "body": "Under RFO FAR 16.507 the contracting officer must give each awardee under a multiple-award contract a fair opportunity to be considered for each order exceeding the micro-purchase threshold, unless an exception applies. The procedures scale with dollars:\n\n- At or below the micro-purchase threshold, currently $15,000: the order may be placed with any awardee, and the KO should rotate to the extent practicable (RFO FAR 16.507-1).\n- Above the MPT up to the simplified acquisition threshold, currently $350,000: streamlined fair opportunity - give every awardee a fair notice of the requirement and a reasonable opportunity to respond.\n- Above the SAT but not above $7,500,000: the enhanced procedures of RFO FAR 16.507-4 apply - notice to all awardees, a statement of work, evaluation and price basis.\n- Above $7,500,000: RFO FAR 16.507-5 adds the statutory enhanced-competition requirements - a notice of the work with a clear statement of requirements, a reasonable response period, disclosure of the significant factors and subfactors including price and their relative importance, an award decision based on those factors, and an opportunity for a postaward debriefing.\n\nDoW adds a postaward debriefing requirement for orders of $15,000,000 or more."
    },
    {
     "heading": "Exceptions to fair opportunity and order protests",
-    "body": "RFO FAR 16.507-6 (legacy 16.505(b)(2)) lists the exceptions. Name them and say that each one must be documented in the file, and that the higher-dollar ones carry justification and approval requirements like a sole-source action.\n\n- Urgency - delay would result in unacceptable delay.\n- Only one awardee is capable because the supplies or services are unique or highly specialized.\n- The order is a logical follow-on to an order already issued under the contract, provided all awardees were given a fair opportunity on the original order.\n- The order is necessary to satisfy the minimum guarantee.\n- Statute expressly authorizes or requires the order be placed with a specified source.\n- The order is set aside for small business concerns.\n\nProtests: task and delivery orders are generally not protestable, with two exceptions - the order increases the scope, period or maximum value of the contract, or the order exceeds the statutory jurisdictional floor. That floor is $35,000,000 for DoD, NASA and the Coast Guard (10 U.S.C. 3406(f)) and $10,000,000 for civilian agencies, and GAO has exclusive jurisdiction over those."
+    "body": "RFO FAR 16.507-6 (legacy 16.505(b)(2)) lists the exceptions. Name them and say that each one must be documented in the file, and that the higher-dollar ones carry justification and approval requirements like a sole-source action.\n\n- Urgency - delay would result in unacceptable delay.\n- Only one awardee is capable because the supplies or services are unique or highly specialized.\n- The order is a logical follow-on to an order already issued under the contract, provided all awardees were given a fair opportunity on the original order.\n- The order is necessary to satisfy the minimum guarantee.\n- Statute expressly authorizes or requires the order be placed with a specified source.\n- The order is set aside for small business concerns.\n\nProtests: task and delivery orders are generally not protestable, with two exceptions - the order increases the scope, period or maximum value of the contract, or the order exceeds the statutory jurisdictional floor. That floor is $35,000,000 for DoW, NASA and the Coast Guard (10 U.S.C. 3406(f)) and $10,000,000 for civilian agencies, and GAO has exclusive jurisdiction over those."
    },
    {
     "heading": "BPAs and calls",
@@ -1254,8 +1254,8 @@
     "body": "RFO FAR 17.204-1 is the checklist. I may exercise an option only after:\n\n- Providing written notice of intent within the time specified in the contract - and if the contract required a preliminary notice, I gave that too. Miss the notice window and the option lapses; I cannot resurrect it by paying more.\n- Confirming funds are available.\n- Determining that the option fulfills an existing Government requirement.\n- Determining the option was synopsized as required, unless exempt under Part 5.\n- Confirming the contractor does not have an active exclusion record in SAM.\n- Determining the contractor's performance has been acceptable - satisfactory or better ratings.\n- Determining, after reviewing price and other factors, that the option price is fair and reasonable based on current market conditions and that exercise is in the Government's best interest.\n- Confirming the exercise complies with Part 6 - the option was evaluated as part of the original competition, so exercising it is not a new sole-source action.\n\nIf the contract has an economic price adjustment clause and the contractor requests a price revision, determine the effect on option prices before exercising."
    },
    {
-    "heading": "DoD and Army overlays on option exercise",
-    "body": "DFARS 217.204-170 and its PGI add DoD-specific checks on top of the FAR determination. In practice the option-exercise file at an Army activity should show:\n\n- Active SAM registration and no active exclusion record.\n- Current representations and certifications, and any required annual representations refreshed.\n- Supplier Performance Risk System (SPRS) and, where the contract carries the DoD cybersecurity requirements, the contractor's current assessment status under the CMMC and NIST SP 800-171 clauses - an option should not be exercised into a lapsed or downgraded status without resolving it.\n- Funds certified for the new period, and for a severable service option crossing fiscal years, the appropriation that is current at the start of the option period with a period of performance not exceeding twelve months under 10 U.S.C. 3133.\n- The contracting officer's fair and reasonable price determination for the option period, comparing option prices to current market conditions - not just to the priced option in the contract.\n\nBecause DFARS content is being issued through RFO class deviations, confirm the current deviation revision before you cite a paragraph number on the board."
+    "heading": "DoW and Army overlays on option exercise",
+    "body": "DFARS 217.204-170 and its PGI add DoW-specific checks on top of the FAR determination. In practice the option-exercise file at an Army activity should show:\n\n- Active SAM registration and no active exclusion record.\n- Current representations and certifications, and any required annual representations refreshed.\n- Supplier Performance Risk System (SPRS) and, where the contract carries the DoW cybersecurity requirements, the contractor's current assessment status under the CMMC and NIST SP 800-171 clauses - an option should not be exercised into a lapsed or downgraded status without resolving it.\n- Funds certified for the new period, and for a severable service option crossing fiscal years, the appropriation that is current at the start of the option period with a period of performance not exceeding twelve months under 10 U.S.C. 3133.\n- The contracting officer's fair and reasonable price determination for the option period, comparing option prices to current market conditions - not just to the priced option in the contract.\n\nBecause DFARS content is being issued through RFO class deviations, confirm the current deviation revision before you cite a paragraph number on the board."
    }
   ],
   "key_cites": [
@@ -1297,12 +1297,12 @@
    {
     "ref": "DFARS 217.204-170",
     "url": "https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-217/2026-O0027_TAB_A_Deviation_Memo_DFARS_217.pdf",
-    "note": "DoD exercise-of-options coverage issued by RFO class deviation; PGI 217.204-170 carries the procedures."
+    "note": "DoW exercise-of-options coverage issued by RFO class deviation; PGI 217.204-170 carries the procedures."
    },
    {
     "ref": "10 U.S.C. 3406(f)",
     "url": "https://www.law.cornell.edu/uscode/text/10/3406",
-    "note": "Order protest jurisdiction - DoD floor is orders valued in excess of $35,000,000."
+    "note": "Order protest jurisdiction - DoW floor is orders valued in excess of $35,000,000."
    }
   ],
   "board_angles": [
@@ -1328,7 +1328,7 @@
    },
    {
     "q": "Can a contractor protest your task order award?",
-    "a": "Generally no, except where the order increases the scope, period or maximum value of the underlying contract, or the order exceeds the statutory floor - in excess of $35 million for DoD, where GAO has exclusive jurisdiction."
+    "a": "Generally no, except where the order increases the scope, period or maximum value of the underlying contract, or the order exceeds the statutory floor - in excess of $35 million for DoW, where GAO has exclusive jurisdiction."
    }
   ],
   "related_questions": [
@@ -1374,7 +1374,7 @@
    },
    {
     "heading": "Services acquisition strategy and thresholds",
-    "body": "The Army requires a services acquisition strategy under AFARS 5137.890 for service acquisitions above stated dollar levels, and DoD requires services requirements review board review and a services designated official for higher-dollar services. The practical rule for the board: know that a written, approved strategy is required for significant service acquisitions, know that the level of the approving official rises with dollars, and say that you would confirm the current dollar tier with your policy office rather than guess a number.\n\nWhat is safe to say without a number:\n\n- Service acquisitions are reviewed through the requirements review process before the requirements package is accepted.\n- The acquisition plan or services acquisition strategy addresses the performance-based approach, the small business strategy, the contract type and why, competition, the QASP approach, and the workforce and Government oversight required.\n- A services acquisition above the simplified acquisition threshold carries an independent Government estimate under AFARS 5107.9002.\n- Multi-year and severable services crossing fiscal years carry their own fiscal law constraints.\n\nSaying I would verify the threshold with policy is a stronger answer than a wrong figure."
+    "body": "The Army requires a services acquisition strategy under AFARS 5137.890 for service acquisitions above stated dollar levels, and DoW requires services requirements review board review and a services designated official for higher-dollar services. The practical rule for the board: know that a written, approved strategy is required for significant service acquisitions, know that the level of the approving official rises with dollars, and say that you would confirm the current dollar tier with your policy office rather than guess a number.\n\nWhat is safe to say without a number:\n\n- Service acquisitions are reviewed through the requirements review process before the requirements package is accepted.\n- The acquisition plan or services acquisition strategy addresses the performance-based approach, the small business strategy, the contract type and why, competition, the QASP approach, and the workforce and Government oversight required.\n- A services acquisition above the simplified acquisition threshold carries an independent Government estimate under AFARS 5107.9002.\n- Multi-year and severable services crossing fiscal years carry their own fiscal law constraints.\n\nSaying I would verify the threshold with policy is a stronger answer than a wrong figure."
    }
   ],
   "key_cites": [
@@ -1483,11 +1483,11 @@
    },
    {
     "heading": "Socioeconomic categories and their sole-source authorities",
-    "body": "Have the categories and what makes each different ready in one breath.\n\n- 8(a) business development (RFO FAR 19.108): SBA is the prime and the 8(a) firm performs, or a direct award is made under a partnership agreement. Sole source is available; above the competitive thresholds - $8,500,000 for manufacturing NAICS codes, $5,500,000 for all others - the requirement must generally be competed among 8(a) firms unless SBA accepts a sole-source offering. DoD sole-source 8(a) awards above $100 million carry an additional justification and approval under the DFARS.\n- HUBZone (19.105): set-aside when two or more HUBZone firms are expected and award will be at fair market price; sole source available; the HUBZone price evaluation preference applies in full and open competitions.\n- SDVOSB (19.106) and WOSB/EDWOSB (19.107): set-asides and sole-source authority within the program rules, with eligibility verified through SBA certification.\n- Note the certification direction of travel: HUBZone, WOSB, EDWOSB, SDVOSB and 8(a) all now rest on SBA certification rather than self-certification alone, so verify status in SAM and the SBA systems, not on the offeror's word."
+    "body": "Have the categories and what makes each different ready in one breath.\n\n- 8(a) business development (RFO FAR 19.108): SBA is the prime and the 8(a) firm performs, or a direct award is made under a partnership agreement. Sole source is available; above the competitive thresholds - $8,500,000 for manufacturing NAICS codes, $5,500,000 for all others - the requirement must generally be competed among 8(a) firms unless SBA accepts a sole-source offering. DoW sole-source 8(a) awards above $100 million carry an additional justification and approval under the DFARS.\n- HUBZone (19.105): set-aside when two or more HUBZone firms are expected and award will be at fair market price; sole source available; the HUBZone price evaluation preference applies in full and open competitions.\n- SDVOSB (19.106) and WOSB/EDWOSB (19.107): set-asides and sole-source authority within the program rules, with eligibility verified through SBA certification.\n- Note the certification direction of travel: HUBZone, WOSB, EDWOSB, SDVOSB and 8(a) all now rest on SBA certification rather than self-certification alone, so verify status in SAM and the SBA systems, not on the offeror's word."
    },
    {
     "heading": "Subcontracting plans",
-    "body": "Under RFO FAR 19.109 a subcontracting plan is required when a contract award to other than a small business exceeds the plan threshold - $900,000, or $2,000,000 for construction of a public facility - and there are subcontracting possibilities. Small businesses never submit subcontracting plans.\n\nWhat a board wants:\n\n- Individual plan covers one contract; master plan is approved company-wide and is effective for three years, then applied to individual contracts; commercial plan covers the offeror's fiscal year across all commercial items sold.\n- The plan must contain separate percentage goals for small, veteran-owned, service-disabled veteran-owned, HUBZone, small disadvantaged and women-owned small business concerns, the total dollars planned to each, a description of the methods used to develop the goals, the name of the individual administering the program, and assurances of good-faith effort and required reporting.\n- Reporting is through the electronic subcontracting reporting system - individual subcontract reports and summary subcontract reports.\n- The plan is a material contract requirement. Failure to make a good-faith effort can support liquidated damages and is a performance and past-performance issue, not a paperwork issue.\n- The KO obtains the small business professional's review before approving the plan."
+    "body": "Under RFO FAR 19.109 a subcontracting plan is required when a contract award to other than a small business exceeds the plan threshold - $900,000, or $2,000,000 for construction of a public facility - and there are subcontracting possibilities. Small businesses never submit subcontracting plans.\n\nWhat a board wants:\n\n- Individual plan covers one contract; master plan is approved company-wide and is effective for three years, then applied to individual contracts; commercial plan covers the offeror's fiscal year across all commercial products and services sold.\n- The plan must contain separate percentage goals for small, veteran-owned, service-disabled veteran-owned, HUBZone, small disadvantaged and women-owned small business concerns, the total dollars planned to each, a description of the methods used to develop the goals, the name of the individual administering the program, and assurances of good-faith effort and required reporting.\n- Reporting is through the electronic subcontracting reporting system - individual subcontract reports and summary subcontract reports.\n- The plan is a material contract requirement. Failure to make a good-faith effort can support liquidated damages and is a performance and past-performance issue, not a paperwork issue.\n- The KO obtains the small business professional's review before approving the plan."
    },
    {
     "heading": "Overseas applicability - the 411th and 409th question",
@@ -1729,11 +1729,11 @@
    },
    {
     "heading": "Exemptions from the presolicitation notice",
-    "body": "RFO FAR 5.101(b) carries the exemptions (legacy FAR 5.202). Name several and say that each must be documented in the file.\n\n- Unusual and compelling urgency, where the Government would be seriously injured by the delay.\n- The posting would compromise national security.\n- The contract action is made under the simplified procedures for micro-purchases, or otherwise below the notice threshold.\n- The action is an order placed under an existing indefinite-delivery contract, a Federal Supply Schedule, or a required source under Part 8.\n- Utility services where only one source is available.\n- Perishable subsistence, or actions where performance can only be by a source under an international agreement.\n- The action is for a brand-name commercial item for authorized resale, or the logical follow-on rules apply.\n\nThe honest board answer names three or four accurately, then says the full list is at RFO FAR 5.101(b) and that an exemption is a documented decision, not an assumption. A synopsis exemption does not excuse competition - it excuses the notice, and I still need a Part 6 authority if I am restricting competition."
+    "body": "RFO FAR 5.101(b) carries the exemptions (legacy FAR 5.202). Name several and say that each must be documented in the file.\n\n- Unusual and compelling urgency, where the Government would be seriously injured by the delay.\n- The posting would compromise national security.\n- The contract action is made under the simplified procedures for micro-purchases, or otherwise below the notice threshold.\n- The action is an order placed under an existing indefinite-delivery contract, a Federal Supply Schedule, or a required source under Part 8.\n- Utility services where only one source is available.\n- Perishable subsistence, or actions where performance can only be by a source under an international agreement.\n- The action is for a brand-name commercial product for authorized resale, or the logical follow-on rules apply.\n\nThe honest board answer names three or four accurately, then says the full list is at RFO FAR 5.101(b) and that an exemption is a documented decision, not an assumption. A synopsis exemption does not excuse competition - it excuses the notice, and I still need a Part 6 authority if I am restricting competition."
    },
    {
     "heading": "Combined synopsis and solicitation",
-    "body": "For commercial products and commercial services the contracting officer may use a combined synopsis and solicitation - one posting that serves as both the notice and the solicitation - under RFO FAR 12.202(b), the RFO home of the legacy FAR 12.603 procedure.\n\nHow it works and what it buys you:\n\n- The single notice contains the information a synopsis would contain plus the solicitation terms, the provisions and clauses incorporated by reference, and the evaluation basis.\n- It eliminates the separate 15-day wait between the notice and the solicitation, so it shortens the cycle materially.\n- It still has to allow a reasonable response time, and the reasonable-time judgment is the KO's and must fit the complexity of the requirement.\n- It is limited to commercial acquisitions - do not use it on a noncommercial buy to save time.\n\nThis is a frequent board question in exactly that form: under the old FAR 12.603, what procedure may the KO use when a written solicitation will be issued for a commercial item? The answer is the combined synopsis and solicitation, now at RFO FAR 12.202(b)."
+    "body": "For commercial products and commercial services the contracting officer may use a combined synopsis and solicitation - one posting that serves as both the notice and the solicitation - under RFO FAR 12.202(b), the RFO home of the legacy FAR 12.603 procedure.\n\nHow it works and what it buys you:\n\n- The single notice contains the information a synopsis would contain plus the solicitation terms, the provisions and clauses incorporated by reference, and the evaluation basis.\n- It eliminates the separate 15-day wait between the notice and the solicitation, so it shortens the cycle materially.\n- It still has to allow a reasonable response time, and the reasonable-time judgment is the KO's and must fit the complexity of the requirement.\n- It is limited to commercial acquisitions - do not use it on a noncommercial buy to save time.\n\nThis is a frequent board question in exactly that form: under the old FAR 12.603, what procedure may the KO use when a written solicitation will be issued for a commercial product or service? The answer is the combined synopsis and solicitation, now at RFO FAR 12.202(b)."
    },
    {
     "heading": "Synopsis, sole source and the pre-award notices",
@@ -1858,7 +1858,7 @@
    },
    {
     "heading": "Requests for equitable adjustment and claims",
-    "body": "A request for equitable adjustment is the contractor asking for more money or time under a clause of the contract - Changes, Government Delay of Work, Differing Site Conditions, Suspension of Work, Government Property. It is not automatically a claim.\n\nMy process:\n\n- Acknowledge receipt and get the REA in writing with the specific clause relied on, the factual basis, and a cost breakdown by element.\n- Determine entitlement first, then quantum. Is there a compensable change, did the Government cause it, and does a clause give relief? If entitlement fails, no amount of cost detail matters.\n- For DoD, the REA certification at DFARS 252.243-7002 applies above the stated threshold - the contractor certifies the request is made in good faith and the supporting data are accurate and complete.\n- Analyze cost with proposal rigor - cost analysis, audit support if the dollars warrant, and the Part 31 cost principles.\n- Negotiate and definitize by bilateral modification with a release of claims.\n- If it arrives as a certified claim over $100,000 under the Contract Disputes Act, the clock runs and appeal rights attach."
+    "body": "A request for equitable adjustment is the contractor asking for more money or time under a clause of the contract - Changes, Government Delay of Work, Differing Site Conditions, Suspension of Work, Government Property. It is not automatically a claim.\n\nMy process:\n\n- Acknowledge receipt and get the REA in writing with the specific clause relied on, the factual basis, and a cost breakdown by element.\n- Determine entitlement first, then quantum. Is there a compensable change, did the Government cause it, and does a clause give relief? If entitlement fails, no amount of cost detail matters.\n- For DoW, the REA certification at DFARS 252.243-7002 applies above the stated threshold - the contractor certifies the request is made in good faith and the supporting data are accurate and complete.\n- Analyze cost with proposal rigor - cost analysis, audit support if the dollars warrant, and the Part 31 cost principles.\n- Negotiate and definitize by bilateral modification with a release of claims.\n- If it arrives as a certified claim over $100,000 under the Contract Disputes Act, the clock runs and appeal rights attach."
    }
   ],
   "key_cites": [
@@ -1979,7 +1979,7 @@
    },
    {
     "heading": "After a default - the contractor's liabilities and the KO's next moves",
-    "body": "RFO FAR 49.402-2 sets out the effect of a termination for default on a fixed-price contract.\n\n- The Government is not liable for the contractor's costs on undelivered work and is entitled to repayment of any advance and progress payments applicable to that work.\n- The Government may require the contractor to transfer title and deliver completed supplies, manufacturing materials and work in process, and pay the fair value of what it takes.\n- The contractor is liable to the Government for any excess costs incurred in reprocuring supplies or services similar to those terminated - the reprocurement must be at a reasonable price and within a reasonable time, and the KO should document the reasonableness because the excess costs will be challenged.\n- The Government may collect against the performance bond where one exists, and may assess liquidated damages where the clause provides for them.\n\nOther consequences: the default is reported in CPARS and FAPIIS and follows the firm into future responsibility determinations; the contractor may appeal under the Contract Disputes Act; and an improper default converts to a convenience termination. That conversion risk is why the notice step, the excusable-cause analysis and legal review are not optional."
+    "body": "RFO FAR 49.402-2 sets out the effect of a termination for default on a fixed-price contract.\n\n- The Government is not liable for the contractor's costs on undelivered work and is entitled to repayment of any advance and progress payments applicable to that work.\n- The Government may require the contractor to transfer title and deliver completed supplies, manufacturing materials and work in process, and pay the fair value of what it takes.\n- The contractor is liable to the Government for any excess costs incurred in reprocuring supplies or services similar to those terminated - the reprocurement must be at a reasonable price and within a reasonable time, and the KO should document the reasonableness because the excess costs will be challenged.\n- The Government may collect against the performance bond where one exists, and may assess liquidated damages where the clause provides for them.\n\nOther consequences: the default is reported in CPARS and the R/Q records in SAM.gov and follows the firm into future responsibility determinations; the contractor may appeal under the Contract Disputes Act; and an improper default converts to a convenience termination. That conversion risk is why the notice step, the excusable-cause analysis and legal review are not optional."
    }
   ],
   "key_cites": [
@@ -2089,8 +2089,8 @@
     "body": "GAO notifies the agency within one day of filing. My first call is legal counsel, as RFO FAR 33.105-4 requires, then my chief and the SCO; in the 411th the supporting legal office and C&P route it into the ACC and Army legal channel.\n\nSame day: notify the awardee (4 CFR 21.3(a)), put a litigation hold on the file and the evaluators' notes, run the timeliness test, and issue the stop-work order if the stay applies. Then take an honest look at whether the protester has a point - corrective action on day two costs far less than a sustained protest on day ninety.\n\nThe agency report is due to GAO 30 days after notice (4 CFR 21.3(c)) and contains the contracting officer's statement of facts, a legal memorandum, and the relevant documents. The protester comments within 10 days. GAO decides within 100 days of filing, or 65 days under the express option (4 CFR 21.9, 21.10). GAO's recommendation is not binding, but if the agency does not implement it within 60 days the head of the procuring activity must report that to GAO (RFO FAR 33.105-4(b); 31 U.S.C. 3554(e))."
    },
    {
-    "heading": "Task-order protests and the DoD dollar floor",
-    "body": "Orders under multiple-award contracts are mostly protest-proof, with two exceptions: a protest that the order increases the scope, period or maximum value of the underlying contract, and a protest at GAO of an order over the statutory dollar floor. GAO's jurisdiction over those is exclusive (RFO FAR 16.508, legacy 16.505(a)(10)).\n\nThe numbers in regulations.json: the DoD, NASA and Coast Guard floor is $35,000,000, raised from $25 million by FY2025 NDAA section 885(f) and carried in DFARS 252.216-7010(b)(1) under DoD Class Deviation 2026-O0045 Rev. 1. The civilian-agency floor is $10,000,000 (41 U.S.C. 4106(f)).\n\nThis is a live trap: parts of the bank and older study decks still say $25 million. If a board member uses $25 million, answer with the current figure, name the NDAA change, and offer to confirm it. Two related numbers worth carrying: fair-opportunity enhanced procedures kick in above $7,500,000 (RFO FAR 16.507-5), and DoD postaward debriefings are required on orders of $15,000,000 or more."
+    "heading": "Task-order protests and the DoW dollar floor",
+    "body": "Orders under multiple-award contracts are mostly protest-proof, with two exceptions: a protest that the order increases the scope, period or maximum value of the underlying contract, and a protest at GAO of an order over the statutory dollar floor. GAO's jurisdiction over those is exclusive (RFO FAR 16.508, legacy 16.505(a)(10)).\n\nThe numbers in regulations.json: the DoW, NASA and Coast Guard floor is $35,000,000, raised from $25 million by FY2025 NDAA section 885(f) and carried in DFARS 252.216-7010(b)(1) under DoW Class Deviation 2026-O0045 Rev. 1. The civilian-agency floor is $10,000,000 (41 U.S.C. 4106(f)).\n\nThis is a live trap: parts of the bank and older study decks still say $25 million. If a board member uses $25 million, answer with the current figure, name the NDAA change, and offer to confirm it. Two related numbers worth carrying: fair-opportunity enhanced procedures kick in above $7,500,000 (RFO FAR 16.507-5), and DoW postaward debriefings are required on orders of $15,000,000 or more."
    },
    {
     "heading": "How boards probe this",
@@ -2136,12 +2136,12 @@
    {
     "ref": "RFO FAR 16.508",
     "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-16",
-    "note": "Task and delivery order protest limits (legacy 16.505(a)(10)). DoD floor $35,000,000 per 10 U.S.C. 3406(f)(1)(B) as amended by FY2025 NDAA sec. 885(f); civilian floor $10,000,000 per 41 U.S.C. 4106(f)."
+    "note": "Task and delivery order protest limits (legacy 16.505(a)(10)). DoW floor $35,000,000 per 10 U.S.C. 3406(f)(1)(B) as amended by FY2025 NDAA sec. 885(f); civilian floor $10,000,000 per 41 U.S.C. 4106(f)."
    },
    {
     "ref": "RFO DFARS 233.105-70",
     "url": "https://www.acquisition.gov/dfars",
-    "note": "DoD: the 5-day stay clock runs from the conclusion of the enhanced postaward debriefing, including the follow-up question period."
+    "note": "DoW: the 5-day stay clock runs from the conclusion of the enhanced postaward debriefing, including the follow-up question period."
    }
   ],
   "board_angles": [
@@ -2158,8 +2158,8 @@
     "a": "There is no statutory deadline, but RFO FAR 33.104-4(c)(1) requires best efforts to resolve it within 35 days of receipt by me or by the independent-review official."
    },
    {
-    "q": "What is the GAO jurisdictional floor for a DoD task order protest?",
-    "a": "$35 million for DoD, NASA and the Coast Guard since the FY2025 NDAA raised it from $25 million; $10 million for civilian agencies - plus GAO always hears a protest that the order exceeds the scope, period or maximum value of the contract."
+    "q": "What is the GAO jurisdictional floor for a DoW task order protest?",
+    "a": "$35 million for DoW, NASA and the Coast Guard since the FY2025 NDAA raised it from $25 million; $10 million for civilian agencies - plus GAO always hears a protest that the order exceeds the scope, period or maximum value of the contract."
    },
    {
     "q": "What is in the agency report and when is it due?",
@@ -2188,7 +2188,7 @@
    "ai-drafted"
   ],
   "confidence": "high",
-  "confidence_reason": "Part 33 RFO renumbering (33.104 agency, 33.105 GAO, 33.106 COFC, 33.104-4(c)(1) 35-day rule) is verified in the regulations.json crosswalk against the acquisition.gov Part 33 deviation guide. 4 CFR 21 and 31 U.S.C. 3551-3556 are statutory and unchanged. The $35M DoD task-order floor comes from the verified thresholds entry. The only soft spot is the DFARS 233.105-70 debriefing-clock cite, taken from the bank's Q0275 answer rather than a fresh fetch."
+  "confidence_reason": "Part 33 RFO renumbering (33.104 agency, 33.105 GAO, 33.106 COFC, 33.104-4(c)(1) 35-day rule) is verified in the regulations.json crosswalk against the acquisition.gov Part 33 deviation guide. 4 CFR 21 and 31 U.S.C. 3551-3556 are statutory and unchanged. The $35M DoW task-order floor comes from the verified thresholds entry. The only soft spot is the DFARS 233.105-70 debriefing-clock cite, taken from the bank's Q0275 answer rather than a fresh fetch."
  },
  {
   "id": "claims-disputes",
@@ -2322,7 +2322,7 @@
    },
    {
     "heading": "Property administration, reporting and disposal",
-    "body": "The contracting officer is accountable, but the work is shared. A property administrator - often at DCMA under a contract administration delegation - conducts property management system analysis, approves or disapproves the contractor's system, and processes reports of loss. The COR does day-to-day surveillance and is usually the first to notice something wrong, as in the Q0161 fact pattern where the contractor is buying CAP and claiming it is theirs.\n\nThe contractor reports loss of Government property to the property administrator and the contracting officer. Relief of stewardship responsibility does not automatically mean relief of financial liability - those are two determinations.\n\nWhen property is no longer needed, RFO FAR Subpart 45.6 governs reporting, reutilization and disposal: screening for reutilization within DoD, then transfer, donation, sale or abandonment, generally through the plant clearance process. At closeout, property disposition is one of the closeout steps - an open property account is a common reason a file cannot close.\n\nOverseas adds layers. Property on an installation in Korea brings customs, import and SOFA questions; confirm the local procedure with C&P rather than assuming CONUS practice applies."
+    "body": "The contracting officer is accountable, but the work is shared. A property administrator - often at DCMA under a contract administration delegation - conducts property management system analysis, approves or disapproves the contractor's system, and processes reports of loss. The COR does day-to-day surveillance and is usually the first to notice something wrong, as in the Q0161 fact pattern where the contractor is buying CAP and claiming it is theirs.\n\nThe contractor reports loss of Government property to the property administrator and the contracting officer. Relief of stewardship responsibility does not automatically mean relief of financial liability - those are two determinations.\n\nWhen property is no longer needed, RFO FAR Subpart 45.6 governs reporting, reutilization and disposal: screening for reutilization within DoW, then transfer, donation, sale or abandonment, generally through the plant clearance process. At closeout, property disposition is one of the closeout steps - an open property account is a common reason a file cannot close.\n\nOverseas adds layers. Property on an installation in Korea brings customs, import and SOFA questions; confirm the local procedure with C&P rather than assuming CONUS practice applies."
    },
    {
     "heading": "Traps and how boards probe it",
@@ -2353,7 +2353,7 @@
    {
     "ref": "DFARS Part 245 and the 252.245-70xx clause series",
     "url": "https://www.acquisition.gov/dfars/part-245-government-property",
-    "note": "DoD supplement for Government property, including reporting of Government property in the accountable property system of record. Confirm the current RFO DFARS deviation numbering before the board."
+    "note": "DoW supplement for Government property, including reporting of Government property in the accountable property system of record. Confirm the current RFO DFARS deviation numbering before the board."
    }
   ],
   "board_angles": [
@@ -2363,7 +2363,7 @@
    },
    {
     "q": "Your customer wants GFP in the solicitation. Can they do that, and what has to happen?",
-    "a": "Yes, if it is in the Government's best interest - but it has to be identified item by item with condition, quantity and availability, listed in the solicitation so every offeror prices the same thing, covered by 52.245-1 and the DoD clauses, and assigned to a property administrator."
+    "a": "Yes, if it is in the Government's best interest - but it has to be identified item by item with condition, quantity and availability, listed in the solicitation so every offeror prices the same thing, covered by 52.245-1 and the DoW clauses, and assigned to a property administrator."
    },
    {
     "q": "The COR reports the contractor is buying property under the contract and calling it their own. What do you do?",
@@ -2387,7 +2387,7 @@
    "ai-drafted"
   ],
   "confidence": "medium",
-  "confidence_reason": "FAR 52.245-1(h) liability language and the retention of Part 45 (including 45.104) are verified in the regulations.json crosswalk against the acquisition.gov Part 45 and Part 52 deviation guides and the clause text. Lower confidence on the subpart-level details I did not fetch - the exact RFO content of 45.2, 45.4 and 45.6, the alternates of 52.245-1, and the current DFARS 252.245-70xx numbering under the RFO DoD class deviations. Title rules under fixed-price versus cost contracts are stated as the bank's official Q0161 answer states them."
+  "confidence_reason": "FAR 52.245-1(h) liability language and the retention of Part 45 (including 45.104) are verified in the regulations.json crosswalk against the acquisition.gov Part 45 and Part 52 deviation guides and the clause text. Lower confidence on the subpart-level details I did not fetch - the exact RFO content of 45.2, 45.4 and 45.6, the alternates of 52.245-1, and the current DFARS 252.245-70xx numbering under the RFO DoW class deviations. Title rules under fixed-price versus cost contracts are stated as the bank's official Q0161 answer states them."
  },
  {
   "id": "closeout-reporting",
@@ -2505,19 +2505,19 @@
    },
    {
     "heading": "The rulebook and its order of precedence",
-    "body": "For DoD assistance the stack is:\n\n- Federal statute and law.\n- Government-wide regulation, executive orders and OMB guidance - principally 2 CFR Part 200, the uniform administrative requirements, cost principles and audit requirements for federal awards.\n- Agency regulation: the DoD Grants and Agreements Regulations, the DoDGARs, at 32 CFR Chapter I Subchapter C - Part 21 general, Part 22 grants and cooperative agreements, Part 28 drug-free workplace and lobbying, Part 34 administrative requirements for for-profit recipients, Part 37 technology investment agreements - plus the DoD implementation of 2 CFR 200 in the 2 CFR Part 1100 series. The Grants Officer is defined in 2 CFR 1108.\n- Standard terms and conditions, then award-specific terms and conditions, then agency policy.\n\nThe point to make out loud is the ordering principle: law trumps everything, then government-wide regulation, then agency regulation, then the award's own terms. Different sources present this list slightly differently, so state the principle and offer to confirm the exact sequence.\n\nAssistance awards are reported to the Defense Assistance Award Data System, DAADS, under DoDGARs Part 21.535, and announcements of funding opportunities go out electronically through Grants.gov."
+    "body": "For DoW assistance the stack is:\n\n- Federal statute and law.\n- Government-wide regulation, executive orders and OMB guidance - principally 2 CFR Part 200, the uniform administrative requirements, cost principles and audit requirements for federal awards.\n- Agency regulation: the DoD Grants and Agreements Regulations, the DoDGARs, at 32 CFR Chapter I Subchapter C - Part 21 general, Part 22 grants and cooperative agreements, Part 28 drug-free workplace and lobbying, Part 34 administrative requirements for for-profit recipients, Part 37 technology investment agreements - plus the DoW implementation of 2 CFR 200 in the 2 CFR Part 1100 series. The Grants Officer is defined in 2 CFR 1108.\n- Standard terms and conditions, then award-specific terms and conditions, then agency policy.\n\nThe point to make out loud is the ordering principle: law trumps everything, then government-wide regulation, then agency regulation, then the award's own terms. Different sources present this list slightly differently, so state the principle and offer to confirm the exact sequence.\n\nAssistance awards are reported to the Defense Assistance Award Data System, DAADS, under DoDGARs Part 21.535, and announcements of funding opportunities go out electronically through Grants.gov."
    },
    {
     "heading": "Running an assistance award",
-    "body": "The Grants Officer's core responsibilities are compact: ensure awards are used effectively in executing DoD programs and are made and administered in accordance with law, executive orders, regulation and DoD policy; ensure sufficient funds are available for obligation; and ensure recipients receive impartial, fair and equitable treatment.\n\nThe life cycle: announce the opportunity electronically; conduct merit review; determine recipient qualification and run the risk review under 2 CFR 200 - financial stability, quality of management systems, history of performance, audit findings, ability to meet the requirements; determine allowability under the applicable cost principles; make the award with standard and special terms; monitor performance and reporting; handle noncompliance with the remedies ladder up to suspension and termination; audit; and close out.\n\nAudits of a state or local government recipient come through the Single Audit process under 2 CFR 200 Subpart F, not by sending an auditor - the Grants Officer obtains and reviews the Single Audit report and follows up findings.\n\nCompetition: there is no CICA for assistance, but merit-based competitive procedures are the policy expectation, and a Grants Officer should seek competition. Fiscal law does not relax because the instrument is a grant."
+    "body": "The Grants Officer's core responsibilities are compact: ensure awards are used effectively in executing DoW programs and are made and administered in accordance with law, executive orders, regulation and DoW policy; ensure sufficient funds are available for obligation; and ensure recipients receive impartial, fair and equitable treatment.\n\nThe life cycle: announce the opportunity electronically; conduct merit review; determine recipient qualification and run the risk review under 2 CFR 200 - financial stability, quality of management systems, history of performance, audit findings, ability to meet the requirements; determine allowability under the applicable cost principles; make the award with standard and special terms; monitor performance and reporting; handle noncompliance with the remedies ladder up to suspension and termination; audit; and close out.\n\nAudits of a state or local government recipient come through the Single Audit process under 2 CFR 200 Subpart F, not by sending an auditor - the Grants Officer obtains and reviews the Single Audit report and follows up findings.\n\nCompetition: there is no CICA for assistance, but merit-based competitive procedures are the policy expectation, and a Grants Officer should seek competition. Fiscal law does not relax because the instrument is a grant."
    },
    {
     "heading": "Other Transactions: authority, conditions and limits",
-    "body": "An Other Transaction is not a procurement contract, not a grant, not a cooperative agreement and not a CRADA. It is a binding instrument used where the FAR-based system would keep the right performers out.\n\nAuthorities: 10 U.S.C. 4021 for research OTs (formerly 2371) and 4022 for prototype projects (formerly 2371b), with follow-on production at 4022(f).\n\nA prototype OT under 4022 requires a project directly relevant to enhancing the mission effectiveness of military personnel and the supporting platforms, systems, components or materials, or improving those in use by the armed forces - plus one condition: a nontraditional defense contractor participating to a significant extent; all significant participants nontraditional or small business; at least one-third of total cost from non-federal sources; or a senior procurement executive determination that exceptional circumstances justify innovative business arrangements not feasible under a contract.\n\nA nontraditional defense contractor has not performed, for at least one year before the solicitation, a DoD contract or subcontract subject to full CAS coverage.\n\nWhat does not apply: CICA, TINA, the Contract Disputes Act, the protest system, Bayh-Dole, the DoDGARs. What does apply: criminal law, fiscal law in full, Comptroller General access to records, security and OPSEC, export control."
+    "body": "An Other Transaction is not a procurement contract, not a grant, not a cooperative agreement and not a CRADA. It is a binding instrument used where the FAR-based system would keep the right performers out.\n\nAuthorities: 10 U.S.C. 4021 for research OTs (formerly 2371) and 4022 for prototype projects (formerly 2371b), with follow-on production at 4022(f).\n\nA prototype OT under 4022 requires a project directly relevant to enhancing the mission effectiveness of military personnel and the supporting platforms, systems, components or materials, or improving those in use by the armed forces - plus one condition: a nontraditional defense contractor participating to a significant extent; all significant participants nontraditional or small business; at least one-third of total cost from non-federal sources; or a senior procurement executive determination that exceptional circumstances justify innovative business arrangements not feasible under a contract.\n\nA nontraditional defense contractor has not performed, for at least one year before the solicitation, a DoW contract or subcontract subject to full CAS coverage.\n\nWhat does not apply: CICA, TINA, the Contract Disputes Act, the protest system, Bayh-Dole, the DoDGARs. What does apply: criminal law, fiscal law in full, Comptroller General access to records, security and OPSEC, export control."
    },
    {
     "heading": "Follow-on production and the numbers",
-    "body": "The most probed OT rule is the follow-on. Under 10 U.S.C. 4022(f) a follow-on production contract or transaction may go to the participants without further competition only if competitive procedures were used to select the parties for the transaction and the participants successfully completed the prototype project. Say both, in that order - candidates routinely give only the second.\n\nApproval thresholds are where the bank is inconsistent. Q0184 gives up to $50 million to the SCO, $50-100 million the HCA, $100-500 million the SPE, above $500 million OSD. Q0192 gives up to $50 million SCO, $50-250 million SPE, over $250 million USD. Both are official. Do not pick one - say the level scales by dollar value from SCO through HCA, the Army SPE and OSD, name the $50 million SCO tier they agree on, and confirm the current table. A separate D&F is executed for each prototype project.\n\nWarrants: the Grants Officer is appointed by the HCA, not delegable. Agreements Officer warrants are delegable to the SCO and no lower than the chief of the contracting office; Policy v12 wants CON 0660 and Neg-OTA-tion 101 or equivalent, a commensurate KO or GO warrant, and working knowledge of data rights."
+    "body": "The most probed OT rule is the follow-on. Under 10 U.S.C. 4022(f) a follow-on production contract or transaction may go to the participants without further competition only if competitive procedures were used to select the parties for the transaction and the participants successfully completed the prototype project. Say both, in that order - candidates routinely give only the second.\n\nApproval thresholds are where the bank is inconsistent. Q0184 gives up to $50 million to the SCO, $50-100 million the HCA, $100-500 million the SPE, above $500 million USD(A&S) or USD(R&E). Q0192 gives up to $50 million SCO, $50-250 million SPE, over $250 million USD. Both are official. Do not pick one - say the level scales by dollar value from SCO through HCA, the Army SPE and USD(A&S) or USD(R&E), name the $50 million SCO tier they agree on, and confirm the current table. A separate D&F is executed for each prototype project.\n\nWarrants: the Grants Officer is appointed by the HCA, not delegable. Agreements Officer warrants are delegable to the SCO and no lower than the chief of the contracting office; Policy v12 wants CON 0660 and Neg-OTA-tion 101 or equivalent, a commensurate KO or GO warrant, and working knowledge of data rights."
    }
   ],
   "key_cites": [
@@ -2529,7 +2529,7 @@
    {
     "ref": "2 CFR Part 200",
     "url": "https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200",
-    "note": "Uniform administrative requirements, cost principles and audit requirements for federal awards, including the recipient risk review and the Subpart F Single Audit. On the regulations.json unchanged list. DoD implementation is the 2 CFR 1100 series; Grants Officer is defined at 2 CFR 1108."
+    "note": "Uniform administrative requirements, cost principles and audit requirements for federal awards, including the recipient risk review and the Subpart F Single Audit. On the regulations.json unchanged list. DoW implementation is the 2 CFR 1100 series; Grants Officer is defined at 2 CFR 1108."
    },
    {
     "ref": "DoDGARs, 32 CFR Chapter I Subchapter C",
@@ -2544,7 +2544,7 @@
    {
     "ref": "10 U.S.C. 4022",
     "url": "https://www.law.cornell.edu/uscode/text/10/4022",
-    "note": "DoD authority for prototype projects, renumbered from 2371b. Subsection (f) governs follow-on production: competitive procedures used to select participants, and successful completion of the prototype project. Some sources in the bank call this 4003b; no such section exists."
+    "note": "DoW authority for prototype projects, renumbered from 2371b. Subsection (f) governs follow-on production: competitive procedures used to select participants, and successful completion of the prototype project. Some sources in the bank call this 4003b; no such section exists."
    },
    {
     "ref": "Army Warranting Program Policy v12 (MAR 2026)",
@@ -2751,7 +2751,7 @@
    {
     "ref": "DoD 5500.07-R, Joint Ethics Regulation",
     "url": "https://www.esd.whs.mil/Directives/issuances/dodm/",
-    "note": "DoD standards of conduct: gifts and gratuities, financial interests, misuse of position, outside activities, and the role of the ethics counselor."
+    "note": "DoW standards of conduct: gifts and gratuities, financial interests, misuse of position, outside activities, and the role of the ethics counselor."
    },
    {
     "ref": "AFARS 5109.406-3 and AR 27-40 chapter 8",

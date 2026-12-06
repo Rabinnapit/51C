@@ -14,7 +14,7 @@
   "rfo": {
    "status": "updated",
    "effective": "2026-02-01",
-   "notes": "Policy v12 cites 'FAR 1.403-1(b)' for DASA(P) authority to delegate selection, appointment and termination of KOs. Verified 2026-09-13 on the acquisition.gov FAR Overhaul Part 1 page (last updated 07/28/2026): 1.403 'Selecting, appointing, and terminating the appointment for contracting officers'; 1.403-1 General, with (b) 'Agency heads or their designees may select and appoint contracting officers and terminate their appointments'; 1.403-2 Appointment; 1.403-3 Termination; 1.405 'Ratification of unauthorized commitments'. Note that the live https://www.acquisition.gov/far/part-1 page (FAC 2026-01, effective 03/13/2026) still displays legacy numbering (1.603, 1.602-3); the RFO numbering lives in the Part 1 model deviation text, which Policy v12 states is effective for FAR/DFARS/AFARS from 1 Feb 2026. Statutes cited by the policy (10 U.S.C. 1724, 2 CFR 1108, 32 CFR 3.4, 32 CFR 21.425, 10 U.S.C. 2808a/4021/4022, 33 U.S.C. 2313) are unchanged by the RFO. Source-fidelity pass 2026-09-13: legacy /far/part-1 and /far/subpart-1.6 re-fetched (FAC 2026-01, eff. 03/13/2026) and show 1.602-3 Ratification, 1.603-1 General, 1.603-2 Selection, 1.603-3 Appointment, 1.603-4 Termination; the RFO Part 1 deviation page (last updated 07/28/2026) shows 1.403, 1.403-1 (b), 1.403-2, 1.403-3 and 1.405 as described. DFARS 201.403 confirmed in the DoD Part 1 / Part 201 class deviation (DARS 2026-O0002, effective 1 Feb 2026).",
+   "notes": "Policy v12 cites 'FAR 1.403-1(b)' for DASA(P) authority to delegate selection, appointment and termination of KOs. Verified 2026-09-13 on the acquisition.gov FAR Overhaul Part 1 page (last updated 07/28/2026): 1.403 'Selecting, appointing, and terminating the appointment for contracting officers'; 1.403-1 General, with (b) 'Agency heads or their designees may select and appoint contracting officers and terminate their appointments'; 1.403-2 Appointment; 1.403-3 Termination; 1.405 'Ratification of unauthorized commitments'. Note that the live https://www.acquisition.gov/far/part-1 page (FAC 2026-01, effective 03/13/2026) still displays legacy numbering (1.603, 1.602-3); the RFO numbering lives in the Part 1 model deviation text, which Policy v12 states is effective for FAR/DFARS/AFARS from 1 Feb 2026. Statutes cited by the policy (10 U.S.C. 1724, 2 CFR 1108, 32 CFR 3.4, 32 CFR 21.425, 10 U.S.C. 2808a/4021/4022, 33 U.S.C. 2313) are unchanged by the RFO. Source-fidelity pass 2026-09-13: legacy /far/part-1 and /far/subpart-1.6 re-fetched (FAC 2026-01, eff. 03/13/2026) and show 1.602-3 Ratification, 1.603-1 General, 1.603-2 Selection, 1.603-3 Appointment, 1.603-4 Termination; the RFO Part 1 deviation page (last updated 07/28/2026) shows 1.403, 1.403-1 (b), 1.403-2, 1.403-3 and 1.405 as described. DFARS 201.403 confirmed in the DoW Part 1 / Part 201 class deviation (DARS 2026-O0002, effective 1 Feb 2026).",
    "crosswalk": [
     {
      "old": "FAR 1.603-1",
@@ -52,7 +52,7 @@
      "title": "Selecting, appointing, and terminating the appointment for contracting officers (201.403-1 General carries the 10 U.S.C. 1724 qualification requirements; 201.403-2 Appointment)",
      "confidence": "verified",
      "source_url": "https://www.acquisition.gov/sites/default/files/page_file_uploads/DoD_RFO_Deviation_Part-1.pdf",
-     "note": "Verified 2026-09-13 by opening the DoD RFO Part 1 / DFARS Part 201 class deviation (DARS Tracking Number 2026-O0002, Attachment A1, effective 1 Feb 2026) linked from the acquisition.gov Part 1 deviation page: '201.403 Selecting, appointing, and terminating the appointment for contracting officers. 201.403-1 General. (1) In accordance with 10 U.S.C. 1724 ...'. Legacy text was DFARS 201.603 / 201.603-2 Selection (acquisition.gov/dfars/subpart-201.6). OSD's DFARS RFO class deviation index lists this deviation as 2026-O0002 Revision 1 dated 5 Aug 2026; the acquisition.gov PDF opened here does not print a revision number on its face.",
+     "note": "Verified 2026-09-13 by opening the DoW RFO Part 1 / DFARS Part 201 class deviation (DARS Tracking Number 2026-O0002, Attachment A1, effective 1 Feb 2026) linked from the acquisition.gov Part 1 deviation page: '201.403 Selecting, appointing, and terminating the appointment for contracting officers. 201.403-1 General. (1) In accordance with 10 U.S.C. 1724 ...'. Legacy text was DFARS 201.603 / 201.603-2 Selection (acquisition.gov/dfars/subpart-201.6). DPCAP's DFARS RFO class deviation index lists this deviation as 2026-O0002 Revision 1 dated 5 Aug 2026; the acquisition.gov PDF opened here does not print a revision number on its face.",
      "legacy_source_url": "https://www.acquisition.gov/dfars/subpart-201.6-career-development-contracting-authority-and-responsibilities"
     }
    ]
@@ -82,7 +82,7 @@
    "ko": [
     "Before receiving a warrant, obtain the required training and possess the knowledge and experience to support customers effectively and fulfill fiduciary responsibilities, including any additional training or eligibility criteria the assigned organization/office requires. (Policy v12, Candidate Readiness)",
     "Be a sound decision maker and critical thinker able to interpret and apply statutes and regulations; the HCA uses relevant methods (such as the review board) to verify readiness and strength of decision making. (Policy v12, Candidate Characteristics)",
-    "KO warrant above the SAT: meet 10 U.S.C. 1724 and DFARS 201.403 (RFO numbering) and be designated in an Acquisition, Technology and Logistics (AT&L) position. (Policy v12, KO Qualifications)",
+    "KO warrant above the SAT: meet 10 U.S.C. 1724 and DFARS 201.403 (RFO numbering) and be designated in an acquisition-coded position (the policy's term: Acquisition, Technology and Logistics (AT&L) position). (Policy v12, KO Qualifications)",
     "KO warrant below the SAT: follow the same training requirements and possess potential for advancement to levels of greater responsibility and warrant authority. (Policy v12, KO Qualifications)",
     "Direct-hire FLNs: refer to the DA Contracting Validation for Foreign Local Nationals Policy and Procedures Memorandum (18 Nov 2022). An FLN may occupy an equivalent occupational series to 1102; OCONUS HCAs may recognize equivalent education and training and shall complete an FLN Validation Letter. (Policy v12, KO Qualifications; letter available on the PAM Army Warranting Program page per Summary of Key Changes 3.4.2)",
     "411th CSB: supervisors ensure the candidate meets the qualification requirements to serve as a KO IAW the Army Warranting Program before routing. (411th workflow Jul 2026 step 1)"
@@ -118,7 +118,7 @@
     "$5M",
     "SaP"
    ],
-   "who": "KO candidates above the SAT. Must meet 10 U.S.C. 1724 and DFARS 201.403 and be in a designated AT&L position (Policy v12, KO Qualifications). The top fixed value of Class II is SaP so warrants written at 'SaP' need not be reissued if that value changes.",
+   "who": "KO candidates above the SAT. Must meet 10 U.S.C. 1724 and DFARS 201.403 and be in a designated acquisition-coded (AT&L) position (Policy v12, KO Qualifications). The top fixed value of Class II is SaP so warrants written at 'SaP' need not be reissued if that value changes.",
    "board_focus": "Questions commensurate with Class II thresholds and the candidate's role and mission (Policy v12, Questions). Typically the first class where full FAR Part 15 style source selection, competition exceptions (RFO FAR 6.103-1 'Only one responsible source' and 6.104 'Justification and approval', verified on the acquisition.gov Part 6 deviation page 2026-09-13), pricing and contract administration depth are tested. Confirm the 411th question set with CONOPS / C&P.",
    "source": "Policy v12 Table 1; KO Qualifications; Questions",
    "flags": [
@@ -167,7 +167,7 @@
   {
    "n": 1,
    "who": "Candidate and Supervisor",
-   "what": "Candidate submits all required documents on VCE-Warrants (https://vce.army.mil/Warrants). Do not upload documents with PII. Fill out the mandatory columns in the 411th CSB Warrant System Application; attach Acquisition Certifications (411th New Appointment), Previous Warrant (411th New Appointment) and a Resume showing direct contract experience (pre- and post-award, dollar value of actions). A candidate with less than a year of experience shows what they have done so far (education, training, DAU courses, etc.). The ACRB/ORB/ERB (411th New Appointment) is a PII document: send it to the supervisor by e-mail, not into VCE. The supervisor ensures the candidate meets the qualification requirements to serve as a KO IAW the Army Warranting Program.",
+   "what": "Candidate submits all required documents on VCE-Warrants (https://vce.army.mil/Warrants). Do not upload documents with PII. Fill out the mandatory columns in the 411th CSB Warrant System Application; attach Acquisition Certifications (411th New Appointment), Previous Warrant (411th New Appointment) and a Resume showing direct contract experience (pre- and post-award, dollar value of actions). A candidate with less than a year of experience shows what they have done so far (education, training, WarU (formerly DAU) courses, etc.). The ACRB/ORB/ERB (411th New Appointment) is a PII document: send it to the supervisor by e-mail, not into VCE. The supervisor ensures the candidate meets the qualification requirements to serve as a KO IAW the Army Warranting Program.",
    "routing": "VCE route to the Requesting Official (the supervisor). Transfer of warrant: see the transfer step (workflow block 8). Waiver request: upload the waiver memo for the Commander's approval in VCE.",
    "timeline": "Not stated in the 411th workflow. Note: urgent warrant applications have a shorter processing timeline based on mission requirements (411th workflow note after step 9).",
    "checklist": [
@@ -193,7 +193,7 @@
     },
     {
      "id": "s1-e",
-     "text": "Less than one year of experience: show education, training and DAU courses completed so far",
+     "text": "Less than one year of experience: show education, training and WarU (formerly DAU) courses completed so far",
      "required": false
     },
     {
@@ -580,7 +580,7 @@
   },
   {
    "id": "p5",
-   "text": "Under one year of experience: summary of education, training and DAU courses completed so far",
+   "text": "Under one year of experience: summary of education, training and WarU (formerly DAU) courses completed so far",
    "required": false,
    "who": "candidate",
    "pii": false,

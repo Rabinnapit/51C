@@ -552,7 +552,7 @@
  },
  {
   "qid": "Q0060",
-  "stem": "What best describes a bridge contract, and why does OSD track them?",
+  "stem": "What best describes a bridge contract, and why does DoW track them?",
   "options": [
    {
     "text": "A justified sole-source action that keeps the current product or service until a late follow-on is awarded, losing competitive savings",
@@ -560,9 +560,9 @@
     "why": "Bridges are symptoms of late acquisition planning, and each one forgoes the savings a timely competition would have produced."
    },
    {
-    "text": "A competitive short-term contract awarded while a protest of the follow-on is pending; OSD tracks them to measure how protests delay awards",
+    "text": "A competitive short-term contract awarded while a protest of the follow-on is pending; DoW tracks them to measure how protests delay awards",
     "correct": false,
-    "why": "The defining feature is that it is non-competitive and requires a justification. OSD tracks bridges as lost competition, not as a protest statistic."
+    "why": "The defining feature is that it is non-competitive and requires a justification. DoW tracks bridges as lost competition, not as a protest statistic."
    },
    {
     "text": "An option exercised beyond the contract's stated ordering period",
@@ -615,7 +615,7 @@
    {
     "text": "Determine by cost or price analysis that the price is fair and reasonable and that adequate competition or another exception exists, with approval above the contracting officer; or obtain cost or pricing data and negotiate",
     "correct": true,
-    "why": "Those are the two alternatives under the DoD one-offer rule, and the determination route requires approval one level above the contracting officer."
+    "why": "Those are the two alternatives under the DoW one-offer rule, and the determination route requires approval one level above the contracting officer."
    },
    {
     "text": "Cancel the solicitation and resolicit with a longer response period, because a single offer can never be found fair and reasonable without a second offer to compare it against",
@@ -668,7 +668,7 @@
  },
  {
   "qid": "Q0070",
-  "stem": "Under DoD policy, a fixed-price contract may be incrementally funded in which situation?",
+  "stem": "Under DoW policy, a fixed-price contract may be incrementally funded in which situation?",
   "options": [
    {
     "text": "It is for severable services, lasts one year or less, and uses funds that are unexpired on the date they are obligated",
@@ -789,7 +789,7 @@
    {
     "text": "A brand-name-or-equal description listing the salient characteristics an equal product must meet",
     "correct": true,
-    "why": "Brand-name-or-equal descriptions let other products compete, so under the FAR they provide for full and open competition and need no part 6 justification. Know the DoD wrinkle: DFARS 211.204 still requires a justification and approval to use a brand-name-or-equal purchase description."
+    "why": "Brand-name-or-equal descriptions let other products compete, so under the FAR they provide for full and open competition and need no part 6 justification. Know the DoW wrinkle: DFARS 211.204 still requires a justification and approval to use a brand-name-or-equal purchase description."
    },
    {
     "text": "A brand-name-only description, because the number of dealers solicited is what decides whether competition is full and open",
@@ -808,17 +808,17 @@
    }
   ],
   "difficulty": 2,
-  "cite": "RFO FAR 6.103-1(d) (was FAR 6.302-1(c)); RFO FAR 11.204 (items peculiar to one manufacturer, was FAR 11.105; old FAR 11.104 brand-name-or-equal guidance moved to FAR Companion FC 11.204); DFARS 211.204 (DoD J&A for brand name or equal, was DFARS 211.104); RFO FAR 12.102 for commercial; RFO FAR 10.001",
+  "cite": "RFO FAR 6.103-1(d) (was FAR 6.302-1(c)); RFO FAR 11.204 (items peculiar to one manufacturer, was FAR 11.105; old FAR 11.104 brand-name-or-equal guidance moved to FAR Companion FC 11.204); DFARS 211.204 (DoW J&A for brand name or equal, was DFARS 211.104); RFO FAR 12.102 for commercial; RFO FAR 10.001",
   "domain": "Competition & Market Research"
  },
  {
   "qid": "Q0085",
-  "stem": "Beyond the FAR conditions, what additional verification does DoD require before exercising an option?",
+  "stem": "Beyond the FAR conditions, what additional verification does DoW require before exercising an option?",
   "options": [
    {
     "text": "Check SPRS (the Supplier Performance Risk System) for the required NIST SP 800-171 score and a current CMMC certificate at the contract's level",
     "correct": true,
-    "why": "The DoD supplement adds the SPRS checks along with confirming an active SAM registration and accurate unique entity identifier, CAGE code, name and address in the contract."
+    "why": "The DoW supplement adds the SPRS checks along with confirming an active SAM registration and accurate unique entity identifier, CAGE code, name and address in the contract."
    },
    {
     "text": "Obtain a new determination of responsibility, signed by the head of the contracting activity and based on a fresh pre-award survey of the contractor",
@@ -1272,7 +1272,7 @@
    }
   ],
   "difficulty": 2,
-  "cite": "RFO FAR 16.507-6(b) (was FAR 16.505(b)(2)); justification content at 16.507-6(d); DoD approval levels per DFARS 206.104-71",
+  "cite": "RFO FAR 16.507-6(b) (was FAR 16.505(b)(2)); justification content at 16.507-6(d); DoW approval levels per DFARS 206.104-71",
   "domain": "Acquisition Planning & Contract Types"
  },
  {
@@ -1292,7 +1292,7 @@
    {
     "text": "The text of a justification approved at the head of the contracting activity level",
     "correct": false,
-    "why": "A justification is a separate document, not part of the purchase description, and its approval level is set by dollar value rather than being the HCA in every case. Note for DoD: DFARS 211.204 does require a justification and approval to use a brand-name-or-equal description, and the documentation is posted with the notice for acquisitions over $25,000."
+    "why": "A justification is a separate document, not part of the purchase description, and its approval level is set by dollar value rather than being the HCA in every case. Note for DoW: DFARS 211.204 does require a justification and approval to use a brand-name-or-equal description, and the documentation is posted with the notice for acquisitions over $25,000."
    },
    {
     "text": "A determination that only one source is reasonably available",
@@ -1538,7 +1538,7 @@
  },
  {
   "qid": "Q0083",
-  "stem": "You used competitive procedures, allowed 21 days for proposals, and received only one offer on a DoD requirement above the simplified acquisition threshold. What does the DoD one-offer rule require?",
+  "stem": "You used competitive procedures, allowed 21 days for proposals, and received only one offer on a DoW requirement above the simplified acquisition threshold. What does the DoW one-offer rule require?",
   "options": [
    {
     "text": "Consult the requiring activity on revising the requirement, then resolicit for at least 30 more days unless the HCA waives it.",
@@ -1625,7 +1625,7 @@
  },
  {
   "qid": "Q0113",
-  "stem": "Under the DoD limitations on the lowest price technically acceptable process, for which category is LPTA prohibited outright rather than merely discouraged?",
+  "stem": "Under the DoW limitations on the lowest price technically acceptable process, for which category is LPTA prohibited outright rather than merely discouraged?",
   "options": [
    {
     "text": "Personal protective equipment and aviation critical safety items whose failure could cause death or injury.",
@@ -1649,7 +1649,7 @@
    }
   ],
   "difficulty": 3,
-  "cite": "DFARS 215.103-2-70 (DoD Class Deviation 2026-O0048); 10 U.S.C. 3241; RFO FAR 15.103-2",
+  "cite": "DFARS 215.103-2-70 (DoW Class Deviation 2026-O0048); 10 U.S.C. 3241; RFO FAR 15.103-2",
   "domain": "Source Selection & Evaluation"
  },
  {
@@ -1770,7 +1770,7 @@
  },
  {
   "qid": "Q0222",
-  "stem": "You are giving a required DoD postaward debriefing. What do the DFARS enhanced debriefing rules add?",
+  "stem": "You are giving a required DoW postaward debriefing. What do the DFARS enhanced debriefing rules add?",
   "options": [
    {
     "text": "Two business days for written questions, written answers within five business days, and the debriefing stays open until the answers are delivered.",
@@ -1794,7 +1794,7 @@
    }
   ],
   "difficulty": 3,
-  "cite": "RFO DFARS 215.301-71 (enhanced postaward debriefing, was DFARS 215.506-70) and 215.301-70 (was DFARS 215.506), DoD Class Deviation 2026-O0048 Rev 1; RFO FAR 15.206-2 (preaward debriefing), 15.301-1 (postaward debriefing)",
+  "cite": "RFO DFARS 215.301-71 (enhanced postaward debriefing, was DFARS 215.506-70) and 215.301-70 (was DFARS 215.506), DoW Class Deviation 2026-O0048 Rev 1; RFO FAR 15.206-2 (preaward debriefing), 15.301-1 (postaward debriefing)",
   "domain": "Source Selection & Evaluation"
  },
  {
@@ -1899,7 +1899,7 @@
     "why": "This reverses the two definitions."
    },
    {
-    "text": "Price analysis is used only on commercial items and cost analysis only on construction.",
+    "text": "Price analysis is used only on commercial products and services and cost analysis only on construction.",
     "correct": false,
     "why": "The choice turns on whether cost or pricing data is required and whether competition establishes reasonableness, not on those categories."
    },
@@ -2002,12 +2002,12 @@
  },
  {
   "qid": "Q0118",
-  "stem": "Under the DFARS, progress payments based on a percentage or stage of completion are authorized on DoD contracts for which work?",
+  "stem": "Under the DFARS, progress payments based on a percentage or stage of completion are authorized on DoW contracts for which work?",
   "options": [
    {
     "text": "Construction, shipbuilding, and ship conversion, alteration or repair.",
     "correct": true,
-    "why": "DFARS 232.102(e)(2) authorizes percentage or stage of completion progress payments only for those categories; everything else in DoD uses progress payments based on costs incurred."
+    "why": "DFARS 232.102(e)(2) authorizes percentage or stage of completion progress payments only for those categories; everything else in DoW uses progress payments based on costs incurred."
    },
    {
     "text": "All fixed-price supply contracts over the simplified acquisition threshold.",
@@ -2026,7 +2026,7 @@
    }
   ],
   "difficulty": 3,
-  "cite": "RFO DFARS 232.102(e)(2) (DoD Class Deviation 2026-O0022); RFO FAR 32.102(e), 32.103",
+  "cite": "RFO DFARS 232.102(e)(2) (DoW Class Deviation 2026-O0022); RFO FAR 32.102(e), 32.103",
   "domain": "Pricing, Cost & Payment"
  },
  {
@@ -2254,7 +2254,7 @@
    {
     "text": "It is required only on cost-reimbursement service contracts.",
     "correct": false,
-    "why": "For DoD the need for a QASP must be addressed and documented in the file for every contract except those using simplified acquisition procedures."
+    "why": "For DoW the need for a QASP must be addressed and documented in the file for every contract except those using simplified acquisition procedures."
    }
   ],
   "difficulty": 2,
@@ -2292,7 +2292,7 @@
  },
  {
   "qid": "Q0048",
-  "stem": "Why must FPDS-NG Contract Action Reports be complete and accurate?",
+  "stem": "Why must FPDS Contract Action Reports be complete and accurate?",
   "options": [
    {
     "text": "Its data feeds reports to the President, Congress, GAO, agencies and the public, and measures small business and other policy goals.",
@@ -2316,7 +2316,7 @@
    }
   ],
   "difficulty": 1,
-  "cite": "Official CORB board answer Q0048 (FPDS-NG contract action reporting)",
+  "cite": "Official CORB board answer Q0048 (FPDS contract action reporting)",
   "domain": "Contract Administration"
  },
  {
@@ -2524,7 +2524,7 @@
  },
  {
   "qid": "Q0144",
-  "stem": "Within what period must a DoD contracting officer designate a COR for a service contract, and what allows an exemption?",
+  "stem": "Within what period must a DoW contracting officer designate a COR for a service contract, and what allows an exemption?",
   "options": [
    {
     "text": "Within three business days of award, unless the buy used simplified procedures, is not complex, and the file explains why no COR is needed.",
@@ -2817,14 +2817,14 @@
   "stem": "What does the Berry Amendment restrict?",
   "options": [
    {
-    "text": "It requires competition to be restricted to domestic sources for every DoD acquisition above the simplified acquisition threshold, with waivers by the head of the agency.",
+    "text": "It requires competition to be restricted to domestic sources for every DoW acquisition above the simplified acquisition threshold, with waivers by the head of the agency.",
     "correct": false,
     "why": "The Berry Amendment restricts specific listed items, not all acquisitions above a dollar threshold, whatever waivers exist."
    },
    {
     "text": "It applies to all federal agencies and works as a price evaluation preference for domestic offers, like the Buy American statute.",
     "correct": false,
-    "why": "It is a DoD funding restriction and an outright prohibition on covered items, not a governmentwide price preference like the Buy American statute."
+    "why": "It is a DoW funding restriction and an outright prohibition on covered items, not a governmentwide price preference like the Buy American statute."
    },
    {
     "text": "It restricts the purchase of foreign manufactured information technology hardware and software.",
@@ -2832,7 +2832,7 @@
     "why": "Information technology supply chain restrictions come from other authorities; the Berry Amendment list is textiles, clothing, flatware, hand or measuring tools and specialty metals."
    },
    {
-    "text": "It bars DoD funds from buying listed items, such as clothing, fabrics, flatware, hand tools and specialty metals, unless wholly U.S.-made, with some exceptions.",
+    "text": "It bars DoW funds from buying listed items, such as clothing, fabrics, flatware, hand tools and specialty metals, unless wholly U.S.-made, with some exceptions.",
     "correct": true,
     "why": "That is the scope of the statutory restriction and the item list a board expects to hear."
    }
@@ -3929,7 +3929,7 @@
     "why": "That is the Part 15 rule; commercial acquisitions are deliberately restricted to fixed-price forms."
    },
    {
-    "text": "Cost-plus-fixed-fee whenever the commercial item requires minor modification for Government use.",
+    "text": "Cost-plus-fixed-fee whenever the commercial product requires minor modification for Government use.",
     "correct": false,
     "why": "Cost-reimbursement contracts are prohibited for commercial products and services regardless of modification."
    },
@@ -4032,12 +4032,12 @@
  },
  {
   "qid": "Q0225",
-  "stem": "What is the DoD's regulatory framework governing grants and cooperative agreements?",
+  "stem": "What is the DoW's regulatory framework governing grants and cooperative agreements?",
   "options": [
    {
     "text": "The DoD Grant and Agreement Regulations (DoDGARs).",
     "correct": true,
-    "why": "DoDGARs is DoD's implementing regulation for assistance instruments, codified in title 32 CFR."
+    "why": "DoDGARs is DoW's implementing regulation for assistance instruments, codified in title 32 CFR."
    },
    {
     "text": "The Federal Acquisition Regulation, Part 35.",
@@ -4284,7 +4284,7 @@
    {
     "text": "Assistance is noncompetitive; contracts must be competed.",
     "correct": false,
-    "why": "DoD policy maximizes competition in assistance awards too, so competition does not distinguish the instruments."
+    "why": "DoW policy maximizes competition in assistance awards too, so competition does not distinguish the instruments."
    }
   ],
   "difficulty": 1,
@@ -4322,12 +4322,12 @@
  },
  {
   "qid": "Q0165",
-  "stem": "Where is DoD assistance award information reported?",
+  "stem": "Where is DoW assistance award information reported?",
   "options": [
    {
     "text": "To the Defense Assistance Award Data System (DAADS).",
     "correct": true,
-    "why": "DAADS is DoD's assistance reporting system and feeds statutory Federal reporting and management oversight."
+    "why": "DAADS is DoW's assistance reporting system and feeds statutory Federal reporting and management oversight."
    },
    {
     "text": "To the Federal Procurement Data System, the same as contract actions.",
@@ -4383,14 +4383,14 @@
   "stem": "Should a Grants Officer seek competition in awarding grants and cooperative agreements?",
   "options": [
    {
-    "text": "Yes; DoD policy maximizes competition, and university research awards must use merit-based competitive procedures by statute unless exempt.",
+    "text": "Yes; DoW policy maximizes competition, and university research awards must use merit-based competitive procedures by statute unless exempt.",
     "correct": true,
-    "why": "Competition is DoD policy generally and a statutory requirement for university research and research facility awards absent an exemption."
+    "why": "Competition is DoW policy generally and a statutory requirement for university research and research facility awards absent an exemption."
    },
    {
     "text": "No; assistance awards are inherently noncompetitive because they support a public purpose, so the Grants Officer may pick the best-known recipient.",
     "correct": false,
-    "why": "Supporting a public purpose does not excuse competition; DoD policy is to maximize it."
+    "why": "Supporting a public purpose does not excuse competition; DoW policy is to maximize it."
    },
    {
     "text": "Only when the award exceeds the simplified acquisition threshold, as with procurement contracts, unless the program office waives competition.",
@@ -4543,7 +4543,7 @@
     "why": "Both instruments are assistance and both require authorizing legislation, whatever the Government's involvement."
    },
    {
-    "text": "No; DoDGARs itself supplies the authority for any DoD assistance award, because it is a regulation codified in title 32 of the CFR.",
+    "text": "No; DoDGARs itself supplies the authority for any DoW assistance award, because it is a regulation codified in title 32 of the CFR.",
     "correct": false,
     "why": "DoDGARs implements how assistance is awarded; a regulation in the CFR does not create the underlying program authority."
    }
@@ -4644,14 +4644,14 @@
   "stem": "What makes an entity a nontraditional defense contractor?",
   "options": [
    {
-    "text": "For at least the year before the solicitation, it has held no DoD contract or subcontract under full CAS coverage.",
+    "text": "For at least the year before the solicitation, it has held no DoW contract or subcontract under full CAS coverage.",
     "correct": true,
-    "why": "The statutory test is the absence of a full-CAS-covered DoD contract or subcontract in the preceding year."
+    "why": "The statutory test is the absence of a full-CAS-covered DoW contract or subcontract in the preceding year."
    },
    {
-    "text": "It has never held a prime contract or a subcontract of any kind with the Department of Defense or any of its components.",
+    "text": "It has never held a prime contract or a subcontract of any kind with the Department of War or any of its components.",
     "correct": false,
-    "why": "Prior DoD work, prime or sub, is permitted; what matters is no full-CAS-covered work in the preceding one-year period."
+    "why": "Prior DoW work, prime or sub, is permitted; what matters is no full-CAS-covered work in the preceding one-year period."
    },
    {
     "text": "It qualifies as a small business under the applicable size standard.",
@@ -4661,7 +4661,7 @@
    {
     "text": "It is a commercial firm that sells only to the commercial marketplace and has never accepted Government contract terms.",
     "correct": false,
-    "why": "The definition does not require exclusively commercial sales or a clean record of Government terms, only the absence of full-CAS-covered DoD work in the past year."
+    "why": "The definition does not require exclusively commercial sales or a clean record of Government terms, only the absence of full-CAS-covered DoW work in the past year."
    }
   ],
   "difficulty": 2,
@@ -4673,7 +4673,7 @@
   "stem": "Which of these does NOT apply to an Other Transaction Agreement?",
   "options": [
    {
-    "text": "The Truth in Negotiations Act and the Contract Disputes Act.",
+    "text": "The Truthful Cost or Pricing Data statute (TINA) and the Contract Disputes Act.",
     "correct": true,
     "why": "Procurement-specific statutes such as TINA, the CDA, CICA, Bayh-Dole and the procurement protest system do not apply to OTs."
    },
@@ -4847,9 +4847,9 @@
   "stem": "You are helping a Grants Specialist apply the pre-award risk review under 2 CFR 200.206. Which source do you check for prior terminations and negative integrity information about the applicant?",
   "options": [
    {
-    "text": "FAPIIS, together with suspension and debarment status.",
+    "text": "The R/Q records in SAM.gov (formerly FAPIIS), together with suspension and debarment status.",
     "correct": true,
-    "why": "FAPIIS carries termination history and other integrity information, and exclusion status restricts awards and subawards."
+    "why": "The R/Q records in SAM.gov (formerly FAPIIS) carry termination history and other integrity information, and exclusion status restricts awards and subawards."
    },
    {
     "text": "CPARS narrative ratings on the applicant's prior contracts.",
@@ -4868,7 +4868,7 @@
    }
   ],
   "difficulty": 2,
-  "cite": "2 CFR 200.206 (Federal awarding agency review of risk posed by applicants); FAPIIS",
+  "cite": "2 CFR 200.206 (Federal awarding agency review of risk posed by applicants); the R/Q records in SAM.gov (formerly FAPIIS)",
   "domain": "Grants & Agreements"
  },
  {
@@ -5108,12 +5108,12 @@
   "stem": "A recent intern graduate is assigned to your team as a contract specialist. Which approach best covers mentoring and equipping them?",
   "options": [
    {
-    "text": "Mentor on the job, train them on PD2 and the PCF in VCE, show them PAM, the MAP app and where the regulations and local procedures are, and point them to DAU.",
+    "text": "Mentor on the job, train them on ACWS and the PCF in VCE, show them PAM, the MAP app and where the regulations and local procedures are, and point them to WarU.",
     "correct": true,
     "why": "The answer pairs hands-on mentoring with the systems, navigation aids, regulatory sources and development paths a new specialist needs."
    },
    {
-    "text": "Enroll them in DAU coursework and let the certification standards carry their development until the required classes are complete.",
+    "text": "Enroll them in WarU coursework and let the certification standards carry their development until the required classes are complete.",
     "correct": false,
     "why": "Formal coursework is one piece of the answer, not the whole of it; the mentoring, systems training and regulation navigation still have to happen."
    },
@@ -5920,7 +5920,7 @@
   "stem": "You have received the ABG7, all work is complete without deficiencies, and the customer has verified it. What is your next step toward closeout?",
   "options": [
    {
-    "text": "Get the final ABG8 and ABG9, confirm by voucher that they were paid, then deobligate leftovers on an ABG5a and process the 1594 and the PD2 closeout modification.",
+    "text": "Get the final ABG8 and ABG9, confirm by voucher that they were paid, then deobligate leftovers on an ABG5a and process the 1594 and the ACWS closeout modification.",
     "correct": true,
     "why": "Closeout starts with the final invoices and proof of payment, and it matters because the unused funds only come back once the file is closed out."
    },
@@ -5930,7 +5930,7 @@
     "why": "The final ABG8 and ABG9 have to be requested and verified as paid before you know what funds are actually unused."
    },
    {
-    "text": "Close the action in PD2 and leave the residual funds on the contract until the appropriation itself cancels.",
+    "text": "Close the action in ACWS and leave the residual funds on the contract until the appropriation itself cancels.",
     "correct": false,
     "why": "Returning unused funds is the reason closeout matters, so the residual is deobligated rather than left to expire on the contract."
    },
@@ -6642,7 +6642,7 @@
  },
  {
   "qid": "Q0154",
-  "stem": "GAO's jurisdiction over protests of task and delivery orders is limited. Apart from the dollar threshold for Department of Defense orders, on what other basis may GAO hear an order protest?",
+  "stem": "GAO's jurisdiction over protests of task and delivery orders is limited. Apart from the dollar threshold for Department of War orders, on what other basis may GAO hear an order protest?",
   "options": [
    {
     "text": "That the contract action increases the scope, period, or maximum value of the contract under which the order is issued.",
@@ -6703,7 +6703,7 @@
   "stem": "What are a grants officer's responsibilities?",
   "options": [
    {
-    "text": "Effective use of awards made and run under law, Executive orders, regulation and DoD policy; funds available for obligation; and fair, impartial treatment of recipients.",
+    "text": "Effective use of awards made and run under law, Executive orders, regulation and DoW policy; funds available for obligation; and fair, impartial treatment of recipients.",
     "correct": true,
     "why": "Those are the three responsibilities the grants officer exercises wide latitude and judgment to carry out."
    },
@@ -6720,7 +6720,7 @@
    {
     "text": "Ensuring funds are available for obligation, and leaving legal and policy compliance to the program office that requested the award.",
     "correct": false,
-    "why": "Availability of funds is only one of the three; compliance with law, Executive orders, regulation and DoD policy is the grants officer's own responsibility."
+    "why": "Availability of funds is only one of the three; compliance with law, Executive orders, regulation and DoW policy is the grants officer's own responsibility."
    }
   ],
   "difficulty": 1,
@@ -6853,7 +6853,7 @@
     "why": "The D&F addresses all three risk types with a stated level, action-specific findings and mitigation plans."
    },
    {
-    "text": "Cost, technical, schedule and past performance risk, each scored against the participant's CPARS record and its prior OT experience with the Army and the rest of DoD.",
+    "text": "Cost, technical, schedule and past performance risk, each scored against the participant's CPARS record and its prior OT experience with the Army and the rest of DoW.",
     "correct": false,
     "why": "The determination covers cost, technical and schedule risk; CPARS is a FAR past-performance tool and is not the measure here."
    },
@@ -6921,7 +6921,7 @@
     "why": "The senior procurement executive's band begins above $100 million."
    },
    {
-    "text": "The Under Secretary of Defense for Acquisition and Sustainment or for Research and Engineering.",
+    "text": "The Under Secretary of War for Acquisition and Sustainment or for Research and Engineering.",
     "correct": false,
     "why": "That level is reserved for actions greater than $500 million."
    }
@@ -6995,7 +6995,7 @@
    {
     "text": "The PCO is the main business advisor and guidance source for the source selection and the focal point for all contact with companies.",
     "correct": true,
-    "why": "That is how the DoD source selection guidance frames the PCO's role, and it is why the PCO should have prior source selection experience."
+    "why": "That is how the DoW source selection guidance frames the PCO's role, and it is why the PCO should have prior source selection experience."
    },
    {
     "text": "The contracting officer chairs the evaluation board and consolidates the consensus ratings into one report for the source selection authority.",
@@ -7095,7 +7095,7 @@
     "why": "The book alone is not the training; hands-on work and access to the ABG-75 representative are what build competence."
    },
    {
-    "text": "Enroll them in the DAU (WARU) contracting courses and hold their file assignments until the certificates are complete.",
+    "text": "Enroll them in the WarU contracting courses and hold their file assignments until the certificates are complete.",
     "correct": false,
     "why": "Those courses do not teach ABG-75; the procedures come from the guidance book, hands-on training and the IMCOM-E representative."
    }
@@ -7283,9 +7283,9 @@
   "stem": "An approved LCS requirement for custodial and grounds maintenance across Area III arrives with an IGE of $14 million, a base period plus four options. Your last three LCS actions were under $2 million using simplified procedures. What governs your approach at this value?",
   "options": [
    {
-    "text": "Part 15 negotiation: the commercial simplified ceiling is $9 million, and above $10 million DoD procedures require an SSA-approved source selection plan before release; confirm the SSA with C&P.",
+    "text": "Part 15 negotiation: the commercial simplified ceiling is $9 million, and above $10 million DoW procedures require an SSA-approved source selection plan before release; confirm the SSA with C&P.",
     "correct": true,
-    "why": "Neither the SAT nor the $9 million commercial ceiling reaches $14 million, and the DoD procedures above $10 million call for an SSA-approved plan before release."
+    "why": "Neither the SAT nor the $9 million commercial ceiling reaches $14 million, and the DoW procedures above $10 million call for an SSA-approved plan before release."
    },
    {
     "text": "Commercial simplified procedures, because custodial and grounds maintenance are commercial services and the competition is limited to Korean firms in any case, so the dollar value does not matter.",
@@ -7686,7 +7686,7 @@
  },
  {
   "qid": "N304",
-  "stem": "For negotiated DoD contracts with large businesses awarded on or after 1 October 2026, which one is exempt from CAS under 48 CFR 9903.201-1(b) as amended by the CAS Board final rule?",
+  "stem": "For negotiated DoW contracts with large businesses awarded on or after 1 October 2026, which one is exempt from CAS under 48 CFR 9903.201-1(b) as amended by the CAS Board final rule?",
   "options": [
    {
     "text": "A $30 million cost-plus-fixed-fee contract with a large business",
@@ -7715,7 +7715,7 @@
  },
  {
   "qid": "N305",
-  "stem": "A DoD sole-source justification covers a $9.2 million base year and has a total value of $46 million with options. Who approves it?",
+  "stem": "A DoW sole-source justification covers a $9.2 million base year and has a total value of $46 million with options. Who approves it?",
   "options": [
    {
     "text": "The competition advocate, without power of delegation, because the total with options is $46 million",
@@ -7728,9 +7728,9 @@
     "why": "RFO FAR 6.104-2(c) requires the value of all options in the approval tier, so the justification is valued at $46 million."
    },
    {
-    "text": "The head of the procuring activity, under the FAR Table 6-1 tier of over $20 million to $150 million for DoD",
+    "text": "The head of the procuring activity, under the FAR Table 6-1 tier of over $20 million to $150 million for DoW",
     "correct": false,
-    "why": "DoD uses DFARS Table 206-1 in lieu of FAR Table 6-1, and the HCA tier starts above $100 million."
+    "why": "DoW uses DFARS Table 206-1 in lieu of FAR Table 6-1, and the HCA tier starts above $100 million."
    },
    {
     "text": "The competition advocate, who may delegate approval to the chief of the contracting office",
@@ -7744,27 +7744,27 @@
  },
  {
   "qid": "N306",
-  "stem": "Under DFARS 216.507-5(c) and clause 252.216-7010, which DoD task order requires a postaward debriefing on request?",
+  "stem": "Under DFARS 216.507-5(c) and clause 252.216-7010, which DoW task order requires a postaward debriefing on request?",
   "options": [
    {
     "text": "A $22 million order, when the request is received within 3 days of notification of the order award",
     "correct": true,
-    "why": "DoD requires a debriefing for orders valued at $15 million or more, and the clause treats a request within 3 days of award notification as timely."
+    "why": "DoW requires a debriefing for orders valued at $15 million or more, and the clause treats a request within 3 days of award notification as timely."
    },
    {
-    "text": "Only an order over $35 million, the DoD order protest floor",
+    "text": "Only an order over $35 million, the DoW order protest floor",
     "correct": false,
     "why": "$35 million is the GAO jurisdiction floor for order protests (10 U.S.C. 3406(f)), not the debriefing threshold."
    },
    {
     "text": "Only an order over $7.5 million, and only if the ordering KO chooses, under FAR 16.505",
     "correct": false,
-    "why": "16.505 is the pre-RFO number, and debriefings are required, not discretionary: Part 15 debriefings above $7.5 million (16.507-5(c)) and DoD's $15 million requirement."
+    "why": "16.505 is the pre-RFO number, and debriefings are required, not discretionary: Part 15 debriefings above $7.5 million (16.507-5(c)) and DoW's $15 million requirement."
    },
    {
     "text": "Only an order over $10 million, the protest floor for orders",
     "correct": false,
-    "why": "$10 million is the civilian-agency order protest floor (41 U.S.C. 4106(f)), not a DoD debriefing threshold."
+    "why": "$10 million is the civilian-agency order protest floor (41 U.S.C. 4106(f)), not a DoW debriefing threshold."
    }
   ],
   "difficulty": 2,
@@ -7773,7 +7773,7 @@
  },
  {
   "qid": "N307",
-  "stem": "A DoD consolidation valued at $84 million including options shows $4.6 million in quantified benefits. Under RFO FAR 7.107-2(c)(3), are the benefits 'substantial'?",
+  "stem": "A DoW consolidation valued at $84 million including options shows $4.6 million in quantified benefits. Under RFO FAR 7.107-2(c)(3), are the benefits 'substantial'?",
   "options": [
    {
     "text": "No. At $94 million or less, benefits must reach 10 percent of the estimated value, here $8.4 million",
@@ -7791,7 +7791,7 @@
     "why": "7.107-2(d) says reductions in administrative or personnel costs alone are not enough unless the savings are substantial."
    },
    {
-    "text": "The test does not apply, because DoD's $8 million substantial bundling threshold replaces it for DoD",
+    "text": "The test does not apply, because DoW's $8 million substantial bundling threshold replaces it for DoW",
     "correct": false,
     "why": "The substantial bundling threshold adds documentation (7.107-2(c)(6)); it does not replace the benefit test."
    }
@@ -7860,17 +7860,17 @@
  },
  {
   "qid": "N310",
-  "stem": "A large business on a DoD firm-fixed-price contract asks for progress payments at 90 percent of incurred costs. Under DFARS 232.501-1 and PGI 232.501-2, what is correct?",
+  "stem": "A large business on a DoW firm-fixed-price contract asks for progress payments at 90 percent of incurred costs. Under DFARS 232.501-1 and PGI 232.501-2, what is correct?",
   "options": [
    {
-    "text": "It exceeds DoD's 80 percent customary rate for large businesses, so it is unusual and needs advance DPCAP approval",
+    "text": "It exceeds DoW's 80 percent customary rate for large businesses, so it is unusual and needs advance DPCAP approval",
     "correct": true,
     "why": "DFARS 232.501-1(a) sets 80 percent for large and 90 percent for small businesses, and PGI 232.501-2 requires advance DPCAP approval for unusual arrangements."
    },
    {
-    "text": "90 percent is DoD's customary rate for all contractors",
+    "text": "90 percent is DoW's customary rate for all contractors",
     "correct": false,
-    "why": "90 percent is DoD's customary rate only for small business concerns."
+    "why": "90 percent is DoW's customary rate only for small business concerns."
    },
    {
     "text": "The KO may approve 90 percent if the contract also includes performance-based payments on some line items",
@@ -7878,9 +7878,9 @@
     "why": "The two methods cannot be combined on one contract (32.113(d); 32.1003(d)), even on different line items, and combining them would not make the rate customary."
    },
    {
-    "text": "85 percent is DoD's customary rate for large businesses, so the KO may simply counteroffer 85 percent without further approval",
+    "text": "85 percent is DoW's customary rate for large businesses, so the KO may simply counteroffer 85 percent without further approval",
     "correct": false,
-    "why": "85 percent is the FAR's small business rate (32.501-1(a)); DoD's large-business rate is 80 percent."
+    "why": "85 percent is the FAR's small business rate (32.501-1(a)); DoW's large-business rate is 80 percent."
    }
   ],
   "difficulty": 2,
@@ -7889,7 +7889,7 @@
  },
  {
   "qid": "N311",
-  "stem": "A DoD UCA has a $48 million not-to-exceed price. The contractor submitted a qualifying proposal before 50 percent of the NTE was obligated. What is the most that may be obligated before definitization?",
+  "stem": "A DoW UCA has a $48 million not-to-exceed price. The contractor submitted a qualifying proposal before 50 percent of the NTE was obligated. What is the most that may be obligated before definitization?",
   "options": [
    {
     "text": "75 percent of the NTE, $36 million, and only as much as the undefinitized period requires",
@@ -7918,7 +7918,7 @@
  },
  {
   "qid": "N312",
-  "stem": "After a timely GAO protest of a DoD contract award, who may authorize the awardee to continue performance, and on what basis?",
+  "stem": "After a timely GAO protest of a DoW contract award, who may authorize the awardee to continue performance, and on what basis?",
   "options": [
    {
     "text": "The HCA, nondelegably, on a written best-interests or urgent-and-compelling finding, after notifying GAO",
@@ -7976,10 +7976,10 @@
  },
  {
   "qid": "N314",
-  "stem": "A DoD firm-fixed-price contract awarded in 2024 is partially terminated for convenience in August 2026. When does the settlement require certified cost or pricing data and a mandatory audit referral?",
+  "stem": "A DoW firm-fixed-price contract awarded in 2024 is partially terminated for convenience in August 2026. When does the settlement require certified cost or pricing data and a mandatory audit referral?",
   "options": [
    {
-    "text": "When the settlement plus the estimate to complete the rest exceeds $2.5 million (the threshold for DoD primes awarded by 30 June 2026), and proposals at or above it go to audit",
+    "text": "When the settlement plus the estimate to complete the rest exceeds $2.5 million (the threshold for DoW primes awarded by 30 June 2026), and proposals at or above it go to audit",
     "correct": true,
     "why": "15.403-3(b)(3)(ii)(B) treats settlements as modifications, DFARS 215.403-3(a) applies the prime contract's $2.5 million criteria, and 49.107(a) makes audit referral mandatory at the threshold."
    },
@@ -8092,7 +8092,7 @@
  },
  {
   "qid": "N318",
-  "stem": "For a DoD task order valued above $7.5 million under a multiple-award contract, what must the fair notice include under RFO FAR 16.507-5(a)?",
+  "stem": "For a DoW task order valued above $7.5 million under a multiple-award contract, what must the fair notice include under RFO FAR 16.507-5(a)?",
   "options": [
    {
     "text": "Clear requirements, a reasonable response time, and the significant factors and subfactors, including cost or price, with their relative importance",
@@ -8179,7 +8179,7 @@
  },
  {
   "qid": "N401",
-  "stem": "In a DoD source selection valued at $420 million, which body gives the SSA a written comparative analysis of proposals and an award recommendation?",
+  "stem": "In a DoW source selection valued at $420 million, which body gives the SSA a written comparative analysis of proposals and an award recommendation?",
   "options": [
    {
     "text": "The Source Selection Evaluation Board (SSEB)",
@@ -8208,7 +8208,7 @@
  },
  {
   "qid": "N402",
-  "stem": "A competitive DoD acquisition has a $98 million base period and $27 million in options. Under the DoD Source Selection Procedures, which statement is correct?",
+  "stem": "A competitive DoW acquisition has a $98 million base period and $27 million in options. Under the DoD Source Selection Procedures, which statement is correct?",
   "options": [
    {
     "text": "Options count: at $125 million the agency head appoints an SSA other than the PCO, and an SSAC is required unless waived",
@@ -8298,9 +8298,9 @@
   "stem": "For an Army sole-source J&A valued at $340 million including options, who is the approval authority?",
   "options": [
    {
-    "text": "The senior procurement executive, because FAR Table 6-1 sends DoD actions over $150 million to the SPE",
+    "text": "The senior procurement executive, because FAR Table 6-1 sends DoW actions over $150 million to the SPE",
     "correct": false,
-    "why": "DoD applies Table 206-1 in lieu of Table 6-1; the DoD SPE tier begins above $500 million."
+    "why": "DoW applies Table 206-1 in lieu of Table 6-1; the DoW SPE tier begins above $500 million."
    },
    {
     "text": "The HCA, delegable only to a general or flag officer or civilian equivalent (DFARS Table 206-1)",
@@ -8339,7 +8339,7 @@
    {
     "text": "The ASA(ALT) may delegate the approval to the HCA because Table 206-1 marks the SPE tier delegable",
     "correct": false,
-    "why": "The delegation in 206.104-71(b) applies only when the USD(A&S) is acting as the DoD SPE."
+    "why": "The delegation in 206.104-71(b) applies only when the USD(A&S) is acting as the DoW SPE."
    },
    {
     "text": "The competition advocate may approve the amendment because only the options changed",
@@ -8358,7 +8358,7 @@
    {
     "text": "$2.5 million",
     "correct": false,
-    "why": "That is the governmentwide figure in RFO FAR 15.403-3(a); DoD uses it only for prime contracts awarded on or before June 30, 2026."
+    "why": "That is the governmentwide figure in RFO FAR 15.403-3(a); DoW uses it only for prime contracts awarded on or before June 30, 2026."
    },
    {
     "text": "$35 million",
@@ -8373,7 +8373,7 @@
    {
     "text": "$10 million",
     "correct": true,
-    "why": "10 U.S.C. 3702(a)(1)(A) and DFARS 215.403-3(a) set $10 million for DoD prime contracts awarded after June 30, 2026."
+    "why": "10 U.S.C. 3702(a)(1)(A) and DFARS 215.403-3(a) set $10 million for DoW prime contracts awarded after June 30, 2026."
    }
   ],
   "difficulty": 1,
@@ -8411,7 +8411,7 @@
  },
  {
   "qid": "N409",
-  "stem": "A business unit with only DoD contracts is selected for a single $140 million CAS-covered award in November 2026; it had $60 million in net CAS-covered awards last period. What applies?",
+  "stem": "A business unit with only DoW contracts is selected for a single $140 million CAS-covered award in November 2026; it had $60 million in net CAS-covered awards last period. What applies?",
   "options": [
    {
     "text": "Modified coverage, because the unit's prior-period awards were under $100 million",
@@ -8440,7 +8440,7 @@
  },
  {
   "qid": "N410",
-  "stem": "A DoD-only business unit with $40 million in prior-period net CAS-covered awards elects modified coverage on a $70 million negotiated cost-type award in December 2026. Which clause set is correct?",
+  "stem": "A DoW-only business unit with $40 million in prior-period net CAS-covered awards elects modified coverage on a $70 million negotiated cost-type award in December 2026. Which clause set is correct?",
   "options": [
    {
     "text": "FAR 52.230-3 with DFARS 252.230-7996, Alternate A, plus FAR 52.230-6 with 252.230-7998, Alternate A",
@@ -8450,7 +8450,7 @@
    {
     "text": "FAR 52.230-2 with 252.230-7995, Alternate A, because the award exceeds $50 million",
     "correct": false,
-    "why": "For DoD-only business units, full coverage starts at $100 million under DFARS 230.201-70(a)(1); $50 million is the superseded figure."
+    "why": "For DoW-only business units, full coverage starts at $100 million under DFARS 230.201-70(a)(1); $50 million is the superseded figure."
    },
    {
     "text": "No CAS clauses, because the contract is below $100 million",
@@ -8460,7 +8460,7 @@
    {
     "text": "FAR 52.230-3 alone, applying the $2.5 million to $50 million band printed in RFO FAR 30.205(b)(1)",
     "correct": false,
-    "why": "For DoD-only business units the deviation's thresholds and the Alternate A clauses apply; the FAR Part 30 figures are out of date."
+    "why": "For DoW-only business units the deviation's thresholds and the Alternate A clauses apply; the FAR Part 30 figures are out of date."
    }
   ],
   "difficulty": 2,
@@ -8532,7 +8532,7 @@
    {
     "text": "The HCA in its own right, without any delegation; the orders must be so integrally related that only a single source can reasonably perform the work",
     "correct": false,
-    "why": "The DFARS vests the authority in the SPE (an Army HCA acts only by delegation under AFARS Appendix GG), and the DoD standard is 'efficiently,' not the FAR's 'reasonably.'"
+    "why": "The DFARS vests the authority in the SPE (an Army HCA acts only by delegation under AFARS Appendix GG), and the DoW standard is 'efficiently,' not the FAR's 'reasonably.'"
    },
    {
     "text": "The SPE (for the Army, delegated to the HCA and redelegable no lower than the SCO); the orders must be so integrally related that only one source can efficiently do the work",
@@ -8547,7 +8547,7 @@
    {
     "text": "The head of the agency, who must also notify Congress within 30 days of any determination",
     "correct": false,
-    "why": "The 30-day notice applies only to the public-interest basis, and DFARS 216.504-3(a)(4)(ii) says it does not apply to DoD."
+    "why": "The 30-day notice applies only to the public-interest basis, and DFARS 216.504-3(a)(4)(ii) says it does not apply to DoW."
    }
   ],
   "difficulty": 2,
@@ -8561,7 +8561,7 @@
    {
     "text": "$150 million, including all options",
     "correct": true,
-    "why": "RFO FAR 16.504-3(a)(4)(i) sets the threshold at $150 million including all options, applied in DoD through DFARS 216.504-3(a)(4)."
+    "why": "RFO FAR 16.504-3(a)(4)(i) sets the threshold at $150 million including all options, applied in DoW through DFARS 216.504-3(a)(4)."
    },
    {
     "text": "$150 million, counting only the base ordering period",
@@ -8585,12 +8585,12 @@
  },
  {
   "qid": "N415",
-  "stem": "A DoD multiyear supply contract will include a $260 million cancellation ceiling. What does RFO FAR 17.104-3 require before award?",
+  "stem": "A DoW multiyear supply contract will include a $260 million cancellation ceiling. What does RFO FAR 17.104-3 require before award?",
   "options": [
    {
     "text": "Written notice to the appropriations committees only, because the ceiling exceeds $20 million, with award after 31 days",
     "correct": false,
-    "why": "The $20 million notice rule in 17.104-3(a) applies only to agencies other than DoD, NASA and the Coast Guard; for DoD the trigger is over $200 million and notice goes to the armed services and appropriations committees."
+    "why": "The $20 million notice rule in 17.104-3(a) applies only to agencies other than DoW, NASA and the Coast Guard; for DoW the trigger is over $200 million and notice goes to the armed services and appropriations committees."
    },
    {
     "text": "No notice, because the HCA's multiyear determination already covers the cancellation ceiling and the funding plan",
@@ -8605,7 +8605,7 @@
    {
     "text": "Written notice to the armed services and appropriations committees of both houses, then no award for 31 days",
     "correct": true,
-    "why": "For DoD, NASA and the Coast Guard, 17.104-3(b)-(c) applies to cancellation ceilings over $200 million; DFARS 217.104-370(b)(1)(iv) mirrors it."
+    "why": "For DoW, NASA and the Coast Guard, 17.104-3(b)-(c) applies to cancellation ceilings over $200 million; DFARS 217.104-370(b)(1)(iv) mirrors it."
    }
   ],
   "difficulty": 3,
@@ -8614,12 +8614,12 @@
  },
  {
   "qid": "N416",
-  "stem": "Before entering into a DoD multiyear contract for covered installation services under DFARS 217.103-171, what must the head of the agency determine in writing?",
+  "stem": "Before entering into a DoW multiyear contract for covered installation services under DFARS 217.103-171, what must the head of the agency determine in writing?",
   "options": [
    {
-    "text": "A stable design and a Secretary of Defense certification to Congress 30 days before award",
+    "text": "A stable design and a Secretary of War certification to Congress 30 days before award",
     "correct": false,
-    "why": "Stable design and SecDef certification belong to multiyear supply contracts under 10 U.S.C. 3501, not services under 3531."
+    "why": "Stable design and SecWar certification belong to multiyear supply contracts under 10 U.S.C. 3501, not services under 3531."
    },
    {
     "text": "That each option year will be evaluated at award and exercised only if funds are available, with the total value of the options kept under the approved cancellation ceiling",
@@ -8759,7 +8759,7 @@
  },
  {
   "qid": "N421",
-  "stem": "As of September 2026, which statement about peer review of a $420 million sole-source DoD contract action is correct?",
+  "stem": "As of September 2026, which statement about peer review of a $420 million sole-source DoW contract action is correct?",
   "options": [
    {
     "text": "It gets a streamlined DPCAP peer review under the tiered process that implements the 4 May 2026 USW(A&S) memo.",
@@ -8767,7 +8767,7 @@
     "why": "The DPCAP memo sets a streamlined review for sole-source actions over $50 million and under $500 million."
    },
    {
-    "text": "No DoD-level review is required, because DPCAP noncompetitive peer reviews start at $1 billion.",
+    "text": "No DoW-level review is required, because DPCAP noncompetitive peer reviews start at $1 billion.",
     "correct": false,
     "why": "That was the printed PGI threshold; the May 2026 memos brought sole-source actions over $50 million into DPCAP review."
    },
@@ -8888,9 +8888,9 @@
     "why": "FAR 5.302(a) bars release of award information before 5 p.m. Eastern."
    },
    {
-    "text": "DoD announces only awards over $5.5 million, counting all unexercised options in the value, and ODASA(P) is told on the day of award.",
+    "text": "DoW announces only awards over $5.5 million, counting all unexercised options in the value, and ODASA(P) is told on the day of award.",
     "correct": false,
-    "why": "The DoD threshold is $9 million, and face value excludes unexercised options (DFARS 205.302(a)(i)); the Army also needs the announcement three business days ahead."
+    "why": "The DoW threshold is $9 million, and face value excludes unexercised options (DFARS 205.302(a)(i)); the Army also needs the announcement three business days ahead."
    },
    {
     "text": "The SCO may authorize award before ODASA(P) approval whenever the schedule is at risk.",
@@ -8962,7 +8962,7 @@
  },
  {
   "qid": "N428",
-  "stem": "On a DoD cost-plus-award-fee contract, the program wants only 20 percent of the award fee available for the final evaluation. What is required?",
+  "stem": "On a DoW cost-plus-award-fee contract, the program wants only 20 percent of the award fee available for the final evaluation. What is required?",
   "options": [
    {
     "text": "A contracting officer determination plus the HCA's personal approval, which cannot be delegated.",
@@ -9020,27 +9020,27 @@
  },
  {
   "qid": "N430",
-  "stem": "A losing offeror challenges the evaluation on a $62 million DoD task order under a multiple-award contract. Where may it protest?",
+  "stem": "A losing offeror challenges the evaluation on a $62 million DoW task order under a multiple-award contract. Where may it protest?",
   "options": [
    {
     "text": "Only at GAO, because the order is over $35 million",
     "correct": true,
-    "why": "FAR 16.508(b) and 10 U.S.C. 3406(f)(2) limit protests of DoD orders over $35 million to GAO."
+    "why": "FAR 16.508(b) and 10 U.S.C. 3406(f)(2) limit protests of DoW orders over $35 million to GAO."
    },
    {
     "text": "At GAO or the Court of Federal Claims, at the protester's choice",
     "correct": false,
-    "why": "The Court of Federal Claims cannot hear DoD order protests except on scope, period or maximum-value grounds."
+    "why": "The Court of Federal Claims cannot hear DoW order protests except on scope, period or maximum-value grounds."
    },
    {
     "text": "Nowhere, because task orders cannot be protested",
     "correct": false,
-    "why": "DoD orders over $35 million are protestable at GAO."
+    "why": "DoW orders over $35 million are protestable at GAO."
    },
    {
     "text": "Only at the agency, because the order is under $100 million",
     "correct": false,
-    "why": "No $100 million agency-only rule exists; the DoD threshold is $35 million and the forum is GAO."
+    "why": "No $100 million agency-only rule exists; the DoW threshold is $35 million and the forum is GAO."
    }
   ],
   "difficulty": 2,
@@ -9049,7 +9049,7 @@
  },
  {
   "qid": "N431",
-  "stem": "Who may authorize continued performance of a $240 million DoD task order after a timely GAO protest triggers the stay?",
+  "stem": "Who may authorize continued performance of a $240 million DoW task order after a timely GAO protest triggers the stay?",
   "options": [
    {
     "text": "The HCA, nondelegably, after a written finding and notice to GAO",
@@ -9093,7 +9093,7 @@
    {
     "text": "The head of the agency has approved an E.O. 14402 justification.",
     "correct": false,
-    "why": "That justification is required only when FAR 16.104 applies, which for DoD starts at $100 million."
+    "why": "That justification is required only when FAR 16.104 applies, which for DoW starts at $100 million."
    },
    {
     "text": "The SCO has signed a determination and findings for the contract type before the solicitation is issued.",
@@ -9117,7 +9117,7 @@
    {
     "text": "A $90 million cost-plus-fixed-fee services contract",
     "correct": false,
-    "why": "The DoD threshold is $100 million."
+    "why": "The DoW threshold is $100 million."
    },
    {
     "text": "A $400 million firm-fixed-price production contract",
@@ -9136,7 +9136,7 @@
  },
  {
   "qid": "N434",
-  "stem": "A DoD contractor with a valid FPRA proposes different rates on a sole-source modification. Which statement is correct?",
+  "stem": "A DoW contractor with a valid FPRA proposes different rates on a sole-source modification. Which statement is correct?",
   "options": [
    {
     "text": "The PCO uses the FPRA rates unless the HCA or a designee waives them here, and tells the ACO about changed conditions.",
@@ -9165,7 +9165,7 @@
  },
  {
   "qid": "N435",
-  "stem": "On a DoD sole-source proposal, when does DFARS PGI 215.406 say the contracting officer should consider requesting DCAA audit assistance?",
+  "stem": "On a DoW sole-source proposal, when does DFARS PGI 215.406 say the contracting officer should consider requesting DCAA audit assistance?",
   "options": [
    {
     "text": "For fixed-price proposals over $10 million or cost-type proposals over $100 million",

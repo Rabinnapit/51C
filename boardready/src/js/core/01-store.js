@@ -2,7 +2,11 @@
 (function () {
   'use strict';
   var CORB = window.CORB;
-  var KEY = 'corb.state.v1', SECRET = 'corb.secret.v1', THEME = 'corb.theme', TEXT = 'corb.textsize';
+  var KEY = 'corb.state.v1', THEME = 'corb.theme', TEXT = 'corb.textsize';
+  // The app once had an "AI connector" that kept the reader's AI key in its own entry (OLD_SECRET) and the address, model
+  // and headers in settings.connector. It is gone: every load deletes both, and an imported or exported progress file
+  // drops settings.connector (dropConnector), so no key stays on anyone's device.
+  var OLD_SECRET = 'corb.secret.v1';
 
   var store = CORB.store = {
     available: null,
@@ -16,7 +20,7 @@
       version: 'corb-state-1',
       profile: { name: '', role: '', unit: '', targetClass: '', theme: '', textSize: 0, started: '' },
       progress: { seen: {}, srs: {}, quiz: [], boards: [], games: {}, notes: {}, notesAt: {}, bookmarks: {}, path: {}, mentor: [] },
-      settings: { connector: { provider: 'openai', baseUrl: '', model: '', headers: '' }, tts: true, ttsRate: 1, projector: false, boardPasscode: '', showDrafts: true, hideAnswersDefault: true },
+      settings: { tts: true, ttsRate: 1, projector: false, boardPasscode: '', showDrafts: true, hideAnswersDefault: true },
       overrides: { questions: {}, added: [], removed: {}, meta: {} },
       // updatedAt: when study progress or the profile last really changed (the account sync compares it); profileAt: the
       // same for name, organization and warrant class alone, so two devices can tell whose profile is newer
@@ -63,19 +67,25 @@
       var has = Object.prototype.hasOwnProperty.call(notes, id), newer = !!fileAt[id] && (!at[id] || fileAt[id] > at[id]);
       if (!has || newer) { notes[id] = store.fileNotes[id]; if (fileAt[id]) at[id] = fileAt[id]; }
     });
-    try { var sec = store.safeGet(SECRET); if (sec) { st.settings.connector.apiKey = JSON.parse(sec).apiKey || ''; } } catch (e) {}
+    var dropped = dropConnector(st);
+    if (store.safeGet(OLD_SECRET) !== null) { store.safeDel(OLD_SECRET); dropped = true; }
     var th = store.safeGet(THEME); if (th) st.profile.theme = th; else if (st.settings.theme) st.profile.theme = st.settings.theme;
     var tx = store.safeGet(TEXT); if (tx !== null && /^[0-3]$/.test(tx)) st.profile.textSize = +tx;
     if (!st.profile.started) st.profile.started = CORB.util.today();
     st.meta.lastOpened = new Date().toISOString();
     CORB.state = st;
+    if (dropped) write();   // the saved copy loses the old connector settings now, not at the next change
     return st;
   };
+  // the old AI connector's settings (endpoint, model, headers, key): removed wherever they turn up
+  function dropConnector(st) {
+    if (!st || !st.settings || typeof st.settings !== 'object' || !Object.prototype.hasOwnProperty.call(st.settings, 'connector')) return false;
+    delete st.settings.connector;
+    return true;
+  }
 
   function write() {
-    var copy = CORB.util.deepClone(CORB.state);
-    if (copy.settings && copy.settings.connector) { var key = copy.settings.connector.apiKey; delete copy.settings.connector.apiKey; store.safeSet(SECRET, JSON.stringify({ apiKey: key || '' })); }
-    store.safeSet(KEY, JSON.stringify(copy));
+    store.safeSet(KEY, JSON.stringify(CORB.util.deepClone(CORB.state)));
   }
   var persist = CORB.util.debounce(write, 300);
   store.persistNow = write;
@@ -145,7 +155,7 @@
 
   store.exportProgress = function () {
     var copy = CORB.util.deepClone(CORB.state);
-    if (copy.settings && copy.settings.connector) delete copy.settings.connector.apiKey;
+    dropConnector(copy);
     copy.meta.savedAt = new Date().toISOString();
     var name = (CORB.get('profile.name') || 'candidate').replace(/[^\w-]+/g, '_');
     var file = 'CORB-progress_' + name + '_' + CORB.util.stamp() + '.json';
@@ -156,7 +166,7 @@
     return new Promise(function (resolve, reject) {
       var r = new FileReader();
       r.onload = function () {
-        try { var p = JSON.parse(r.result); if (!p || p.version !== 'corb-state-1') throw new Error('Not a progress file from this app.'); var key = CORB.get('settings.connector.apiKey'); merge(CORB.state, p); if (key) CORB.state.settings.connector.apiKey = key; store.stamp(true); persist(); CORB.emit('change', { path: '*' }); resolve(p); }
+        try { var p = JSON.parse(r.result); if (!p || p.version !== 'corb-state-1') throw new Error('Not a progress file from this app.'); merge(CORB.state, p); dropConnector(CORB.state); store.stamp(true); persist(); CORB.emit('change', { path: '*' }); resolve(p); }
         catch (e) { reject(e); }
       };
       r.onerror = function () { reject(new Error('Could not read the file.')); };

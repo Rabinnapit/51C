@@ -1,22 +1,25 @@
-/* VIEW: mentor — the coaching chat workspace.
+/* VIEW: mentor — the coaching chat workspace (the reader sees one name, Mentor, here and in the Ask Mentor bubble).
    Layout: conversation column (thread + sticky composer with mode chips and starters) beside a rail
-   holding the connection status card and the training-aid disclaimer.
-   Logic: when CORB.connector.configured() the Explain and Critique modes call CORB.connector.mentor();
-   any failure falls back to CORB.connector.offlineAnswer() with a visible notice on the message.
-   Quiz me always draws a real question out of the embedded bank (offline retrieval) and reveals on request.
+   holding the "Ask an AI" note (editions that have it), the training-aid disclaimer and tips.
+   Logic: Explain answers from the app's content (CORB.connector.offlineAnswer); Critique sets the reader's answer
+   beside the model answer and the board rubric. Under each Explain answer and each critique, in the editions that
+   have core/06b-connector-network.js, the "Ask an AI" block (CORB.connector.askBlock) sends the question, or the
+   answer to be graded, to Google AI Mode, ChatGPT or Claude in the reader's own account. Nothing is sent until the
+   reader taps one; the offline candidate edition has no such block and says Mentor answers from the app only.
+   Quiz me always draws a real question out of the embedded bank and reveals on request.
    Data: CORB.data.search / questions / byId, CORB.scoring.rubric(). Every call is wrapped — a missing or
    empty repository produces an explained empty state, never a throw.
-   Params: q (prefills and sends), critique (question id; prefills a critique prompt), mode.
+   Params: q (prefills and sends), critique (a question id, or a mock board's id: its weakest answered question is
+   picked; prefills a critique prompt), mode.
    Persists: progress.mentor (capped at 60 messages), settings.mentorMode. */
 (function () {
   'use strict';
   var CORB = window.CORB, ui = CORB.ui, h = ui.h, icon = ui.icon;
 
   var CAP = 60;
-  var HISTORY = 8;
 
   var MODES = [
-    { id: 'explain', label: 'Explain', icon: 'book', hint: 'A board-ready explanation, then the citation line.' },
+    { id: 'explain', label: 'Explain', icon: 'book', hint: 'The closest answers in the app, with where to read more.' },
     { id: 'quiz', label: 'Quiz me', icon: 'quiz', hint: 'A real question from the bank. Answer aloud, then reveal.' },
     { id: 'critique', label: 'Critique', icon: 'scale', hint: 'Your answer beside the model answer and the rubric.' }
   ];
@@ -68,14 +71,8 @@
   function setMode(m) { CORB.set('settings.mentorMode', m); }
   function modeDef(id) { for (var i = 0; i < MODES.length; i++) { if (MODES[i].id === id) return MODES[i]; } return MODES[0]; }
 
-  function configured() { return !!safe(function () { return CORB.connector && CORB.connector.configured(); }, false); }
-  function connSettings() { return safe(function () { return CORB.connector.settings() || {}; }, {}) || {}; }
-  function providerLabel() {
-    var s = connSettings();
-    var map = { openai: 'AI endpoint', anthropic: 'Anthropic Claude', gemini: 'Google Gemini' };
-    return map[s.provider] || 'AI endpoint';
-  }
-  function modelLabel() { var s = connSettings(); return str(s.model); }
+  // the "Ask an AI" links (core/06b-connector-network.js); null in the offline candidate edition, which has none
+  function askAI() { return safe(function () { return CORB.connector && typeof CORB.connector.askBlock === 'function' ? CORB.connector : null; }, null); }
 
   function bankSize() { return safe(function () { return (CORB.data.questions({ anyClass: true }) || []).length; }, 0); }
   function domains() { return safe(function () { return arr(CORB.data.DOMAINS); }, []); }
@@ -147,6 +144,19 @@
     return { q: q, mine: mine, prompt: head || t };
   }
 
+  // The mock board hands over its own id (mb-…), not a question's: take that board's weakest question (lowest average
+  // score) among those the reader answered, with what they typed during the board.
+  function fromBoard(id) {
+    var rec = arr(CORB.get('progress.boards', [])).filter(function (b) { return b && b.id === id; })[0];
+    if (!rec) return null;
+    var items = arr(rec.questions).filter(function (x) { return x && x.id && safe(function () { return CORB.data.byId(x.id); }, null); });
+    if (!items.length) return null;
+    function avg(x) { var sc = x.scores || {}, t = 0, n = 0; Object.keys(sc).forEach(function (k) { var v = Number(sc[k]); if (v) { t += v; n++; } }); return n ? t / n : 99; }
+    var answered = items.filter(function (x) { return str(x.answer || x.notes).trim(); });
+    var pick = (answered.length ? answered : items).slice().sort(function (a, b) { return avg(a) - avg(b); })[0];
+    return { q: CORB.data.byId(pick.id), mine: str(pick.answer || pick.notes).trim() };
+  }
+
   function modelAnswerFor(q) {
     if (!q) return '';
     var body = str(q.answer).trim();
@@ -170,7 +180,7 @@
   function offlineLead(text) {
     var parts = str(text).split('\n\n');
     if (parts.length < 2) return text;
-    parts = parts.filter(function (p) { return !/^Offline mentor: this is retrieved/i.test(p.trim()); });
+    parts = parts.filter(function (p) { return !/^(Offline mentor: this is retrieved|From the app: Mentor found this)/i.test(p.trim()); });
     for (var i = 1; i < parts.length; i++) {
       if (/^Terms:/i.test(parts[i].trim())) { var t = parts.splice(i, 1)[0]; parts.unshift(t); break; }
     }
@@ -179,7 +189,7 @@
 
   function offlineExplain(question) {
     var res = safe(function () { return CORB.connector.offlineAnswer(question); }, null);
-    if (!res) return { text: 'The offline mentor could not read the repository. Reload the app, or open the Question library to search by hand.', sources: [] };
+    if (!res) return { text: 'Mentor could not read the app\'s content. Reload the app, or open the Question library to search by hand.', sources: [] };
     return { text: str(res.text), sources: sourcesFrom(res.sources) };
   }
 
@@ -212,20 +222,23 @@
     };
   }
 
-  function critiquePrompt(text, qid) {
-    var p = parseCritique(text, qid);
-    var dims = rubricDims();
-    var lines = ['Critique my board answer against the CORB rubric. Score each dimension 1-5, quote what I got right, name what a board member would probe, and give the corrected answer in board voice with RFO citations.'];
-    if (dims.length) lines.push('Rubric dimensions: ' + dims.map(function (d) { return str(d.name) + ' (' + str(d.description) + ')'; }).join(' | '));
-    lines.push('QUESTION: ' + (p.q ? str(p.q.question) : p.prompt));
-    if (p.q && modelAnswerFor(p.q)) lines.push('REPOSITORY MODEL ANSWER: ' + modelAnswerFor(p.q));
-    lines.push('MY ANSWER: ' + (p.mine || '(the candidate did not write an answer — say so and give the model answer instead)'));
-    return { prompt: lines.join('\n\n'), q: p.q };
+  // ------------------------------------------------- "Ask an AI" (06b editions)
+  // Explain: the reader's question. Critique: the question, the reader's answer, the app's model answer and the rubric.
+  // An answer saved before this change has no .ask: the reader's message just before it is the question.
+  function aiForAnswer(msg, asked) {
+    var cx = askAI(), q = str(msg.ask || asked).trim();
+    if (!cx || !q) return null;
+    return safe(function () { return cx.askBlock(cx.explainPrompt(q)); }, null);
   }
-
-  function historyFor() {
-    return thread().slice(-HISTORY).filter(function (m) { return str(m.text).trim() && (m.role === 'user' || m.role === 'assistant'); })
-      .map(function (m) { return { role: m.role === 'assistant' ? 'assistant' : 'user', content: str(m.text).slice(0, 4000) }; });
+  function aiForCritique(msg) {
+    var cx = askAI();
+    if (!cx) return null;
+    var q = msg.qid ? safe(function () { return CORB.data.byId(msg.qid); }, null) : null;
+    var question = q ? str(q.question) : str(msg.prompt).replace(/\s*[—-]\s*$/, '').trim();
+    if (!question && !str(msg.mine).trim()) return null;
+    return safe(function () {
+      return cx.askBlock(cx.critiquePrompt({ question: question, mine: msg.mine, model: modelAnswerFor(q), rubric: rubricDims().map(function (d) { return str(d.name); }) }));
+    }, null);
   }
 
   // ------------------------------------------------------------- sending
@@ -242,37 +255,11 @@
     if (m === 'quiz') { finish(quizMsg(text)); return; }
 
     pending = true; paintSending(); showTyping();
-
-    if (!configured()) {
-      var res = m === 'critique' ? null : offlineExplain(text);
-      window.setTimeout(function () {
-        finish(m === 'critique' ? offlineCritiqueMsg(text, cid)
-                                : { id: uid(), role: 'assistant', ts: nowIso(), kind: 'answer', mode: 'offline', text: res.text, sources: res.sources });
-      }, 220);
-      return;
-    }
-
-    var ask = m === 'critique' ? critiquePrompt(text, cid).prompt : text;
-    var p = safe(function () { return CORB.connector.mentor(ask, historyFor()); }, null);
-    if (!p || typeof p.then !== 'function') { finish(fallbackMsg(text, m, 'The connector did not start a request.', cid)); return; }
-    p.then(function (res) {
-      res = res || {};
-      finish({
-        id: uid(), role: 'assistant', ts: nowIso(), kind: 'answer', mode: 'llm',
-        provider: providerLabel(), model: modelLabel(),
-        text: str(res.text).trim() || 'The endpoint answered with an empty message. Try again, or rephrase the question.',
-        sources: sourcesFrom(res.sources)
-      });
-    }, function (err) {
-      finish(fallbackMsg(text, m, str(err && err.message) || 'The endpoint could not be reached.', cid));
-    });
-  }
-
-  function fallbackMsg(text, m, reason, cid) {
-    var notice = 'The AI endpoint did not answer, so this came from the offline repository instead. ' + reason;
-    if (m === 'critique') { var msg = offlineCritiqueMsg(text, cid); msg.notice = notice; return msg; }
-    var res = offlineExplain(text);
-    return { id: uid(), role: 'assistant', ts: nowIso(), kind: 'answer', mode: 'offline', text: res.text, sources: res.sources, notice: notice };
+    var res = m === 'critique' ? null : offlineExplain(text);
+    window.setTimeout(function () {
+      finish(m === 'critique' ? offlineCritiqueMsg(text, cid)
+                              : { id: uid(), role: 'assistant', ts: nowIso(), kind: 'answer', mode: 'offline', ask: text, text: res.text, sources: res.sources });
+    }, 220);
   }
 
   function finish(msg) {
@@ -291,8 +278,8 @@
   }
 
   function modeBadge(msg) {
-    if (msg.mode === 'llm') return h('span.badge.rfo-updated.men-mode', {}, icon('spark'), (msg.provider || 'AI endpoint') + (msg.model ? ' · ' + msg.model : ''));
-    return h('span.badge.neutral.men-mode', {}, icon('layers'), 'Offline retrieval');
+    if (msg.mode === 'llm') return h('span.badge.rfo-updated.men-mode', {}, icon('spark'), 'AI answer');   // saved before the AI connector was removed
+    return h('span.badge.neutral.men-mode', {}, icon('layers'), 'From the app');
   }
 
   // One source: a clickable title row (opens it in the app) plus its word-safe preview, with a longer excerpt
@@ -396,6 +383,8 @@
         model ? ui.rich(model)
           : h('p.muted.small', {}, q ? 'This question is open in the repository — no formal answer has been recorded. Draft one, then have a mentor confirm it.'
                                     : 'No matching question, so there is nothing to compare against.'))));
+    var ai = aiForCritique(msg);
+    if (ai) wrap.appendChild(ai);
     var dims = rubricDims();
     if (dims.length) {
       wrap.appendChild(h('div.men-rubric', {},
@@ -418,7 +407,7 @@
     return wrap;
   }
 
-  function messageEl(msg) {
+  function messageEl(msg, asked) {
     if (msg.role === 'user') {
       return h('article.men-msg.user', {},
         h('div.men-avatar', {}, icon('user')),
@@ -433,6 +422,7 @@
       body.appendChild(richEl);
       clampLongReply(richEl);
     }
+    if (msg.kind === 'answer') { var ai = aiForAnswer(msg, asked); if (ai) body.appendChild(ai); }
     if (msg.kind === 'quiz') body.appendChild(quizBody(msg));
     if (msg.kind === 'critique') body.appendChild(critiqueBody(msg));
     var src = sourceList(msg);
@@ -468,7 +458,7 @@
       h('h2', {}, 'Ask the way you would answer'),
       h('p.men-welcome-lede', {},
         n ? 'Grounded in the ' + n + ' questions, primers, thresholds and process steps built into this app.'
-          : 'The question bank did not load on this device, so the mentor has nothing to retrieve from. Reopen the app file, or ask your facilitator for a current copy. You can still type here — you will just get this notice back.'),
+          : 'The question bank did not load on this device, so Mentor has nothing to search. Reopen the app file, or ask your facilitator for a current copy. You can still type here — you will just get this notice back.'),
       starterCards());
   }
 
@@ -478,7 +468,8 @@
     R.log.innerHTML = '';
     R.typing = null;
     if (!list.length) { R.log.appendChild(welcome()); paintClear(); paintStarterRow(); return; }
-    list.forEach(function (m) { R.log.appendChild(messageEl(m)); });
+    var asked = '';
+    list.forEach(function (m) { R.log.appendChild(messageEl(m, asked)); if (m.role === 'user') asked = str(m.text); });
     paintClear(); paintStarterRow();
     if (pending) showTyping();
     scrollToEnd();
@@ -523,7 +514,7 @@
       h('div.men-avatar.mentor', {}, icon('spark')),
       h('div.men-typing-bubble', {},
         h('span.men-dot'), h('span.men-dot'), h('span.men-dot'),
-        h('span.men-typing-label', {}, configured() ? 'Asking ' + providerLabel() + '…' : 'Searching the repository…')));
+        h('span.men-typing-label', {}, 'Searching the app…')));
     R.log.appendChild(R.typing);
     scrollToEnd();
   }
@@ -532,7 +523,7 @@
   function composer() {
     R.input = h('textarea.textarea.men-input', {
       rows: '1', placeholder: 'Ask about a rule, a threshold, a Korea procedure — or paste an answer to be graded.',
-      'aria-label': 'Message the mentor', spellcheck: 'true',
+      'aria-label': 'Ask Mentor', spellcheck: 'true',
       oninput: autoGrow,
       onkeydown: function (e) {
         if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(R.input.value); }
@@ -564,46 +555,17 @@
   }
 
   // ---------------------------------------------------------------- rail
-  function connectionCard() {
-    var net = CORB.hasConnector();
-    if (!net) return null;   // this edition has no connector at all — the page header already says "offline"
-    var on = configured();
-    var s = connSettings();
-    var card = h('section.card.men-conn', {},
-      h('div.men-conn-head', {},
-        h('span.men-dot-status' + (on ? '.on' : ''), { 'aria-hidden': 'true' }),
-        h('h3', {}, on ? 'AI endpoint connected' : 'No endpoint connected'),
-        ui.badge(on ? 'rfo-updated' : 'open', on ? 'Live' : 'Offline')),
-      h('p.small.muted.men-conn-copy', {},
-        on ? 'Explain and Critique go to your endpoint with excerpts from this app attached. If it fails, the answer falls back to the repository and says so.'
-           : 'Connect an endpoint in Settings for coached explanations and rubric critiques. Quiz me always draws from the question bank.'));
-    if (on) {
-      card.appendChild(h('dl.men-conn-facts', {},
-        h('div', {}, h('dt', {}, 'Provider'), h('dd', {}, providerLabel())),
-        modelLabel() ? h('div', {}, h('dt', {}, 'Model'), h('dd.num', {}, modelLabel())) : null,
-        s.baseUrl ? h('div', {}, h('dt', {}, 'Endpoint'), h('dd.num.truncate', { title: str(s.baseUrl) }, str(s.baseUrl))) : null));
-    }
-    var actions = h('div.men-conn-actions', {},
-      h('button.btn.sm' + (on ? '' : '.primary'), { type: 'button', onclick: function () { safe(function () { CORB.go('settings'); }); } }, icon('settings'), 'Configure'));
-    if (on) {
-      var testBtn = h('button.btn.sm.ghost', {
-        type: 'button', onclick: function () {
-          testBtn.disabled = true;
-          var p = safe(function () { return CORB.connector.test(); }, null);
-          if (!p || typeof p.then !== 'function') { testBtn.disabled = false; ui.toast('Could not start the test.', 'danger'); return; }
-          p.then(function () { testBtn.disabled = false; ui.toast('Endpoint answered. You are connected.', 'ok'); },
-                 function (e) { testBtn.disabled = false; ui.toast(str(e && e.message) || 'The endpoint did not answer.', 'danger'); });
-        }
-      }, icon('zap'), 'Test');
-      actions.appendChild(testBtn);
-    }
-    card.appendChild(actions);
-    return card;
+  // the rail says once that every answer can go on to an AI, so a reader knows the option is there before asking
+  function askNote() {
+    if (!askAI()) return null;   // the offline candidate edition: the page intro says Mentor answers from the app only
+    return h('section.card.men-ask-note', {},
+      h('h3', {}, icon('spark'), h('span', {}, 'Need more depth?')),
+      h('p.small.muted', {}, 'Every answer and critique has buttons for Google AI Mode, ChatGPT and Claude. One tap opens it in a new tab, in your own account, with the question filled in.'));
   }
 
   function railEl() {
-    return h('aside.men-rail', { 'aria-label': 'Mentor status' },
-      connectionCard(),
+    return h('aside.men-rail', { 'aria-label': 'About Mentor' },
+      askNote(),
       // Said once, quietly: the side menu already carries the app-wide "Training aid" line, so this stays a small
       // note rather than its own heading and full paragraph.
       h('p.small.muted.men-disclaimer-note', {}, icon('shield'),
@@ -622,7 +584,9 @@
       h('div.men-head-row', {},
         h('div.men-head-copy', {},
           h('h1', {}, 'Mentor'),
-          h('p.lede', {}, 'Explain a rule, quiz you cold, or grade your answer — offline, from this ' + (CORB.isWeb() ? 'app' : 'file') + '.')),
+          h('p.lede', {}, askAI()
+            ? 'Explain a rule, quiz you cold, or grade your answer, from the content in this ' + (CORB.isWeb() ? 'app' : 'file') + '. Need more depth? Each answer can go on to Google AI Mode, ChatGPT or Claude.'
+            : 'Explain a rule, quiz you cold, or grade your answer. Mentor answers from the app only, on this device.')),
         h('div.men-head-actions', {},
           R.clearBtn = h('button.btn.sm.ghost.men-clear', {
             type: 'button', onclick: function () {
@@ -644,16 +608,6 @@
 
     paintClear();
     drawThread();
-
-    unsub.push(safe(function () {
-      return CORB.on('change', function (e) {
-        if (!R || !R.log || !e || !e.path) return;
-        if (String(e.path).indexOf('settings.connector') === 0) {
-          var rail = R.log.parentNode && R.log.parentNode.parentNode && R.log.parentNode.parentNode.querySelector('.men-rail');
-          if (rail && rail.parentNode) rail.parentNode.replaceChild(railEl(), rail);
-        }
-      });
-    }, null));
   }
 
   function leave() {
@@ -677,13 +631,14 @@
       build(root);
 
       if (critiqueId) {
-        var qq = safe(function () { return CORB.data.byId(critiqueId); }, null);
-        R.critiqueId = critiqueId;
+        var qq = safe(function () { return CORB.data.byId(critiqueId); }, null), mine = '';
+        if (!qq) { var fb = safe(function () { return fromBoard(critiqueId); }, null); if (fb && fb.q) { qq = fb.q; mine = fb.mine; } }   // a mock board's id
+        R.critiqueId = qq ? qq.id : '';
         setMode('critique'); paintModes();
         if (R.input) {
           R.input.value = qq
-            ? 'Critique my answer to: ' + str(qq.question) + ' — My answer: ' + str(CORB.get('progress.notes.' + critiqueId, ''))
-            : 'Critique my answer to question ' + critiqueId + ' — My answer: ';
+            ? 'Critique my answer to: ' + str(qq.question) + ' — My answer: ' + (mine || str(CORB.get('progress.notes.' + qq.id, '')))
+            : 'Grade this answer: ';
           autoGrow();
           window.setTimeout(function () { if (R && R.input) { R.input.focus(); R.input.setSelectionRange(R.input.value.length, R.input.value.length); } }, 40);
         }

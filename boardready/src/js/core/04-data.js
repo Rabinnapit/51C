@@ -212,7 +212,7 @@
     [/USFK\s+Reg(?:ulation|\.)?\s+37-5/, 'https://www.usfk.mil/Portals/105/Documents/Publications/Regulations/USFK-Reg-37-5-Special-Measures-Agreement-Process.pdf'],
     [/(?:GAO\s+)?Red\s+Book|Principles\s+of\s+Federal\s+Appropriations\s+Law/, 'https://www.gao.gov/legal/appropriations-law/red-book'],
     // DoD class deviations: the RFO ones (2026) on the DoD RFO deviations page, at their own line; the others on DPC's list
-    [/(?:(?:DoD\s+)?[Cc]lass\s+[Dd]eviation\s+)?(\d{4}-O\d{4})/, function (m) {
+    [/(?:(?:Do[DW]\s+)?(?:RFO\s+)?[Cc]lass\s+[Dd]eviation\s+)?(\d{4}-O\d{4})/, function (m) {
       return m[1] === '2024-O0011' ? VAULT + 'USA000468-24-DPC.pdf' : /^2026-/.test(m[1]) ? DEV_PAGE + '#' + textFrag('Class Deviation ' + m[1]) : 'https://www.acq.osd.mil/dpap/dars/class_deviations.html#' + textFrag(m[1]);
     }],
     [/USA001395-26(?:-DPCAP)?/, VAULT + 'USA001395-26-DPCAP.pdf'],

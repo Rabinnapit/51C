@@ -1195,7 +1195,7 @@
 
     // actions
     wrap.appendChild(h('div.mb-actions', {},
-      h('button.btn.primary', { onclick: critique }, icon('chat'), 'Ask the mentor to critique'),
+      h('button.btn.primary', { onclick: critique }, icon('chat'), 'Ask Mentor to critique'),
       h('button.btn', { onclick: exportJson }, icon('download'), 'Export session'),
       h('button.btn', { onclick: printSummary }, icon('print'), 'Print / PDF'),
       h('div.grow'),
@@ -1208,7 +1208,7 @@
 
   function critique() {
     if (!sess) return;
-    if (!CORB.views || !CORB.views.mentor) { ui.toast('The mentor is not part of this build yet', 'warn'); return; }
+    if (!CORB.views || !CORB.views.mentor) { ui.toast('Mentor is not part of this build yet', 'warn'); return; }
     CORB.go('mentor', { critique: sess.id });
   }
 

@@ -141,16 +141,10 @@
 .v-mentor .men-rail { position: sticky; top: calc(var(--top-h) + var(--space-3)); display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .v-mentor .men-rail .card { padding: var(--space-4); }
 .v-mentor .men-rail h3 { font-size: var(--fs-md); }
-.v-mentor .men-conn-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-.v-mentor .men-conn-head h3 { flex: 1 1 auto; min-width: 0; }
-.v-mentor .men-dot-status { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--muted-2); box-shadow: 0 0 0 3px var(--bg-2); }
-.v-mentor .men-dot-status.on { background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); animation: pulse-ring 2.4s infinite; }
-.v-mentor .men-conn-copy { line-height: 1.5; }
-.v-mentor .men-conn-facts { display: flex; flex-direction: column; gap: 6px; margin: var(--space-3) 0 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--panel-2); border: 1px solid var(--line); }
-.v-mentor .men-conn-facts > div { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
-.v-mentor .men-conn-facts dt { flex: none; width: 66px; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); }
-.v-mentor .men-conn-facts dd { flex: 1 1 auto; min-width: 0; margin: 0; font-size: var(--fs-xs); color: var(--ink-2); }
-.v-mentor .men-conn-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: var(--space-4); }
+.v-mentor .men-ask-note h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.v-mentor .men-ask-note h3 svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+.v-mentor .men-ask-note p { margin: 0; line-height: 1.5; }
+.v-mentor .men-critique > .ask-ai { margin: 12px 0 4px; }
 .v-mentor .men-disclaimer-note { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 0 var(--space-2); font-size: var(--fs-xs); line-height: 1.5; color: var(--muted); }
 .v-mentor .men-disclaimer-note svg { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--muted-2); }
 .v-mentor .men-tip-list { margin: var(--space-3) 0 0; padding-left: 1.1em; font-size: var(--fs-sm); color: var(--muted); }
@@ -188,13 +182,13 @@ body[data-projector] .v-mentor .men-composer { position: static; }
 }
 @media (prefers-reduced-motion: reduce) {
   .v-mentor .men-msg, .v-mentor .men-welcome, .v-mentor .men-typing { animation: none !important; }
-  .v-mentor .men-dot, .v-mentor .men-dot-status.on { animation: none !important; }
+  .v-mentor .men-dot { animation: none !important; }
   .v-mentor .men-starter-card:hover { transform: none; }
 }
 
 /* ---- print: the conversation as a study transcript ---- */
 @media print {
-  .v-mentor .men-head-actions, .v-mentor .men-composer, .v-mentor .men-typing, .v-mentor .men-quiz-acts, .v-mentor .men-conn-actions { display: none !important; }
+  .v-mentor .men-head-actions, .v-mentor .men-composer, .v-mentor .men-typing, .v-mentor .men-quiz-acts, .v-mentor .men-ask-note { display: none !important; }
   .v-mentor .men-grid { display: block; }
   .v-mentor .men-rail { margin-top: 12pt; }
   .v-mentor .men-msg { break-inside: avoid; page-break-inside: avoid; }

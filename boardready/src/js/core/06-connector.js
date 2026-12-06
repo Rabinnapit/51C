@@ -1,13 +1,12 @@
-/* CORE-06-CONNECTOR — the mentor's offline retrieval (RAG over the embedded corpus). The optional AI endpoint lives in
-   06b-connector-network.js; the offline candidate edition leaves that file out, so it makes no network requests at all. */
+/* CORE-06-CONNECTOR — Mentor's answers from the app's own content (retrieval over the embedded corpus, no model, no
+   network). The "Ask an AI" links that send a question on to Google AI Mode, ChatGPT or Claude live in
+   06b-connector-network.js; the offline candidate edition leaves that file out, so there Mentor answers from the app only. */
 (function () {
   'use strict';
   var CORB = window.CORB;
   var cx = CORB.connector = {};
 
-  cx.online = false;   // set by 06b-connector-network.js when the AI endpoint code is part of this file
-  cx.settings = function () { return CORB.get('settings.connector', {}) || {}; };
-  cx.configured = function () { var s = cx.settings(); return !!(cx.online && s.baseUrl && s.model && (s.apiKey || s.noKey)); };
+  cx.online = false;   // set by 06b-connector-network.js when the "Ask an AI" links are part of this file
 
   cx.grounding = function (query, k) {
     var hits = CORB.data.search(query, { limit: k || 6 });
@@ -23,7 +22,7 @@
     });
   };
 
-  // ---- offline mentor: retrieval-composed answer, no model ----
+  // ---- Mentor's answer: put together from what the app holds, not generated ----
   cx.offlineAnswer = function (question) {
     var g = cx.grounding(question, 8);
     var qs = g.filter(function (x) { return x.type === 'Question'; }).slice(0, 3);
@@ -31,12 +30,12 @@
     var terms = g.filter(function (x) { return x.type === 'Glossary'; }).slice(0, 3);
     var thr = g.filter(function (x) { return x.type === 'Threshold'; }).slice(0, 2);
     var parts = [];
-    if (!g.length) parts.push('I could not find anything in the repository that matches that. Try different words, a topic name, or a citation like "FAR 6.103".');
+    if (!g.length) parts.push('I could not find anything in the app that matches that. Try different words, a topic name, or a citation like "FAR 6.103".');
     if (qs.length) parts.push('Closest board questions and their answers:\n\n' + qs.map(function (x, i) { return x.body; }).join('\n\n— — —\n\n'));
     if (primers.length) parts.push('From the study primers:\n\n' + primers.map(function (x) { return x.body; }).join('\n\n'));
     if (thr.length) parts.push('Thresholds mentioned: ' + thr.map(function (x) { return x.body; }).join('; '));
     if (terms.length) parts.push('Terms: ' + terms.map(function (x) { return x.body; }).join(' | '));
-    parts.push('Offline mentor: this is retrieved from the embedded repository, not generated.' + (cx.online ? ' Connect an AI endpoint in Settings for coached explanations and mock-board feedback.' : ''));
+    parts.push('From the app: Mentor found this in the app\'s own content; it did not write it.');
     return { text: parts.join('\n\n'), sources: g, mode: 'offline' };
   };
 })();

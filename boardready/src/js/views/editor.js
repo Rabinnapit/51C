@@ -702,7 +702,7 @@
       hasPass
         ? h('label.switch', {}, h('input', { type: 'checkbox', onchange: function (ev) { opts.includePasscode = !!ev.target.checked; } }), 'Include the board room passcode in the copy')
         : h('p.small.muted', {}, 'No board room passcode is set, so the copy will not carry one. Set one in the board room first if you want to gate those views.'),
-      h('p.small.muted', {}, 'Candidate progress, notes and any connector key stay on this machine — they are never written into the copy.'));
+      h('p.small.muted', {}, 'Candidate progress and notes stay on this machine — they are never written into the copy.'));
     ui.modal({
       title: 'Save a new copy of the app',
       body: body,

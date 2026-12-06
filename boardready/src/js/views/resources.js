@@ -16,7 +16,7 @@
   var KINDS = {
     regulation: { label: 'Regulations and the FAR overhaul', icon: 'scale', blurb: 'The rule text itself. Check the citation here before you say it out loud at the board.' },
     policy: { label: 'Army and ACC policy', icon: 'shield', blurb: 'Warranting policy, contracting notes and the memoranda that set what a warrant class means.' },
-    training: { label: 'Training and courses', icon: 'cards', blurb: 'Structured learning: practitioner albums, DAU (WARU) Acquipedia and course catalogs.' },
+    training: { label: 'Training and courses', icon: 'cards', blurb: 'Structured learning: practitioner albums, WarU ACQuipedia and course catalogs.' },
     reference: { label: 'Reference and lookup', icon: 'book', blurb: 'Day-to-day lookups: thresholds, clause matrices, crosswalks and dictionaries.' },
     system: { label: 'Systems and tools', icon: 'grid', blurb: 'The systems you will be asked about or need to touch. Most require CAC on the Army network.' },
     korea: { label: 'Korea, USFK and SOFA', icon: 'globe', blurb: 'Theater-specific sources for LCS, SOFA and Invited Contractor questions. Confirm local procedure with C&P.' }

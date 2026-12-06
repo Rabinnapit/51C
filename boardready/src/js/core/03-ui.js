@@ -340,7 +340,7 @@
         CORB.speech && CORB.speech.available ? ui.h('button.btn.sm.ghost', { onclick: function (e) { CORB.speech.speak(q.question, { owner: e.currentTarget }); }, 'data-tip': 'Read aloud' }, ui.icon('volume')) : null,
         ui.h('button.btn.sm.ghost' + (bm ? '.on' : ''), { onclick: function () { var v = !CORB.get('progress.bookmarks.' + q.id); CORB.set('progress.bookmarks.' + q.id, v); this.classList.toggle('on', v); ui.toast(v ? 'Bookmarked' : 'Bookmark removed'); }, 'data-tip': 'Bookmark' }, ui.icon('bookmark')),
         ui.h('button.btn.sm.ghost', { onclick: function () { ui.noteEditor(q); }, 'data-tip': 'My notes' }, ui.icon('note')),
-        ui.h('button.btn.sm.ghost', { onclick: function () { CORB.go('mentor', { q: q.question.slice(0, 200) }); }, 'data-tip': 'Ask the mentor' }, ui.icon('chat')),
+        ui.h('button.btn.sm.ghost', { onclick: function () { CORB.go('mentor', { q: q.question.slice(0, 200) }); }, 'data-tip': 'Ask Mentor' }, ui.icon('chat')),
         seen ? ui.h('span.muted.small.grow', { style: { textAlign: 'right' } }, 'seen ' + seen) : null);
       card.appendChild(actions);
     }

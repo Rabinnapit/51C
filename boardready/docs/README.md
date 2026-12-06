@@ -25,8 +25,8 @@ editions carry no account code and no server address, and `build.py` fails if th
 - **What is saved.** The profile (name, organization, warrant class, start date), all study progress and notes, the
   settings that are not secrets, and the Arcade's best scores: one row per account in the table `boardready_progress`
   (`supabase/migrations/20261128130000_boardready_progress_table.sql`; row-level security lets a reader read and write
-  only their own row, and deleting the account deletes the row). **Never saved:** the AI connector's endpoint, model and
-  key, the board room passcode, a live board, the theme and the read-aloud voice.
+  only their own row, and deleting the account deletes the row). **Never saved:** the board room passcode, a live board,
+  the theme and the read-aloud voice.
 - **When.** About 4 seconds after a real change (`CORB.store.stamp` moves `meta.updatedAt`; looking at a page, changing
   the theme or the text size does not), again when the connection returns, and a check when the app is opened or brought
   back to the front.
@@ -50,14 +50,18 @@ title is never cut: Search and Install app keep only their icons below 1280 px, 
 open the organization picker, Text size, Day/night and the tour move into the side menu (the same four a phone has in
 its drawer). The measurements are in the comment in `css/04-shell.css`.
 
-**Buddy (v1.4.0), in every edition.** A chat bubble at the bottom right of the pages with the menu. The reader asks in
-plain words and Buddy shows the passage that answers it, with the label it carries on its own page and a button that
-opens that page. It is not an AI: `core/11-buddy.js` searches the app's content on the device (no network code; a test
-checks), the same engine as B2B Exam Prep's Buddy.
+**Ask Mentor, in every edition.** A chat bubble at the bottom right of the pages with the menu. The reader sees one
+name, Mentor, on the bubble and on the Mentor page (the code keeps its old name: `core/11-buddy.js`, `CORB.buddy`,
+`meta.buddy` holds the name and tagline). The reader asks in plain words and Mentor shows the passage that answers it,
+with the label it carries on its own page and a button that opens that page. It is not an AI: it searches the app's
+content on the device (no network code; a test checks), the same engine as B2B Exam Prep's Buddy.
 
-- **Going deeper** is the reader's choice: Ask the mentor opens the Mentor with the question, and in the editions that
-  have the connector file (not the offline one), Google AI Mode, ChatGPT or Claude opens with the question in the
-  reader's own account. Nothing is sent before a tap, and the panel says so.
+- **Going deeper** is the reader's choice. Under each answer, in the editions that have
+  `core/06b-connector-network.js` (not the offline one), the "Ask an AI" block ("Need more depth? Ask an AI:") opens
+  Google AI Mode, ChatGPT or Claude in a new tab, in the reader's own account, with the question and the board's
+  context filled in: no key, no setup, no copy and paste. Nothing is sent before a tap, and the block says so. The same
+  block sits under every Explain answer and every critique on the Mentor page. "Open the Mentor page" carries the
+  question there in every edition.
 - The bubble hides where it would be in the way: during a quiz, flashcard, mock board or scenario run, in the board
   tools, and on the Mentor page. Answers that are lists stay lists, and an answer that had to be cut ends in "…" or
   says how many more items the page has.
@@ -86,7 +90,7 @@ Self-contained HTML files for Contracting Officer Review Board preparation and b
 
 | File | Edition | For |
 |---|---|---|
-| `dist/BoardReady-Candidate-Offline.html` | Candidate, offline | The one to share widely: the candidate edition without the AI connector. The app's own code makes no network requests; the mentor answers only from the content inside it |
+| `dist/BoardReady-Candidate-Offline.html` | Candidate, offline | The one to share widely: the candidate edition without the Ask an AI links. Its own code makes no network requests (the build checks); Mentor answers only from the content inside it |
 | `dist/BoardReady-Candidate.html` | Candidate | Candidates only: study and practice, with no board room, projector, content editor, role switch or passcode |
 | `dist/BoardReady.html` | Full | Candidates, board members and facilitators |
 
@@ -238,7 +242,7 @@ candidate; the QR code alone is `handout/board-ready-qr.png` for slides and emai
 use the files. Army email blocks .html attachments, so email the Word packages in
 `dist/docx/` instead (the website's Settings page offers the same files).
 
-1. Email "1 - READ ME FIRST - How to install Board Ready.docx" with the code document for the edition you need from `dist/docx/`: "4 - BoardReady-Candidate-Offline.html.docx" to share with candidates, "3 - BoardReady-Candidate.html.docx" for the candidate edition with the AI connector, "2 - BoardReady.html.docx" for the full version. Inside the Army network the .html file itself can be shared on Teams or SharePoint; recipients click it and choose Open or Save.
+1. Email "1 - READ ME FIRST - How to install Board Ready.docx" with the code document for the edition you need from `dist/docx/`: "4 - BoardReady-Candidate-Offline.html.docx" to share with candidates, "3 - BoardReady-Candidate.html.docx" for the candidate edition with the Ask an AI buttons, "2 - BoardReady.html.docx" for the full version. Inside the Army network the .html file itself can be shared on Teams or SharePoint; recipients click it and choose Open or Save.
 2. Recipients follow READ ME FIRST: open the code document in Word, then File → Save As → Plain Text, type the file name with the quotation marks ("BoardReady-Candidate.html" or "BoardReady.html"), and choose UTF-8. That document lists the exact file size to expect.
 3. They double-click the file. The first time, it offers the guided tour. Progress is kept in that browser (when the network allows browser storage) and can always be exported to a file from Settings → Data. Notes can also be saved into the HTML file itself with Save notes.
 4. To move progress between devices with the files: Settings → Export progress file, then Import on the other device. On the website an account does this by itself.
@@ -320,18 +324,23 @@ To try accounts locally, serve the whole site folder the way GitHub Pages does, 
 B2B Exam Prep on the same origin, so the shared sign-in can be checked. A registered service worker hides a fresh build:
 unregister it and clear the site's caches between builds.
 
-## AI mentor connector
+## Mentor and "Ask an AI"
 
-The offline candidate edition has no connector at all (`build.py` leaves out `src/js/core/06b-connector-network.js`, which holds the app's only `fetch`, and refuses to build if any network call remains in that file).
+Mentor answers from the app's own content in every edition (`core/06-connector.js`, retrieval, no model). There is no
+AI setting and no key. In the full, candidate and web editions, `core/06b-connector-network.js` adds one "Ask an AI"
+block under Mentor's answers: Google AI Mode (`https://www.google.com/search?udm=50&q=`), ChatGPT
+(`https://chatgpt.com/?q=`) and Claude (`https://claude.ai/new?q=`), each opened in a new tab in the reader's own
+account with the prompt filled in. Explain sends the question with the board's context (warrant board, RFO numbering
+since 1 February 2026, name the FAR, DFARS or AFARS cite); Critique asks the AI to grade the reader's answer against
+the question, the board rubric and the app's study answer. Each prompt stays under 1,800 characters and a cut text ends
+in "…". On Android the ChatGPT and Claude buttons go through `/51C/ask-ai.html` (served from the repository's
+`src/web/root/`), a hand-off page outside both installed apps, so they open in the same in-app tab with an X as Google
+does instead of in the ChatGPT or Claude app; the AI and the prompt travel in the address's `#` part, which never
+reaches the web server.
 
-The mentor works offline by retrieving from the embedded repository. In the other two files, to get coached explanations, open Settings → AI connector and enter an endpoint:
-
-* Army chat.genai or any OpenAI-compatible service: provider "OpenAI-compatible", base URL up to `/v1`, model name, key.
-* Claude: provider "Anthropic", base URL `https://api.anthropic.com`, model, key.
-* Gemini: provider "Google Gemini", base URL `https://generativelanguage.googleapis.com`, model, key.
-
-Keys stay in that browser only and are never written into exported progress files, saved copies of the app or an account.
-The service must allow browser requests (CORS). On NIPR the connector is expected to fail; the offline mentor keeps working.
+The offline candidate edition leaves 06b out, shows no such links and says Mentor answers from the app only; `build.py`
+refuses to build it if a network call or a link to those sites remains. The old AI connector (an endpoint and key in
+Settings) is gone: each load deletes any key or endpoint a reader saved with it (`core/01-store.js`).
 
 ## Sources
 

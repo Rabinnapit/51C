@@ -533,7 +533,7 @@
         h('b', {}, 'No repository answer for this one'),
         'This scenario is in the bank as an open question. Your written answer above is the draft — take it to a mentor, and record what they tell you.')));
       card.appendChild(h('div.sc-answer-actions', {},
-        h('button.btn.sm', { type: 'button', onclick: function () { CORB.go('mentor', { critique: q.id }); } }, icon('chat'), 'Ask the mentor to critique it'),
+        h('button.btn.sm', { type: 'button', onclick: function () { CORB.go('mentor', { critique: q.id }); } }, icon('chat'), 'Ask Mentor to critique it'),
         h('button.btn.sm.ghost', { type: 'button', onclick: function () { CORB.go('library', { domain: q.domain }); } }, icon('book'), 'Related questions')));
     } else {
       card.appendChild(safe(function () { return ui.rich(text); }, h('p.pre', {}, text)));
@@ -621,7 +621,7 @@
   function metaCard(q) {
     return h('section.card.sc-side', {},
       h('div.sc-side-actions', {},
-        h('button.btn.sm.block', { type: 'button', onclick: function () { CORB.go('mentor', { critique: q.id }); } }, icon('chat'), 'Ask the mentor to critique'),
+        h('button.btn.sm.block', { type: 'button', onclick: function () { CORB.go('mentor', { critique: q.id }); } }, icon('chat'), 'Ask Mentor to critique'),
         h('button.btn.sm.ghost.block', { type: 'button', onclick: function () { CORB.go('library', { id: q.id }); } }, icon('book'), 'Open in the library')));
   }
 

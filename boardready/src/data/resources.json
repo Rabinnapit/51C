@@ -12,7 +12,7 @@
   "title": "RFO Parts and Deviations index (per-part deviation guides)",
   "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide",
   "kind": "regulation",
-  "note": "Lists every overhauled FAR part (1-19, 22-53) with issuance dates and each agency's deviation PDF (pattern AGENCY_RFO_Deviation_Part-N.pdf); pick the part, then the DoD or Army deviation before you cite.",
+  "note": "Lists every overhauled FAR part (1-19, 22-53) with issuance dates and each agency's deviation PDF (pattern AGENCY_RFO_Deviation_Part-N.pdf); pick the part, then the DoW or Army deviation before you cite.",
   "access": "public",
   "status": "ok",
   "checked_on": "2026-09-13"
@@ -75,7 +75,7 @@
   "title": "DFARS - Defense Federal Acquisition Regulation Supplement",
   "url": "https://www.acquisition.gov/dfars",
   "kind": "regulation",
-  "note": "DoD supplement; current change dated 7 May 2026. Check DFARS before answering any DoD-unique rule (Berry Amendment and the DFARS 225 foreign acquisition rules, 252 clauses). The RFO overlay for DFARS is on the DPC class-deviations page, not yet in this codified text.",
+  "note": "DoW supplement; current change dated 7 May 2026. Check DFARS before answering any DoW-unique rule (Berry Amendment and the DFARS 225 foreign acquisition rules, 252 clauses). The RFO overlay for DFARS is on the DPCAP class-deviations page, not yet in this codified text.",
   "access": "public",
   "status": "ok",
   "checked_on": "2026-09-13"
@@ -84,7 +84,7 @@
   "title": "DFARS PGI - Procedures, Guidance and Information",
   "url": "https://www.acquisition.gov/dfarspgi",
   "kind": "regulation",
-  "note": "Non-regulatory DoD procedures (change 7 May 2026). In this posted PGI the COR designation rule sits at PGI 201.602-2 (designate a COR within 3 business days of award); the 411th decks cite PGI 201.404-70(e), which does not exist on this page and would only appear in the RFO-deviation PGI 201 (Class Deviation 2026-O0002 Rev 1, 5 Aug 2026, DPC page) - unverified, confirm before citing.",
+  "note": "Non-regulatory DoW procedures (change 7 May 2026). In this posted PGI the COR designation rule sits at PGI 201.602-2 (designate a COR within 3 business days of award); the 411th decks cite PGI 201.404-70(e), which does not exist on this page and would only appear in the RFO-deviation PGI 201 (Class Deviation 2026-O0002 Rev 1, 5 Aug 2026, DPCAP page) - unverified, confirm before citing.",
   "access": "public",
   "status": "ok",
   "checked_on": "2026-09-13"
@@ -99,19 +99,19 @@
   "checked_on": "2026-09-13"
  },
  {
-  "title": "DoD Class Deviations (DPC / DARS)",
+  "title": "DoW Class Deviations (DPCAP / DARS)",
   "url": "https://www.acq.osd.mil/dpap/dars/class_deviations.html",
   "kind": "policy",
-  "note": "Master list of DoD class deviations (latest shown 2026-O0051, 11 Jun 2026), maintained by Defense Pricing, Contracting and Acquisition Policy. DPC home moved to acq.osd.mil/asda/dpc but the deviations list still lives at this URL.",
+  "note": "Master list of DoW class deviations (latest shown 2026-O0051, 11 Jun 2026), maintained by Defense Pricing, Contracting and Acquisition Policy. DPCAP home moved to acq.osd.mil/asda/dpc but the deviations list still lives at this URL.",
   "access": "public",
   "status": "ok",
   "checked_on": "2026-09-13"
  },
  {
-  "title": "DFARS Revolutionary FAR Overhaul Class Deviations (DPC)",
+  "title": "DFARS Revolutionary FAR Overhaul Class Deviations (DPCAP)",
   "url": "https://www.acq.osd.mil/dpap/dars/dfars_far_overhaul_class_deviations.html",
   "kind": "policy",
-  "note": "Index of the DoD class deviations that implement the RFO (EO 14275) across DFARS parts 201-270: per part, the deviation memo, revised DFARS text with line-out, and revised PGI text. Page last updated 9 Sep 2026. Use to confirm the DoD-specific text that overlays an overhauled FAR part.",
+  "note": "Index of the DoW class deviations that implement the RFO (EO 14275) across DFARS parts 201-270: per part, the deviation memo, revised DFARS text with line-out, and revised PGI text. Page last updated 9 Sep 2026. Use to confirm the DoW-specific text that overlays an overhauled FAR part.",
   "access": "public",
   "status": "ok",
   "checked_on": "2026-09-13"
@@ -120,7 +120,7 @@
   "title": "FAR Council (Federal Acquisition Regulatory Council)",
   "url": "https://www.acquisition.gov/far-council",
   "kind": "reference",
-  "note": "Who issues and maintains the FAR: membership is the OFPP Administrator, the GSA Administrator, the Secretary of Defense and the NASA Administrator; board questions on who owns the FAR start here.",
+  "note": "Who issues and maintains the FAR: membership is the OFPP Administrator, the GSA Administrator, the Secretary of War and the NASA Administrator; board questions on who owns the FAR start here.",
   "access": "public",
   "status": "ok",
   "checked_on": "2026-09-13"
@@ -246,7 +246,7 @@
   "title": "PIEE - Procurement Integrated Enterprise Environment",
   "url": "https://piee.eb.mil/",
   "kind": "system",
-  "note": "DoD single sign-on suite for WAWF, CORT, EDA, SPRS access and more; where invoices and receiving reports live.",
+  "note": "DoW single sign-on suite for WAWF, CORT, EDA, SPRS access and more; where invoices and receiving reports live.",
   "access": "public",
   "status": "ok",
   "checked_on": "2026-09-13"
@@ -309,7 +309,7 @@
   "title": "32 CFR Subchapter C - DoD Grant and Agreement Regulations (DoDGARs) (eCFR)",
   "url": "https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-C",
   "kind": "regulation",
-  "note": "DoD-specific grants and agreements rules (parts 21-37) for agreements officers; unaffected by the RFO.",
+  "note": "DoW-specific grants and agreements rules (parts 21-37) for agreements officers; unaffected by the RFO.",
   "access": "public",
   "status": "ok",
   "checked_on": "2026-09-13"

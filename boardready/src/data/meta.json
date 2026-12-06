@@ -8,9 +8,9 @@
     "name": "SFC Rabin Napit",
     "email": "rabin.napit.mil@army.mil"
   },
-  "version": "1.5.0",
+  "version": "1.6.0",
   "built_on": "",
-  "content_verified_on": "2026-10-29",
+  "content_verified_on": "2026-12-06",
   "next_board": "2026-10-14",
   "board_cadence": "Second Wednesday of each month",
   "disclaimer": "Training aid, not authoritative guidance. Verify every citation, threshold and local procedure against the current FAR/DFARS/AFARS on acquisition.gov, the Army Warranting Program Policy, and your Contracting & Policy office before relying on it.",
@@ -27,7 +27,8 @@
     "411th CSB Warrant Process Workflow, July 2026",
     "ACC Contracting Note 26-03, Warrant Reciprocity Guidance, May 2026",
     "VCE-Warrants User Guide, February 2025",
-    "Re-check of 29 October 2026: acquisition.gov/far-overhaul and the DPCAP class deviations page; the Army policy and AFARS on PAM were not re-checked (CAC needed)"
+    "Re-check of 29 October 2026: acquisition.gov/far-overhaul and the DPCAP class deviations page; the Army policy and AFARS on PAM were not re-checked (CAC needed)",
+    "Names re-check of 6 December 2026: B2B Exam Prep's current-name list and the FAR Council notice FAR Updates to Align with Integrity Records Transition to SAM.gov (acquisition.gov, 18 Nov 2026, read live)"
   ],
   "board_rule": {
     "week": 2,
@@ -55,8 +56,8 @@
     "base": "https://rabinnapit.github.io/51C-voices/v1/"
   },
   "buddy": {
-    "name": "Buddy",
-    "tagline": "Your study buddy"
+    "name": "Mentor",
+    "tagline": "Answers from the app"
   },
   "owner": "SFC Rabin Napit",
   "copyright": "© 2026 Rabin Napit. All rights reserved.",
@@ -72,12 +73,27 @@
       "**Not allowed without the owner's written permission:** copying or changing its code or design; putting any part of it into another app, website, course or product; hosting a copy on another website; selling it or charging for it; removing the owner's name or these terms. Fixing or adding questions with the app's own content editor, and sharing that copy inside your unit, is allowed.",
       "**Training aid only.** It is not official guidance and is not endorsed by the U.S. Army, Army Contracting Command, the 411th Contracting Support Brigade or the Department of War. Every answer shows how far to trust it; always check the official sources it links to and your Contracting & Policy office. It is provided as is, without any warranty.",
       "**Public material stays public.** The regulations, statutes and government documents it quotes are public works of the U.S. Government and remain free for everyone. The fonts are used under the SIL Open Font License.",
-      "**Your privacy.** No tracking. Without an account, your progress and notes stay in your browser or in the copy of the file you save them into. Accounts are optional, exist on the website and the installed app only, and are the same accounts as B2B Exam Prep: if you create one, with an email address and a password or with your Google account, your name, email address, study progress and notes are stored with Supabase in the United States so you can continue on any device. Signing in with Google also passes on the profile picture link that Google shares; nothing else is collected. You can delete your account at any time. If you set up the optional AI connector in an edition that has one, the questions you ask the mentor go to the service you chose, with your own key; that key and the connector's settings never go to an account. A file with notes saved inside carries those notes to anyone you give it to.",
+      "**Your privacy.** No tracking. Without an account, your progress and notes stay in your browser or in the copy of the file you save them into. Accounts are optional, exist on the website and the installed app only, and are the same accounts as B2B Exam Prep: if you create one, with an email address and a password or with your Google account, your name, email address, study progress and notes are stored with Supabase in the United States so you can continue on any device. Signing in with Google also passes on the profile picture link that Google shares; nothing else is collected. You can delete your account at any time. The Ask an AI buttons open Google AI Mode, ChatGPT or Claude in a new tab with your question filled in; nothing is sent until you tap one, and what you send there is covered by that service's own terms. A file with notes saved inside carries those notes to anyone you give it to.",
       "**Questions or permission:** email the owner at {email}."
     ],
     "agree": "Select I agree to accept these terms and start using Board Ready. If you do not agree, please close it."
   },
   "whats_new": [
+    {
+      "version": "1.6.0",
+      "date": "2026-12-06",
+      "title": "Ask Mentor, AI with one tap, Amber's voice and current names",
+      "items": [
+        "One name: the chat bubble on every page is Ask Mentor now (it was Buddy), the same Mentor as the Mentor page. It answers from the app, on your device.",
+        "Need more depth? Under every Mentor answer and critique, one tap opens Google AI Mode, ChatGPT or Claude in a new tab, in your own account, with the question already filled in: no copying and pasting. Nothing is sent until you tap one. On Android, ChatGPT and Claude now go through a short hand-off page so they open in the app's browser tab, like Google AI Mode, with the X to come back, instead of jumping to their own apps; if your phone still opens their app, tell the maintainer.",
+        "The AI connector is gone from Settings: no keys and no endpoints. If you had saved a key, the app deleted it from this device.",
+        "Amber, a natural US voice, is now the default voice, and Lively stays the default tone. The first time you tap Listen, your device's own voice reads and the app asks once whether to download Amber (about 94 MB the first time, then she works offline). Settings → Voice shows her as the default, with a Download button until she is on your device; you can still pick any other voice.",
+        "Current names throughout, as B2B Exam Prep uses them: Department of War (DoW) and Secretary of War in the app's own wording (official titles such as the DoD Source Selection Procedures and the DoD FMR keep theirs, and the glossary says both names are right at a board), WarU for DAU, ACWS for PD2, SAM.gov for FedBizOpps, beta.sam.gov and EPLS, CPARS for PPIRS, DPCAP for DPC, KO for CO, Truthful Cost or Pricing Data (TINA), acquisition-coded (AT&L) positions, and commercial products and services for commercial items.",
+        "FAPIIS is now the responsibility/qualification (R/Q) records in SAM.gov: since 17 November 2026 Government users create integrity records in SAM.gov, not CPARS.gov (FAR Council notice of 18 November 2026). The questions, games and glossary say so, and What changed has the details. FPDS keeps its name where the FAR uses it; only the old \"FPDS-NG\" is gone.",
+        "Mock board: Ask Mentor to critique now opens the board's weakest answered question with the answer you gave, instead of a session number.",
+        "The intro video (v1.3) says Ask Mentor."
+      ]
+    },
     {
       "version": "1.5.0",
       "date": "2026-12-05",

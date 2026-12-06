@@ -2,7 +2,7 @@
 <repo>/teaser/build/music_b2b.py, pure synthesis, no samples) two semitones lower: G minor rising to B flat major on
 the end card, 100 BPM (bar = 2.4 s). The Board Ready intro sits on the same bar grid on purpose, so the cue's hits
 land on its cuts too: bar 6 (14.4 s, the title card), bar 16 (38.4 s, the warrant process), bar 30 (72.0 s, the
-Arcade) and bar 43 (103.2 s, the end card); the chat section (bars 34 to 37) sits under Ask Buddy.
+Arcade) and bar 43 (103.2 s, the end card); the chat section (bars 34 to 37) sits under Ask Mentor.
 The second hit is a bar later than B2B's (bar 15): since v1.1 the class shot also picks the organization, and the
 process shot starts at 38.4 s. B2B's own file is not changed; only this copy of the cue moves.
 Usage: python music.py <out.wav>     (a few minutes)

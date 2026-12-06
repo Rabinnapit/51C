@@ -424,7 +424,7 @@
 
   function renderThresholds(pane, D, st) {
     if (!D.thresholds.length) {
-      pane.appendChild(emptyState('scale', 'No thresholds in this build', 'The threshold table appears here once the regulations module is merged. Until then read the definitions in FAR 2.101 and the DoD class deviations directly, and never quote a figure from memory in a board.', ext(HUB_URL, 'Open the FAR Overhaul hub', 'btn sm mt-4')));
+      pane.appendChild(emptyState('scale', 'No thresholds in this build', 'The threshold table appears here once the regulations module is merged. Until then read the definitions in FAR 2.101 and the DoW class deviations directly, and never quote a figure from memory in a board.', ext(HUB_URL, 'Open the FAR Overhaul hub', 'btn sm mt-4')));
       return;
     }
     var checked = CORB.get('progress.regs.checked', {}) || {};
@@ -441,7 +441,7 @@
         h('div', {},
           h('div.eyebrow', {}, 'Figures verified on'),
           h('div.rg-verify-date', {}, D.verifiedOn ? fmtDay(D.verifiedOn) : 'Date not recorded'),
-          h('p.rg-verify-text', {}, 'Every value below was read from its cited source on that date. Thresholds move: statutory inflation adjustments every five years, NDAA changes, and DoD class deviations. Confirm each figure against its cite before you rely on it in a board answer or a contract action. Rows stay marked “Verify” until you have done that yourself.'))),
+          h('p.rg-verify-text', {}, 'Every value below was read from its cited source on that date. Thresholds move: statutory inflation adjustments every five years, NDAA changes, and DoW class deviations. Confirm each figure against its cite before you rely on it in a board answer or a contract action. Rows stay marked “Verify” until you have done that yourself.'))),
       h('div.rg-verify-side', {},
         h('div.eyebrow', {}, 'Your checks'),
         progText, progBar,

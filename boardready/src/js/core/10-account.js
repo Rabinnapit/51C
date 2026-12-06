@@ -12,7 +12,7 @@
    (localStorage b2b.account {name, email, uid, access, refresh, exp, lastSync, lastLocal}; the last two are B2B's own
    sync notes and are passed through untouched). Board Ready's sync notes are in corb.sync {uid, lastSync, lastLocal}.
    What is saved: profile (name, organization, warrant class, start date), progress, the settings that are not secrets,
-   and the Arcade's best scores. The AI connector's endpoint and key and the board room passcode never leave the device.
+   and the Arcade's best scores. The board room passcode never leaves the device.
    Two rules B2B's module does not have: a save never overwrites a newer copy in the account (it is sent only if the
    account still holds the copy this device last saw; otherwise the two are combined first), and two devices that both
    changed are combined, record by record, instead of asking the reader to throw one away. */
@@ -22,7 +22,9 @@
   var SESSION = 'b2b.account', SYNC = 'corb.sync', ASK = 'corb.acctAsk', B2B_NOTES = 'corb.b2bSync', HERE = 'corb.signedHere';
   var TABLE = 'boardready_progress', ARCADE_BEST = 'boardready.arcade.v1', STATE_V = 'corb-state-1';
   var LOCAL_PROGRESS = { boards_live: 1, projector: 1 };                                             // live board-room state stays on the device
-  var LOCAL_SETTINGS = { connector: 1, boardPasscode: 1, projector: 1, termsAccepted: 1, theme: 1, voice: 1 };   // secrets and this device's own choices (a voice exists on one device only)
+  // secrets and this device's own choices (a voice exists on one device only); connector: the removed AI connector's
+  // settings, which core/01-store.js deletes on load, never travel either way
+  var LOCAL_SETTINGS = { connector: 1, boardPasscode: 1, projector: 1, termsAccepted: 1, theme: 1, voice: 1 };
   var acct = CORB.account = { error: '' };
 
   function meta() { return (CORB.DATA && CORB.DATA.meta) || {}; }

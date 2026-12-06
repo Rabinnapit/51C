@@ -29,7 +29,7 @@ LINES = [
     ("L09", "A quiz that explains every choice, right or wrong."),
     ("L10", "Then say it out loud: a timed mock board, scored on a practice rubric."),
     ("L11", "Then the Arcade: eight games on the same content. In Threshold Run, you race into the lane of the class that can sign."),
-    ("L12a", "Ask Buddy."),
+    ("L12a", "Ask Mentor."),
     ("L12b", "What goes in the warrant packet?"),
     ("L12c", "Answered from the app, on your device."),
     ("L13", "Sign in, and your progress follows you."),

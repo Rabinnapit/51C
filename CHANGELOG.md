@@ -1,5 +1,21 @@
 # Changelog
 
+## Site page, no version change (6 December 2026): Board Ready's ChatGPT and Claude links on Android
+
+Published with Board Ready 1.6.0, which drops its AI connector (no key) and puts Google AI Mode, ChatGPT and Claude
+links under every Mentor answer. In the installed app on Android, a link outside the app's scope opens in an in-app
+tab with an X back to the app, unless a native app claims the address: the ChatGPT and Claude apps do, so those links
+left Board Ready for another app. Google AI Mode already stayed in the in-app tab.
+
+- **New `src/web/root/ask-ai.html`** (served as `/51C/ask-ai.html`, outside both apps' scopes, so it opens in the
+  in-app tab). It reads `#ai=google|chatgpt|claude&q=…` from the fragment (never sent to the server), refuses any
+  other target, cuts the question to 4,000 characters and moves on with `location.replace()`. A redirect with no tap
+  stays in the tab instead of being handed to the native app. CSP `default-src 'none'`, no referrer, noindex.
+  Board Ready uses it on Android only; other systems open the AI sites directly. To be confirmed on a real phone.
+- **`src/web/sw.js` lets the page through** to the network, so this guide's service worker never answers it with
+  the guide's own page. The build id hashes data, scripts and styles, not `sw.js`, and the browser updates a service
+  worker when its bytes change, so this guide's version stays 0.35.7.
+
 ## 0.35.7 (5 December 2026): Board Ready's links open Board Ready
 
 The owner scanned Board Ready's QR code (`/51C/boardready/?install=1`) on an Android phone that has this guide

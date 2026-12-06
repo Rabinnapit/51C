@@ -21,7 +21,7 @@
   var IS = [
     ['cards', 'A study and rehearsal tool', 'The board questions from the source lists with answers, citations and a verification status, plus flashcards, a quiz, scenarios, mock boards' + (CORB.isCandidateEdition() ? ' and the Arcade.' : ' and a projector mode for group sessions.')],
     ['shield', (CORB.isWeb && CORB.isWeb()) ? 'An app, or one file' : 'One file', ((CORB.isWeb && CORB.isWeb()) ? 'No account needed; a free one keeps your progress on every device. ' : 'No account. ') + 'It works without a network connection, on a laptop or a phone' + ((CORB.isWeb && CORB.isWeb()) ? ', and installs from the website with one tap.' : '; the website version installs as an app.')],
-    CORB.buddy ? ['message', CORB.buddy.name() + ', your study buddy', 'Tap the chat bubble and ask in plain words. ' + CORB.buddy.name() + ' is not an AI: it finds the answer in the app, on your device, keeps the label that answer carries (official, AI draft, verify locally) and opens the page to read more. For more depth, one tap asks the mentor' + (CORB.hasConnector() ? ', or sends your question to an AI in your own account.' : '.')] : null
+    CORB.buddy ? ['message', 'Ask ' + CORB.buddy.name(), 'Tap the chat bubble and ask in plain words. ' + CORB.buddy.name() + ' is not an AI: it finds the answer in the app, on your device, keeps the label that answer carries (official, AI draft, verify locally) and opens the page to read more. The Mentor page also quizzes you and grades your answers.' + (CORB.hasConnector() ? ' Need more depth? One tap sends your question to Google AI Mode, ChatGPT or Claude in your own account.' : '')] : null
   ].filter(Boolean);
   var IS_NOT = [
     ['alert', 'Not authoritative guidance', 'It is a training aid built from study material. It does not state policy and it is not legal advice. The FAR, DFARS, AFARS, the Army Warranting Program Policy and your C&P office always win.'],
@@ -236,8 +236,7 @@
       acct ? ['user', 'With an account, on every device', 'Sign in at the top of the page and your progress and notes are saved to your account. They come back on any phone or computer where you sign in. It is the same account as B2B Exam Prep.'] : null,
       ['phone', acct ? 'Without one, in this browser' : 'It stays in this browser', 'Your profile, progress and notes are saved in this browser on this computer. Clearing site data, a private window or another computer starts fresh.'],
       acct ? null : ['save', 'Save notes into the file', 'Save notes writes your notes into the Board Ready file itself, so they come back even after the browser is cleared. Anyone you give that file to can read them.'],
-      ['download', 'Export is your backup', 'Settings → Your data downloads one file with your progress. Import it on another computer.' + (CORB.hasConnector() ? ' Your API key is never written to it.' : '')],
-      CORB.hasConnector() ? ['key', 'Keys are separate', 'If you set up an AI endpoint, the key stays in this browser and is left out of every file the app produces' + (acct ? ' and of your account.' : '.')] : null
+      ['download', 'Export is your backup', 'Settings → Your data downloads one file with your progress. Import it on another computer.']
     ].filter(Boolean);
     return section('data', '', 'How your progress is stored',
       [h('div.ab-data', {}, items.map(function (it) {

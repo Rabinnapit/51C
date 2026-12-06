@@ -576,7 +576,7 @@
     nodes.push(h('div.fc-back-tools', {},
       h('button.btn.sm.ghost', { onclick: function () { safe(function () { ui.noteEditor(q); }); } }, icon('note'), 'Notes'),
       h('button.btn.sm.ghost', { onclick: goto('library', { id: q.id }) }, icon('book'), 'Open in library'),
-      h('button.btn.sm.ghost', { onclick: goto('mentor', { q: str(q.question).slice(0, 200) }) }, icon('chat'), 'Ask the mentor')));
+      h('button.btn.sm.ghost', { onclick: goto('mentor', { q: str(q.question).slice(0, 200) }) }, icon('chat'), 'Ask Mentor')));
     return nodes;
   }
 

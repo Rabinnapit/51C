@@ -30,13 +30,13 @@ META = json.load(open(os.path.join(APP, "src", "data", "meta.json"), encoding="u
 TERMS = META["terms"]["version"]
 FONTS = open(os.path.join(APP, "src", "css", "00-fonts.css"), encoding="utf-8").read()
 CARDS = os.path.join(TEASER, "cards_tall" if TALL else "cards")
-ASK = "What goes in the warrant packet?"                 # the question typed to Buddy (narration L12b says it)
+ASK = "What goes in the warrant packet?"                 # the question typed to Mentor, the chat bubble (narration L12b says it)
 CITE = "FAR 6.302-1"                                     # the old citation typed into "Where did it go?" (only one responsible source: now FAR 6.103-1)
 FIND = "berry"                                           # the word typed into the question library (its official answers): the Berry Amendment question
 SEED = {"cards": int(os.environ.get("CARDS_SEED", 11)), "quiz": int(os.environ.get("QUIZ_SEED", 35)), "mock": int(os.environ.get("MOCK_SEED", 28)),
         "arcade": int(os.environ.get("ARCADE_SEED", 3))}   # what comes up at random: card Q0003, the minimum-guarantee quiz item, board question Q0130, a game that needs a lane change ("seeds" below lists others)
 
-# First visit already behind us: install page answered, intro seen, terms accepted, tour offered, Buddy's nudge spent,
+# First visit already behind us: install page answered, intro seen, terms accepted, tour offered, the Ask Mentor bubble's nudge spent,
 # the "make an account" card already shown twice. Then the virtual clock.
 INIT = r"""
 try {

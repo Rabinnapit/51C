@@ -30,6 +30,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.pathname.indexOf(ROOT) !== 0) return;                          // not this guide's folder: the app voices
   if (url.pathname.indexOf(OTHER_APP) === 0) return;                     // Board Ready's own pages and files: not this worker's
+  if (url.pathname === ROOT + 'ask-ai.html') return;                      // Board Ready's "Ask an AI" hand-off: always the network, never this guide's saved page
   if (/version\.json$/.test(url.pathname)) return;                       // always from the network
   if (/\.(mp4|webm|vtt)$/.test(url.pathname)) return;                     // the intro video streams in ranges: the browser fetches it itself
   var isPage = req.mode === 'navigate' || /\/$|\.html$/.test(url.pathname);

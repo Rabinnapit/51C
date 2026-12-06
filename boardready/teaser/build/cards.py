@@ -123,7 +123,7 @@ def cards(css, tall):
             <div class="brand" style="margin-top:{'60' if tall else '34'}px"><img class="icon" src="{ICON}" alt=""><div class="title" style="margin-top:0;{'text-align:center' if tall else 'text-align:left'}">Board Ready</div></div>
             <div class="rule"></div>
             <div class="tag">Prepare the packet.{br}Master the board.{br}<b style="color:{GOLD};font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.25em">Sign with authority.</b></div>
-            <div class="foot">Questions · flashcards · quiz{'<br>' if tall else ' · '}mock board · arcade · buddy</div></div>"""),
+            <div class="foot">Questions · flashcards · quiz{'<br>' if tall else ' · '}mock board · arcade · mentor</div></div>"""),
         "card_end": page(css, f"""<div class="card"><div class="grid"></div>
             <div class="brand" style="margin-top:{'-150' if tall else '-70'}px{';gap:28px' if tall else ''}"><img class="icon" src="{ICON}" alt="" style="{'width:190px;height:190px;border-radius:42px' if tall else 'width:150px;height:150px;border-radius:34px'}"><div class="title sm" style="margin-top:0">Board Ready</div></div>
             <div class="tag" style="margin-top:{'30' if tall else '18'}px"><b style="color:{GOLD};font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.3em">Sign with authority.</b></div>
@@ -149,7 +149,7 @@ CAPS = {
     "cap_mock":       ("Mock board", "Timed · scored on a practice rubric"),
     "cap_arcade":     ("Arcade", "Eight games on the same content"),
     "cap_run":        ("Threshold Run", "The lane of the class that can sign"),
-    "cap_buddy":      ("Ask Buddy", "Answers from the app, on your device"),
+    "cap_buddy":      ("Ask Mentor", "Answers from the app, on your device"),
     "cap_signin":     ("Sign in", "Your progress on every device"),
     "cap_phone":      ("Everywhere", "Phone · laptop · tablet · free"),
 }

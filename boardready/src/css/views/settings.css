@@ -1,4 +1,4 @@
-/* ===== v-settings: profile, appearance, voice, connector, board room, data ===== */
+/* ===== v-settings: account, profile, appearance, get the app, voice, board room, data ===== */
 .v-settings { --set-nav-w: 212px; }
 .v-settings .set-app { display: flex; flex-direction: column; gap: var(--space-5); }
 
@@ -74,23 +74,14 @@
 /* the app voices (web edition): download progress under the list, and a Remove button for each downloaded voice */
 .v-settings .set-dl { display: flex; flex-direction: column; gap: 6px; margin-top: var(--space-2); }
 .v-settings .set-dl[hidden] { display: none; }
+.v-settings .set-voice-get { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: var(--space-2); }
+.v-settings .set-voice-get[hidden] { display: none; }
 .v-settings .set-voice-manage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--space-2); }
 .v-settings .set-field > .set-more { margin-top: var(--space-2); }
 
-/* ---- connector ---- */
-.v-settings .set-key-note { max-width: 90ch; }
-.v-settings .set-preset-row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3) var(--space-4); border-radius: var(--r-lg); background: var(--accent-2-soft); border: 1px solid color-mix(in srgb, var(--accent-2) 32%, transparent); }
-.v-settings .set-preset { flex: none; }
-.v-settings .set-preset-row .muted { flex: 1 1 300px; }
-.v-settings .set-key-row { display: flex; gap: 8px; align-items: center; }
-.v-settings .set-key-input { flex: 1 1 auto; font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .04em; }
-.v-settings .set-key-eye { flex: none; }
-.v-settings .set-headers { font-family: var(--font-mono); font-size: var(--fs-xs); min-height: 76px; }
-.v-settings .set-headers.invalid { border-color: var(--danger); }
-.v-settings .set-conn-status { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--muted); }
+/* ---- status dot (board room passcode) ---- */
 .v-settings .set-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--muted-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--muted-2) 20%, transparent); }
 .v-settings .set-dot.ok { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
-.v-settings .set-conn-result:empty { display: none; }
 
 /* ---- board room ---- */
 .v-settings .set-pass-state { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--ink-2); }

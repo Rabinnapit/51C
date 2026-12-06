@@ -611,7 +611,8 @@ R(f"  coverage: {sum(_cov.values())} rows checked, missing {_missing}, answers t
 # ---------------- dated content patches (tools/content_patches.py) ----------------
 sys.path.insert(0, str(APP / "tools"))
 import content_patches
-content_patches.apply({"regulations": regulations, "glossary": glossary, "primers": primers, "resources": resources})
+content_patches.apply({"regulations": regulations, "glossary": glossary, "primers": primers, "resources": resources,
+                       "questions": questions, "mcq": mcq, "games": games, "process": process, "rubric_board": rubric_board})
 R("  content patches applied: " + ", ".join(fn.__name__ for fn in content_patches.PATCHES))
 
 # ---------------- write ----------------
