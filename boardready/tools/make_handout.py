@@ -125,7 +125,7 @@ edge = shutil.which("msedge") or next((p for p in [r"C:\Program Files (x86)\Micr
                                                     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"] if Path(p).exists()), None)
 if edge:
     pdf = OUT / "Board_Ready_Install_Sheet.pdf"
-    with tempfile.TemporaryDirectory() as profile:   # its own profile, so it works while Edge is open
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:   # its own profile, so it works while Edge is open (it may leave crash-report files behind)
         subprocess.run([edge, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}", "--no-pdf-header-footer",
                         f"--print-to-pdf={pdf}", html_file.as_uri()], check=False, capture_output=True, timeout=120)
     print("printed", pdf.relative_to(ROOT) if pdf.exists() else "nothing: open the HTML sheet and print it to PDF")
