@@ -10,7 +10,7 @@
   },
   "version": "1.6.0",
   "built_on": "",
-  "content_verified_on": "2026-12-06",
+  "content_verified_on": "2026-12-11",
   "next_board": "2026-10-14",
   "board_cadence": "Second Wednesday of each month",
   "disclaimer": "Training aid, not authoritative guidance. Verify every citation, threshold and local procedure against the current FAR/DFARS/AFARS on acquisition.gov, the Army Warranting Program Policy, and your Contracting & Policy office before relying on it.",
@@ -28,7 +28,8 @@
     "ACC Contracting Note 26-03, Warrant Reciprocity Guidance, May 2026",
     "VCE-Warrants User Guide, February 2025",
     "Re-check of 29 October 2026: acquisition.gov/far-overhaul and the DPCAP class deviations page; the Army policy and AFARS on PAM were not re-checked (CAC needed)",
-    "Names re-check of 6 December 2026: B2B Exam Prep's current-name list and the FAR Council notice FAR Updates to Align with Integrity Records Transition to SAM.gov (acquisition.gov, 18 Nov 2026, read live)"
+    "Names re-check of 6 December 2026: B2B Exam Prep's current-name list and the FAR Council notice FAR Updates to Align with Integrity Records Transition to SAM.gov (acquisition.gov, 18 Nov 2026, read live)",
+    "Re-check of 11 December 2026: every RFO FAR part page the app cites (re-downloaded; links unchanged), the Federal Register for FAR and DFARS rules since 20 November 2026 (none), and the thresholds table against current text (all unchanged)"
   ],
   "board_rule": {
     "week": 2,

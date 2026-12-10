@@ -1,5 +1,18 @@
 # Changelog
 
+## Content date, no version change (11 December 2026): Board Ready verified 11 December 2026
+
+A currency check of both apps found no FAR, DFARS or threshold change since the last checks (B2B Exam Prep 28 November,
+Board Ready 6 December): the RFO part pages both apps cite were downloaded again and the citation link files came out
+unchanged, the Federal Register shows no FAR or DFARS rule since 20 November 2026, and every threshold matches current
+text. Board Ready's dates now say so.
+
+- `boardready/src/data/meta.json`: `content_verified_on` 2026-12-11, and a source line for the 11 December re-check.
+- `boardready/src/data/regulations.json`: `verified_on` 2026-12-11 (it still said 29 October although the thresholds
+  had been re-checked since).
+- Watch: the Prompt Payment rate (4.75%, July to December 2026) needs Treasury's January 2027 rate once published, in
+  both apps; the FY2027 NDAA is not law yet; the DPCAP class deviation pages could not be read live this time.
+
 ## Site page, no version change (6 December 2026): Board Ready's ChatGPT and Claude links on Android
 
 Published with Board Ready 1.6.0, which drops its AI connector (no key) and puts Google AI Mode, ChatGPT and Claude
