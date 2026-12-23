@@ -1,5 +1,19 @@
 # Changelog
 
+## New app in this repository, no version change (23 December 2026): Battle Staff Prep
+
+`battlestaff/` is a study app for the Army Battle Staff NCO Course, served at `/51C/battlestaff/`. B2B Exam Prep and
+Board Ready keep their versions and their content.
+
+- **`battlestaff/site/`** is the whole app: plain files, no build step, no outside requests. The study content is JSON in
+  `battlestaff/site/data/`; an edit pushed to `main` shows the next time someone opens the page.
+- **`battlestaff/tests/`**: `unit.mjs` checks the content and the study plan and runs before every publish, so a broken
+  edit stops the publish instead of reaching the site. `e2e.mjs` drives a real browser.
+- **`.github/workflows/pages.yml`** runs that check and copies the site into `docs/battlestaff`.
+- **`src/web/sw.js` leaves `battlestaff/` alone**, as it does `boardready/`. This guide's worker covers all of `/51C/`,
+  and without the change it kept its own copy of the new app's files and served them first, so study content would have
+  gone stale. The build id does not hash `sw.js`, so this guide's version stays 0.35.7.
+
 ## Content date, no version change (11 December 2026): Board Ready verified 11 December 2026
 
 A currency check of both apps found no FAR, DFARS or threshold change since the last checks (B2B Exam Prep 28 November,

@@ -1,0 +1,890 @@
+[
+ {
+  "id": "c_grd1",
+  "l": "grd",
+  "f": "The five graded events",
+  "b": "SAR, SAE, G&O, COA sketch, PO&A"
+ },
+ {
+  "id": "c_grd2",
+  "l": "grd",
+  "f": "The four course modules",
+  "b": "Foundations; mission command; MDMP; combined arms rehearsal"
+ },
+ {
+  "id": "c_grd3",
+  "l": "grd",
+  "f": "ISAP",
+  "b": "Individual Student Assessment Plan. Your class's weights, standards and retest rules."
+ },
+ {
+  "id": "c_grd4",
+  "l": "grd",
+  "f": "ASI awarded for the course",
+  "b": "2S, battle staff NCO"
+ },
+ {
+  "id": "c_ops1",
+  "l": "ops",
+  "f": "Multidomain operations (one sentence)",
+  "b": "Combined arms use of joint and Army capabilities to create and exploit relative advantages that achieve objectives, defeat enemy forces and consolidate gains for the joint force commander."
+ },
+ {
+  "id": "c_ops2",
+  "l": "ops",
+  "f": "Four tenets",
+  "b": "Agility, convergence, endurance, depth (ACED)"
+ },
+ {
+  "id": "c_ops3",
+  "l": "ops",
+  "f": "Five domains",
+  "b": "Land, maritime, air, space, cyberspace"
+ },
+ {
+  "id": "c_ops4",
+  "l": "ops",
+  "f": "Three dimensions",
+  "b": "Physical, information, human"
+ },
+ {
+  "id": "c_ops5",
+  "l": "ops",
+  "f": "Three strategic contexts",
+  "b": "Competition below armed conflict, crisis, armed conflict"
+ },
+ {
+  "id": "c_ops6",
+  "l": "ops",
+  "f": "Five dynamics of combat power",
+  "b": "Leadership, firepower, information, mobility, survivability"
+ },
+ {
+  "id": "c_ops7",
+  "l": "ops",
+  "f": "Six warfighting functions",
+  "b": "Command and control, movement and maneuver, intelligence, fires, sustainment, protection"
+ },
+ {
+  "id": "c_ops8",
+  "l": "ops",
+  "f": "METT-TC (I)",
+  "b": "Mission, enemy, terrain and weather, troops and support available, time available, civil considerations, informational considerations"
+ },
+ {
+  "id": "c_ops9",
+  "l": "ops",
+  "f": "PMESII-PT",
+  "b": "Political, military, economic, social, information, infrastructure, physical environment, time"
+ },
+ {
+  "id": "c_ops10",
+  "l": "ops",
+  "f": "Nine principles of war (MOOSE MUSS)",
+  "b": "Mass, objective, offensive, security, economy of force, maneuver, unity of command, surprise, simplicity"
+ },
+ {
+  "id": "c_ops11",
+  "l": "ops",
+  "f": "Operational framework",
+  "b": "Assigned areas; deep, close and rear operations; main effort, supporting effort, reserve"
+ },
+ {
+  "id": "c_ops12",
+  "l": "ops",
+  "f": "Two imperatives reworded in March 2025",
+  "b": "\"Protect against constant observation and all forms of enemy contact\" and \"Make initial contact with sensors, unmanned systems, or the smallest element possible\""
+ },
+ {
+  "id": "c_ops13",
+  "l": "ops",
+  "f": "Convergence, in plain words",
+  "b": "Hit a combination of objectives with capabilities from several domains and echelons at the right time."
+ },
+ {
+  "id": "c_tac1",
+  "l": "tac",
+  "f": "Four offensive operations",
+  "b": "Movement to contact, attack, exploitation, pursuit"
+ },
+ {
+  "id": "c_tac2",
+  "l": "tac",
+  "f": "Three defensive operations",
+  "b": "Area defense, mobile defense, retrograde"
+ },
+ {
+  "id": "c_tac3",
+  "l": "tac",
+  "f": "Three variations of retrograde",
+  "b": "Delay, withdraw, retire"
+ },
+ {
+  "id": "c_tac4",
+  "l": "tac",
+  "f": "Forms of maneuver (2023)",
+  "b": "Envelopment, frontal assault, infiltration, penetration, turning movement"
+ },
+ {
+  "id": "c_tac5",
+  "l": "tac",
+  "f": "Characteristics of the offense",
+  "b": "Audacity, concentration, surprise, tempo"
+ },
+ {
+  "id": "c_tac6",
+  "l": "tac",
+  "f": "Characteristics of the defense",
+  "b": "Disruption, flexibility, maneuver, mass and concentration, operations in depth, preparation, security"
+ },
+ {
+  "id": "c_tac7",
+  "l": "tac",
+  "f": "Seize",
+  "b": "Take possession of a designated area by overwhelming force"
+ },
+ {
+  "id": "c_tac8",
+  "l": "tac",
+  "f": "Secure",
+  "b": "Prevent a unit, facility or location from being damaged or destroyed by enemy action"
+ },
+ {
+  "id": "c_tac9",
+  "l": "tac",
+  "f": "Retain",
+  "b": "Prevent enemy occupation or use of terrain you control"
+ },
+ {
+  "id": "c_tac10",
+  "l": "tac",
+  "f": "Occupy",
+  "b": "Move into an area to control it, without enemy opposition"
+ },
+ {
+  "id": "c_tac11",
+  "l": "tac",
+  "f": "Clear",
+  "b": "Eliminate all enemy forces within an assigned area"
+ },
+ {
+  "id": "c_tac12",
+  "l": "tac",
+  "f": "Fix",
+  "b": "Prevent the enemy from moving any part of a force from a location for a set period"
+ },
+ {
+  "id": "c_tac13",
+  "l": "tac",
+  "f": "Block",
+  "b": "Deny the enemy access to an area, or stop an advance in a direction or along an avenue of approach"
+ },
+ {
+  "id": "c_tac14",
+  "l": "tac",
+  "f": "Turn",
+  "b": "Force the enemy from one avenue of approach or mobility corridor to another"
+ },
+ {
+  "id": "c_tac15",
+  "l": "tac",
+  "f": "Disrupt",
+  "b": "Upset formation or tempo, interrupt a timetable, or make the enemy commit early or piecemeal"
+ },
+ {
+  "id": "c_tac16",
+  "l": "tac",
+  "f": "Canalize",
+  "b": "Restrict enemy movement to a narrow zone"
+ },
+ {
+  "id": "c_tac17",
+  "l": "tac",
+  "f": "Contain",
+  "b": "Stop, hold or surround enemy forces so they cannot withdraw any part for use elsewhere"
+ },
+ {
+  "id": "c_tac18",
+  "l": "tac",
+  "f": "Destroy, neutralize, suppress",
+  "b": "Destroy: combat-ineffective until reconstituted. Neutralize: cannot interfere with a particular operation. Suppress: temporarily degraded."
+ },
+ {
+  "id": "c_tac19",
+  "l": "tac",
+  "f": "Support by fire and attack by fire",
+  "b": "Support by fire helps another force maneuver. Attack by fire engages from a distance with no force closing."
+ },
+ {
+  "id": "c_tac20",
+  "l": "tac",
+  "f": "Follow and assume, follow and support",
+  "b": "Assume: ready to take over the lead's mission. Support: performs tasks that help the lead keep going."
+ },
+ {
+  "id": "c_tac21",
+  "l": "tac",
+  "f": "Screen, guard, cover",
+  "b": "Screen: early warning. Guard: fights to gain time, depends on the main body. Cover: fights independently of the main body."
+ },
+ {
+  "id": "c_tac22",
+  "l": "tac",
+  "f": "Forms of contact",
+  "b": "Visual, direct, indirect, non-hostile, obstacle, aerial, CBRN, electromagnetic, influence"
+ },
+ {
+  "id": "c_sym1",
+  "l": "sym",
+  "f": "Four frames",
+  "b": "Rectangle friendly, diamond hostile, square neutral, quatrefoil unknown"
+ },
+ {
+  "id": "c_sym2",
+  "l": "sym",
+  "f": "Dashed frame",
+  "b": "Planned, anticipated or suspected"
+ },
+ {
+  "id": "c_sym3",
+  "l": "sym",
+  "f": "Text positions on a unit symbol",
+  "b": "Lower left: own unit. Lower right: higher. Upper right: (+), (-) or (±)."
+ },
+ {
+  "id": "c_sym4",
+  "l": "sym",
+  "f": "Task force mark",
+  "b": "Bracket on top of the frame around the echelon mark"
+ },
+ {
+  "id": "c_sym5",
+  "l": "sym",
+  "f": "Echelon marks, squad to brigade",
+  "b": "●, ●●, ●●●, I, II, III, X"
+ },
+ {
+  "id": "c_sym6",
+  "l": "sym",
+  "f": "Overlay marginal data",
+  "b": "Title and objective, date-time group, map reference, author, legend, classification, register marks"
+ },
+ {
+  "id": "c_sym7",
+  "l": "sym",
+  "f": "What each boundary needs",
+  "b": "A line, an echelon mark in the line, and each unit's name on its own side"
+ },
+ {
+  "id": "c_sym8",
+  "l": "sym",
+  "f": "Overlay colors",
+  "b": "Friendly blue or black, enemy red, obstacles green, unknown yellow"
+ },
+ {
+  "id": "c_sym9",
+  "l": "sym",
+  "f": "FSCL, CFL, RFL",
+  "b": "FSCL: short of it the ground commander controls attacks; beyond it, inform affected commanders. CFL: conventional surface fires beyond it need no extra coordination. RFL: no fires across it between converging forces without coordination."
+ },
+ {
+  "id": "c_sym10",
+  "l": "sym",
+  "f": "NFA, RFA, FFA",
+  "b": "No fires in it (with limited exceptions); fires restricted to stated conditions; fires allowed without extra coordination"
+ },
+ {
+  "id": "c_mcc1",
+  "l": "mcc",
+  "f": "Seven principles of mission command",
+  "b": "Competence, mutual trust, shared understanding, commander's intent, mission orders, disciplined initiative, risk acceptance"
+ },
+ {
+  "id": "c_mcc2",
+  "l": "mcc",
+  "f": "Commander's intent: three parts",
+  "b": "Purpose, key tasks, conditions that define the end state"
+ },
+ {
+  "id": "c_mcc3",
+  "l": "mcc",
+  "f": "C2 system, July 2026",
+  "b": "People, processes, data and networks, C2 nodes"
+ },
+ {
+  "id": "c_mcc4",
+  "l": "mcc",
+  "f": "Mission orders",
+  "b": "Directives that stress results to attain, not how to attain them"
+ },
+ {
+  "id": "c_mcc5",
+  "l": "mcc",
+  "f": "Disciplined initiative",
+  "b": "Acting within the intent when orders no longer fit or a threat or opportunity appears"
+ },
+ {
+  "id": "c_mcc6",
+  "l": "mcc",
+  "f": "From data to understanding",
+  "b": "Data, information, knowledge, understanding. Processing, analysis and judgment move you up each level."
+ },
+ {
+  "id": "c_mcc7",
+  "l": "mcc",
+  "f": "Commander's activities",
+  "b": "Understand, visualize, describe, direct, lead, assess"
+ },
+ {
+  "id": "c_mcc8",
+  "l": "mcc",
+  "f": "Mission command or command and control?",
+  "b": "C2 is the function. Mission command is the Army's approach to it."
+ },
+ {
+  "id": "c_stf1",
+  "l": "stf",
+  "f": "Running estimate contents",
+  "b": "Facts, assumptions, friendly status, enemy activity and capabilities, civil considerations, conclusions and recommendations"
+ },
+ {
+  "id": "c_stf2",
+  "l": "stf",
+  "f": "Running estimate written format",
+  "b": "Situation and considerations, mission, COAs, analysis, comparison, recommendation and conclusions"
+ },
+ {
+  "id": "c_stf3",
+  "l": "stf",
+  "f": "Three tasks of the staff",
+  "b": "Support the commander; assist subordinate units; inform units and organizations outside the headquarters"
+ },
+ {
+  "id": "c_stf4",
+  "l": "stf",
+  "f": "S-1 through S-9 (battalion or brigade)",
+  "b": "S-1 personnel, S-2 intelligence, S-3 operations, S-4 logistics, S-6 signal, S-9 civil affairs operations"
+ },
+ {
+  "id": "c_stf5",
+  "l": "stf",
+  "f": "Three integrating cells and their horizons",
+  "b": "Current operations: short. Future operations: mid. Plans: long."
+ },
+ {
+  "id": "c_stf6",
+  "l": "stf",
+  "f": "Battle rhythm",
+  "b": "A deliberate cycle of command, staff and unit activities that synchronizes current and future operations"
+ },
+ {
+  "id": "c_stf7",
+  "l": "stf",
+  "f": "DA Form 1594",
+  "b": "Daily Staff Journal or Duty Officer's Log"
+ },
+ {
+  "id": "c_stf8",
+  "l": "stf",
+  "f": "Personal staff examples",
+  "b": "Chaplain, staff judge advocate, inspector general, public affairs officer. Direct access to the commander."
+ },
+ {
+  "id": "c_prc1",
+  "l": "prc",
+  "f": "Operations process",
+  "b": "Plan, prepare, execute, assess"
+ },
+ {
+  "id": "c_prc2",
+  "l": "prc",
+  "f": "Five integrating processes",
+  "b": "IPOE, information collection, targeting, risk management, knowledge management"
+ },
+ {
+  "id": "c_prc3",
+  "l": "prc",
+  "f": "Six continuing activities",
+  "b": "Liaison, information collection, security operations, protection, terrain management, airspace control"
+ },
+ {
+  "id": "c_prc4",
+  "l": "prc",
+  "f": "CCIR",
+  "b": "PIR (enemy and environment) plus FFIR (friendly). Approved by the commander, tied to decisions."
+ },
+ {
+  "id": "c_prc5",
+  "l": "prc",
+  "f": "EEFI",
+  "b": "Friendly information to protect. Not part of CCIR."
+ },
+ {
+  "id": "c_prc6",
+  "l": "prc",
+  "f": "D3A",
+  "b": "Decide, detect, deliver, assess"
+ },
+ {
+  "id": "c_prc7",
+  "l": "prc",
+  "f": "HVT and HPT",
+  "b": "HVT: the enemy needs it. HPT: an HVT we must hit for our COA to succeed."
+ },
+ {
+  "id": "c_prc8",
+  "l": "prc",
+  "f": "NAI and TAI",
+  "b": "NAI: look here. TAI: shoot here."
+ },
+ {
+  "id": "c_prc9",
+  "l": "prc",
+  "f": "LTIOV",
+  "b": "Latest time information is of value. After this, the answer no longer supports the decision."
+ },
+ {
+  "id": "c_prc10",
+  "l": "prc",
+  "f": "Knowledge management steps",
+  "b": "Assess, design, develop, pilot, implement"
+ },
+ {
+  "id": "c_rsk1",
+  "l": "rsk",
+  "f": "Five steps of risk management",
+  "b": "Identify hazards; assess hazards; develop controls and make risk decisions; implement controls; supervise and evaluate"
+ },
+ {
+  "id": "c_rsk2",
+  "l": "rsk",
+  "f": "Probability levels",
+  "b": "Frequent, likely, occasional, seldom, unlikely"
+ },
+ {
+  "id": "c_rsk3",
+  "l": "rsk",
+  "f": "Severity levels",
+  "b": "Catastrophic, critical, moderate, negligible"
+ },
+ {
+  "id": "c_rsk4",
+  "l": "rsk",
+  "f": "The only cells that are extremely high",
+  "b": "Catastrophic with frequent or likely; critical with frequent"
+ },
+ {
+  "id": "c_rsk5",
+  "l": "rsk",
+  "f": "Residual risk",
+  "b": "Risk that remains after controls. Its level sets who may accept it."
+ },
+ {
+  "id": "c_rsk6",
+  "l": "rsk",
+  "f": "Risk worksheet",
+  "b": "DD Form 2977"
+ },
+ {
+  "id": "c_pln1",
+  "l": "pln",
+  "f": "Seven steps of MDMP",
+  "b": "Receipt of mission; mission analysis; COA development; COA analysis; COA comparison; COA approval; orders production, dissemination and transition"
+ },
+ {
+  "id": "c_pln2",
+  "l": "pln",
+  "f": "Receipt of mission: six actions",
+  "b": "Alert the staff; gather the tools; update running estimates; conduct initial assessment; issue commander's initial guidance; issue WARNORD 1"
+ },
+ {
+  "id": "c_pln3",
+  "l": "pln",
+  "f": "WARNORDs 1, 2 and 3 follow which steps?",
+  "b": "1: receipt of mission. 2: mission analysis. 3: COA approval."
+ },
+ {
+  "id": "c_pln4",
+  "l": "pln",
+  "f": "One-third, two-thirds rule",
+  "b": "Headquarters uses one third of available time; subordinates get two thirds"
+ },
+ {
+  "id": "c_pln5",
+  "l": "pln",
+  "f": "Parallel, collaborative, distributed planning",
+  "b": "Parallel: echelons plan at the same time. Collaborative: they plan together. Distributed: they plan from different places."
+ },
+ {
+  "id": "c_pln6",
+  "l": "pln",
+  "f": "Ways to shorten MDMP",
+  "b": "More commander involvement, directive guidance, fewer COAs, parallel and collaborative planning, use of LNOs"
+ },
+ {
+  "id": "c_pln7",
+  "l": "pln",
+  "f": "Eight troop leading procedures",
+  "b": "Receive the mission; issue a WARNORD; make a tentative plan; initiate movement; conduct reconnaissance; complete the plan; issue the order; supervise and refine"
+ },
+ {
+  "id": "c_pln8",
+  "l": "pln",
+  "f": "Seven steps of the joint planning process",
+  "b": "Planning initiation; mission analysis; COA development; COA analysis and war-gaming; COA comparison; COA approval; plan or order development"
+ },
+ {
+  "id": "c_pln9",
+  "l": "pln",
+  "f": "Typical split of the headquarters' planning time",
+  "b": "A common rule of thumb: mission analysis 30%, COA development 20%, analysis, comparison and decision 30%, orders production 20%"
+ },
+ {
+  "id": "c_ipe1",
+  "l": "ipe",
+  "f": "Four steps of IPOE",
+  "b": "Define the operational environment; describe environmental effects on operations; evaluate the threat; determine threat COAs"
+ },
+ {
+  "id": "c_ipe2",
+  "l": "ipe",
+  "f": "OAKOC",
+  "b": "Observation and fields of fire, avenues of approach, key terrain, obstacles, cover and concealment"
+ },
+ {
+  "id": "c_ipe3",
+  "l": "ipe",
+  "f": "ASCOPE",
+  "b": "Areas, structures, capabilities, organizations, people, events"
+ },
+ {
+  "id": "c_ipe4",
+  "l": "ipe",
+  "f": "MCOO",
+  "b": "Modified combined obstacle overlay. Step 2. Shows how terrain affects movement."
+ },
+ {
+  "id": "c_ipe5",
+  "l": "ipe",
+  "f": "Situation template",
+  "b": "One threat COA drawn on this terrain and time"
+ },
+ {
+  "id": "c_ipe6",
+  "l": "ipe",
+  "f": "Event template and event matrix",
+  "b": "Template: NAIs that tell threat COAs apart. Matrix: indicators and times for each NAI."
+ },
+ {
+  "id": "c_ipe7",
+  "l": "ipe",
+  "f": "Tests for a threat COA",
+  "b": "Suitable, feasible, acceptable, unique, consistent with how the threat fights"
+ },
+ {
+  "id": "c_ipe8",
+  "l": "ipe",
+  "f": "Area of influence, area of interest",
+  "b": "Influence: where you can directly affect operations. Interest: larger, everything that could affect your mission."
+ },
+ {
+  "id": "c_ipe9",
+  "l": "ipe",
+  "f": "Restricted and severely restricted terrain",
+  "b": "Restricted: slows formations. Severely restricted: needs mobility effort to cross in formation."
+ },
+ {
+  "id": "c_man1",
+  "l": "man",
+  "f": "Specified, implied, essential",
+  "b": "Specified: written in the order. Implied: not written but required. Essential: must be done to accomplish the mission."
+ },
+ {
+  "id": "c_man2",
+  "l": "man",
+  "f": "Constraint",
+  "b": "A restriction from higher that dictates an action or inaction"
+ },
+ {
+  "id": "c_man3",
+  "l": "man",
+  "f": "Two tests of an assumption",
+  "b": "Likely to be true; necessary to continue planning"
+ },
+ {
+  "id": "c_man4",
+  "l": "man",
+  "f": "Mission statement",
+  "b": "Who, what (task), when, where, why (purpose). Not how."
+ },
+ {
+  "id": "c_man5",
+  "l": "man",
+  "f": "Problem statement",
+  "b": "What keeps the force from getting from the current state to the desired end state"
+ },
+ {
+  "id": "c_man6",
+  "l": "man",
+  "f": "Key outputs of mission analysis",
+  "b": "Problem and mission statements, initial intent, planning guidance, CCIR and EEFI, updated IPOE and estimates, assumptions, evaluation criteria, WARNORD 2"
+ },
+ {
+  "id": "c_man7",
+  "l": "man",
+  "f": "Why set evaluation criteria early?",
+  "b": "To remove bias before results are known, and to tell the war-game recorder what data to capture"
+ },
+ {
+  "id": "c_man8",
+  "l": "man",
+  "f": "Mission analysis brief: core content",
+  "b": "Higher's mission and intent (two up), IPOE, tasks, facts, assumptions, constraints, forces and shortfalls, risk, CCIR and EEFI, timeline, proposed problem and mission statements"
+ },
+ {
+  "id": "c_coa1",
+  "l": "coa",
+  "f": "FASDC",
+  "b": "Feasible, acceptable, suitable, distinguishable, complete"
+ },
+ {
+  "id": "c_coa2",
+  "l": "coa",
+  "f": "Steps of COA development",
+  "b": "Assess relative combat power; generate options; array forces; develop a broad concept; assign headquarters; prepare statements and sketches; brief; select or modify"
+ },
+ {
+  "id": "c_coa3",
+  "l": "coa",
+  "f": "Planning ratios (friendly to enemy)",
+  "b": "Delay 1:6. Defend prepared 1:3. Defend hasty 1:2.5. Attack prepared 3:1. Attack hasty 2.5:1. Counterattack a flank 1:1."
+ },
+ {
+  "id": "c_coa4",
+  "l": "coa",
+  "f": "What a COA sketch must show",
+  "b": "Boundaries, LD and phase lines, axes, recon and security, AAs, BPs and objectives, task graphics and obstacles, fire support measures, main effort, command posts, enemy, population centers"
+ },
+ {
+  "id": "c_coa5",
+  "l": "coa",
+  "f": "What a COA statement covers",
+  "b": "Mission and intent, concept, main and supporting efforts by phase, schemes of support, task and purpose for each unit and reserve, C2, decision support, risk"
+ },
+ {
+  "id": "c_coa6",
+  "l": "coa",
+  "f": "One-line effort format",
+  "b": "\"The main effort, [unit], [task] [objective] in order to [purpose].\""
+ },
+ {
+  "id": "c_wgm1",
+  "l": "wgm",
+  "f": "War-game cycle",
+  "b": "Action, reaction, counteraction"
+ },
+ {
+  "id": "c_wgm2",
+  "l": "wgm",
+  "f": "Belt, avenue in depth, box",
+  "b": "Belt: slices across the area. Avenue: one route start to finish. Box: one critical event in detail."
+ },
+ {
+  "id": "c_wgm3",
+  "l": "wgm",
+  "f": "Eight war-game steps",
+  "b": "Gather tools; list friendly forces; list assumptions; list critical events and decision points; select method; select recording technique; war-game and assess; brief (optional)"
+ },
+ {
+  "id": "c_wgm4",
+  "l": "wgm",
+  "f": "Four war-game rules",
+  "b": "Stay objective; record advantages and disadvantages as they appear; keep testing FASDC; do not compare COAs yet"
+ },
+ {
+  "id": "c_wgm5",
+  "l": "wgm",
+  "f": "Critical event",
+  "b": "One that directly influences mission accomplishment, such as commitment of the enemy reserve or a passage of lines"
+ },
+ {
+  "id": "c_wgm6",
+  "l": "wgm",
+  "f": "Commander's choices at COA approval",
+  "b": "Approve, approve with changes, or reject all and restart COA development"
+ },
+ {
+  "id": "c_wgm7",
+  "l": "wgm",
+  "f": "Outputs of COA analysis",
+  "b": "Refined COAs, potential decision points, war-game results, initial assessment measures, updated estimates and assumptions"
+ },
+ {
+  "id": "c_ord1",
+  "l": "ord",
+  "f": "Five paragraphs",
+  "b": "Situation, mission, execution, sustainment, command and signal"
+ },
+ {
+  "id": "c_ord2",
+  "l": "ord",
+  "f": "Annexes A to F",
+  "b": "A Task Organization, B Intelligence, C Operations, D Fires, E Protection, F Sustainment"
+ },
+ {
+  "id": "c_ord3",
+  "l": "ord",
+  "f": "Annexes G to M",
+  "b": "G Engineer, H Signal, I Air Defense (new in 2024), J Public Affairs, K Civil Affairs Operations, L Information Collection, M Assessment"
+ },
+ {
+  "id": "c_ord4",
+  "l": "ord",
+  "f": "Annexes P to S",
+  "b": "P Host-Nation Support, Q Knowledge Management, R Reports, S Special Technical Operations"
+ },
+ {
+  "id": "c_ord5",
+  "l": "ord",
+  "f": "Annexes U, V, W, Z",
+  "b": "U Inspector General, V Interagency Coordination, W Operational Contract Support, Z Distribution"
+ },
+ {
+  "id": "c_ord6",
+  "l": "ord",
+  "f": "Attachment levels",
+  "b": "Annex (letter), appendix (number), tab (letter), exhibit (number)"
+ },
+ {
+  "id": "c_ord7",
+  "l": "ord",
+  "f": "Reconciliation and crosswalk",
+  "b": "Reconciliation: internal, base order and attachments agree. Crosswalk: external, agree with higher and adjacent orders."
+ },
+ {
+  "id": "c_ord8",
+  "l": "ord",
+  "f": "OPCON and TACON",
+  "b": "OPCON: organize, assign tasks, designate objectives. TACON: detailed direction and control of movement or maneuver for a mission."
+ },
+ {
+  "id": "c_ord9",
+  "l": "ord",
+  "f": "Four Army support relationships",
+  "b": "Direct support, reinforcing, general support-reinforcing, general support"
+ },
+ {
+  "id": "c_ord10",
+  "l": "ord",
+  "f": "Coordinating instructions",
+  "b": "Apply to two or more units and are not already in the SOP"
+ },
+ {
+  "id": "c_ord11",
+  "l": "ord",
+  "f": "\"Omitted\" and \"No change\"",
+  "b": "Omitted: attachment not needed. No change: FRAGORD paragraph that stays the same."
+ },
+ {
+  "id": "c_brf1",
+  "l": "brf",
+  "f": "Four types of briefing",
+  "b": "Information, decision, mission, staff"
+ },
+ {
+  "id": "c_brf2",
+  "l": "brf",
+  "f": "Decision brief flow",
+  "b": "Opening with problem and recommendation; facts and assumptions; options, analysis, comparison; restate recommendation and ask for a decision"
+ },
+ {
+  "id": "c_brf3",
+  "l": "brf",
+  "f": "Four steps of briefing",
+  "b": "Plan, prepare, execute, assess"
+ },
+ {
+  "id": "c_car1",
+  "l": "car",
+  "f": "Confirmation brief and backbrief",
+  "b": "Confirmation: right after the order, \"here is what I understood.\" Backbrief: after planning, \"here is how I will do it.\""
+ },
+ {
+  "id": "c_car2",
+  "l": "car",
+  "f": "Rehearsal types",
+  "b": "Backbrief, combined arms, support, battle drill or SOP. A confirmation brief is often grouped with them."
+ },
+ {
+  "id": "c_car3",
+  "l": "car",
+  "f": "Two parts of a rehearsal script",
+  "b": "Agenda and response sequence (who speaks, in what order)"
+ },
+ {
+  "id": "c_car4",
+  "l": "car",
+  "f": "Seven-line CAR brief",
+  "b": "Who; where; task and purpose; actions and trigger; coordination; reports; end posture"
+ },
+ {
+  "id": "c_exe1",
+  "l": "exe",
+  "f": "Five steps of RDSP",
+  "b": "Compare the situation to the order; determine the type of decision; develop a COA; refine and validate; implement"
+ },
+ {
+  "id": "c_exe2",
+  "l": "exe",
+  "f": "MOP and MOE",
+  "b": "MOP: are we doing things right? MOE: are we doing the right things?"
+ },
+ {
+  "id": "c_exe3",
+  "l": "exe",
+  "f": "Execution and adjustment decisions",
+  "b": "Execution: planned action when its condition is met. Adjustment: response to something unplanned."
+ },
+ {
+  "id": "c_exe4",
+  "l": "exe",
+  "f": "Assessment activities",
+  "b": "Monitor, evaluate, recommend or direct action"
+ },
+ {
+  "id": "c_exe5",
+  "l": "exe",
+  "f": "Four AAR questions",
+  "b": "What was supposed to happen? What happened? What went right or wrong? What will we do differently?"
+ },
+ {
+  "id": "c_sus1",
+  "l": "sus",
+  "f": "Four elements of sustainment",
+  "b": "Logistics, financial management, personnel services, health service support"
+ },
+ {
+  "id": "c_sus2",
+  "l": "sus",
+  "f": "Classes of supply I to V",
+  "b": "I food and water, II clothing and equipment, III POL, IV construction and barrier, V ammunition"
+ },
+ {
+  "id": "c_sus3",
+  "l": "sus",
+  "f": "Classes of supply VI to X",
+  "b": "VI personal demand, VII major end items, VIII medical, IX repair parts, X nonmilitary programs"
+ },
+ {
+  "id": "c_sus4",
+  "l": "sus",
+  "f": "Three parts of OCS",
+  "b": "Contract support integration, contracting support, contractor management"
+ },
+ {
+  "id": "c_sus5",
+  "l": "sus",
+  "f": "MEDEVAC and CASEVAC",
+  "b": "MEDEVAC: dedicated platform with en route care. CASEVAC: any platform, little or no care."
+ }
+]

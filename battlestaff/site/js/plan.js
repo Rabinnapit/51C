@@ -1,0 +1,59 @@
+// Builds a day-by-day plan from today to the class start date.
+import { DB } from './data.js';
+import { S } from './state.js';
+import { addDays, daysBetween, toDate } from './ui.js';
+
+export const LOE = { know: 'Learn and recall', write: 'Write', draw: 'Draw', order: 'Orders', mock: 'Mock exams' };
+const ORDER = ['grd', 'sym', 'pln', 'ops', 'man', 'tac', 'coa', 'ipe', 'wgm', 'ord', 'mcc', 'stf', 'prc', 'rsk', 'car', 'exe', 'brf', 'sus'];
+const DRILL = {
+  'S:gfx': ['Name the tactical graphics', 10, 'draw', '#symbols'], 'S:unit': ['Name the unit symbols', 8, 'draw', '#symbols'], 'S:build': ['Build unit symbols', 12, 'draw', '#builder'],
+  'S:sort': ['Sort lines into OPORD paragraphs', 10, 'order', '#orders'], 'S:annex': ['Match the annexes', 8, 'order', '#orders'], 'S:seq': ['Put the processes in order', 10, 'know', '#sequences'],
+  'Q:weak': ['Questions from your weak areas', 12, 'know', '#practice'], 'X': ['Recall exam, 50 questions', 45, 'mock', '#practice'], 'K': ['Pack and check paperwork', 20, 'know', '#plan'], 'C': ['Flashcards due', 10, 'know', '#cards'],
+};
+const AFTER = {
+  sym: ['S:gfx', 'S:unit'], pln: ['S:seq'], ops: ['S:gfx', 'O:offense'], tac: ['S:gfx', 'S:build'], coa: ['O:coa', 'W:c_state'], wgm: ['X'], ord: ['S:sort', 'S:annex', 'O:defense'], mcc: ['S:gfx'], stf: ['S:sort'], prc: ['W:e_integ'], rsk: ['W:e_mc'], exe: ['W:e_nco'], car: ['S:gfx', 'S:annex'], sus: ['X'],
+};
+const SECOND = ['O:offense', 'Q:weak', 'O:coa', 'S:sort', 'Q:weak', 'X', 'O:defense', 'W:e_ocs', 'S:gfx', 'Q:weak', 'S:unit', 'O:offense', 'X', 'S:seq', 'O:coa', 'Q:weak'];
+const PRI = k => /^[LQ]:(?!weak)/.test(k) ? 1 : /^O:|^W:o_|^W:w_/.test(k) ? 2 : 3;
+
+export function describe(key) {
+  const [a, b] = key.split(':');
+  if (a === 'L') { const l = DB.L[b]; return { t: l.title, sub: 'Lesson', m: l.mins, loe: 'know', h: '#learn-' + b }; }
+  if (a === 'Q' && b !== 'weak') { const l = DB.L[b]; return { t: l.short + ': check your recall', sub: 'Questions', m: 8, loe: 'know', h: '#learn-' + b }; }
+  if (a === 'W') { const w = DB.W[b]; return { t: w.t, sub: { sar: 'Short answer', sae: 'Essay', poa: 'Orders writing', coa: 'COA statement' }[w.ev], m: w.mins, loe: w.ev === 'poa' ? 'order' : w.ev === 'coa' ? 'draw' : 'write', h: '#write-' + b.replace('_', '-') }; }
+  if (a === 'O') { const o = DB.O[b]; return { t: o.t, sub: 'Draw on paper', m: o.mins, loe: 'draw', h: '#overlay-' + b }; }
+  const d = DRILL[key]; return { t: d[0], sub: 'Drill', m: d[1], loe: d[2], h: d[3] };
+}
+let cache = { k: '' };
+export function plan() {
+  const { start, created, mins } = S.cfg, k = [start, created, mins].join('|');
+  if (cache.k === k) return cache.v;
+  const t0 = toDate(created).getTime(), before = key => Object.entries(S.tasks).some(([id, ts]) => id.startsWith(key + '#') && ts > 0 && ts < t0);
+  const n = Math.max(1, daysBetween(created, start)), light = n >= 8 ? 2 : n >= 4 ? 1 : 0, days = Array.from({ length: n }, (_, i) => ({ d: addDays(created, i), tasks: [], light: i >= n - light }));
+  let list = [];
+  for (const l of ORDER) {
+    list.push('L:' + l, 'Q:' + l);
+    for (const w of DB.written) if (w.l === l && (w.ev === 'sar' || w.ev === 'poa')) list.push('W:' + w.id);
+    list.push(...(AFTER[l] || []));
+  }
+  list = list.filter(x => !before(x) || /^S:|^X$/.test(x));
+  const room = Math.max(10, mins - 10), cap = (n - light) * room, sum = a => a.reduce((s, x) => s + describe(x).m, 0);
+  let total = sum(list);
+  for (const p of [3, 2]) for (let i = list.length - 1; i >= 0 && total > cap * 1.05; i--) if (PRI(list[i]) === p) total -= describe(list.splice(i, 1)[0]).m;
+  for (let j = 0; total < cap * .93; j++) { const k = SECOND[j % SECOND.length]; list.push(k); total += describe(k).m; }
+  const need = Math.max(room, Math.ceil(total / Math.max(1, n - light)));
+  // Fill each day in order, aiming for an even load. A long task may stand alone on its day.
+  let i = 0, left = total; const work = days.filter(d => !d.light);
+  work.forEach((d, x) => {
+    let used = 0; const target = left / (work.length - x), after = work.length - x - 1;
+    while (i < list.length) { const m = describe(list[i]).m; if (used && (used + m - target > Math.min(x < 2 ? 10 : 16, target - used) || list.length - i <= after)) break; d.tasks.push(list[i++]); used += m; left -= m; }
+  });
+  const lastDay = work[work.length - 1]; while (i < list.length && lastDay) lastDay.tasks.push(list[i++]);
+  days.filter(d => d.light).forEach((d, x) => d.tasks.push(x === 0 ? 'K' : 'Q:weak', ...(x === 0 ? ['Q:weak'] : ['S:gfx'])));
+  const seen = {};
+  for (const d of days) { d.tasks = ['C', ...d.tasks].map(key => { seen[key] = (seen[key] || 0) + 1; return { id: `${key}#${seen[key]}@${created}`, key, day: d.d, ...describe(key) }; }); d.m = d.tasks.reduce((s, t) => s + t.m, 0); }
+  const weeks = []; days.forEach((d, x) => { const w = Math.floor(x / 7); (weeks[w] = weeks[w] || { i: w, days: [] }).days.push(d); });
+  const all = days.flatMap(d => d.tasks); cache = { k, v: { days, weeks, all, n, pace: Math.round(all.reduce((s, t) => s + t.m, 0) / n), tight: need > room * 1.25 } };
+  return cache.v;
+}
+export const hookPlan = () => { DB.planTasks = () => plan().all; };

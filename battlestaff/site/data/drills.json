@@ -1,0 +1,1033 @@
+{
+ "blocks": [
+  {
+   "id": 1,
+   "name": "Foundations",
+   "line": "PL ASH"
+  },
+  {
+   "id": 2,
+   "name": "Mission command",
+   "line": "PL BIRCH"
+  },
+  {
+   "id": 3,
+   "name": "MDMP",
+   "line": "PL CEDAR"
+  },
+  {
+   "id": 4,
+   "name": "Rehearsal and execution",
+   "line": "PL DATE"
+  }
+ ],
+ "scenario": "3rd Brigade, 52nd Infantry Division (3/52 ABCT) attacks east at 120500FEB27 to defeat an enemy mechanized battalion west of PL CEDAR and let the division pass its reserve forward. PL ASH is the line of departure. TF 1-79 IN is the brigade main effort in the center. 2-79 IN attacks on its north flank and 6-52 CAV guards its south flank. 1-82 AR follows and is ready to pass through. The enemy defends OBJ LION with one mechanized infantry platoon and OBJ TIGER with another, with drones overhead and obstacles west of both. TF 1-79 has A, B and C Companies (mechanized infantry), a scout platoon, a mortar platoon and an attached engineer company (A/2-52 EN). The brigade order arrived at 101700FEB27. Do not fire within 500 meters of the hospital in KESSLER.",
+ "annexes": [
+  [
+   "A",
+   "Task Organization",
+   "S-3",
+   "Units, command and support relationships"
+  ],
+  [
+   "B",
+   "Intelligence",
+   "S-2",
+   "Enemy, terrain, weather, IPOE products"
+  ],
+  [
+   "C",
+   "Operations",
+   "S-3",
+   "Operations overlay, decision support products, special operations types"
+  ],
+  [
+   "D",
+   "Fires",
+   "Fire support officer",
+   "Scheme of fires, target lists, fire support overlay"
+  ],
+  [
+   "E",
+   "Protection",
+   "Protection cell or S-3",
+   "Air and missile defense coordination, survivability, CBRN, personnel recovery"
+  ],
+  [
+   "F",
+   "Sustainment",
+   "S-4",
+   "Logistics, personnel, health service support, financial management"
+  ],
+  [
+   "G",
+   "Engineer",
+   "Engineer officer",
+   "Mobility, countermobility, survivability"
+  ],
+  [
+   "H",
+   "Signal",
+   "S-6",
+   "Networks, PACE plan, spectrum"
+  ],
+  [
+   "I",
+   "Air Defense",
+   "Air defense officer",
+   "New in the November 2024 FM 5-0"
+  ],
+  [
+   "J",
+   "Public Affairs",
+   "Public affairs officer",
+   "Media and information release"
+  ],
+  [
+   "K",
+   "Civil Affairs Operations",
+   "S-9",
+   "Civil considerations and coordination"
+  ],
+  [
+   "L",
+   "Information Collection",
+   "S-3 with S-2",
+   "Collection matrix, NAIs, reconnaissance tasks"
+  ],
+  [
+   "M",
+   "Assessment",
+   "S-3 or plans",
+   "Measures of performance and effectiveness"
+  ],
+  [
+   "N",
+   "Space Operations",
+   "Space operations officer",
+   "Listed as spare in some study sets. Check the attachments table in your FM 5-0"
+  ],
+  [
+   "O",
+   "Spare",
+   "None",
+   "Available for local use"
+  ],
+  [
+   "P",
+   "Host-Nation Support",
+   "S-4",
+   "Support from the host nation"
+  ],
+  [
+   "Q",
+   "Knowledge Management",
+   "Knowledge management officer",
+   "Information flow, digital rules of engagement"
+  ],
+  [
+   "R",
+   "Reports",
+   "S-3",
+   "Report formats and times"
+  ],
+  [
+   "S",
+   "Special Technical Operations",
+   "STO officer",
+   "Controlled separately"
+  ],
+  [
+   "T",
+   "Spare",
+   "None",
+   "Available for local use"
+  ],
+  [
+   "U",
+   "Inspector General",
+   "Inspector general",
+   "IG support"
+  ],
+  [
+   "V",
+   "Interagency Coordination",
+   "S-3 with S-9",
+   "Other government agencies"
+  ],
+  [
+   "W",
+   "Operational Contract Support",
+   "S-4",
+   "Contracted support, oversight, contractor management"
+  ],
+  [
+   "X",
+   "Spare",
+   "None",
+   "Available for local use"
+  ],
+  [
+   "Y",
+   "Spare",
+   "None",
+   "Available for local use"
+  ],
+  [
+   "Z",
+   "Distribution",
+   "S-3",
+   "Who gets a copy"
+  ]
+ ],
+ "annexQuiz": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+  "P",
+  "Q",
+  "R",
+  "U",
+  "V",
+  "W",
+  "Z"
+ ],
+ "paras": [
+  "1 Situation",
+  "2 Mission",
+  "3 Execution",
+  "4 Sustainment",
+  "5 Command and signal"
+ ],
+ "sorter": [
+  [
+   "s1",
+   "Two mechanized infantry squads and one T-72 defend OBJ LION from prepared positions.",
+   0,
+   "Enemy forces"
+  ],
+  [
+   "s2",
+   "TF 1-79 IN attacks at 120500FEB27 to seize OBJ LION in order to allow 1-82 AR to pass east.",
+   1,
+   "The mission paragraph is one sentence"
+  ],
+  [
+   "s3",
+   "End state: enemy in AO EAGLE defeated, TF 1-79 ready to continue the attack.",
+   2,
+   "Commander's intent"
+  ],
+  [
+   "s4",
+   "B Company supports by fire from SBF 1 against OBJ LION.",
+   2,
+   "Tasks to subordinate units"
+  ],
+  [
+   "s5",
+   "Priority of maintenance is C Company, engineers, B Company.",
+   3,
+   "Logistics"
+  ],
+  [
+   "s6",
+   "The commander moves with the tactical node behind C Company.",
+   4,
+   "Location of the commander"
+  ],
+  [
+   "s7",
+   "Succession of command: executive officer, S-3, A Company commander.",
+   4,
+   "Command"
+  ],
+  [
+   "s8",
+   "2-79 IN attacks on our north flank to seize OBJ BEAR.",
+   0,
+   "Friendly forces, adjacent units"
+  ],
+  [
+   "s9",
+   "PIR 1: Will the enemy tank company move west of PL CEDAR before 0700?",
+   2,
+   "CCIR in coordinating instructions"
+  ],
+  [
+   "s10",
+   "A/2-52 EN is attached effective 110600FEB27.",
+   0,
+   "Attachments and detachments"
+  ],
+  [
+   "s11",
+   "BMNT 0552, sunrise 0621, illumination 12 percent, winds from the west at 10 knots.",
+   0,
+   "Area of operations: weather"
+  ],
+  [
+   "s12",
+   "The controlled supply rate for 120mm tank ammunition is 20 rounds per tank per day.",
+   3,
+   "Logistics, Class V"
+  ],
+  [
+   "s13",
+   "PACE plan: JBC-P, FM, HF, runner.",
+   4,
+   "Signal"
+  ],
+  [
+   "s14",
+   "The task force conducts a penetration with C Company as the main effort.",
+   2,
+   "Concept of operations"
+  ],
+  [
+   "s15",
+   "Ambulance exchange point 2 opens at 145428 on order.",
+   3,
+   "Health service support"
+  ],
+  [
+   "s16",
+   "The division commander intends to pass the reserve through the northern brigade.",
+   0,
+   "Friendly forces, higher headquarters"
+  ],
+  [
+   "s17",
+   "Displaced civilians from KESSLER are likely to move west on Route FORD.",
+   0,
+   "Civil considerations"
+  ],
+  [
+   "s18",
+   "The main C2 node displaces to 152436 once C Company seizes OBJ LION.",
+   4,
+   "Control: C2 nodes"
+  ],
+  [
+   "s19",
+   "Priority of fires is C Company, A Company, B Company.",
+   2,
+   "Scheme of fires"
+  ],
+  [
+   "s20",
+   "LRP 1 opens at 111700. LOGPACs depart the BSA at 111600.",
+   3,
+   "Logistics, distribution"
+  ],
+  [
+   "s21",
+   "Send one liaison team to 1-82 AR no later than 111800.",
+   4,
+   "Command: liaison requirements"
+  ],
+  [
+   "s22",
+   "No fires within 500 meters of the KESSLER hospital.",
+   2,
+   "Coordinating instructions"
+  ],
+  [
+   "s23",
+   "The area of interest extends to PL DOGWOOD, where the enemy reserve is located.",
+   0,
+   "Area of interest"
+  ],
+  [
+   "s24",
+   "Contracted bulk water delivery starts at the BSA at 130600.",
+   3,
+   "Logistics, operational contract support"
+  ],
+  [
+   "s25",
+   "1st Platoon, A Company is the reserve. Priority of commitment is to C Company on OBJ LION.",
+   2,
+   "Tasks to subordinate units, reserve"
+  ],
+  [
+   "s26",
+   "Casualty reports go to the S-1 at the combat trains within 30 minutes.",
+   3,
+   "Personnel"
+  ],
+  [
+   "s27",
+   "Scouts screen the northern boundary between PL ASH and PL CEDAR.",
+   2,
+   "Scheme of movement and maneuver or tasks"
+  ],
+  [
+   "s28",
+   "Commander's update reports are due to the main C2 node by 0600 and 1800 daily.",
+   4,
+   "Control: reports"
+  ],
+  [
+   "s29",
+   "A field ordering officer and paying agent are on call at the BSA.",
+   3,
+   "Financial management"
+  ],
+  [
+   "s30",
+   "All vehicles display a VS-17 panel on the rear from LD until consolidation.",
+   2,
+   "Coordinating instructions"
+  ]
+ ],
+ "sequences": [
+  [
+   "q_mdmp",
+   "pln",
+   "Put the seven steps of MDMP in order",
+   [
+    "Receipt of mission",
+    "Mission analysis",
+    "COA development",
+    "COA analysis",
+    "COA comparison",
+    "COA approval",
+    "Orders production, dissemination and transition"
+   ]
+  ],
+  [
+   "q_rom",
+   "pln",
+   "Put the actions in receipt of mission in order",
+   [
+    "Alert the staff",
+    "Gather the tools",
+    "Update running estimates",
+    "Conduct initial assessment",
+    "Issue commander's initial guidance",
+    "Issue WARNORD 1"
+   ]
+  ],
+  [
+   "q_coa",
+   "coa",
+   "Put COA development in order",
+   [
+    "Assess relative combat power",
+    "Generate options",
+    "Array forces",
+    "Develop a broad concept",
+    "Assign headquarters",
+    "Prepare statements and sketches"
+   ]
+  ],
+  [
+   "q_wg",
+   "wgm",
+   "Put the war-game steps in order",
+   [
+    "Gather the tools",
+    "List all friendly forces",
+    "List assumptions",
+    "List critical events and decision points",
+    "Select the method",
+    "Select the recording technique",
+    "War-game and assess the results"
+   ]
+  ],
+  [
+   "q_ipoe",
+   "ipe",
+   "Put the steps of IPOE in order",
+   [
+    "Define the operational environment",
+    "Describe environmental effects on operations",
+    "Evaluate the threat",
+    "Determine threat courses of action"
+   ]
+  ],
+  [
+   "q_rdsp",
+   "exe",
+   "Put the RDSP steps in order",
+   [
+    "Compare the current situation to the order",
+    "Determine the type of decision required",
+    "Develop a course of action",
+    "Refine and validate the course of action",
+    "Implement"
+   ]
+  ],
+  [
+   "q_rm",
+   "rsk",
+   "Put the risk management steps in order",
+   [
+    "Identify the hazards",
+    "Assess the hazards",
+    "Develop controls and make risk decisions",
+    "Implement controls",
+    "Supervise and evaluate"
+   ]
+  ],
+  [
+   "q_tlp",
+   "pln",
+   "Put troop leading procedures in order",
+   [
+    "Receive the mission",
+    "Issue a warning order",
+    "Make a tentative plan",
+    "Initiate movement",
+    "Conduct reconnaissance",
+    "Complete the plan",
+    "Issue the order",
+    "Supervise and refine"
+   ]
+  ],
+  [
+   "q_opord",
+   "ord",
+   "Put the OPORD paragraphs in order",
+   [
+    "Situation",
+    "Mission",
+    "Execution",
+    "Sustainment",
+    "Command and signal"
+   ]
+  ],
+  [
+   "q_d3a",
+   "prc",
+   "Put the targeting functions in order",
+   [
+    "Decide",
+    "Detect",
+    "Deliver",
+    "Assess"
+   ]
+  ],
+  [
+   "q_ech",
+   "sym",
+   "Order these echelons from smallest to largest",
+   [
+    "Squad",
+    "Section",
+    "Platoon",
+    "Company",
+    "Battalion",
+    "Brigade",
+    "Division"
+   ]
+  ],
+  [
+   "q_jpp",
+   "pln",
+   "Put the joint planning process in order",
+   [
+    "Planning initiation",
+    "Mission analysis",
+    "COA development",
+    "COA analysis and war-gaming",
+    "COA comparison",
+    "COA approval",
+    "Plan or order development"
+   ]
+  ]
+ ],
+ "graphics": [
+  [
+   "boundary",
+   "Boundary",
+   "Echelon mark in the line, a unit on each side"
+  ],
+  [
+   "pl",
+   "Phase line",
+   "Labeled PL and a name at both ends"
+  ],
+  [
+   "feba",
+   "Forward edge of the battle area",
+   "Labeled FEBA at each end"
+  ],
+  [
+   "flot",
+   "Forward line of own troops",
+   "Row of scallops facing the enemy"
+  ],
+  [
+   "loc",
+   "Line of contact",
+   "Friendly and enemy scallops back to back"
+  ],
+  [
+   "ld",
+   "Line of departure",
+   "Labeled LD"
+  ],
+  [
+   "loa",
+   "Limit of advance",
+   "Labeled LOA"
+  ],
+  [
+   "fcl",
+   "Final coordination line",
+   "Labeled FCL"
+  ],
+  [
+   "pld",
+   "Probable line of deployment",
+   "Dashed line labeled PLD"
+  ],
+  [
+   "aa",
+   "Assembly area",
+   "Closed area labeled AA"
+  ],
+  [
+   "obj",
+   "Objective",
+   "Closed area labeled OBJ"
+  ],
+  [
+   "bp",
+   "Battle position",
+   "Echelon mark in the line, number inside"
+  ],
+  [
+   "sp",
+   "Strong point",
+   "Battle position with short ticks outside"
+  ],
+  [
+   "ea",
+   "Engagement area",
+   "Closed area labeled EA"
+  ],
+  [
+   "nai",
+   "Named area of interest",
+   "Labeled NAI. You collect here"
+  ],
+  [
+   "tai",
+   "Targeted area of interest",
+   "Labeled TAI. You engage here"
+  ],
+  [
+   "atkpos",
+   "Attack position",
+   "Labeled ATK"
+  ],
+  [
+   "obelt",
+   "Obstacle belt",
+   "Green, toothed outline"
+  ],
+  [
+   "axm",
+   "Axis of advance, main effort",
+   "Wide arrow with a double head"
+  ],
+  [
+   "axs",
+   "Axis of advance, supporting effort",
+   "Wide arrow with a single head"
+  ],
+  [
+   "axa",
+   "Axis of advance, aviation",
+   "Wide arrow with crossed lines"
+  ],
+  [
+   "doam",
+   "Direction of attack, main effort",
+   "Thin arrow with a heavy head"
+  ],
+  [
+   "doas",
+   "Direction of attack, supporting effort",
+   "Thin arrow with a light head"
+  ],
+  [
+   "fscl",
+   "Fire support coordination line",
+   "Solid line, headquarters name and FSCL"
+  ],
+  [
+   "cfl",
+   "Coordinated fire line",
+   "Dashed line labeled CFL"
+  ],
+  [
+   "rfl",
+   "Restrictive fire line",
+   "Solid line labeled RFL"
+  ],
+  [
+   "nfa",
+   "No-fire area",
+   "Hatched area labeled NFA"
+  ],
+  [
+   "rfa",
+   "Restrictive fire area",
+   "Open area labeled RFA"
+  ],
+  [
+   "ffa",
+   "Free-fire area",
+   "Open area labeled FFA"
+  ],
+  [
+   "msr",
+   "Main supply route",
+   "Line labeled MSR"
+  ],
+  [
+   "block",
+   "Block",
+   "T shape, letter B"
+  ],
+  [
+   "breach",
+   "Breach",
+   "Open bracket with ticks flared back at the ends, letter B"
+  ],
+  [
+   "bypass",
+   "Bypass",
+   "Open bracket ending in arrowheads, letter B"
+  ],
+  [
+   "canalize",
+   "Canalize",
+   "Open bracket with ticks slanted forward at the ends, letter C"
+  ],
+  [
+   "clear",
+   "Clear",
+   "Three arrows to a bar, letter C"
+  ],
+  [
+   "contain",
+   "Contain",
+   "Half circle with inward ticks around an enemy arrow"
+  ],
+  [
+   "delay",
+   "Delay",
+   "Hooked arrow, letter D"
+  ],
+  [
+   "disrupt",
+   "Disrupt",
+   "Three slanted arrows from a bar, letter D"
+  ],
+  [
+   "fix",
+   "Fix",
+   "Zigzag arrow, letter F"
+  ],
+  [
+   "fassume",
+   "Follow and assume",
+   "Dashed arrow with a boxed tail"
+  ],
+  [
+   "fsupport",
+   "Follow and support",
+   "Solid arrow with a notched tail"
+  ],
+  [
+   "isolate",
+   "Isolate",
+   "Circle arrow with inward triangles, letter I"
+  ],
+  [
+   "occupy",
+   "Occupy",
+   "Circle that ends in an X, letter O"
+  ],
+  [
+   "penetrate",
+   "Penetrate",
+   "Arrow into a bar, letter P"
+  ],
+  [
+   "rip",
+   "Relief in place",
+   "Two arrows in opposite directions, RIP"
+  ],
+  [
+   "retain",
+   "Retain",
+   "Circle arrow with outward ticks, letter R"
+  ],
+  [
+   "secure",
+   "Secure",
+   "Plain circle arrow, letter S"
+  ],
+  [
+   "seize",
+   "Seize",
+   "Small circle with a curved arrow, letter S"
+  ],
+  [
+   "turn",
+   "Turn",
+   "Curved arrow, letter T"
+  ],
+  [
+   "withdraw",
+   "Withdraw",
+   "Hooked arrow, letter W"
+  ],
+  [
+   "screen",
+   "Screen",
+   "Two lightning bolts, letter S"
+  ],
+  [
+   "guard",
+   "Guard",
+   "Two lightning bolts, letter G"
+  ],
+  [
+   "cover",
+   "Cover",
+   "Two lightning bolts, letter C"
+  ],
+  [
+   "destroy",
+   "Destroy",
+   "Solid X, letter D"
+  ],
+  [
+   "neutralize",
+   "Neutralize",
+   "X with one dashed arm, letter N"
+  ],
+  [
+   "suppress",
+   "Suppress",
+   "Dashed X, letter S"
+  ],
+  [
+   "interdict",
+   "Interdict",
+   "Two crossing arrows, letter I"
+  ],
+  [
+   "abf",
+   "Attack by fire",
+   "Base with one arrow"
+  ],
+  [
+   "sbf",
+   "Support by fire",
+   "Base with two arrows"
+  ],
+  [
+   "ctratk",
+   "Counterattack",
+   "Dashed axis labeled CATK"
+  ],
+  [
+   "ckpt",
+   "Checkpoint",
+   "Point symbol marked CKP"
+  ],
+  [
+   "contact",
+   "Contact point",
+   "Square with a number"
+  ],
+  [
+   "coord",
+   "Coordinating point",
+   "Circle with an X"
+  ],
+  [
+   "dp",
+   "Decision point",
+   "Star with a number"
+  ],
+  [
+   "pp",
+   "Passage point",
+   "Point symbol marked PP"
+  ],
+  [
+   "trp",
+   "Target reference point",
+   "Cross with a target number"
+  ]
+ ],
+ "builds": [
+  [
+   "b1",
+   "Friendly mechanized infantry battalion, 1-79, of 3/52",
+   {
+    "a": 3,
+    "e": "mech",
+    "s": "16",
+    "t": "1-79",
+    "m": "3/52"
+   }
+  ],
+  [
+   "b2",
+   "Friendly armor company, A, of 1-82, reduced",
+   {
+    "a": 3,
+    "e": "armor",
+    "s": "15",
+    "t": "A",
+    "m": "1-82",
+    "rr": "-"
+   }
+  ],
+  [
+   "b3",
+   "Enemy mechanized infantry platoon, suspected location",
+   {
+    "a": 6,
+    "e": "mech",
+    "s": "14",
+    "pl": 1
+   }
+  ],
+  [
+   "b4",
+   "Friendly brigade headquarters, combined arms, 3, of 52 ID",
+   {
+    "a": 3,
+    "e": "ca",
+    "s": "18",
+    "hq": 1,
+    "t": "3",
+    "m": "52 ID"
+   }
+  ],
+  [
+   "b5",
+   "Friendly field artillery battalion, 1-52, reinforced",
+   {
+    "a": 3,
+    "e": "fa",
+    "s": "16",
+    "t": "1-52",
+    "rr": "+"
+   }
+  ],
+  [
+   "b6",
+   "Friendly battalion task force, mechanized infantry, 2-79",
+   {
+    "a": 3,
+    "e": "mech",
+    "s": "16",
+    "tf": 1,
+    "t": "2-79"
+   }
+  ],
+  [
+   "b7",
+   "Friendly engineer company, A, of 2-52, planned location",
+   {
+    "a": 3,
+    "e": "engr",
+    "s": "15",
+    "pl": 1,
+    "t": "A",
+    "m": "2-52"
+   }
+  ],
+  [
+   "b8",
+   "Neutral medical company",
+   {
+    "a": 4,
+    "e": "med",
+    "s": "15"
+   }
+  ],
+  [
+   "b9",
+   "Unknown reconnaissance platoon",
+   {
+    "a": 1,
+    "e": "cav",
+    "s": "14"
+   }
+  ],
+  [
+   "b10",
+   "Enemy armor battalion",
+   {
+    "a": 6,
+    "e": "armor",
+    "s": "16"
+   }
+  ],
+  [
+   "b11",
+   "Friendly cavalry squadron headquarters, 6-52",
+   {
+    "a": 3,
+    "e": "cav",
+    "s": "16",
+    "hq": 1,
+    "t": "6-52"
+   }
+  ],
+  [
+   "b12",
+   "Friendly contracting services battalion, 952",
+   {
+    "a": 3,
+    "e": "contr",
+    "s": "16",
+    "t": "952"
+   }
+  ],
+  [
+   "b13",
+   "Friendly air defense battery, B, of 5-52, reinforced and reduced",
+   {
+    "a": 3,
+    "e": "ada",
+    "s": "15",
+    "t": "B",
+    "m": "5-52",
+    "rr": "±"
+   }
+  ],
+  [
+   "b14",
+   "Friendly signal platoon",
+   {
+    "a": 3,
+    "e": "sig",
+    "s": "14"
+   }
+  ]
+ ]
+}

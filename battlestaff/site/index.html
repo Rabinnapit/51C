@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Battle Staff Prep</title>
+<meta name="description" content="Unofficial study app for the Army Battle Staff NCO Course: a day-by-day plan, lessons, flashcards, questions, timed writing practice, and overlay and COA sketch drills.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1214" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/public-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#view" onclick="document.getElementById('view').focus();return false">Skip to content</a>
+<aside class="rail">
+  <a class="brand" href="#home"><svg viewBox="0 0 44 46" aria-hidden="true"><path d="M6 12v32" class="st"/><path d="M6 12h34v20H6zM18 3v6M26 3v6M6 12l34 20M40 12L6 32"/></svg><span>Battle Staff Prep</span></a>
+  <button class="find-rail" id="find-rail"></button>
+  <nav id="rail-nav" aria-label="Main"></nav>
+  <p class="syncst" id="sync" role="status"></p>
+</aside>
+<div class="page">
+  <claude-header class="top"><a class="brand" href="#home"><svg viewBox="0 0 44 46" aria-hidden="true"><path d="M6 12v32" class="st"/><path d="M6 12h34v20H6zM18 3v6M26 3v6M6 12l34 20M40 12L6 32"/></svg><span>Battle Staff Prep</span></a><button class="btn ghost sm find" id="find"></button></claude-header>
+  <main id="view" tabindex="-1"><h1>Battle Staff Prep</h1><p class="mute pad" id="boot">Loading study content</p></main>
+</div>
+<nav class="tabs" id="tabs" aria-label="Main, phone"></nav>
+<dialog id="dialog" aria-labelledby="dlg-t"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

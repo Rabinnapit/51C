@@ -1,0 +1,69 @@
+# Battle Staff Prep
+
+A study app for the Army **Battle Staff NCO Course** (BSNCOC): https://rabinnapit.github.io/51C/battlestaff/
+
+Unofficial. Not endorsed by the Army or the NCO Leadership Center of Excellence. Written from public doctrine. It holds no
+course test items, no CUI and nothing about any student. Never add any of those here: this repository is public.
+
+## What is inside
+
+| Page | What it does |
+|---|---|
+| Home | Days to class, today's tasks, and 18 lessons drawn as unit symbols: yellow not started, red weak, green in progress, blue secured |
+| Study plan | Spreads every lesson, check, drill and practice product over the days until class starts |
+| Learn | 18 lessons that follow the four course modules |
+| Flashcards | Spaced repetition: cards you miss come back sooner |
+| Practice | Quick 10, one lesson, weak areas, or a timed 50-question recall exam |
+| Graded events | The five assessments: short answer, essay, graphics and overlays, COA sketch, and plans, orders and attachments |
+| Labs | Graphics, symbol builder, orders, process order, risk matrix, planning timeline, decision matrix |
+| Library | What changed in doctrine, publications and editions, where sources disagree, cheat sheet, glossary, sources |
+
+Progress stays in each reader's browser. Setup has a backup file for moving it to another device.
+
+## Update the study content
+
+Everything the reader studies is in `site/data/`. On GitHub: open the file, press the pencil, edit, commit to `main`.
+The site updates in a few minutes and shows the change the next time the page is opened online.
+
+| File | One entry looks like |
+|---|---|
+| `lessons.json` | `title`, `why`, `points` (heading, text), optional `steps` and `table`, `traps` (common mistakes), `graded`, `refs` |
+| `questions.json` | `q` the question, `o` four options with **the right one first** (the app shuffles them), `w` why, `r` reference, `l` the lesson id |
+| `cards.json` | `f` front, `b` back, `l` the lesson id |
+| `written.json` | `p` the prompt, `r` the scoring lines, `m` a model answer, `mins`, `ev` the graded event |
+| `drills.json` | The practice scenario, annexes, order lines to sort, process steps, and the names of the graphics |
+| `library.json` | `changes`, `pubs` (number, title, edition, 1 if the edition is confirmed, why it matters), `conflicts`, `packing`, `glossary`, `sources`, and `checked`, the date shown to readers |
+
+Three files are drawings made by a program: `graphics.json`, `units.json`, `overlays.json`. Leave those alone.
+
+When a publication changes: fix the lesson, question and card that use it, add a row to `changes`, update its line in
+`pubs`, and set `checked` to today. Give a new question or card an id nobody else has. Keep existing ids as they are:
+each reader's scores are stored against them.
+
+A mistake such as a missing comma stops the publish and leaves the live site as it was. The Actions tab says which check
+failed.
+
+## Test it
+
+```bash
+node battlestaff/tests/unit.mjs      # content, plan and saving: no packages needed
+npm i --no-save playwright axe-core && npx playwright install chromium
+node battlestaff/tests/e2e.mjs       # every page in a real browser, phone and computer, offline too
+```
+
+To open it on your own computer: `python -m http.server -d battlestaff/site`, then http://localhost:8000. Opening
+`index.html` straight from a folder does not work, because the page loads its content from separate files.
+
+## How it works
+
+Plain HTML, CSS and JavaScript modules. No build step, no framework, no request to any other site. `sw.js` keeps a saved
+copy for days with no signal; the network always goes first. A copy of the page can start from a set class date with
+`<meta name="class-start" content="YYYY-MM-DD">`; otherwise it plans six weeks ahead until the reader sets one.
+
+## Credits
+
+- Unit symbols: [milsymbol](https://github.com/spatialillusions/milsymbol) 3.0.4 by Måns Beckman, MIT License (in `site/vendor/`).
+- Tactical graphics and model overlays were drawn with the US Army C5ISR Center's
+  [mil-sym-ts](https://github.com/missioncommand/mil-sym-ts) renderer, Apache License 2.0. Check details in FM 1-02.2.
+- Typeface: Public Sans, SIL Open Font License (`site/fonts/OFL.txt`).
+- The study text is covered by this repository's LICENSE.

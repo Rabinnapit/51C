@@ -1,0 +1,474 @@
+[
+ {
+  "id": "w_ccir",
+  "ev": "sar",
+  "l": "prc",
+  "t": "CCIR, PIR, FFIR and EEFI",
+  "mins": 8,
+  "p": "Define CCIR. Explain how PIR and FFIR differ, where EEFI fits, and give one example of each from a brigade attack.",
+  "r": [
+   "Defines CCIR as information the commander needs to make timely decisions",
+   "States that CCIR has two parts: PIR and FFIR",
+   "PIR is about the enemy or environment; FFIR is about friendly forces",
+   "Says EEFI is friendly information to protect and is not part of CCIR",
+   "Gives a realistic example of each",
+   "Ties at least one requirement to a decision"
+  ],
+  "m": "CCIR are the information requirements the commander has identified as critical to timely decision making. They have two parts. Priority intelligence requirements ask about the enemy and the environment, for example: \"Will the enemy tank company move west to OBJ DENVER before 0800?\" Friendly force information requirements ask about our own forces, for example: \"Has 1-79 IN dropped below 70 percent combat power?\" The first supports the decision to commit the reserve; the second supports the decision to pass 1-82 AR forward. Essential elements of friendly information, such as the time and place of the breach, are facts we must keep from the enemy. The staff protects EEFI with the same priority, but they are not CCIR."
+ },
+ {
+  "id": "w_tasks",
+  "ev": "sar",
+  "l": "man",
+  "t": "Specified, implied and essential tasks",
+  "mins": 8,
+  "p": "Explain specified, implied and essential tasks. Use the practice scenario to give one example of each and say which goes in the mission statement.",
+  "sc": 1,
+  "r": [
+   "Specified: stated in the order or annexes",
+   "Implied: not stated but required to accomplish a specified task or the mission",
+   "Essential: must be executed to accomplish the mission",
+   "Leaves out routine or SOP tasks",
+   "Uses a correct example of each from the scenario",
+   "States that the essential task goes in the mission statement"
+  ],
+  "m": "A specified task is one higher headquarters states in the order, its annexes or overlays, such as attacking east at 120500FEB27. An implied task is not written but must be done to accomplish a specified task or the mission. Breaching the obstacles west of OBJ LION is implied, because the task force cannot reach the objective without it. Routine tasks, such as refueling, do not count. An essential task is a specified or implied task that must be executed to accomplish the mission. Here it is seizing OBJ LION, because the brigade cannot pass 1-82 AR forward until the ground is held. The essential task goes in the restated mission statement."
+ },
+ {
+  "id": "w_rom",
+  "ev": "sar",
+  "l": "pln",
+  "t": "Receipt of mission and WARNORD 1",
+  "mins": 8,
+  "p": "Describe what the staff does during receipt of mission, the three key outputs, and why WARNORD 1 should go out early.",
+  "r": [
+   "Alert the staff and gather the tools",
+   "Update running estimates and conduct an initial assessment",
+   "Outputs: commander's initial guidance, initial allocation of time, WARNORD 1",
+   "Mentions the one-third, two-thirds rule",
+   "WARNORD 1 lets subordinates start planning, movement or reconnaissance",
+   "Lists minimum contents: type of operation, location, timeline, movement or recon"
+  ],
+  "m": "On receipt of mission the staff alerts key participants, gathers the tools (higher's order, maps, SOPs and references), and updates running estimates. The commander and staff then make an initial assessment of the time and resources available. That produces the commander's initial guidance, an initial allocation of time that protects two thirds for subordinates, and WARNORD 1. WARNORD 1 gives the type of operation, the general location, the initial timeline and any movement or reconnaissance to start. Sending it early allows parallel planning. Companies can start maintenance, rehearsals and movement while the headquarters is still analyzing the mission. An early, incomplete order beats a perfect one that uses up their time."
+ },
+ {
+  "id": "w_fasdc",
+  "ev": "sar",
+  "l": "coa",
+  "t": "COA screening criteria",
+  "mins": 8,
+  "p": "List the five screening criteria and explain what makes a COA fail each one.",
+  "r": [
+   "Feasible: time, space and resources",
+   "Acceptable: cost and risk against advantage gained",
+   "Suitable: accomplishes the mission within intent and guidance",
+   "Distinguishable: differs significantly from other COAs",
+   "Complete: shows how the operation reaches the end state, with tasks and purposes",
+   "Gives a failure example for most of them"
+  ],
+  "m": "A COA must be feasible, acceptable, suitable, distinguishable and complete. It is not feasible if it needs more time, space or resources than the unit has, such as two bridge companies when only one is available. It is not acceptable if the cost or risk outweighs the gain, such as taking the hill but losing the ability to continue. It is not suitable if it fails to accomplish the mission or ignores the commander's guidance. It is not distinguishable if it only trades which company goes left. It is not complete if it leaves out how the main and supporting efforts reach the end state, or leaves a unit without a task and purpose. A COA that fails any test is changed or dropped before the war game."
+ },
+ {
+  "id": "w_wg",
+  "ev": "sar",
+  "l": "wgm",
+  "t": "War-game methods",
+  "mins": 8,
+  "p": "Explain the action, reaction, counteraction cycle and the three war-gaming methods. Say when you would use each.",
+  "r": [
+   "Describes action, reaction, counteraction and who starts",
+   "Belt: slices across the width; phases or clear belts",
+   "Avenue in depth: one avenue at a time, main effort first",
+   "Box: a single critical event in detail; limited time",
+   "Names a recording technique",
+   "Names at least two outputs"
+  ],
+  "m": "A war game steps through each critical event in turns. The side with the initiative takes an action, the other side reacts, and the first side counteracts. The S-2 plays the enemy. The belt method divides the area into slices across its width and suits phased operations or enemies in clear belts. The avenue-in-depth method follows one avenue of approach at a time, starting with the main effort, and suits an offense or canalizing terrain. The box method isolates one critical event, such as a gap crossing, and is best when time is short. The recorder uses a synchronization matrix or a sketch note. Outputs include a refined COA, potential decision points and initial assessment measures."
+ },
+ {
+  "id": "w_intent",
+  "ev": "sar",
+  "l": "mcc",
+  "t": "Commander's intent",
+  "mins": 8,
+  "p": "Describe the parts of the commander's intent and explain how a company commander uses it when the order no longer fits.",
+  "r": [
+   "Purpose, key tasks, end state",
+   "Purpose is broader than the \"why\" in the mission statement",
+   "Key tasks belong to the whole force",
+   "End state covers friendly, enemy, terrain and civil conditions",
+   "Understood two echelons down and nests two up",
+   "Links intent to disciplined initiative with an example"
+  ],
+  "m": "The commander's intent has three parts. The purpose is the broader reason for the operation. Key tasks are what the force as a whole must do to reach the end state. The end state describes the conditions the commander wants when the operation ends in terms of friendly forces, the enemy, terrain and civil considerations. It must be understood two echelons down and nests with intent two levels up. When the order no longer fits, the intent sets the limits for initiative. If the assigned bridge is destroyed and comms are down, a company commander who knows the purpose is to pass the reserve east can find and secure another crossing, then report when able. That is disciplined initiative."
+ },
+ {
+  "id": "w_mdo",
+  "ev": "sar",
+  "l": "ops",
+  "t": "Multidomain operations at battalion level",
+  "mins": 10,
+  "p": "Define multidomain operations, name the domains and dimensions, and give two ways a battalion staff accounts for them.",
+  "r": [
+   "Definition covers combined arms, joint and Army capabilities, and relative advantages",
+   "Five domains named",
+   "Three dimensions named",
+   "Example of using an effect from another domain",
+   "Example of protecting the unit from one, such as emission control",
+   "Uses current terms"
+  ],
+  "m": "Multidomain operations are the combined arms use of joint and Army capabilities to create and exploit relative advantages, so forces can achieve objectives, defeat the enemy and consolidate gains for the joint force commander. The operational environment has five domains (land, maritime, air, space and cyberspace) understood through three dimensions (physical, information and human). A battalion is a consumer of effects it does not own. In planning, the staff requests electromagnetic attack against enemy drones timed with the breach. It also protects itself by assuming it is always observed: it disperses its C2 nodes, limits emissions, and hides or moves sustainment assets at night."
+ },
+ {
+  "id": "w_ipoe",
+  "ev": "sar",
+  "l": "ipe",
+  "t": "IPOE steps and products",
+  "mins": 8,
+  "p": "List the four steps of IPOE. For each, name one key product and how the rest of the staff uses it.",
+  "r": [
+   "Step 1: define the operational environment (AO, AOI, gaps)",
+   "Step 2: describe environmental effects (MCOO, weather)",
+   "Step 3: evaluate the threat (threat template, HVT list)",
+   "Step 4: determine threat COAs (situation and event templates)",
+   "Shows use by another staff section",
+   "Uses the current name IPOE"
+  ],
+  "m": "Step 1, define the operational environment, sets the limits of the area of interest and lists information gaps, which starts the collection plan. Step 2, describe environmental effects on operations, produces the modified combined obstacle overlay, which the S-3 uses to choose axes and the engineer uses to plan mobility. Step 3, evaluate the threat, produces threat templates and the high-value target list, which the fires cell uses to nominate high-payoff targets. Step 4, determine threat COAs, produces situation templates for the war game and an event template with NAIs, which drives the information collection plan. The S-2 leads, but every section provides input."
+ },
+ {
+  "id": "w_rdsp",
+  "ev": "sar",
+  "l": "exe",
+  "t": "MDMP and RDSP",
+  "mins": 8,
+  "p": "Compare MDMP and RDSP. List the RDSP steps and give a situation where RDSP is the right choice.",
+  "r": [
+   "MDMP seeks the best solution; RDSP a timely, effective one",
+   "RDSP works within existing intent, mission and concept",
+   "Lists all five steps",
+   "Mentions variance from the order",
+   "Realistic example",
+   "Notes change is issued by FRAGORD"
+  ],
+  "m": "MDMP is a deliberate process that develops and compares COAs to find the best solution. RDSP is used in execution to find a timely and effective solution inside the current intent, mission and concept of operations. Its steps are: compare the current situation to the order, determine the type of decision required, develop a COA, refine and validate the COA, and implement. For example, scouts report that the enemy reserve is moving two hours early. The current operations cell sees the variance, recognizes that it threatens the main effort, recommends shifting attack aviation and the reserve company, checks the change with fires and sustainment, and issues a FRAGORD. There is no time to restart MDMP."
+ },
+ {
+  "id": "w_xwalk",
+  "ev": "sar",
+  "l": "ord",
+  "t": "Reconciliation and crosswalk",
+  "mins": 6,
+  "p": "What is the difference between plans and orders reconciliation and the crosswalk? Give an example of an error each would catch.",
+  "r": [
+   "Reconciliation is internal",
+   "Crosswalk compares with higher and adjacent orders",
+   "Correct example of an internal error",
+   "Correct example of an external error",
+   "Done before the commander approves the order"
+  ],
+  "m": "Both checks happen in orders production before the commander approves the order. Reconciliation is internal: the staff checks that the base order and all its attachments agree. It would catch a base order that says LD is 0500 while Annex F times refueling to end at 0530. The crosswalk is external: the staff compares its order with higher and adjacent orders to make sure it meets the higher commander's intent and keeps unity of effort. It would catch a battalion boundary that does not match the one in the brigade overlay, or a coordinated fire line in a different place from the neighbor's."
+ },
+ {
+  "id": "w_reh",
+  "ev": "sar",
+  "l": "car",
+  "t": "Confirmation brief, backbrief and CAR",
+  "mins": 8,
+  "p": "Compare the confirmation brief, the backbrief and the combined arms rehearsal: when each happens, who talks, and what the commander gets from it.",
+  "r": [
+   "Confirmation brief: right after the order, understanding of intent and tasks",
+   "Backbrief: after subordinate planning, how they will do it",
+   "CAR: maneuver and supporting units synchronize after orders are issued",
+   "Correct speakers for each",
+   "What the commander learns from each",
+   "Issues lead to a FRAGORD, not a new plan"
+  ],
+  "m": "A confirmation brief happens right after the order. Each subordinate leader tells the commander the intent, their task and purpose, and how they relate to other units, so the commander knows the order was understood. A backbrief happens after subordinates have done their own planning. They explain how they intend to accomplish the mission, so the commander can fix gaps early. The combined arms rehearsal happens after subordinates issue their orders. Maneuver and supporting leaders talk through events in sequence, usually on a terrain model, so the commander can see whether the plan is synchronized. Problems found at the CAR are recorded and published in a FRAGORD. It is not the place to design a new plan."
+ },
+ {
+  "id": "w_assess",
+  "ev": "sar",
+  "l": "exe",
+  "t": "Measures of performance and effectiveness",
+  "mins": 6,
+  "p": "Define MOP, MOE and indicator. Build one set for \"suppress enemy air defenses before the air assault.\"",
+  "r": [
+   "MOP: task accomplishment, doing things right",
+   "MOE: change in system state or environment, doing the right things",
+   "Indicator: item of information that gives insight into an MOE or MOP",
+   "MOP fits the task",
+   "MOE fits the purpose",
+   "Recommends an action from the assessment"
+  ],
+  "m": "A measure of performance assesses whether a friendly task was done correctly. A measure of effectiveness assesses whether the action is producing the desired change in the enemy or environment. An indicator is an item of information that gives insight into either one. For this task, the MOP is: \"All six planned suppression missions fired on time in the target boxes.\" The MOE is: \"Enemy radars along the flight route stop emitting from H-10 to H+20.\" An indicator is a report from electromagnetic support teams that no target radar is active. If the MOP is met but the MOE is not, the staff recommends shifting the route, repeating the suppression or delaying the air assault."
+ },
+ {
+  "id": "w_c2",
+  "ev": "sar",
+  "l": "mcc",
+  "t": "C2 nodes instead of one command post",
+  "mins": 8,
+  "p": "The July 2026 ADP 6-0 describes C2 nodes instead of one central command post. Explain why, and name two risks a staff must manage.",
+  "r": [
+   "C2 system: people, processes, data and networks, C2 nodes",
+   "Large command posts are easy to detect and target",
+   "Dispersion improves survivability",
+   "Risk to shared understanding when dispersed",
+   "Risk to comms, data or continuity, with a fix",
+   "Links back to mission command"
+  ],
+  "m": "The 2026 ADP 6-0 lists the command and control system as people, processes, data and networks, and C2 nodes. A large command post emits heat, noise and signals, so an enemy with drones and long-range fires can find it and strike it. Spreading functions across smaller nodes makes the headquarters harder to kill and keeps it working if one node is lost. The first risk is weaker shared understanding, because sections no longer sit together. Staffs manage that with a tight battle rhythm, one common operational picture and liaison officers. The second risk is degraded comms. Staffs manage that with a PACE plan, analog backups and clear intent, so subordinates can act when cut off. That is why mission command matters more in a dispersed fight."
+ },
+ {
+  "id": "w_risk",
+  "ev": "sar",
+  "l": "rsk",
+  "t": "Risk management during MDMP",
+  "mins": 8,
+  "p": "List the five steps of risk management and show how they fit into MDMP. Who accepts residual risk?",
+  "r": [
+   "Five steps in order",
+   "Begins with mission analysis",
+   "War game identifies new hazards and tests controls",
+   "Controls appear in the order",
+   "Residual risk accepted by the commander at the right level",
+   "Supervise and evaluate during preparation and execution"
+  ],
+  "m": "The steps are: identify the hazards, assess the hazards, develop controls and make risk decisions, implement controls, and supervise and evaluate. During mission analysis the staff identifies and assesses hazards from the enemy, terrain, weather and troops available. During COA development and the war game it builds controls and checks whether they reduce the risk. At COA approval the commander weighs the residual risk of each COA. Controls then go into the order as coordinating instructions and tasks with a named owner. During preparation and execution leaders supervise and adjust. Residual risk is accepted by the commander with the authority for that level, not by the staff officer who wrote the worksheet."
+ },
+ {
+  "id": "e_mc",
+  "ev": "sae",
+  "l": "mcc",
+  "t": "Mission command when the network fails",
+  "mins": 50,
+  "words": 450,
+  "p": "Your brigade expects to lose digital communications for up to six hours in the attack. Write an essay that explains how the principles of mission command let the brigade keep fighting, and what the battle staff must do before the attack to make that possible.",
+  "r": [
+   "Clear thesis in the first paragraph",
+   "Defines mission command correctly",
+   "Uses at least four of the seven principles by name",
+   "Explains intent: purpose, key tasks, end state",
+   "Names concrete staff actions before the attack (PACE, analog overlays, rehearsals, liaison)",
+   "Uses a tactical example",
+   "Deals with risk or a counterargument",
+   "Conclusion answers the question; clean grammar"
+  ],
+  "m": "Outline. Thesis: the brigade can fight disconnected if subordinates know the intent and the staff builds shared understanding before LD. Body 1, intent and mission orders: purpose, key tasks and end state understood two echelons down let a company act when its order no longer fits. Body 2, competence and mutual trust: these come from training and SOPs, so rehearse loss of comms at the CAR. Body 3, what the staff does: write a PACE plan, issue analog overlays and an execution matrix with triggers, place liaison officers, set decision points that do not need a radio call, and define reporting windows. Body 4, risk: decentralized units can drift apart. Manage it with phase lines, fire support coordination measures, no-later-than reporting and a clear succession of command. Conclusion: technology speeds up command and control, but intent and trust keep it working."
+ },
+ {
+  "id": "e_nco",
+  "ev": "sae",
+  "l": "stf",
+  "t": "The battle staff NCO in MDMP",
+  "mins": 50,
+  "words": 450,
+  "p": "Explain the role of the battle staff NCO from receipt of mission to orders production. Show how the NCO improves the products and saves the staff time.",
+  "r": [
+   "Clear thesis",
+   "Follows the MDMP steps in order",
+   "Running estimate at the center",
+   "Specific contributions in at least four steps",
+   "Shows time management (one-third, two-thirds)",
+   "Uses correct product names",
+   "Gives an example of a mistake an NCO prevents",
+   "Conclusion; clean grammar"
+  ],
+  "m": "Outline. Thesis: the battle staff NCO turns information into usable products on time, so officers can think and the commander can decide. Receipt of mission: alerts the section, sets up the planning space, pulls the order, maps and SOPs, updates the estimate. Mission analysis: verifies facts, lists shortfalls two levels down, tracks assumptions and RFIs, checks that the timeline leaves two thirds. COA development: makes sure the sketch has correct symbols and all required graphics. War game: records results on the synchronization matrix and catches unsupported actions. Comparison and approval: keeps criteria honest, prepares the brief. Orders production: runs reconciliation and the crosswalk, checks times and grids. Example: spots that LOGPAC arrives after the unit crosses LD. Conclusion: accuracy and tempo are the NCO's contribution to the plan."
+ },
+ {
+  "id": "e_integ",
+  "ev": "sae",
+  "l": "prc",
+  "t": "How the integrating processes work together",
+  "mins": 50,
+  "words": 450,
+  "p": "Explain how IPOE, information collection and targeting support one another during planning and execution. Use one example that runs through all three.",
+  "r": [
+   "Clear thesis",
+   "Correct purpose of each process",
+   "Shows outputs becoming inputs",
+   "NAI, TAI, PIR and HPT used correctly",
+   "D3A named and applied",
+   "One example carried all the way through",
+   "Mentions assessment feeding back",
+   "Conclusion; clean grammar"
+  ],
+  "m": "Outline. Thesis: IPOE predicts, collection confirms and targeting acts, and each depends on the others. IPOE: the S-2 determines that the enemy artillery battery is a high-value target and templates two firing areas. The event template places NAI 3 and NAI 4 there. Information collection: the PIR \"Is the battery in NAI 3 or NAI 4 by 0400?\" gets a sensor, a time window and a reporting path, and the S-3 tasks a UAS platoon. Targeting: in the decide function the battery becomes a high-payoff target with an attack guidance entry; detect is the UAS in the NAI; deliver is counterfire in the matching TAI; assess is a second look. The assessment updates the enemy picture, and IPOE starts again. Conclusion: synchronize them in the battle rhythm or each process works alone."
+ },
+ {
+  "id": "e_ocs",
+  "ev": "sae",
+  "l": "sus",
+  "t": "Contract support in large-scale combat",
+  "mins": 50,
+  "words": 450,
+  "p": "Explain how operational contract support helps and threatens a brigade in large-scale combat. Recommend what belongs in the order.",
+  "r": [
+   "Clear thesis",
+   "Names the three parts of OCS",
+   "Gives real benefits with examples",
+   "Gives real risks: access, security, performance under fire",
+   "Recommends a military fallback for critical support",
+   "Places guidance in paragraph 4 and Annex W",
+   "Names S-4 lead and contracting advisers",
+   "Conclusion; clean grammar"
+  ],
+  "m": "Outline. Thesis: contract support adds capacity the brigade does not own, but only where the brigade can afford to lose it. OCS has three parts: contract support integration, contracting support and contractor management. Benefits: bulk water, line haul, labor and life support in the rear area free Soldiers for the fight. Risks: vendors may stop work under fire, drivers can be observed or infiltrated, and routes can close. Recommendation: the S-4 lists each contracted service with its phase, location, oversight and a military fallback. Nothing the main effort depends on should rest on a contractor alone forward of the brigade support area. In the order, paragraph 4 names priorities and Annex W covers requirements approval, contractor accountability, force protection and oversight. Conclusion: plan contracts as early as fires, with triggers for when to switch to military support."
+ },
+ {
+  "id": "o_mission",
+  "ev": "poa",
+  "l": "man",
+  "t": "Write a mission statement",
+  "mins": 8,
+  "sc": 1,
+  "p": "Using the practice scenario, write the restated mission statement for TF 1-79 IN.",
+  "r": [
+   "Who: TF 1-79 IN",
+   "What: one doctrinal tactical task (seize)",
+   "When: 120500FEB27 or NLT",
+   "Where: OBJ LION",
+   "Why: one clear \"in order to\" purpose tied to the brigade",
+   "No \"how\" and no second task list"
+  ],
+  "m": "TF 1-79 IN attacks at 120500FEB27 to seize OBJ LION in order to allow 1-82 AR to pass forward and continue the brigade attack east."
+ },
+ {
+  "id": "o_intent",
+  "ev": "poa",
+  "l": "mcc",
+  "t": "Write a commander's intent",
+  "mins": 15,
+  "sc": 1,
+  "p": "Write the TF 1-79 IN commander's intent for paragraph 3a.",
+  "r": [
+   "Purpose is broader than the mission statement",
+   "Key tasks belong to the whole task force",
+   "Three to five key tasks",
+   "End state covers friendly, enemy, terrain and civil",
+   "No assignment of tasks to one company",
+   "Short enough to remember"
+  ],
+  "m": "Purpose: open a route through the enemy's forward defense so the brigade can keep the initiative and pass its reserve east. Key tasks: (1) blind and jam enemy drones before we breach; (2) open two lanes through the obstacles; (3) isolate OBJ LION from reinforcement; (4) keep the KESSLER hospital and its access road undamaged; (5) clear and mark passage lanes for 1-82 AR. End state: enemy on OBJ LION and OBJ TIGER destroyed or withdrawn; TF 1-79 at 70 percent or better and postured to support a passage of lines; two marked lanes open to PL CEDAR; civilian movement in KESSLER off our routes."
+ },
+ {
+  "id": "o_warno",
+  "ev": "poa",
+  "l": "pln",
+  "t": "Write WARNORD 1",
+  "mins": 20,
+  "sc": 1,
+  "p": "It is 101800FEB27. Write WARNORD 1 for TF 1-79 IN with what you know now. Apply the one-third, two-thirds rule to the timeline.",
+  "r": [
+   "Heading with order number and time zone",
+   "Situation and higher's mission in brief",
+   "Type of operation and general location",
+   "Initial timeline that leaves about two thirds to subordinates",
+   "Movement, reconnaissance or security to start",
+   "Priorities for preparation and sustainment",
+   "States that it does not authorize execution, or what may start now",
+   "Acknowledge line"
+  ],
+  "m": "WARNORD 01 to OPORD 27-01 (TF 1-79 IN). Time zone used throughout the order: ZULU.\n1. SITUATION. 3/52 ABCT attacks east to defeat an enemy mechanized battalion west of PL CEDAR. We expect one mechanized platoon each on OBJ LION and OBJ TIGER, obstacles to the west, and constant drone observation. A/2-52 EN attaches effective 110600.\n2. MISSION. Be prepared to attack at 120500FEB27 to seize OBJ LION in order to allow 1-82 AR to pass east.\n3. EXECUTION. Type of operation: attack. Timeline: order received 101700; LD 120500; 36 hours total. TF OPORD NLT 110500. Company backbriefs 111100. CAR 111500. Scouts depart AA HAWK 102100 to observe the obstacle belt and confirm crossing sites on the stream. Companies begin breach rehearsals and vehicle checks now.\n4. SUSTAINMENT. Priority of maintenance: C Company, engineers, B Company. Upload to basic load by 111200.\n5. COMMAND AND SIGNAL. Emission control level in effect; use of cell phones is prohibited. Main CP at AA HAWK. This WARNORD authorizes scout movement and preparation only. ACKNOWLEDGE."
+ },
+ {
+  "id": "o_tasks",
+  "ev": "poa",
+  "l": "ord",
+  "t": "Write tasks and coordinating instructions",
+  "mins": 25,
+  "sc": 1,
+  "p": "Write paragraph 3 tasks to subordinate units for A, B and C Companies and the scouts, then at least five coordinating instructions.",
+  "r": [
+   "Every unit has a task and a purpose",
+   "Main effort named",
+   "Tasks use doctrinal verbs correctly",
+   "Supporting tasks enable the main effort",
+   "Coordinating instructions apply to two or more units",
+   "Includes CCIR or EEFI",
+   "Includes a fire support or safety measure (KESSLER)",
+   "Includes a time or trigger"
+  ],
+  "m": "TASKS TO SUBORDINATE UNITS.\n(1) C Company (main effort): seize OBJ LION in order to allow 1-82 AR to pass east.\n(2) B Company: support by fire from SBF 1 against OBJ LION in order to let C Company assault. On order, shift fires east.\n(3) A Company: fix the enemy on OBJ TIGER in order to prevent it from reinforcing OBJ LION.\n(4) Scout Platoon: screen the northern boundary between PL ASH and PL CEDAR in order to give early warning of a counterattack.\n(5) A/2-52 EN: breach two lanes west of OBJ LION in order to pass C Company.\nCOORDINATING INSTRUCTIONS.\n(1) OPORD effective on receipt. (2) CCIR: PIR 1, will the enemy reserve move west of PL CEDAR before 0700? FFIR 1, C Company below 70 percent. (3) EEFI: time and location of the breach. (4) No fires within 500 meters of the KESSLER hospital. (5) Report crossing each phase line on the command net. (6) Shift of SBF 1 fires on green star cluster, backup FM code word STEELHEAD. (7) MOPP 0; masks carried. (8) CFL 3/52 effective at LD."
+ },
+ {
+  "id": "o_frago",
+  "ev": "poa",
+  "l": "ord",
+  "t": "Write a FRAGORD",
+  "mins": 15,
+  "sc": 1,
+  "p": "At 111900FEB27 brigade moves LD to 120700 and attaches a second engineer platoon to you. Write the FRAGORD.",
+  "r": [
+   "Heading refers to the original OPORD",
+   "All five paragraphs shown",
+   "\"No change\" where nothing changed",
+   "New LD time in the right place",
+   "Attachment and its effective time in situation or task organization",
+   "Updates linked times, such as breach, refuel or recon",
+   "Acknowledge"
+  ],
+  "m": "FRAGORD 01 to OPORD 27-01 (TF 1-79 IN).\n1. SITUATION. No change, except: 2/B/2-52 EN attaches to TF 1-79 effective 112200FEB27.\n2. MISSION. TF 1-79 IN attacks at 120700FEB27 to seize OBJ LION in order to allow 1-82 AR to pass forward and continue the brigade attack east.\n3. EXECUTION. Intent: no change. Concept: no change. Tasks to subordinate units: A/2-52 EN, with 2/B/2-52 EN OPCON, breaches three lanes in place of two. Coordinating instructions: LD is 120700. All H-hour times shift two hours. Sunrise is now before LD, so smoke west of OBJ LION begins at H-10.\n4. SUSTAINMENT. No change, except: refuel on the move opens 120430.\n5. COMMAND AND SIGNAL. No change.\nACKNOWLEDGE."
+ },
+ {
+  "id": "o_taskorg",
+  "ev": "poa",
+  "l": "ord",
+  "t": "Build Annex A (Task Organization)",
+  "mins": 15,
+  "sc": 1,
+  "p": "Write the TF 1-79 IN task organization in outline format. Include the attached engineers and one direct support battery.",
+  "r": [
+   "Units grouped under their headquarters",
+   "Command relationship shown for attached units",
+   "Support relationship shown for the battery (DS)",
+   "Task force control group listed",
+   "Effective time or phase given",
+   "Uses its own format, not five paragraphs"
+  ],
+  "m": "ANNEX A (TASK ORGANIZATION) TO OPORD 27-01, TF 1-79 IN. Effective 110600FEB27.\nA/1-79 IN: 1, 2 and 3 Platoons; HQ.\nB/1-79 IN: 1, 2 and 3 Platoons; HQ.\nC/1-79 IN: 1, 2 and 3 Platoons; HQ; 1/A/2-52 EN (OPCON for the breach).\nTF control: Scout Platoon; Mortar Platoon; Medical Platoon; A/2-52 EN (-) (attached); A/1-52 FA (DS); forward support company (DS); retransmission team.\nNote: relationships in parentheses. Units without one are organic."
+ },
+ {
+  "id": "o_annexw",
+  "ev": "poa",
+  "l": "sus",
+  "t": "Outline Annex W (Operational Contract Support)",
+  "mins": 20,
+  "sc": 1,
+  "p": "Outline Annex W for the brigade. Use the five-paragraph attachment format and refer to the base order where nothing is new.",
+  "r": [
+   "Five-paragraph format",
+   "Situation covers vendor base, threats to contractors and key players",
+   "Mission states the support provided",
+   "Execution covers priorities by phase, requirements process and oversight",
+   "States a military fallback for critical services",
+   "Contractor accountability and force protection",
+   "Command and signal names points of contact and reports",
+   "Refers to the base order and Annex F instead of repeating them"
+  ],
+  "m": "ANNEX W (OPERATIONAL CONTRACT SUPPORT) TO OPORD 27-01, 3/52 ABCT.\n1. SITUATION. a. Area of interest: vendor yards west of PL ASH. b. Threat: observation, sabotage and infiltration of contracted drivers. c. Friendly: supporting contracting team at division rear; brigade S-4 leads. d. Civil considerations: refer to Annex K.\n2. MISSION. The S-4 integrates contract support from 110600FEB27 to extend the brigade's logistics reach without risk to the main effort.\n3. EXECUTION. a. Concept: contracted support stays west of PL ASH through Phase II. b. Priorities: bulk water, line haul, material handling. c. Requirements: units submit through battalion S-4s; the brigade executive officer approves; the contracting officer awards. d. Fallback: the distribution company covers bulk water within 12 hours if a vendor fails. e. Oversight: a trained contracting officer's representative for each service. f. Contractor accountability: daily by name.\n4. SUSTAINMENT. Refer to Annex F. Life support for contractors is by contract.\n5. COMMAND AND SIGNAL. Daily contract status report to the S-4 NLT 1800. Vendor access list through the provost marshal."
+ },
+ {
+  "id": "c_state",
+  "ev": "coa",
+  "l": "coa",
+  "t": "Write the COA statement for the brigade drill",
+  "mins": 30,
+  "p": "Look at the brigade COA sketch drill (3/52 ABCT). Write the COA statement that goes with it: concept, main and supporting efforts, reserve or follow-on force, fires, sustainment, C2 and risk.",
+  "r": [
+   "Opens with the mission or purpose",
+   "Names the form of maneuver or type of operation",
+   "Main effort: unit, task, purpose",
+   "Supporting effort: unit, task, purpose",
+   "Follow-on force or reserve with priorities or conditions",
+   "Reconnaissance and security",
+   "Fires and engineer support tied to the main effort",
+   "Sustainment and C2 node locations",
+   "Operational risk with mitigation",
+   "Matches the sketch exactly"
+  ],
+  "m": "3/52 ABCT attacks at 120500FEB27 with two battalions abreast to seize OBJ DENVER in order to allow the division reserve to pass east of PL BLUE. The brigade conducts a penetration in the north.\nMain effort: 1-79 IN attacks along the northern axis to seize OBJ DENVER in order to open the division's route east.\nSupporting effort: 2-79 IN attacks in the south to fix the enemy company on OBJ AUSTIN in order to prevent it from reinforcing OBJ DENVER.\n1-82 AR follows and assumes behind 1-79 IN. Decision point 1: commit 1-82 AR through OBJ DENVER if the enemy tank company moves west of PL BLUE.\n6-52 CAV screens the northern boundary from PL RED past PL WHITE to give early warning.\nFires: 1-52 FA in direct support; priority of fires to 1-79 IN, then 2-79 IN. Smoke and electromagnetic attack cover the breach. The FSCL is east of PL BLUE.\nEngineers weight the main effort with two breach lanes.\nSustainment: the BSA is in the southwest, west of PL RED. Priority of support is 1-79 IN, 1-82 AR, 2-79 IN.\nC2: the brigade main C2 node is in the northwest, west of PL RED. Report crossing each phase line.\nRisk: the seam between battalions near KESSLER. Mitigation: NAI 3 stays under continuous observation, and the battalions exchange liaison teams before LD."
+ }
+]

@@ -1,8 +1,9 @@
-# Builds B2B Exam Prep and Board Ready and publishes both to GitHub Pages on every push to main:
+# Builds B2B Exam Prep and Board Ready, checks Battle Staff Prep, and publishes all three to GitHub Pages on every push to main:
 #   https://<owner>.github.io/51C/            B2B Exam Prep (docs/)
 #   https://<owner>.github.io/51C/boardready/ Board Ready (docs/boardready/, from boardready/tools/publish_site.py)
+#   https://<owner>.github.io/51C/battlestaff/ Battle Staff Prep (docs/battlestaff/, a copy of battlestaff/site)
 # One-time setup: repository Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
-name: Build and publish B2B Exam Prep and Board Ready
+name: Build and publish B2B Exam Prep, Board Ready and Battle Staff Prep
 
 on:
   push:
@@ -40,6 +41,11 @@ jobs:
           python boardready/tools/build.py
           python boardready/tools/make_docx.py
           python boardready/tools/publish_site.py docs/boardready
+      - name: Check and publish Battle Staff Prep
+        run: |
+          node battlestaff/tests/unit.mjs
+          rm -rf docs/battlestaff
+          cp -r battlestaff/site docs/battlestaff
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,1615 @@
+[
+ {
+  "id": "grd",
+  "block": 1,
+  "code": "GRD",
+  "title": "How the course grades you",
+  "mins": 10,
+  "ev": [
+   "sar"
+  ],
+  "refs": [
+   "NCOLCoE BSNCOC pamphlet (2024)",
+   "DVIDS, Fort McCoy class 004-26 (Apr 2026)"
+  ],
+  "why": "Knowing the graded events first tells you how to study. This course is written and drawn, not bubbled in.",
+  "points": [
+   [
+    "Five assessments",
+    "Short answer response (SAR), short answer essay (SAE), graphics and overlays (G&O), course of action (COA) sketch, and plans, orders and attachments (PO&A)."
+   ],
+   [
+    "No multiple-choice tests",
+    "The 2020 redesign replaced them with written assessments. Use the quizzes here to build recall, then prove it in writing."
+   ],
+   [
+    "Four modules",
+    "Foundations, mission command, the military decision-making process (MDMP), and the combined arms rehearsal (CAR)."
+   ],
+   [
+    "MDMP is the bulk",
+    "Fort McCoy's course director said 111 of its 159 academic hours are MDMP. Spend your study time in the same proportion."
+   ],
+   [
+    "Length",
+    "22 academic days. The NCOLCoE pamphlet lists 175 total hours, 30 lessons and 10 topics; Fort McCoy lists 159 academic hours. Your welcome letter settles it."
+   ],
+   [
+    "The CAR is the finish",
+    "Students rehearse the brigade plan by battalion in front of a simulated brigade commander."
+   ],
+   [
+    "What you earn",
+    "Additional skill identifier 2S, battle staff NCO."
+   ]
+  ],
+  "traps": [
+   "Studying from old card decks. Many still cite ADRPs and the 2014 FM 6-0 for planning, and those editions are retired.",
+   "Assuming the passing score. Older plans used 70 percent per event with retests capped at 70. Read your own Individual Student Assessment Plan (ISAP) on day one."
+  ],
+  "graded": "Every event. Use this lesson to set your study split: roughly two thirds MDMP and orders, one third everything else.",
+  "short": "Grading"
+ },
+ {
+  "id": "ops",
+  "block": 1,
+  "code": "OPS",
+  "title": "Army operations and multidomain operations",
+  "mins": 25,
+  "ev": [
+   "sar",
+   "sae"
+  ],
+  "refs": [
+   "ADP 3-0 (Mar 2025)",
+   "FM 3-0 (Mar 2025)"
+  ],
+  "why": "This is the vocabulary graders expect in essays. The March 2025 editions changed some of it.",
+  "points": [
+   [
+    "Multidomain operations",
+    "The Army's operational concept: combined arms use of joint and Army capabilities to create and exploit relative advantages, so forces can achieve objectives, defeat the enemy and consolidate gains for the joint force commander."
+   ],
+   [
+    "Operational environment",
+    "Five domains (land, maritime, air, space, cyberspace) understood through three dimensions (physical, information, human)."
+   ],
+   [
+    "Strategic contexts",
+    "Competition below armed conflict, crisis, armed conflict."
+   ],
+   [
+    "Tenets",
+    "Agility, convergence, endurance, depth. Use them to test a plan or COA."
+   ],
+   [
+    "Dynamics of combat power",
+    "Leadership, firepower, information, mobility, survivability. The six warfighting functions generate them."
+   ],
+   [
+    "Warfighting functions",
+    "Command and control, movement and maneuver, intelligence, fires, sustainment, protection."
+   ],
+   [
+    "Operational framework",
+    "Assigned areas; deep, close and rear operations; main effort, supporting effort, reserve."
+   ],
+   [
+    "Mission variables",
+    "METT-TC (I): mission, enemy, terrain and weather, troops and support available, time available, civil considerations, and informational considerations."
+   ],
+   [
+    "Operational variables",
+    "PMESII-PT: political, military, economic, social, information, infrastructure, physical environment, time."
+   ]
+  ],
+  "table": {
+   "cap": "Nine imperatives, with the 2025 wording",
+   "head": [
+    "Imperative",
+    "Battle staff example"
+   ],
+   "rows": [
+    [
+     "See yourself, see the enemy, understand the operational environment",
+     "Running estimates and IPOE stay current"
+    ],
+    [
+     "Protect against constant observation and all forms of enemy contact",
+     "Emission control and dispersed C2 nodes"
+    ],
+    [
+     "Create and exploit relative physical, information and human advantages",
+     "Tie deception, fires and maneuver to one point"
+    ],
+    [
+     "Make initial contact with sensors, unmanned systems, or the smallest element possible",
+     "UAS and scouts lead the axis"
+    ],
+    [
+     "Impose multiple dilemmas on the enemy",
+     "Fix in the south while penetrating in the north"
+    ],
+    [
+     "Anticipate, plan and execute transitions",
+     "Branch and sequel in the order"
+    ],
+    [
+     "Designate, weight and sustain the main effort",
+     "Priority of fires and Class V to the main effort"
+    ],
+    [
+     "Consolidate gains continuously",
+     "Plan security and stability tasks early"
+    ],
+    [
+     "Understand and manage the effects of operations on units and Soldiers",
+     "Rest plan, casualty plan, reconstitution"
+    ]
+   ]
+  },
+  "traps": [
+   "Writing \"decisive, shaping and sustaining operations.\" Current doctrine uses main and supporting efforts with deep, close and rear operations.",
+   "Listing eight elements of combat power. It is now five dynamics, generated by six warfighting functions.",
+   "Calling information a warfighting function. It is a dynamic of combat power."
+  ],
+  "graded": "SAR and SAE. Name the concept, define it, then give a battalion or brigade example.",
+  "short": "Operations"
+ },
+ {
+  "id": "tac",
+  "block": 1,
+  "code": "TAC",
+  "title": "Offense, defense and tactical tasks",
+  "mins": 30,
+  "ev": [
+   "coa",
+   "poa",
+   "go"
+  ],
+  "refs": [
+   "FM 3-90 (May 2023)",
+   "ADP 3-90 (Jul 2019)"
+  ],
+  "why": "Mission statements, COA sketches and orders all run on tactical mission tasks. Pick the wrong verb and the product is wrong.",
+  "points": [
+   [
+    "Offensive operations",
+    "Movement to contact, attack, exploitation, pursuit."
+   ],
+   [
+    "Characteristics of the offense",
+    "Audacity, concentration, surprise, tempo."
+   ],
+   [
+    "Forms of maneuver",
+    "Envelopment, frontal assault, infiltration, penetration, turning movement."
+   ],
+   [
+    "Defensive operations",
+    "Area defense (hold terrain), mobile defense (a striking force destroys the enemy), retrograde (delay, withdraw, retire)."
+   ],
+   [
+    "Security operations",
+    "Screen gives early warning. Guard fights to gain time and stays within range of the main body's fire support. Cover fights independently of the main body. Area security protects an area, route or asset."
+   ],
+   [
+    "Reconnaissance",
+    "Zone, area, route, reconnaissance in force, special reconnaissance."
+   ],
+   [
+    "Task plus purpose",
+    "Every subordinate unit gets both: \"seize OBJ LION in order to let 1-82 AR pass east.\""
+   ]
+  ],
+  "table": {
+   "cap": "Pairs people mix up",
+   "head": [
+    "Task",
+    "What it means",
+    "Not to be confused with"
+   ],
+   "rows": [
+    [
+     "Seize",
+     "Take possession of an area by overwhelming force",
+     "Secure: keep a unit, facility or location from being damaged or destroyed by the enemy"
+    ],
+    [
+     "Retain",
+     "Keep terrain you hold out of enemy hands or use",
+     "Occupy: move into an area to control it, without enemy opposition"
+    ],
+    [
+     "Fix",
+     "Stop the enemy from moving any part of a force from a location, for a set time",
+     "Block: deny an area or stop an advance along an avenue of approach"
+    ],
+    [
+     "Turn",
+     "Force the enemy from one avenue of approach to another",
+     "Canalize: restrict movement to a narrow zone"
+    ],
+    [
+     "Destroy",
+     "Render combat-ineffective until reconstituted",
+     "Neutralize: unable to interfere with a particular operation"
+    ],
+    [
+     "Suppress",
+     "Temporarily degrade a force or weapon",
+     "Disrupt: upset formation, tempo or timetable"
+    ],
+    [
+     "Support by fire",
+     "Engage to support another maneuvering force",
+     "Attack by fire: engage from a distance with no maneuver onto the objective"
+    ],
+    [
+     "Follow and assume",
+     "Second force ready to take over the lead mission",
+     "Follow and support: second force supports the lead with set tasks"
+    ],
+    [
+     "Breach",
+     "Break through or open a passage in an obstacle",
+     "Bypass: go around to keep momentum"
+    ]
+   ]
+  },
+  "figs": [
+   "block",
+   "fix",
+   "turn",
+   "breach",
+   "bypass",
+   "canalize",
+   "sbf",
+   "abf",
+   "fassume",
+   "fsupport",
+   "seize",
+   "secure"
+  ],
+  "traps": [
+   "Using \"take\", \"hold\" or \"support\" where a defined task is needed.",
+   "Giving a task with no purpose. Graders look for \"in order to.\""
+  ],
+  "graded": "COA sketch and statement, PO&A paragraph 3, and the task graphics on overlays.",
+  "short": "Tactics"
+ },
+ {
+  "id": "sym",
+  "block": 1,
+  "code": "SYM",
+  "title": "Symbols, graphics and overlays",
+  "mins": 35,
+  "ev": [
+   "go",
+   "coa"
+  ],
+  "refs": [
+   "FM 1-02.2 with C1 (Jan 2025)",
+   "TC 3-25.26 (overlays)"
+  ],
+  "why": "G&O is drawn by hand. Speed and exact labels matter, so practice on paper with fine-tip markers.",
+  "points": [
+   [
+    "Frame = who",
+    "Rectangle is friendly, diamond is hostile, square is neutral, quatrefoil is unknown."
+   ],
+   [
+    "Dashed frame",
+    "Planned, anticipated or suspected location. Solid means confirmed or present."
+   ],
+   [
+    "Icon = what",
+    "The main icon sits in the center. A modifier above it adds a capability; one below adds mobility, such as airborne or wheeled."
+   ],
+   [
+    "Marks on top = size",
+    "Dots for squad to platoon, bars for company to regiment, Xs for brigade and up."
+   ],
+   [
+    "Text around it",
+    "Unit designation lower left, higher headquarters lower right, reinforced (+), reduced (-) or both (±) upper right."
+   ],
+   [
+    "Headquarters",
+    "A staff line drops from the lower left corner of the frame. Its foot marks the exact location."
+   ],
+   [
+    "Boundaries",
+    "Carry an echelon mark in the line, with each unit named on its own side."
+   ],
+   [
+    "Lines",
+    "Label phase lines at both ends, outside the boundary. If a phase line does another job, add it: PL ASH (LD/LC)."
+   ],
+   [
+    "Areas",
+    "Use the prefix: AA, OBJ, EA, NAI, TAI. A battle position shows a number and an echelon mark."
+   ],
+   [
+    "Color",
+    "Black or blue for friendly, red for enemy, green for obstacles, yellow for unknown."
+   ]
+  ],
+  "table": {
+   "cap": "Echelon marks",
+   "head": [
+    "Echelon",
+    "Mark"
+   ],
+   "rows": [
+    [
+     "Team or crew",
+     "Ø"
+    ],
+    [
+     "Squad",
+     "●"
+    ],
+    [
+     "Section",
+     "●●"
+    ],
+    [
+     "Platoon or detachment",
+     "●●●"
+    ],
+    [
+     "Company, battery, troop",
+     "I"
+    ],
+    [
+     "Battalion or squadron",
+     "II"
+    ],
+    [
+     "Regiment or group",
+     "III"
+    ],
+    [
+     "Brigade",
+     "X"
+    ],
+    [
+     "Division",
+     "XX"
+    ],
+    [
+     "Corps",
+     "XXX"
+    ],
+    [
+     "Theater army",
+     "XXXX"
+    ]
+   ]
+  },
+  "steps": {
+   "cap": "A drawing order that keeps you from missing points",
+   "items": [
+    "Register marks and grid numbers",
+    "Marginal data: title, map reference, date-time group, classification, author",
+    "Boundaries with echelon and unit names",
+    "Phase lines and other lines, labeled at both ends",
+    "Areas: AAs, objectives, battle positions, engagement areas",
+    "Axes and mission task graphics",
+    "Fire support and obstacle graphics",
+    "Units with designation, higher and echelon",
+    "Enemy in red",
+    "Read the order again and tick every item"
+   ]
+  },
+  "figs": [
+   "boundary",
+   "pl",
+   "aa",
+   "obj",
+   "bp",
+   "ea",
+   "nai",
+   "axm",
+   "axs",
+   "fscl",
+   "cfl",
+   "coord"
+  ],
+  "traps": [
+   "Leaving the echelon mark off a boundary.",
+   "Main-attack axis drawn with a single arrowhead. The main axis has the double head.",
+   "Forgetting register marks. Without them the overlay cannot be placed back on the map."
+  ],
+  "graded": "G&O and COA sketch. Run the overlay drills in Graded events until you finish inside the time limit.",
+  "short": "Symbols"
+ },
+ {
+  "id": "mcc",
+  "block": 2,
+  "code": "C2",
+  "title": "Mission command and C2, 2026 edition",
+  "mins": 25,
+  "ev": [
+   "sar",
+   "sae"
+  ],
+  "refs": [
+   "ADP 6-0 (Jul 2026)"
+  ],
+  "why": "ADP 6-0 was reissued in July 2026 as \"Command and Control.\" Older study decks quote the 2019 version.",
+  "points": [
+   [
+    "Mission command",
+    "The Army's approach to command and control. It empowers subordinate decision making and decentralized execution appropriate to the situation."
+   ],
+   [
+    "Command and control",
+    "The function itself: a commander's exercise of authority and direction over assigned and attached forces to accomplish the mission."
+   ],
+   [
+    "Seven principles",
+    "Competence, mutual trust, shared understanding, commander's intent, mission orders, disciplined initiative, risk acceptance."
+   ],
+   [
+    "Commander's intent",
+    "Purpose, key tasks, and the conditions that define the end state. It nests within intent two levels up and must be understood two echelons down."
+   ],
+   [
+    "Key tasks",
+    "Belong to the force as a whole. They are not assigned to one subordinate unit."
+   ],
+   [
+    "Mission orders",
+    "State the results to attain, not how to attain them."
+   ],
+   [
+    "Levels of control",
+    "Give the most freedom the risk allows. Tighten control when close synchronization demands it, as in a combined arms breach."
+   ],
+   [
+    "Command and control system",
+    "People, processes, data and networks, and C2 nodes. The 2019 list ended with command posts."
+   ],
+   [
+    "Art and science",
+    "Command is more art. Control is more science and leans on data."
+   ],
+   [
+    "Commander's role",
+    "Understand, visualize, describe, direct, lead and assess throughout the operations process."
+   ]
+  ],
+  "table": {
+   "cap": "What changed in July 2026",
+   "head": [
+    "Topic",
+    "2019",
+    "2026"
+   ],
+   "rows": [
+    [
+     "Title",
+     "Mission Command: Command and Control of Army Forces",
+     "Command and Control"
+    ],
+    [
+     "Where C2 happens",
+     "Command posts",
+     "Dispersed C2 nodes; command posts are no longer the single center point"
+    ],
+    [
+     "Terms it adds",
+     "Not defined",
+     "Data literacy, data analytics, command and control node"
+    ],
+    [
+     "Technology",
+     "Networks",
+     "Data, analytics and AI support the commander but do not replace judgment"
+    ],
+    [
+     "Seven principles",
+     "Same list",
+     "Same list"
+    ]
+   ]
+  },
+  "traps": [
+   "Listing \"unity of command\" as a principle of mission command. It is a principle of war.",
+   "Restating the mission's \"why\" as the purpose in the intent. Purpose is broader than the mission statement."
+  ],
+  "graded": "SAR and SAE. If your instructor teaches the 2019 text, use their wording and note the 2026 update.",
+  "short": "Command"
+ },
+ {
+  "id": "stf",
+  "block": 2,
+  "code": "STF",
+  "title": "Staff duties and running estimates",
+  "mins": 25,
+  "ev": [
+   "sar",
+   "sae",
+   "poa"
+  ],
+  "refs": [
+   "FM 6-0 (May 2022)"
+  ],
+  "why": "You are being trained to run a section. Know who owns what and keep an estimate that a commander can use.",
+  "points": [
+   [
+    "Three staff tasks",
+    "Support the commander; assist subordinate commanders, staffs and units; inform units and organizations outside the headquarters."
+   ],
+   [
+    "Executive officer",
+    "Directs, coordinates and synchronizes the staff. Runs the MDMP timeline and the war game."
+   ],
+   [
+    "Running estimate",
+    "A staff section's continuous assessment: is the current operation on track with the commander's intent, and are future operations supportable?"
+   ],
+   [
+    "What goes in it",
+    "Facts, assumptions, friendly force status two levels down, enemy activity and capabilities, civil considerations, and conclusions and recommendations."
+   ],
+   [
+    "When",
+    "Always. Start on receipt of mission or earlier, and update through planning, preparation and execution."
+   ],
+   [
+    "Written format",
+    "Situation and considerations, mission, COAs, analysis, comparison, recommendation and conclusions."
+   ],
+   [
+    "Integrating cells",
+    "Current operations, future operations and plans line up with short, mid and long planning horizons."
+   ],
+   [
+    "Battle rhythm",
+    "A deliberate cycle of command, staff and unit activities that synchronizes current and future operations."
+   ],
+   [
+    "Your lane as the NCO",
+    "Battle tracking, the journal (DA Form 1594), shift change briefs, requests for information, and clean, current charts."
+   ]
+  ],
+  "table": {
+   "cap": "Coordinating staff at battalion and brigade",
+   "head": [
+    "Section",
+    "Owns",
+    "Leads in the order"
+   ],
+   "rows": [
+    [
+     "S-1",
+     "Personnel, casualty reporting, replacements",
+     "Personnel in paragraph 4 and Annex F"
+    ],
+    [
+     "S-2",
+     "Intelligence, leads IPOE",
+     "Annex B"
+    ],
+    [
+     "S-3",
+     "Operations, training, plans, tasking of collection",
+     "Annexes A, C and L"
+    ],
+    [
+     "S-4",
+     "Supply, maintenance, transportation, contract support",
+     "Annexes F, P and W"
+    ],
+    [
+     "S-6",
+     "Communications and networks",
+     "Annex H and signal in paragraph 5"
+    ],
+    [
+     "S-9",
+     "Civil affairs operations",
+     "Annex K"
+    ]
+   ]
+  },
+  "traps": [
+   "Treating the estimate as a one-time worksheet. If it is not updated, it is history.",
+   "Giving the commander data with no \"so what.\" End with a recommendation."
+  ],
+  "graded": "SAR on estimates and staff roles; PO&A for knowing which section writes what.",
+  "short": "Staff"
+ },
+ {
+  "id": "prc",
+  "block": 2,
+  "code": "OPP",
+  "title": "Operations process and integrating processes",
+  "mins": 25,
+  "ev": [
+   "sar",
+   "sae"
+  ],
+  "refs": [
+   "ADP 5-0 (Jul 2019)",
+   "FM 5-0 (Nov 2024)",
+   "FM 3-60 (Aug 2023)"
+  ],
+  "why": "These are the gears that keep warfighting functions synchronized. Essays often ask how they connect.",
+  "points": [
+   [
+    "Operations process",
+    "Plan, prepare, execute, and continuously assess. The commander drives it."
+   ],
+   [
+    "Five integrating processes",
+    "IPOE, information collection, targeting, risk management, knowledge management."
+   ],
+   [
+    "Continuing activities",
+    "Liaison, information collection, security operations, protection, terrain management, airspace control."
+   ],
+   [
+    "CCIR",
+    "Priority intelligence requirements (PIR) plus friendly force information requirements (FFIR). The commander approves them and ties them to decisions."
+   ],
+   [
+    "EEFI",
+    "Friendly information to protect from the enemy. It is handled like a priority but is not part of CCIR."
+   ],
+   [
+    "Information collection",
+    "Plan requirements and assess collection, task and direct collection, execute collection. The S-3 tasks; the S-2 leads requirements."
+   ],
+   [
+    "Targeting (D3A)",
+    "Decide, detect, deliver, assess."
+   ],
+   [
+    "HVT and HPT",
+    "A high-value target is one the enemy needs. A high-payoff target is one whose loss helps your COA succeed."
+   ],
+   [
+    "NAI and TAI",
+    "You watch a named area of interest to answer a requirement. You engage in a targeted area of interest."
+   ],
+   [
+    "Knowledge management",
+    "Assess, design, develop, pilot, implement."
+   ]
+  ],
+  "traps": [
+   "Counting EEFI as CCIR.",
+   "Writing PIR that are not tied to a decision or a time."
+  ],
+  "graded": "SAR on CCIR and targeting; SAE on how IPOE, collection and targeting feed one another.",
+  "short": "Process"
+ },
+ {
+  "id": "rsk",
+  "block": 2,
+  "code": "RM",
+  "title": "Risk management",
+  "mins": 15,
+  "ev": [
+   "sar",
+   "poa"
+  ],
+  "refs": [
+   "ATP 5-19 (Nov 2021)"
+  ],
+  "why": "Risk runs through MDMP and shows up in the order. The matrix is quick points if you know it cold.",
+  "points": [
+   [
+    "Five steps",
+    "Identify the hazards, assess the hazards, develop controls and make risk decisions, implement controls, supervise and evaluate."
+   ],
+   [
+    "Principles",
+    "Accept no unnecessary risk, make risk decisions at the right level, integrate risk management into every phase, and apply it continuously."
+   ],
+   [
+    "Probability",
+    "Frequent, likely, occasional, seldom, unlikely."
+   ],
+   [
+    "Severity",
+    "Catastrophic, critical, moderate, negligible."
+   ],
+   [
+    "Residual risk",
+    "What is left after controls. The commander authorized to accept that level signs for it."
+   ],
+   [
+    "Worksheet",
+    "DD Form 2977, Deliberate Risk Assessment Worksheet."
+   ],
+   [
+    "In MDMP",
+    "Begins with mission analysis and carries through war-gaming and the order."
+   ]
+  ],
+  "table": {
+   "cap": "Risk assessment matrix",
+   "head": [
+    "Severity",
+    "Frequent",
+    "Likely",
+    "Occasional",
+    "Seldom",
+    "Unlikely"
+   ],
+   "rows": [
+    [
+     "Catastrophic",
+     "EH",
+     "EH",
+     "H",
+     "H",
+     "M"
+    ],
+    [
+     "Critical",
+     "EH",
+     "H",
+     "H",
+     "M",
+     "L"
+    ],
+    [
+     "Moderate",
+     "H",
+     "M",
+     "M",
+     "L",
+     "L"
+    ],
+    [
+     "Negligible",
+     "M",
+     "L",
+     "L",
+     "L",
+     "L"
+    ]
+   ]
+  },
+  "traps": [
+   "Reporting initial risk to the commander instead of residual risk.",
+   "Writing controls nobody owns. Each needs a who, a how and a check."
+  ],
+  "graded": "SAR, and the risk portion of orders and COA statements.",
+  "short": "Risk"
+ },
+ {
+  "id": "pln",
+  "block": 3,
+  "code": "MDM",
+  "title": "MDMP overview and receipt of mission",
+  "mins": 30,
+  "ev": [
+   "sar",
+   "poa"
+  ],
+  "refs": [
+   "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)",
+   "ADP 5-0 (Jul 2019)"
+  ],
+  "why": "Everything in the biggest module hangs on seven steps, three WARNORDs and one clock.",
+  "points": [
+   [
+    "MDMP",
+    "An iterative planning method to understand the situation and mission, develop a COA, and produce a plan or order. Used by battalion and above, where there is a staff."
+   ],
+   [
+    "Troop leading procedures",
+    "Company and below, where there is no staff."
+   ],
+   [
+    "Army design methodology",
+    "Used when the problem is unfamiliar. Frame the environment and the problem before detailed planning."
+   ],
+   [
+    "Joint planning process",
+    "Seven similar steps that start with planning initiation. Know that it lines up with MDMP."
+   ],
+   [
+    "One-third, two-thirds",
+    "Use no more than one third of the time to execution. Give subordinates the rest."
+   ],
+   [
+    "Parallel planning",
+    "WARNORDs let subordinates plan and move while you finish."
+   ],
+   [
+    "Receipt of mission",
+    "Alert the staff, gather the tools, update running estimates, conduct the initial assessment, issue the commander's initial guidance, issue WARNORD 1."
+   ],
+   [
+    "Saving time",
+    "More commander involvement, tighter guidance, fewer COAs, parallel and collaborative planning, liaison officers. You shorten steps; you do not skip them."
+   ]
+  ],
+  "table": {
+   "cap": "Seven steps, what comes out, and the WARNORDs",
+   "head": [
+    "Step",
+    "Key outputs"
+   ],
+   "rows": [
+    [
+     "1 Receipt of mission",
+     "Commander's initial guidance, initial time allocation, WARNORD 1"
+    ],
+    [
+     "2 Mission analysis",
+     "Problem statement, mission statement, initial intent, planning guidance, CCIR and EEFI, updated IPOE, assumptions, evaluation criteria, WARNORD 2"
+    ],
+    [
+     "3 COA development",
+     "COA statements and sketches, revised planning guidance"
+    ],
+    [
+     "4 COA analysis (war game)",
+     "Refined COAs, potential decision points, war-game results, initial assessment measures"
+    ],
+    [
+     "5 COA comparison",
+     "Evaluated COAs, recommended COA and the reasons for it"
+    ],
+    [
+     "6 COA approval",
+     "Approved COA with changes, refined intent, CCIR and EEFI, final planning guidance, WARNORD 3"
+    ],
+    [
+     "7 Orders production, dissemination and transition",
+     "Approved plan or order that subordinates understand"
+    ]
+   ]
+  },
+  "traps": [
+   "Waiting for a complete product before issuing WARNORD 1.",
+   "Calling the third WARNORD after COA comparison. It follows COA approval."
+  ],
+  "graded": "SAR on steps and outputs; PO&A for writing WARNORDs.",
+  "short": "MDMP"
+ },
+ {
+  "id": "ipe",
+  "block": 3,
+  "code": "IPOE",
+  "title": "Intelligence preparation of the operational environment",
+  "mins": 25,
+  "ev": [
+   "sar",
+   "coa"
+  ],
+  "refs": [
+   "ATP 2-01.3 with C3",
+   "FM 2-0 (Oct 2026)"
+  ],
+  "why": "IPB is now IPOE. Same four steps, new name. The S-2 leads it, and every section feeds it.",
+  "points": [
+   [
+    "Definition",
+    "The systematic process of analyzing enemy, terrain, weather and civil considerations in an area of interest to see how they affect operations."
+   ],
+   [
+    "Terrain: OAKOC",
+    "Observation and fields of fire, avenues of approach, key terrain, obstacles, cover and concealment."
+   ],
+   [
+    "Weather",
+    "Visibility, wind, precipitation, cloud cover, temperature, humidity, and how each affects friendly and enemy systems."
+   ],
+   [
+    "Civil: ASCOPE",
+    "Areas, structures, capabilities, organizations, people, events."
+   ],
+   [
+    "Most likely and most dangerous",
+    "Build both threat COAs. Plan against the most likely and keep a branch or reserve for the most dangerous."
+   ],
+   [
+    "Area of influence and area of interest",
+    "You can directly affect the area of influence. The area of interest is larger and includes anything that could affect your mission."
+   ],
+   [
+    "Good threat COAs",
+    "Suitable, feasible, acceptable, unique, and consistent with how the threat fights."
+   ]
+  ],
+  "table": {
+   "cap": "Four steps and the products to name",
+   "head": [
+    "Step",
+    "Product"
+   ],
+   "rows": [
+    [
+     "1 Define the operational environment",
+     "Limits of the area of operations and area of interest, significant characteristics, information gaps"
+    ],
+    [
+     "2 Describe environmental effects on operations",
+     "Modified combined obstacle overlay (MCOO), terrain and weather effects matrices, civil considerations products"
+    ],
+    [
+     "3 Evaluate the threat",
+     "Threat template, threat capabilities, high-value target list"
+    ],
+    [
+     "4 Determine threat courses of action",
+     "Situation templates, threat COA statements, event template and event matrix"
+    ]
+   ]
+  },
+  "traps": [
+   "Putting the MCOO in step 1. It is a step 2 product.",
+   "Confusing the situation template (what one threat COA looks like) with the event template (where to look to tell the COAs apart)."
+  ],
+  "graded": "SAR on the steps; the enemy and named areas of interest on your COA sketch.",
+  "short": "Intel prep"
+ },
+ {
+  "id": "man",
+  "block": 3,
+  "code": "MA",
+  "title": "Mission analysis",
+  "mins": 35,
+  "ev": [
+   "sar",
+   "poa"
+  ],
+  "refs": [
+   "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)"
+  ],
+  "why": "Weak mission analysis produces weak COAs. This step gives you the mission statement you will be graded on.",
+  "steps": {
+   "cap": "What the staff does",
+   "items": [
+    "Analyze the higher headquarters' plan or order",
+    "Perform initial IPOE",
+    "Determine specified, implied and essential tasks",
+    "Review available assets and identify shortfalls",
+    "Determine constraints",
+    "Identify critical facts and develop assumptions",
+    "Begin risk management",
+    "Develop initial CCIR and EEFI",
+    "Develop the initial information collection plan",
+    "Update the plan for using available time",
+    "Develop a proposed problem statement and mission statement",
+    "Present the mission analysis briefing",
+    "Issue the commander's initial intent and planning guidance",
+    "Develop COA evaluation criteria",
+    "Issue WARNORD 2"
+   ]
+  },
+  "points": [
+   [
+    "Specified task",
+    "Assigned by higher headquarters in the order or its annexes."
+   ],
+   [
+    "Implied task",
+    "Not stated, but must be done to accomplish a specified task or the mission. Routine tasks do not count."
+   ],
+   [
+    "Essential task",
+    "A specified or implied task that must be executed to accomplish the mission. It goes in the mission statement."
+   ],
+   [
+    "Constraint",
+    "A restriction from higher that dictates an action or inaction and limits freedom of action."
+   ],
+   [
+    "Assumption",
+    "Assumed true without proof. It must be likely to be true and necessary for planning to continue. Track it and replace it with a fact."
+   ],
+   [
+    "Problem statement",
+    "What stands between the current state and the desired end state."
+   ],
+   [
+    "Mission statement",
+    "Who, what (a tactical task), when, where and why. How belongs in the concept of operations."
+   ],
+   [
+    "Evaluation criteria",
+    "Set before COA analysis so nobody tilts the comparison. Define each, give a benchmark and a weight."
+   ]
+  ],
+  "traps": [
+   "An essential task that is missing from the mission statement.",
+   "Assumptions that wish a problem away, such as assuming the enemy will not use UAS.",
+   "Mission statements with two \"in order to\" purposes or a list of tasks."
+  ],
+  "graded": "PO&A: mission statement and WARNORD. SAR: tasks, constraints, assumptions.",
+  "short": "Mission analysis"
+ },
+ {
+  "id": "coa",
+  "block": 3,
+  "code": "COA",
+  "title": "COA development, sketch and statement",
+  "mins": 35,
+  "ev": [
+   "coa",
+   "go"
+  ],
+  "refs": [
+   "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)"
+  ],
+  "why": "The COA sketch is its own graded event. The FM tells you what belongs on it, so learn that list.",
+  "steps": {
+   "cap": "Steps",
+   "items": [
+    "Assess relative combat power",
+    "Generate options",
+    "Array forces (start with the main effort, two levels down)",
+    "Develop a broad concept",
+    "Assign headquarters",
+    "Prepare COA statements and sketches",
+    "Conduct the COA briefing",
+    "Select or modify COAs for analysis"
+   ]
+  },
+  "points": [
+   [
+    "Screening criteria: FASDC",
+    "Feasible, acceptable, suitable, distinguishable, complete. Every COA must pass all five."
+   ],
+   [
+    "Feasible",
+    "Can be done with the time, space and resources available."
+   ],
+   [
+    "Acceptable",
+    "The cost and risk are worth the advantage gained."
+   ],
+   [
+    "Suitable",
+    "Accomplishes the mission within the commander's intent and guidance."
+   ],
+   [
+    "Distinguishable",
+    "Differs significantly from the others, such as a different main effort, scheme of maneuver or use of the reserve."
+   ],
+   [
+    "Complete",
+    "Shows how the main and supporting efforts get to the end state, with tasks and purposes for every unit."
+   ],
+   [
+    "COA statement",
+    "Mission and intent, concept of operations, main and supporting efforts by phase, schemes of support, task and purpose for each unit including the reserve, C2, decision support products, and operational risk with mitigation."
+   ]
+  ],
+  "table": {
+   "cap": "On every COA sketch",
+   "head": [
+    "Category",
+    "Show"
+   ],
+   "rows": [
+    [
+     "Areas",
+     "Unit and subordinate boundaries; deep, close, rear and support areas as needed"
+    ],
+    [
+     "Lines",
+     "Line of departure or line of contact, and phase lines"
+    ],
+    [
+     "Movement",
+     "Ground and air axes of advance; the unit's movement formation, not each subordinate's"
+    ],
+    [
+     "Recon and security",
+     "Screen, guard or cover graphics; named areas of interest"
+    ],
+    [
+     "Positions",
+     "Assembly areas, battle positions, strong points, engagement areas, objectives"
+    ],
+    [
+     "Mission graphics",
+     "Tactical task graphics and obstacle control measures"
+    ],
+    [
+     "Fires and airspace",
+     "Fire support coordination and airspace coordinating measures"
+    ],
+    [
+     "Main effort",
+     "Marked clearly"
+    ],
+    [
+     "C2",
+     "Command posts and critical communications nodes"
+    ],
+    [
+     "Enemy and civil",
+     "Known or templated enemy; population centers"
+    ]
+   ]
+  },
+  "traps": [
+   "Two COAs that differ only in which company goes left. That fails distinguishable.",
+   "A sketch with no main effort or no enemy."
+  ],
+  "graded": "COA sketch. Do the brigade COA drill in Graded events at least three times.",
+  "short": "COAs"
+ },
+ {
+  "id": "wgm",
+  "block": 3,
+  "code": "WG",
+  "title": "War-game, compare and decide",
+  "mins": 30,
+  "ev": [
+   "sar",
+   "coa"
+  ],
+  "refs": [
+   "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)"
+  ],
+  "why": "This is where the staff earns its keep. The outputs become the decision support products and the synchronization matrix.",
+  "steps": {
+   "cap": "Eight war-game steps",
+   "items": [
+    "Gather the tools",
+    "List all friendly forces",
+    "List assumptions",
+    "List known critical events and decision points",
+    "Select the war-gaming method",
+    "Select a technique to record and display results",
+    "War-game the operation and assess the results",
+    "Conduct a war-game briefing (optional)"
+   ]
+  },
+  "points": [
+   [
+    "Cycle",
+    "Action, reaction, counteraction. The side with the initiative goes first."
+   ],
+   [
+    "Belt",
+    "Slices running the width of the area. Good for defined belts, phases or cross-compartments."
+   ],
+   [
+    "Avenue in depth",
+    "One avenue of approach at a time, starting with the main effort. Good for offense or canalizing terrain."
+   ],
+   [
+    "Box",
+    "One critical event in detail, such as a crossing site or engagement area. Good when time is short."
+   ],
+   [
+    "Recording",
+    "Synchronization matrix or sketch note."
+   ],
+   [
+    "Rules",
+    "Stay objective, record advantages and disadvantages as they appear, keep testing against FASDC, and do not compare COAs during the game."
+   ],
+   [
+    "Roles",
+    "XO runs it. S-2 plays a thinking enemy. S-3 plays friendly maneuver. A recorder captures everything."
+   ],
+   [
+    "Decision support template",
+    "Shows decision points, time phase lines and the areas of interest tied to each decision."
+   ],
+   [
+    "Comparison",
+    "Advantages and disadvantages first, then a decision matrix with agreed weights. The matrix supports judgment; it does not decide."
+   ],
+   [
+    "Approval",
+    "The commander can approve, modify, or reject all COAs and send the staff back. Then come final guidance and WARNORD 3."
+   ]
+  ],
+  "traps": [
+   "Declaring a winner halfway through the game.",
+   "Adding or reweighting criteria after you see the scores."
+  ],
+  "graded": "SAR on methods and outputs; it also sharpens the COA statement.",
+  "short": "War game"
+ },
+ {
+  "id": "ord",
+  "block": 3,
+  "code": "ORD",
+  "title": "Orders and annexes",
+  "mins": 40,
+  "ev": [
+   "poa"
+  ],
+  "refs": [
+   "FM 5-0 (Nov 2024, C1 Aug 2025)",
+   "Army task 150-C2-5119 (Jan 2025)"
+  ],
+  "why": "PO&A checks that information is in the right paragraph, in the right annex, from the right section.",
+  "points": [
+   [
+    "WARNORD",
+    "Preliminary notice of an order or action to follow. It does not authorize execution unless it says so."
+   ],
+   [
+    "OPORD",
+    "Directs coordinated execution. Five paragraphs: situation, mission, execution, sustainment, command and signal."
+   ],
+   [
+    "FRAGORD",
+    "Changes an existing order. All five paragraphs appear; use \"No change\" where nothing changed."
+   ],
+   [
+    "OPLAN",
+    "A plan not yet executed. Assumptions appear here, not in an OPORD."
+   ],
+   [
+    "Coordinating instructions",
+    "Instructions that apply to two or more units and are not in the SOP: CCIR, EEFI, fire support coordination and airspace measures, rules of engagement, risk controls."
+   ],
+   [
+    "Attachments",
+    "Annex (letter), appendix (number), tab (letter), exhibit (number)."
+   ],
+   [
+    "\"Omitted\"",
+    "The label for an attachment you do not need."
+   ],
+   [
+    "Annex A",
+    "Task organization. It does not use the five-paragraph format."
+   ],
+   [
+    "Reconciliation",
+    "Internal check: base order and attachments agree with each other."
+   ],
+   [
+    "Crosswalk",
+    "External check: your order agrees with higher and adjacent orders."
+   ],
+   [
+    "Command relationships",
+    "OPCON lets you organize forces, assign tasks and designate objectives. TACON covers detailed direction and control of movement or maneuver for a mission. Neither includes administrative and logistics responsibility unless stated; attached units normally do."
+   ],
+   [
+    "Support relationships",
+    "Direct support, reinforcing, general support-reinforcing, general support."
+   ]
+  ],
+  "table": {
+   "cap": "Where things go",
+   "head": [
+    "Paragraph",
+    "Contents"
+   ],
+   "rows": [
+    [
+     "1 Situation",
+     "Area of interest and operations, terrain and weather, enemy, friendly (higher two levels, adjacent), civil considerations, attachments and detachments, assumptions (OPLAN only)"
+    ],
+    [
+     "2 Mission",
+     "One clear sentence. No subparagraphs"
+    ],
+    [
+     "3 Execution",
+     "Intent, concept of operations, schemes by function (the 2024 format adds a scheme of air defense), tasks to subordinate units, coordinating instructions"
+    ],
+    [
+     "4 Sustainment",
+     "Logistics, personnel, health service support, financial management"
+    ],
+    [
+     "5 Command and signal",
+     "Location of the commander, succession of command, liaison, C2 nodes, reports, signal"
+    ]
+   ]
+  },
+  "traps": [
+   "Annex I listed as \"not used.\" The November 2024 FM 5-0 made it Air Defense.",
+   "Putting the medical plan in paragraph 5. It is sustainment.",
+   "Repeating the base order inside an annex. Refer to it."
+  ],
+  "graded": "PO&A. Use the Orders lab until you can sort 30 lines without a miss.",
+  "short": "Orders"
+ },
+ {
+  "id": "brf",
+  "block": 4,
+  "code": "BRF",
+  "title": "Military briefings",
+  "mins": 15,
+  "ev": [
+   "sar"
+  ],
+  "refs": [
+   "FM 6-0 (May 2022)"
+  ],
+  "why": "You brief in groups all course long and again at the CAR. Structure beats style.",
+  "points": [
+   [
+    "Four types",
+    "Information, decision, mission, staff."
+   ],
+   [
+    "Information brief",
+    "Informs. No decision or recommendation is asked for."
+   ],
+   [
+    "Decision brief",
+    "Ends with a recommendation and a request for a decision."
+   ],
+   [
+    "Mission brief",
+    "Gives information, specific instructions, or an appreciation of a mission during operations or training."
+   ],
+   [
+    "Staff brief",
+    "Keeps the commander and staff current and synchronizes effort."
+   ],
+   [
+    "Four steps",
+    "Plan, prepare, execute, assess."
+   ],
+   [
+    "Opening",
+    "Greeting, type and classification of the brief, purpose and scope, outline."
+   ],
+   [
+    "If you do not know",
+    "Say so, take the due-out, and give a time you will have it."
+   ]
+  ],
+  "traps": [
+   "Reading slides aloud.",
+   "Closing a decision brief without asking for the decision.",
+   "Leaving without repeating the commander's guidance back."
+  ],
+  "graded": "Group work, the mission analysis and COA decision briefs, and the CAR.",
+  "short": "Briefings"
+ },
+ {
+  "id": "car",
+  "block": 4,
+  "code": "CAR",
+  "title": "Rehearsals and the CAR",
+  "mins": 20,
+  "ev": [
+   "sar",
+   "sae"
+  ],
+  "refs": [
+   "FM 6-0 (May 2022)",
+   "DVIDS, Fort McCoy class 004-26 (Apr 2026)"
+  ],
+  "why": "The CAR closes the course. Each group briefs its battalion while a brigade commander listens for gaps.",
+  "points": [
+   [
+    "Confirmation brief",
+    "Right after the order. Subordinates tell the commander their understanding of the intent, their tasks, and how they fit."
+   ],
+   [
+    "Backbrief",
+    "Later, after they plan. Subordinates explain how they intend to accomplish the mission."
+   ],
+   [
+    "Combined arms rehearsal",
+    "Maneuver and supporting units synchronize after subordinates have issued their orders."
+   ],
+   [
+    "Support rehearsal",
+    "One warfighting function, such as fires, medical evacuation or resupply."
+   ],
+   [
+    "Battle drill or SOP rehearsal",
+    "A drill or SOP everyone must know, at any time."
+   ],
+   [
+    "Techniques",
+    "From full dress (most detail, most resources) through terrain model down to sketch map and map (least time and space)."
+   ],
+   [
+    "Script",
+    "The agenda and the response sequence keep it on track and on time."
+   ],
+   [
+    "Recorder",
+    "Captures coordination made and unresolved issues, then restates them at the end. Changes go out in a FRAGORD."
+   ]
+  ],
+  "steps": {
+   "cap": "How to brief your unit at the CAR",
+   "items": [
+    "Who you are and your task organization",
+    "Where you are on the map or terrain model at this event",
+    "Your task and purpose",
+    "What you do, move by move, and the trigger",
+    "Who you coordinate with: fires, engineers, adjacent, medical",
+    "What you report, and to whom",
+    "Your posture at the end of the event"
+   ]
+  },
+  "traps": [
+   "Turning the CAR into a second war game. It synchronizes a plan; it does not build one.",
+   "Briefing your whole order. Speak only to this event."
+  ],
+  "graded": "Culminating event. Rehearse out loud with the seven-line pattern above.",
+  "short": "Rehearsals"
+ },
+ {
+  "id": "exe",
+  "block": 4,
+  "code": "EXE",
+  "title": "Execution, RDSP and assessment",
+  "mins": 20,
+  "ev": [
+   "sar",
+   "sae"
+  ],
+  "refs": [
+   "ADP 5-0 (Jul 2019)",
+   "FM 5-0 (Nov 2024)",
+   "FM 6-0 (May 2022)"
+  ],
+  "why": "Plans change on contact. You need to explain how a staff decides fast and how it knows it is winning.",
+  "steps": {
+   "cap": "Rapid decision-making and synchronization process",
+   "items": [
+    "Compare the current situation to the order",
+    "Determine the type of decision required",
+    "Develop a course of action",
+    "Refine and validate the course of action",
+    "Implement"
+   ]
+  },
+  "points": [
+   [
+    "RDSP or MDMP",
+    "MDMP looks for the best solution. RDSP looks for a timely, effective one within the intent, mission and concept."
+   ],
+   [
+    "Variance",
+    "A difference between the actual situation and what the plan expected. It can be a threat or an opportunity."
+   ],
+   [
+    "Execution decision",
+    "Carries out a planned action, such as a branch, when its condition is met."
+   ],
+   [
+    "Adjustment decision",
+    "Changes the plan to answer something unanticipated."
+   ],
+   [
+    "Assessment",
+    "Monitor, evaluate, then recommend or direct action."
+   ],
+   [
+    "Measure of performance",
+    "Are we doing things right? Tied to task accomplishment."
+   ],
+   [
+    "Measure of effectiveness",
+    "Are we doing the right things? Tied to change in the environment or enemy."
+   ],
+   [
+    "After action review",
+    "What was supposed to happen, what happened, what went right or wrong, and what we do differently next time."
+   ]
+  ],
+  "traps": [
+   "Using MOE and MOP backwards. \"We put out 40 rounds\" is performance. \"The enemy withdrew\" is effect.",
+   "Restarting MDMP when the clock calls for RDSP."
+  ],
+  "graded": "SAR on RDSP and assessment; useful in essays about transitions.",
+  "short": "Execution"
+ },
+ {
+  "id": "sus",
+  "block": 4,
+  "code": "SUS",
+  "title": "Sustainment and contract support for planners",
+  "mins": 20,
+  "ev": [
+   "poa",
+   "sar"
+  ],
+  "refs": [
+   "FM 4-0 (Mar 2026)",
+   "ADP 4-0 (Aug 2026)",
+   "ATP 4-10"
+  ],
+  "why": "Paragraph 4 and its annexes are easy points when you know what belongs there.",
+  "points": [
+   [
+    "Four elements",
+    "Logistics, financial management, personnel services, health service support."
+   ],
+   [
+    "MEDEVAC and CASEVAC",
+    "MEDEVAC uses dedicated platforms with en route care. CASEVAC uses whatever is available, with little or no care."
+   ],
+   [
+    "Combat and field trains",
+    "Combat trains sit close to the fight for immediate support. Field trains sit farther back, often in the brigade support area."
+   ],
+   [
+    "LOGPAC",
+    "Pushes supplies forward on a schedule or on request, usually through a logistics release point."
+   ],
+   [
+    "Operational contract support",
+    "Three parts: contract support integration, contracting support, contractor management. It is planned in Annex W and led by the S-4."
+   ],
+   [
+    "Contract risk",
+    "Vendors can be cut off, observed or infiltrated in large-scale combat. Plan a military fallback for anything the main effort needs."
+   ],
+   [
+    "Priorities",
+    "State priority of support, maintenance and movement by phase, and match them to the main effort."
+   ]
+  ],
+  "table": {
+   "cap": "Classes of supply",
+   "head": [
+    "Class",
+    "What"
+   ],
+   "rows": [
+    [
+     "I",
+     "Subsistence and water"
+    ],
+    [
+     "II",
+     "Clothing, individual equipment, tools, admin supplies"
+    ],
+    [
+     "III",
+     "Petroleum, oils, lubricants"
+    ],
+    [
+     "IV",
+     "Construction and barrier material"
+    ],
+    [
+     "V",
+     "Ammunition"
+    ],
+    [
+     "VI",
+     "Personal demand items"
+    ],
+    [
+     "VII",
+     "Major end items"
+    ],
+    [
+     "VIII",
+     "Medical materiel"
+    ],
+    [
+     "IX",
+     "Repair parts"
+    ],
+    [
+     "X",
+     "Material for nonmilitary programs"
+    ]
+   ]
+  },
+  "traps": [
+   "Support priorities that do not follow the main effort.",
+   "Forgetting Class IV and engineer lift in a defense."
+  ],
+  "graded": "PO&A paragraph 4, Annex F and Annex W.",
+  "short": "Sustainment"
+ }
+]

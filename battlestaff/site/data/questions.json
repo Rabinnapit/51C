@@ -1,0 +1,2693 @@
+[
+ {
+  "id": "grd1",
+  "l": "grd",
+  "q": "Which list matches the graded events on the official course pamphlet?",
+  "o": [
+   "Short answer response, short answer essay, graphics and overlays, COA sketch, plans/orders/attachments",
+   "Multiple-choice midterm, multiple-choice final, land navigation test, oral board, research paper",
+   "Short answer response, weapons qualification, graphics and overlays, oral board, peer evaluation",
+   "Written final, command post exercise grade, book report, COA sketch, leadership evaluation"
+  ],
+  "w": "The pamphlet names five assessments: SAR, SAE, G&O, COA sketch and PO&A.",
+  "r": "NCOLCoE BSNCOC pamphlet (2024)"
+ },
+ {
+  "id": "grd2",
+  "l": "grd",
+  "q": "What did the 2020 course redesign do with multiple-choice tests?",
+  "o": [
+   "Replaced them with written assessments",
+   "Moved them online before arrival",
+   "Cut them to a single final exam",
+   "Made them open book"
+  ],
+  "w": "The redesign dropped multiple choice so students show operational knowledge in writing.",
+  "r": "Army.mil, BSNCOC redesign (2020)"
+ },
+ {
+  "id": "grd3",
+  "l": "grd",
+  "q": "What is the culminating event of the course?",
+  "o": [
+   "The combined arms rehearsal",
+   "A 12-mile road march",
+   "An oral board with the commandant",
+   "A joint planning seminar"
+  ],
+  "w": "Students rehearse the brigade plan in front of a simulated brigade commander.",
+  "r": "DVIDS, class 004-26 (Apr 2026)"
+ },
+ {
+  "id": "grd4",
+  "l": "grd",
+  "q": "Which additional skill identifier do graduates receive?",
+  "o": [
+   "2S",
+   "5K",
+   "B4",
+   "F7"
+  ],
+  "w": "2S is battle staff. 5K is instructor, B4 is sniper and F7 is pathfinder.",
+  "r": "Fort McCoy NCOA course page"
+ },
+ {
+  "id": "grd5",
+  "l": "grd",
+  "q": "Of 159 academic hours at Fort McCoy in 2026, about how many went to MDMP?",
+  "o": [
+   "111",
+   "45",
+   "65",
+   "85"
+  ],
+  "w": "The course director gave 111 hours, roughly 70 percent. Study in the same proportion.",
+  "r": "DVIDS, class 004-26 (Apr 2026)"
+ },
+ {
+  "id": "grd6",
+  "l": "grd",
+  "q": "Where do you find the exact weights and passing standard for your class?",
+  "o": [
+   "The Individual Student Assessment Plan",
+   "FM 5-0, appendix D",
+   "The ATRRS course description",
+   "Your unit training calendar"
+  ],
+  "w": "The ISAP is the contract for grading. Older versions used 70 percent per event, but only yours counts.",
+  "r": "Utah RTI welcome letter (FY25)"
+ },
+ {
+  "id": "ops1",
+  "l": "ops",
+  "q": "Which phrase best captures multidomain operations?",
+  "o": [
+   "Combined arms use of joint and Army capabilities to create and exploit relative advantages",
+   "Simultaneous offense, defense and stability by one brigade in one domain",
+   "Air and missile strikes that shape conditions before ground forces arrive",
+   "Coalition operations run by a joint task force outside armed conflict"
+  ],
+  "w": "It is the Army operational concept. The point of the advantages is to achieve objectives, defeat the enemy and consolidate gains.",
+  "r": "ADP 3-0 / FM 3-0 (Mar 2025)"
+ },
+ {
+  "id": "ops2",
+  "l": "ops",
+  "q": "Which four are the tenets of operations?",
+  "o": [
+   "Agility, convergence, endurance, depth",
+   "Simultaneity, depth, synchronization, flexibility",
+   "Audacity, concentration, surprise, tempo",
+   "Mass, objective, maneuver, simplicity"
+  ],
+  "w": "The second list is the retired set. The third is the characteristics of the offense. The fourth is principles of war.",
+  "r": "FM 3-0 (Mar 2025)"
+ },
+ {
+  "id": "ops3",
+  "l": "ops",
+  "q": "Name the five domains.",
+  "o": [
+   "Land, maritime, air, space, cyberspace",
+   "Land, sea, air, information, human",
+   "Land, air, space, cyberspace, electromagnetic",
+   "Physical, information, human, space, cyberspace"
+  ],
+  "w": "Physical, information and human are dimensions, not domains.",
+  "r": "ADP 3-0 (Mar 2025)"
+ },
+ {
+  "id": "ops4",
+  "l": "ops",
+  "q": "The operational environment is understood through which three dimensions?",
+  "o": [
+   "Physical, information, human",
+   "Deep, close, rear",
+   "Tactical, operational, strategic",
+   "Time, space, purpose"
+  ],
+  "w": "Five domains, three dimensions.",
+  "r": "ADP 3-0 (Mar 2025)"
+ },
+ {
+  "id": "ops5",
+  "l": "ops",
+  "q": "Which three strategic contexts does FM 3-0 use?",
+  "o": [
+   "Competition below armed conflict, crisis, armed conflict",
+   "Peace, contingency, major war",
+   "Shape, deter, dominate",
+   "Stability, counterinsurgency, large-scale combat"
+  ],
+  "w": "These contexts frame how the Army operates before, during and after conflict.",
+  "r": "FM 3-0 (Mar 2025)"
+ },
+ {
+  "id": "ops6",
+  "l": "ops",
+  "q": "What are the dynamics of combat power?",
+  "o": [
+   "Leadership, firepower, information, mobility, survivability",
+   "Command, maneuver, intelligence, fires, protection",
+   "Mass, speed, firepower, surprise, shock",
+   "Leadership, logistics, information, fires, morale"
+  ],
+  "w": "Warfighting functions generate combat power; these five dynamics describe it.",
+  "r": "FM 3-0 (Mar 2025)"
+ },
+ {
+  "id": "ops7",
+  "l": "ops",
+  "q": "In the 2025 wording, how should units make initial contact?",
+  "o": [
+   "With sensors, unmanned systems, or the smallest element possible",
+   "With the main effort at the enemy's weakest point",
+   "With massed indirect fires, then dismounted infantry",
+   "With the reserve, to protect the lead company"
+  ],
+  "w": "The 2022 text said only \"the smallest element possible.\" The update puts sensors and unmanned systems first.",
+  "r": "FM 3-0 (Mar 2025)"
+ },
+ {
+  "id": "ops8",
+  "l": "ops",
+  "q": "FM 5-0 (2024) replaced which framework?",
+  "o": [
+   "Decisive, shaping and sustaining operations",
+   "Main effort, supporting effort and reserve",
+   "Assigned areas and boundaries",
+   "Deep, close and rear operations"
+  ],
+  "w": "Planners now describe deep, close and rear operations executed by main and supporting efforts.",
+  "r": "FM 5-0 (Nov 2024), summary of changes"
+ },
+ {
+  "id": "ops9",
+  "l": "ops",
+  "q": "Which one is NOT a warfighting function?",
+  "o": [
+   "Information",
+   "Protection",
+   "Sustainment",
+   "Command and control"
+  ],
+  "w": "The six are command and control, movement and maneuver, intelligence, fires, sustainment and protection. Information is a dynamic of combat power.",
+  "r": "ADP 3-0 (Mar 2025)"
+ },
+ {
+  "id": "ops10",
+  "l": "ops",
+  "q": "What does the (I) add to METT-TC (I)?",
+  "o": [
+   "Informational considerations",
+   "Intelligence estimates",
+   "Infrastructure",
+   "Interagency partners"
+  ],
+  "w": "Each mission variable is viewed with its informational aspects in mind.",
+  "r": "FM 3-0 (Mar 2025)"
+ },
+ {
+  "id": "ops11",
+  "l": "ops",
+  "q": "What makes a unit the main effort?",
+  "o": [
+   "Its mission is most critical to overall success at that point in time",
+   "It has the most combat power in the assigned area",
+   "It is closest to the enemy's main defensive belt",
+   "The commander travels with it during execution"
+  ],
+  "w": "The main effort can shift by phase. Weight it with fires, sustainment and priority.",
+  "r": "ADP 3-0 (Mar 2025)"
+ },
+ {
+  "id": "ops12",
+  "l": "ops",
+  "q": "Which tenet is about extending operations in time, space or purpose?",
+  "o": [
+   "Depth",
+   "Agility",
+   "Endurance",
+   "Convergence"
+  ],
+  "w": "Endurance is about lasting. Agility is about moving and adjusting faster than the enemy. Convergence combines capabilities.",
+  "r": "FM 3-0 (Mar 2025)"
+ },
+ {
+  "id": "ops13",
+  "l": "ops",
+  "q": "A division times EW, artillery and aviation against one enemy air defense node so a brigade can cross. Which tenet is this?",
+  "o": [
+   "Convergence",
+   "Endurance",
+   "Agility",
+   "Depth"
+  ],
+  "w": "Convergence is the concerted use of capabilities from several domains against a combination of objectives.",
+  "r": "FM 3-0 (Mar 2025)"
+ },
+ {
+  "id": "tac1",
+  "l": "tac",
+  "q": "Which four are the offensive operations?",
+  "o": [
+   "Movement to contact, attack, exploitation, pursuit",
+   "Envelopment, infiltration, penetration, turning movement",
+   "Raid, ambush, feint, demonstration",
+   "Attack, counterattack, breach, seizure"
+  ],
+  "w": "The second list is forms of maneuver.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac2",
+  "l": "tac",
+  "q": "Which three are the defensive operations?",
+  "o": [
+   "Area defense, mobile defense, retrograde",
+   "Hasty defense, deliberate defense, delay",
+   "Screen, guard, cover",
+   "Perimeter defense, linear defense, strong point"
+  ],
+  "w": "Retrograde has three variations: delay, withdraw and retire.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac3",
+  "l": "tac",
+  "q": "\"Take possession of a designated area by using overwhelming force\" is which task?",
+  "o": [
+   "Seize",
+   "Secure",
+   "Occupy",
+   "Retain"
+  ],
+  "w": "Occupy happens without enemy opposition. Secure protects something from damage or destruction.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac4",
+  "l": "tac",
+  "q": "A company already holds a bridge and must keep the enemy from using it. Which task fits?",
+  "o": [
+   "Retain",
+   "Seize",
+   "Isolate",
+   "Clear"
+  ],
+  "w": "You retain what you already control.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac5",
+  "l": "tac",
+  "q": "The enemy company must not move any part of its force from its position for two hours. Which task?",
+  "o": [
+   "Fix",
+   "Block",
+   "Canalize",
+   "Disrupt"
+  ],
+  "w": "Fix ties a force to a location for a set time. Block denies an area or avenue.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac6",
+  "l": "tac",
+  "q": "You want to stop the enemy's advance along one avenue of approach. Which task?",
+  "o": [
+   "Block",
+   "Fix",
+   "Suppress",
+   "Contain"
+  ],
+  "w": "Block orients on terrain or a direction of advance.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac7",
+  "l": "tac",
+  "q": "Obstacles and fires push the enemy off his chosen avenue and onto one you prefer. Which effect?",
+  "o": [
+   "Turn",
+   "Disrupt",
+   "Contain",
+   "Neutralize"
+  ],
+  "w": "Turn moves the enemy from one avenue of approach or mobility corridor to another.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac8",
+  "l": "tac",
+  "q": "A second battalion trails the lead and is ready to take over if the lead is fixed or worn down. Which task?",
+  "o": [
+   "Follow and assume",
+   "Follow and support",
+   "Support by fire",
+   "Relief in place"
+  ],
+  "w": "Follow and support performs set tasks to help the lead keep going. It does not take over the mission.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac9",
+  "l": "tac",
+  "q": "B Company fires on the objective so C Company can assault it. What is B Company's task?",
+  "o": [
+   "Support by fire",
+   "Attack by fire",
+   "Suppress by maneuver",
+   "Follow and support"
+  ],
+  "w": "Support by fire enables another maneuver force. Attack by fire has no friendly force closing on the enemy.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac10",
+  "l": "tac",
+  "q": "Which security operation mainly provides early warning?",
+  "o": [
+   "Screen",
+   "Guard",
+   "Cover",
+   "Area security"
+  ],
+  "w": "A screen observes, identifies and reports. Guard and cover fight to gain time.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac11",
+  "l": "tac",
+  "q": "Which security force can fight independently of the main body?",
+  "o": [
+   "Cover",
+   "Screen",
+   "Guard",
+   "Local security"
+  ],
+  "w": "A covering force is self-contained. A guard relies on the main body's support.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac12",
+  "l": "tac",
+  "q": "Which defense relies on a striking force to destroy the enemy?",
+  "o": [
+   "Mobile defense",
+   "Area defense",
+   "Retrograde",
+   "Strong point defense"
+  ],
+  "w": "Area defense concentrates on denying terrain. Mobile defense concentrates on destroying the enemy force.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac13",
+  "l": "tac",
+  "q": "Which list shows the forms of maneuver in FM 3-90 (2023)?",
+  "o": [
+   "Envelopment, frontal assault, infiltration, penetration, turning movement",
+   "Screen, guard, cover, area security, local security",
+   "Movement to contact, attack, exploitation, pursuit, raid",
+   "Delay, withdraw, retire, relief in place, passage of lines"
+  ],
+  "w": "Older decks say \"frontal attack\" and add flank attack as its own form.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac14",
+  "l": "tac",
+  "q": "Mortars keep heads down for three minutes while engineers place a charge. What is the effect on the enemy?",
+  "o": [
+   "Suppress",
+   "Destroy",
+   "Neutralize",
+   "Defeat"
+  ],
+  "w": "Suppression is temporary. It lasts about as long as the fires do.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac15",
+  "l": "tac",
+  "q": "\"Clear OBJ TIGER\" requires the unit to do what?",
+  "o": [
+   "Eliminate all enemy forces in the assigned area",
+   "Pass through and report enemy locations",
+   "Prevent enemy use without entering",
+   "Control the area by fire only"
+  ],
+  "w": "Clear takes time and troops. Bypass criteria do not apply unless the commander grants them.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac16",
+  "l": "tac",
+  "q": "What are the characteristics of the offense?",
+  "o": [
+   "Audacity, concentration, surprise, tempo",
+   "Agility, convergence, endurance, depth",
+   "Disruption, flexibility, preparation, security",
+   "Speed, mass, shock, violence of action"
+  ],
+  "w": "The third list comes from the characteristics of the defense.",
+  "r": "ADP 3-90 (Jul 2019)"
+ },
+ {
+  "id": "sym1",
+  "l": "sym",
+  "q": "A diamond frame shows what?",
+  "o": [
+   "A hostile unit",
+   "A neutral unit",
+   "An unknown unit",
+   "A friendly headquarters"
+  ],
+  "w": "Diamond is hostile, square neutral, quatrefoil unknown, rectangle friendly.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym2",
+  "l": "sym",
+  "q": "Which frame shape is neutral?",
+  "o": [
+   "Square",
+   "Rectangle",
+   "Quatrefoil",
+   "Diamond"
+  ],
+  "w": "Neutral land units use a green square.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym3",
+  "l": "sym",
+  "q": "What does a dashed frame tell you?",
+  "o": [
+   "The location is planned, anticipated or suspected",
+   "The unit is below 70 percent strength",
+   "The unit is a headquarters",
+   "The unit is attached, not organic"
+  ],
+  "w": "A solid frame is present or confirmed.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym4",
+  "l": "sym",
+  "q": "What echelon is shown by two vertical bars?",
+  "o": [
+   "Battalion or squadron",
+   "Company, battery or troop",
+   "Regiment or group",
+   "Brigade"
+  ],
+  "w": "One bar is company, two is battalion, three is regiment or group, one X is brigade.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym5",
+  "l": "sym",
+  "q": "Three dots above the frame mean which echelon?",
+  "o": [
+   "Platoon or detachment",
+   "Squad or crew only",
+   "Section or patrol",
+   "Company or battery"
+  ],
+  "w": "One dot is a squad, two a section, three a platoon.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym6",
+  "l": "sym",
+  "q": "How is a headquarters shown?",
+  "o": [
+   "A staff line drops from the lower left corner of the frame",
+   "A bracket sits on top of the frame around the echelon mark",
+   "The frame is drawn twice, one inside the other",
+   "The letters HQ replace the main icon in the center"
+  ],
+  "w": "The bracket on top is a task force. The foot of the staff marks the exact location.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym7",
+  "l": "sym",
+  "q": "Where does the higher headquarters' designation go?",
+  "o": [
+   "Lower right of the frame",
+   "Lower left of the frame",
+   "Upper left of the frame",
+   "Inside the frame"
+  ],
+  "w": "Own unit lower left, higher unit lower right.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym8",
+  "l": "sym",
+  "q": "What color is used for obstacles on a hand-drawn overlay?",
+  "o": [
+   "Green",
+   "Red",
+   "Blue",
+   "Yellow"
+  ],
+  "w": "Friendly is blue or black, enemy is red, unknown is yellow.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym9",
+  "l": "sym",
+  "q": "Which line must carry an echelon mark?",
+  "o": [
+   "Boundary",
+   "Phase line",
+   "Limit of advance",
+   "Line of departure"
+  ],
+  "w": "The mark shows whose boundary it is. Each unit's name goes on its own side.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym10",
+  "l": "sym",
+  "q": "What does (±) at the upper right of a unit symbol mean?",
+  "o": [
+   "Reinforced and reduced",
+   "Position is approximate",
+   "Task organized for one mission",
+   "Strength is unknown"
+  ],
+  "w": "(+) is reinforced and (-) is reduced.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym11",
+  "l": "sym",
+  "q": "What lets another section lay your overlay back on the same map correctly?",
+  "o": [
+   "Register marks with grid numbers",
+   "The legend",
+   "The classification marking",
+   "The effective date-time group"
+  ],
+  "w": "Two or more labeled register marks fix position and scale.",
+  "r": "TC 3-25.26"
+ },
+ {
+  "id": "sym12",
+  "l": "sym",
+  "q": "A circle with an X in it on a boundary is which control measure?",
+  "o": [
+   "Coordinating point",
+   "Checkpoint",
+   "Passage point",
+   "Decision point"
+  ],
+  "w": "A decision point is a star. A checkpoint is a pentagon-shaped point marked CKP.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym13",
+  "l": "sym",
+  "q": "How do you tell a main axis of advance from a supporting axis?",
+  "o": [
+   "The main axis has a double arrowhead",
+   "The main axis is drawn in red",
+   "The supporting axis is a dashed line",
+   "The supporting axis has no name"
+  ],
+  "w": "Both are wide arrows with a name. Only the main effort gets the second head.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "sym14",
+  "l": "sym",
+  "q": "Which area is where you expect to answer an information requirement?",
+  "o": [
+   "Named area of interest",
+   "Targeted area of interest",
+   "Engagement area",
+   "Assembly area"
+  ],
+  "w": "You collect in an NAI and engage in a TAI.",
+  "r": "ATP 2-01.3; FM 1-02.2"
+ },
+ {
+  "id": "sym15",
+  "l": "sym",
+  "q": "PL ASH is also the line of departure. How do you label it?",
+  "o": [
+   "PL ASH with (LD) added",
+   "LD only, dropping the name",
+   "Two separate parallel lines",
+   "PL ASH in red"
+  ],
+  "w": "Keep the name and add the extra function in parentheses.",
+  "r": "FM 1-02.2 (Jan 2025)"
+ },
+ {
+  "id": "mcc1",
+  "l": "mcc",
+  "q": "What is the title of ADP 6-0 as of July 2026?",
+  "o": [
+   "Command and Control",
+   "Mission Command: Command and Control of Army Forces",
+   "The Operations Process",
+   "Commander and Staff Organization and Operations"
+  ],
+  "w": "The second title is the 2019 edition. The third is ADP 5-0 and the fourth is FM 6-0.",
+  "r": "ADP 6-0 (Jul 2026)"
+ },
+ {
+  "id": "mcc2",
+  "l": "mcc",
+  "q": "Which one is NOT a principle of mission command?",
+  "o": [
+   "Unity of command",
+   "Competence",
+   "Risk acceptance",
+   "Shared understanding"
+  ],
+  "w": "The seven: competence, mutual trust, shared understanding, commander's intent, mission orders, disciplined initiative, risk acceptance.",
+  "r": "ADP 6-0 (Jul 2026), para 1-49"
+ },
+ {
+  "id": "mcc3",
+  "l": "mcc",
+  "q": "What are the parts of the commander's intent?",
+  "o": [
+   "Purpose, key tasks, conditions that define the end state",
+   "Purpose, method, end state",
+   "Task, purpose, concept of the operation",
+   "Mission, scheme of maneuver, decisive point"
+  ],
+  "w": "\"Method\" is an old construct you still hear. Doctrine says key tasks.",
+  "r": "ADP 6-0 (Jul 2026), para 1-66"
+ },
+ {
+  "id": "mcc4",
+  "l": "mcc",
+  "q": "How far down must the commander's intent be understood?",
+  "o": [
+   "Two echelons",
+   "One echelon",
+   "Three echelons",
+   "Only by the staff"
+  ],
+  "w": "It also nests within the intent of the commander two levels up.",
+  "r": "ADP 6-0 (Jul 2026), paras 1-64 and 1-65"
+ },
+ {
+  "id": "mcc5",
+  "l": "mcc",
+  "q": "In the July 2026 edition, what makes up the command and control system?",
+  "o": [
+   "People, processes, data and networks, and C2 nodes",
+   "People, processes, networks and command posts",
+   "Commander, staff, radios and vehicles",
+   "Command, control, communications and intelligence"
+  ],
+  "w": "The second answer is the 2019 list. The change reflects dispersed nodes instead of one large command post.",
+  "r": "ADP 6-0 (Jul 2026), para 1-13"
+ },
+ {
+  "id": "mcc6",
+  "l": "mcc",
+  "q": "Which statement matches doctrine?",
+  "o": [
+   "Command is more art; control is more science",
+   "Command is more science; control is more art",
+   "Both are purely science",
+   "Both are purely art"
+  ],
+  "w": "Control relies on objectivity, methods and data. Command relies on judgment.",
+  "r": "ADP 6-0 (Jul 2026), paras 1-18 and 1-25"
+ },
+ {
+  "id": "mcc7",
+  "l": "mcc",
+  "q": "What do mission orders emphasize?",
+  "o": [
+   "The results to attain, not how to attain them",
+   "Step-by-step methods for each platoon",
+   "Only the commander's end state",
+   "Reporting timelines and formats"
+  ],
+  "w": "Subordinates get the what and why, plus the resources, and work out the how.",
+  "r": "ADP 6-0 (Jul 2026), para 1-71"
+ },
+ {
+  "id": "mcc8",
+  "l": "mcc",
+  "q": "Which terms did the 2026 edition add?",
+  "o": [
+   "Data literacy and data analytics",
+   "Mission command and situational understanding",
+   "Battle rhythm and running estimate",
+   "Common operational picture and variance"
+  ],
+  "w": "It also treats AI as an aid that does not replace a leader's judgment.",
+  "r": "ADP 6-0 (Jul 2026), paras 3-13 and 3-14"
+ },
+ {
+  "id": "mcc9",
+  "l": "mcc",
+  "q": "In which order does the commander drive the operations process?",
+  "o": [
+   "Understand, visualize, describe, direct, lead, assess",
+   "Plan, prepare, execute, assess, lead, direct",
+   "Observe, orient, decide, act, lead, assess",
+   "Describe, direct, delegate, supervise, lead, assess"
+  ],
+  "w": "The second list mixes in the operations process activities themselves.",
+  "r": "ADP 5-0; ADP 6-0"
+ },
+ {
+  "id": "mcc10",
+  "l": "mcc",
+  "q": "What is true of key tasks in the commander's intent?",
+  "o": [
+   "The force as a whole must perform them",
+   "The main effort alone must perform them",
+   "They repeat the specified tasks from higher",
+   "They list each company's tactical task"
+  ],
+  "w": "Key tasks are not tied to one subordinate unit. They guide action when the concept no longer fits.",
+  "r": "ADP 6-0 (Jul 2026), para 1-67"
+ },
+ {
+  "id": "mcc11",
+  "l": "mcc",
+  "q": "Comms are down and the assigned bridge is destroyed. What should the company commander do?",
+  "o": [
+   "Find another way to meet the intent and report when able",
+   "Hold in place and wait until comms with battalion return",
+   "Return to the last phase line and re-form the company",
+   "Ask the adjacent unit's commander for new orders"
+  ],
+  "w": "That is disciplined initiative: action inside the intent when orders no longer fit.",
+  "r": "ADP 6-0 (Jul 2026), paras 1-77 and 1-78"
+ },
+ {
+  "id": "mcc12",
+  "l": "mcc",
+  "q": "Who writes the commander's intent?",
+  "o": [
+   "The commander, personally",
+   "The executive officer",
+   "The S-3 plans section",
+   "The S-2 and S-3 together"
+  ],
+  "w": "The commander writes it and, when possible, delivers it face to face.",
+  "r": "ADP 6-0 (Jul 2026), para 1-69"
+ },
+ {
+  "id": "stf1",
+  "l": "stf",
+  "q": "Who directs and synchronizes the work of a battalion staff?",
+  "o": [
+   "Executive officer",
+   "S-3",
+   "Command sergeant major",
+   "S-2"
+  ],
+  "w": "The XO is the principal assistant and runs the staff, including the MDMP timeline.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "stf2",
+  "l": "stf",
+  "q": "Which section leads Annex F (Sustainment)?",
+  "o": [
+   "S-4",
+   "S-1",
+   "S-3",
+   "S-9"
+  ],
+  "w": "The S-1 contributes personnel services, but the S-4 leads.",
+  "r": "FM 5-0; FM 6-0"
+ },
+ {
+  "id": "stf3",
+  "l": "stf",
+  "q": "Which section owns civil affairs operations?",
+  "o": [
+   "S-9",
+   "S-5",
+   "S-3",
+   "S-2"
+  ],
+  "w": "The S-9 also leads Annex K.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "stf4",
+  "l": "stf",
+  "q": "What is a running estimate?",
+  "o": [
+   "A continuous assessment by a staff section of current and future operations",
+   "A one-time worksheet finished before mission analysis",
+   "A fuel and ammunition forecast",
+   "A list of enemy courses of action"
+  ],
+  "w": "It asks two things: is the current operation on track, and are future operations supportable?",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "stf5",
+  "l": "stf",
+  "q": "What should a running estimate end with?",
+  "o": [
+   "Conclusions and recommendations",
+   "A complete copy of higher's order",
+   "A list of all unit equipment",
+   "The section duty roster"
+  ],
+  "w": "Commanders need the \"so what\" from each section.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "stf6",
+  "l": "stf",
+  "q": "How far down does the staff normally track friendly force status in an estimate?",
+  "o": [
+   "Two levels",
+   "One level",
+   "Three levels",
+   "Every squad"
+  ],
+  "w": "A brigade staff tracks companies; a battalion staff tracks platoons.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "stf7",
+  "l": "stf",
+  "q": "Which integrating cell handles the short-range planning horizon?",
+  "o": [
+   "Current operations",
+   "Future operations",
+   "Plans",
+   "Sustainment"
+  ],
+  "w": "Mid-range belongs to future operations and long-range to plans.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "stf8",
+  "l": "stf",
+  "q": "What is a battle rhythm?",
+  "o": [
+   "A deliberate cycle of command, staff and unit activities",
+   "The rate of fire in a synchronized attack",
+   "The rest plan for the operations center",
+   "The timeline from LD to the objective"
+  ],
+  "w": "It synchronizes current and future operations and sets when each meeting feeds the next.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "stf9",
+  "l": "stf",
+  "q": "Which form is the daily staff journal?",
+  "o": [
+   "DA Form 1594",
+   "DA Form 5988-E",
+   "DD Form 2977",
+   "DA Form 4856"
+  ],
+  "w": "5988-E is maintenance, 2977 is risk and 4856 is counseling.",
+  "r": "FM 6-0; DA Form 1594"
+ },
+ {
+  "id": "stf10",
+  "l": "stf",
+  "q": "Who has responsibility for tasking information collection?",
+  "o": [
+   "S-3",
+   "S-2",
+   "XO",
+   "S-6"
+  ],
+  "w": "The S-2 works requirements and recommends. The S-3 has tasking authority.",
+  "r": "FM 3-55; FM 5-0"
+ },
+ {
+  "id": "stf11",
+  "l": "stf",
+  "q": "Which officer is normally on the commander's personal staff?",
+  "o": [
+   "Staff judge advocate",
+   "Signal officer",
+   "Civil affairs operations officer",
+   "Engineer officer"
+  ],
+  "w": "Personal staff, such as the chaplain, staff judge advocate, inspector general and public affairs officer, have direct access to the commander.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "stf12",
+  "l": "stf",
+  "q": "What is the best first line of a shift change brief?",
+  "o": [
+   "What changed, what it means, and what decision is coming",
+   "Every report received in the last 12 hours",
+   "The section's maintenance status",
+   "The weather for the last 24 hours"
+  ],
+  "w": "Lead with change and consequence. Put the history in the journal.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "prc1",
+  "l": "prc",
+  "q": "What are the activities of the operations process?",
+  "o": [
+   "Plan, prepare, execute, assess",
+   "Receive, analyze, develop, decide",
+   "Decide, detect, deliver, assess",
+   "Observe, orient, decide, act"
+  ],
+  "w": "Assessment runs through the other three.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "prc2",
+  "l": "prc",
+  "q": "Which list shows the integrating processes?",
+  "o": [
+   "IPOE, information collection, targeting, risk management, knowledge management",
+   "IPOE, MDMP, TLP, RDSP, targeting",
+   "Liaison, protection, terrain management, airspace control, security",
+   "Fires, protection, sustainment, intelligence, maneuver"
+  ],
+  "w": "The third list is mostly continuing activities.",
+  "r": "FM 5-0; ADP 5-0"
+ },
+ {
+  "id": "prc3",
+  "l": "prc",
+  "q": "What does D3A stand for?",
+  "o": [
+   "Decide, detect, deliver, assess",
+   "Detect, deny, destroy, assess",
+   "Deploy, defend, delay, attack",
+   "Decide, direct, deliver, adjust"
+  ],
+  "w": "Decide drives the other three and happens largely during planning.",
+  "r": "FM 3-60 (Aug 2023)"
+ },
+ {
+  "id": "prc4",
+  "l": "prc",
+  "q": "What are the two parts of CCIR?",
+  "o": [
+   "PIR and FFIR",
+   "PIR and EEFI",
+   "FFIR and EEFI",
+   "PIR and SIR"
+  ],
+  "w": "EEFI are protected, not collected, so they sit outside CCIR.",
+  "r": "ADP 5-0; FM 6-0"
+ },
+ {
+  "id": "prc5",
+  "l": "prc",
+  "q": "\"Location and time of our river crossing\" is an example of what?",
+  "o": [
+   "EEFI",
+   "PIR",
+   "FFIR",
+   "HPT"
+  ],
+  "w": "It is friendly information the enemy must not learn.",
+  "r": "ADP 5-0; FM 6-0"
+ },
+ {
+  "id": "prc6",
+  "l": "prc",
+  "q": "\"Has 1-82 AR fallen below 70 percent M1s?\" is an example of what?",
+  "o": [
+   "FFIR",
+   "PIR",
+   "EEFI",
+   "NAI"
+  ],
+  "w": "It is information the commander needs about friendly forces.",
+  "r": "ADP 5-0; FM 6-0"
+ },
+ {
+  "id": "prc7",
+  "l": "prc",
+  "q": "What separates a high-payoff target from a high-value target?",
+  "o": [
+   "Its loss helps the friendly COA succeed",
+   "It is always a headquarters",
+   "It is the closest target to the LD",
+   "It can only be hit by aviation"
+  ],
+  "w": "HVTs matter to the enemy. HPTs are the ones we must acquire and attack for our plan to work.",
+  "r": "FM 3-60 (Aug 2023)"
+ },
+ {
+  "id": "prc8",
+  "l": "prc",
+  "q": "Which is a continuing activity, not an integrating process?",
+  "o": [
+   "Airspace control",
+   "Targeting",
+   "Risk management",
+   "Knowledge management"
+  ],
+  "w": "The other continuing activities are liaison, information collection, security operations, protection and terrain management.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "prc9",
+  "l": "prc",
+  "q": "What makes a PIR useful?",
+  "o": [
+   "It supports a decision and has a time it is needed by",
+   "It covers all enemy activity in the area",
+   "It can be answered by any unit at any time",
+   "It repeats the enemy situation paragraph"
+  ],
+  "w": "Tie each PIR to a decision point, an NAI and a latest time information is of value.",
+  "r": "ATP 2-01.3; FM 3-55"
+ },
+ {
+  "id": "prc10",
+  "l": "prc",
+  "q": "What are the knowledge management steps?",
+  "o": [
+   "Assess, design, develop, pilot, implement",
+   "Collect, process, display, store, disseminate",
+   "Plan, prepare, execute, assess, archive",
+   "Identify, assess, control, implement, supervise"
+  ],
+  "w": "The last list is a scrambled risk management process.",
+  "r": "ATP 6-01.1"
+ },
+ {
+  "id": "prc11",
+  "l": "prc",
+  "q": "When does the \"decide\" function of targeting mostly happen?",
+  "o": [
+   "During planning, as COAs are war-gamed",
+   "After the first fire mission",
+   "At the shift change brief",
+   "During the after action review"
+  ],
+  "w": "War-gaming drives the high-payoff target list and attack guidance.",
+  "r": "FM 3-60 (Aug 2023)"
+ },
+ {
+  "id": "prc12",
+  "l": "prc",
+  "q": "Why does the staff link NAIs to decision points?",
+  "o": [
+   "So the commander gets the information in time to decide",
+   "So every NAI has a sensor over it all day and night",
+   "So the S-2 can count each enemy vehicle by type",
+   "So fires can be cleared in advance for each NAI"
+  ],
+  "w": "Collection exists to answer a requirement before a decision must be made.",
+  "r": "ATP 2-01.3; FM 3-55"
+ },
+ {
+  "id": "rsk1",
+  "l": "rsk",
+  "q": "What is the first step of risk management?",
+  "o": [
+   "Identify the hazards",
+   "Assess the hazards",
+   "Develop controls",
+   "Accept the risk"
+  ],
+  "w": "Identify, assess, develop controls and decide, implement, supervise and evaluate.",
+  "r": "ATP 5-19"
+ },
+ {
+  "id": "rsk2",
+  "l": "rsk",
+  "q": "Critical severity and likely probability give what risk level?",
+  "o": [
+   "High",
+   "Extremely high",
+   "Medium",
+   "Low"
+  ],
+  "w": "Critical is EH only when the hazard is frequent.",
+  "r": "ATP 5-19"
+ },
+ {
+  "id": "rsk3",
+  "l": "rsk",
+  "q": "Catastrophic severity and unlikely probability give what risk level?",
+  "o": [
+   "Medium",
+   "High",
+   "Low",
+   "Extremely high"
+  ],
+  "w": "Even unlikely events stay at medium when the outcome is catastrophic.",
+  "r": "ATP 5-19"
+ },
+ {
+  "id": "rsk4",
+  "l": "rsk",
+  "q": "Which risk does the commander decide on?",
+  "o": [
+   "Residual risk, after controls",
+   "Initial risk, before controls",
+   "Average risk across all tasks",
+   "Risk to equipment only"
+  ],
+  "w": "The level of residual risk sets who can accept it.",
+  "r": "ATP 5-19"
+ },
+ {
+  "id": "rsk5",
+  "l": "rsk",
+  "q": "Which form is the deliberate risk assessment worksheet?",
+  "o": [
+   "DD Form 2977",
+   "DA Form 7566",
+   "DA Form 1594",
+   "DD Form 1610"
+  ],
+  "w": "DD 2977 replaced the older DA 7566.",
+  "r": "ATP 5-19"
+ },
+ {
+  "id": "rsk6",
+  "l": "rsk",
+  "q": "When does the staff begin risk management in MDMP?",
+  "o": [
+   "Mission analysis",
+   "COA approval",
+   "Orders production",
+   "The CAR"
+  ],
+  "w": "It starts with mission analysis and continues through war-gaming and execution.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "rsk7",
+  "l": "rsk",
+  "q": "Which control is written best?",
+  "o": [
+   "1SG checks that all vehicles have ground guides before leaving AA HAWK",
+   "All leaders will be extra careful when vehicles move at night in AA HAWK",
+   "Soldiers will use common sense and good judgment around moving vehicles",
+   "Safety is everyone's responsibility at all times during the movement"
+  ],
+  "w": "A control needs an owner, an action and a way to check.",
+  "r": "ATP 5-19"
+ },
+ {
+  "id": "rsk8",
+  "l": "rsk",
+  "q": "Put probability from highest to lowest.",
+  "o": [
+   "Frequent, likely, occasional, seldom, unlikely",
+   "Likely, frequent, occasional, unlikely, seldom",
+   "Frequent, occasional, likely, unlikely, seldom",
+   "Likely, occasional, frequent, seldom, unlikely"
+  ],
+  "w": "Remember it with the first letters: F, L, O, S, U.",
+  "r": "ATP 5-19"
+ },
+ {
+  "id": "pln1",
+  "l": "pln",
+  "q": "Which step comes right after COA analysis?",
+  "o": [
+   "COA comparison",
+   "COA approval",
+   "COA development",
+   "Orders production"
+  ],
+  "w": "Analyze each COA against the enemy first, then compare COAs with each other.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "pln2",
+  "l": "pln",
+  "q": "After which steps does the staff normally issue the three WARNORDs?",
+  "o": [
+   "Receipt of mission, mission analysis, COA approval",
+   "Mission analysis, COA development, COA comparison",
+   "Receipt of mission, COA analysis, orders production",
+   "Mission analysis, COA comparison, orders production"
+  ],
+  "w": "Steps 1, 2 and 6.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "pln3",
+  "l": "pln",
+  "q": "You have 36 hours until execution. How much time should the headquarters use to plan?",
+  "o": [
+   "12 hours",
+   "18 hours",
+   "24 hours",
+   "6 hours"
+  ],
+  "w": "One third for the headquarters, two thirds for subordinates.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "pln4",
+  "l": "pln",
+  "q": "Which echelon normally uses troop leading procedures instead of MDMP?",
+  "o": [
+   "Company",
+   "Battalion",
+   "Brigade",
+   "Division"
+  ],
+  "w": "MDMP needs a staff. Companies and below do not have one.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "pln5",
+  "l": "pln",
+  "q": "Which is an output of receipt of mission?",
+  "o": [
+   "Initial allocation of available time",
+   "Weighted COA evaluation criteria",
+   "Completed synchronization matrix",
+   "Event template and event matrix"
+  ],
+  "w": "Step 1 gives you the commander's initial guidance, the timeline and WARNORD 1.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "pln6",
+  "l": "pln",
+  "q": "Higher and subordinate headquarters plan the same operation at nearly the same time. What is this called?",
+  "o": [
+   "Parallel planning",
+   "Abbreviated planning",
+   "Sequential planning",
+   "Contingency planning"
+  ],
+  "w": "WARNORDs and shared products make it work.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "pln7",
+  "l": "pln",
+  "q": "What is a sound way to shorten MDMP?",
+  "o": [
+   "The commander gives directive guidance and limits the number of COAs",
+   "The staff skips mission analysis and works from last month's estimate",
+   "The staff skips the war game and goes straight to COA comparison",
+   "The S-3 writes the order alone and the staff reviews it at the CAR"
+  ],
+  "w": "Shorten steps, do not drop them. The war game is the step most often skipped and most missed later.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "pln8",
+  "l": "pln",
+  "q": "What is the first staff action on receipt of mission?",
+  "o": [
+   "Alert the staff and other key participants",
+   "Issue WARNORD 1",
+   "Update running estimates",
+   "Conduct the initial assessment"
+  ],
+  "w": "Then gather the tools, update estimates, conduct the initial assessment, get guidance and issue the WARNORD.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "pln9",
+  "l": "pln",
+  "q": "What is the first step of the joint planning process?",
+  "o": [
+   "Planning initiation",
+   "Mission analysis",
+   "COA development",
+   "Strategic guidance"
+  ],
+  "w": "After that, it tracks closely with MDMP.",
+  "r": "JP 5-0"
+ },
+ {
+  "id": "pln10",
+  "l": "pln",
+  "q": "When is Army design methodology most useful?",
+  "o": [
+   "When the problem is unfamiliar and hard to define",
+   "When the order is one page long",
+   "When the unit has done the mission many times",
+   "When a FRAGORD changes one time"
+  ],
+  "w": "ADM frames the environment and the problem before detailed planning.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "pln11",
+  "l": "pln",
+  "q": "Which is a key input to MDMP step 1?",
+  "o": [
+   "Higher headquarters' plan or order",
+   "Approved COA",
+   "War-game results",
+   "Updated decision support template"
+  ],
+  "w": "MDMP can also start when the commander anticipates a mission.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "pln12",
+  "l": "pln",
+  "q": "At a minimum, what should WARNORD 1 give subordinates?",
+  "o": [
+   "Type of operation, general location, initial timeline, and movement or reconnaissance to start",
+   "Task organization, all annexes, the synchronization matrix and the execution checklist",
+   "The approved COA, the decision points and the final coordinating instructions",
+   "The commander's final intent, refined CCIR and the rehearsal schedule"
+  ],
+  "w": "Early beats complete. More detail follows in WARNORD 2.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "ipe1",
+  "l": "ipe",
+  "q": "What is the first step of IPOE?",
+  "o": [
+   "Define the operational environment",
+   "Evaluate the threat",
+   "Describe environmental effects on operations",
+   "Determine threat courses of action"
+  ],
+  "w": "Define, describe, evaluate, determine.",
+  "r": "ATP 2-01.3"
+ },
+ {
+  "id": "ipe2",
+  "l": "ipe",
+  "q": "What was IPOE called before?",
+  "o": [
+   "Intelligence preparation of the battlefield",
+   "Intelligence planning and order execution",
+   "Integrated planning of the environment",
+   "Information preparation of the operation"
+  ],
+  "w": "The definition and four steps stayed the same. Only the name changed.",
+  "r": "ATP 2-01.3, C2 (Jan 2024)"
+ },
+ {
+  "id": "ipe3",
+  "l": "ipe",
+  "q": "Which step produces the modified combined obstacle overlay?",
+  "o": [
+   "Step 2, describe environmental effects",
+   "Step 1, define the environment",
+   "Step 3, evaluate the threat",
+   "Step 4, determine threat COAs"
+  ],
+  "w": "The MCOO shows how terrain affects movement.",
+  "r": "ATP 2-01.3"
+ },
+ {
+  "id": "ipe4",
+  "l": "ipe",
+  "q": "Which product shows NAIs that tell threat COAs apart?",
+  "o": [
+   "Event template",
+   "Threat template",
+   "MCOO",
+   "Weather effects matrix"
+  ],
+  "w": "The event matrix goes with it and lists indicators and times.",
+  "r": "ATP 2-01.3"
+ },
+ {
+  "id": "ipe5",
+  "l": "ipe",
+  "q": "What does the K in OAKOC stand for?",
+  "o": [
+   "Key terrain",
+   "Known enemy",
+   "Kill zone",
+   "Key leader"
+  ],
+  "w": "Key terrain gives a marked advantage to whoever holds it.",
+  "r": "ATP 2-01.3"
+ },
+ {
+  "id": "ipe6",
+  "l": "ipe",
+  "q": "ASCOPE is used to analyze what?",
+  "o": [
+   "Civil considerations",
+   "Threat composition",
+   "Friendly sustainment",
+   "Weather effects"
+  ],
+  "w": "Areas, structures, capabilities, organizations, people, events.",
+  "r": "ATP 2-01.3"
+ },
+ {
+  "id": "ipe7",
+  "l": "ipe",
+  "q": "Who is responsible for IPOE products?",
+  "o": [
+   "The S-2 leads, with input from the whole staff",
+   "The S-2 section alone, with no outside input",
+   "The S-3 plans officer, with the S-2 reviewing",
+   "The reconnaissance troop, reporting to the XO"
+  ],
+  "w": "Engineers bring obstacles, signal brings the spectrum, the S-9 brings civil data.",
+  "r": "ATP 2-01.3"
+ },
+ {
+  "id": "ipe8",
+  "l": "ipe",
+  "q": "What is an area of interest?",
+  "o": [
+   "The area of concern to the commander, larger than the area of influence",
+   "The area where the unit has boundaries",
+   "The area where the commander can fire direct weapons",
+   "The area around the main command post"
+  ],
+  "w": "It includes anything that could affect the mission, even beyond the unit's reach.",
+  "r": "ATP 2-01.3; ADP 3-0"
+ },
+ {
+  "id": "ipe9",
+  "l": "ipe",
+  "q": "High-value targets are first identified in which step?",
+  "o": [
+   "Evaluate the threat",
+   "Define the operational environment",
+   "Describe environmental effects",
+   "Assess"
+  ],
+  "w": "The S-2 lists what the enemy commander needs to succeed.",
+  "r": "ATP 2-01.3"
+ },
+ {
+  "id": "ipe10",
+  "l": "ipe",
+  "q": "Terrain needs engineer effort before a formation can cross it. How is it classified?",
+  "o": [
+   "Severely restricted",
+   "Restricted",
+   "Unrestricted",
+   "Canalized and open"
+  ],
+  "w": "Restricted terrain slows movement. Severely restricted terrain nearly stops formations without help.",
+  "r": "ATP 2-01.3"
+ },
+ {
+  "id": "ipe11",
+  "l": "ipe",
+  "q": "Why build both most likely and most dangerous threat COAs?",
+  "o": [
+   "To plan for the probable while guarding against the worst case",
+   "To give each subordinate company its own enemy to plan against",
+   "To meet the minimum number of products for the MA brief",
+   "To replace the event template and the event matrix"
+  ],
+  "w": "The most dangerous COA often drives the reserve and branches.",
+  "r": "ATP 2-01.3"
+ },
+ {
+  "id": "ipe12",
+  "l": "ipe",
+  "q": "What does a situation template show?",
+  "o": [
+   "How the threat would array for one course of action",
+   "Doctrinal threat formation with no terrain applied",
+   "Friendly decision points",
+   "Areas where obstacles are allowed"
+  ],
+  "w": "The threat template is doctrine only. The situation template puts it on this ground.",
+  "r": "ATP 2-01.3"
+ },
+ {
+  "id": "man1",
+  "l": "man",
+  "q": "What defines an essential task?",
+  "o": [
+   "It must be executed to accomplish the mission",
+   "It is listed first in higher's order",
+   "It is assigned to the main effort",
+   "It takes the most time"
+  ],
+  "w": "It can come from a specified or an implied task, and it goes in the mission statement.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "man2",
+  "l": "man",
+  "q": "Higher tells you to seize a town across a river and never mentions the crossing. The crossing is what?",
+  "o": [
+   "An implied task",
+   "A specified task",
+   "A constraint",
+   "An assumption"
+  ],
+  "w": "It is not stated, but the specified task cannot be done without it.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "man3",
+  "l": "man",
+  "q": "\"Do not cross PL CEDAR before 1200Z\" is an example of what?",
+  "o": [
+   "Constraint",
+   "Assumption",
+   "Implied task",
+   "Fact"
+  ],
+  "w": "Constraints dictate an action or inaction and limit freedom of action.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "man4",
+  "l": "man",
+  "q": "What two tests must an assumption pass?",
+  "o": [
+   "Likely to be true and necessary to continue planning",
+   "Proven true and approved by higher",
+   "Simple and favorable to friendly forces",
+   "Short and unclassified"
+  ],
+  "w": "If it is not necessary, drop it. If it is proven, it becomes a fact.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "man5",
+  "l": "man",
+  "q": "Which element does NOT belong in a mission statement?",
+  "o": [
+   "How",
+   "Who",
+   "When",
+   "Why"
+  ],
+  "w": "How is the concept of operations.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "man6",
+  "l": "man",
+  "q": "Which mission statement is written best?",
+  "o": [
+   "TF 1-79 attacks NLT 120500FEB27 to seize OBJ LION in order to enable 1-82 AR to pass east.",
+   "TF 1-79 will conduct operations near OBJ LION to support the brigade as needed.",
+   "TF 1-79 attacks along AXIS STEEL with C Company leading, then seizes OBJ LION.",
+   "On order, TF 1-79 destroys the enemy and wins in AO EAGLE."
+  ],
+  "w": "It has who, what, when, where and why. The third answer explains how.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "man7",
+  "l": "man",
+  "q": "When should COA evaluation criteria be set?",
+  "o": [
+   "Before COA analysis, during or right after mission analysis",
+   "After the war game, once the results have been recorded",
+   "During COA comparison, when the matrix is being filled in",
+   "After the commander picks a COA, to document the reason"
+  ],
+  "w": "Setting them early removes a source of bias.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "man8",
+  "l": "man",
+  "q": "Which is NOT an output of mission analysis?",
+  "o": [
+   "COA sketches",
+   "Problem statement",
+   "Initial CCIR and EEFI",
+   "WARNORD 2"
+  ],
+  "w": "Sketches come from COA development.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "man9",
+  "l": "man",
+  "q": "Why issue the initial information collection plan during mission analysis?",
+  "o": [
+   "To start answering information gaps early",
+   "To finish Annex L before the order",
+   "To give scouts a rehearsal",
+   "To meet the two-thirds rule"
+  ],
+  "w": "Reconnaissance takes time. Start it before the plan is complete.",
+  "r": "FM 5-0 ch. 5; FM 3-55"
+ },
+ {
+  "id": "man10",
+  "l": "man",
+  "q": "What does a problem statement describe?",
+  "o": [
+   "What prevents the force from reaching the desired end state",
+   "Every enemy unit and system in the area of operations",
+   "The commander's preferred COA and the reasons for it",
+   "The staff's shortage of time, people and equipment"
+  ],
+  "w": "Compare the current state with the desired end state, then name the obstacles between them.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "man11",
+  "l": "man",
+  "q": "A planning assumption is proven false during planning. What should the staff do?",
+  "o": [
+   "Tell the commander and adjust the plan or use a branch",
+   "Keep it, since the order is nearly done",
+   "Move it to coordinating instructions",
+   "Remove it and say nothing"
+  ],
+  "w": "Track assumptions because plans built on them may fail.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "man12",
+  "l": "man",
+  "q": "What does the staff study first in mission analysis?",
+  "o": [
+   "The higher headquarters' plan or order",
+   "The unit's own tactical SOP and checklists",
+   "Friendly COA options from the last mission",
+   "The rehearsal and movement schedule"
+  ],
+  "w": "Read higher's mission, intent and concept one and two levels up before listing tasks.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "man13",
+  "l": "man",
+  "q": "What does the commander issue after the mission analysis brief?",
+  "o": [
+   "Initial intent and planning guidance",
+   "The final OPORD",
+   "The decision support matrix",
+   "The rehearsal script"
+  ],
+  "w": "The commander approves the mission and problem statements, then guides COA development.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa1",
+  "l": "coa",
+  "q": "Which list has the COA screening criteria?",
+  "o": [
+   "Feasible, acceptable, suitable, distinguishable, complete",
+   "Simple, flexible, supportable, fast, safe",
+   "Specified, implied, essential, constrained, approved",
+   "Mass, surprise, speed, security, simplicity"
+  ],
+  "w": "A COA that fails any one is changed or dropped.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa2",
+  "l": "coa",
+  "q": "A COA needs two bridge companies and you have one. Which criterion does it fail?",
+  "o": [
+   "Feasible",
+   "Distinguishable",
+   "Suitable",
+   "Complete"
+  ],
+  "w": "Feasible covers time, space and resources.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa3",
+  "l": "coa",
+  "q": "Two COAs differ only in which company is on the left. Which criterion fails?",
+  "o": [
+   "Distinguishable",
+   "Acceptable",
+   "Feasible",
+   "Suitable"
+  ],
+  "w": "Change the main effort, scheme of maneuver, task organization or use of reserves.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa4",
+  "l": "coa",
+  "q": "The plan would take the objective but leave the battalion combat-ineffective. Which criterion fails?",
+  "o": [
+   "Acceptable",
+   "Suitable",
+   "Distinguishable",
+   "Feasible"
+  ],
+  "w": "Acceptable balances cost and risk against the advantage gained.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa5",
+  "l": "coa",
+  "q": "What is the first step of COA development?",
+  "o": [
+   "Assess relative combat power",
+   "Array forces",
+   "Assign headquarters",
+   "Generate options"
+  ],
+  "w": "You need to know what you can bring to bear before you generate options.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa6",
+  "l": "coa",
+  "q": "When arraying forces, a brigade staff normally works with which size unit?",
+  "o": [
+   "Companies",
+   "Battalions",
+   "Platoons",
+   "Divisions"
+  ],
+  "w": "Planners array generic units two levels down.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa7",
+  "l": "coa",
+  "q": "What minimum planning ratio is used for attacking a prepared or fortified defense?",
+  "o": [
+   "3 to 1",
+   "1 to 3",
+   "1 to 1",
+   "2 to 1"
+  ],
+  "w": "It is a historical minimum used for planning, friendly to enemy. It does not promise success.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa8",
+  "l": "coa",
+  "q": "Which item is NOT expected on a COA sketch?",
+  "o": [
+   "Each subordinate unit's internal formation",
+   "Phase lines and the line of departure",
+   "The main effort and its axis of advance",
+   "Known or templated enemy locations"
+  ],
+  "w": "Show the unit's own movement formation, not each subordinate's.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa9",
+  "l": "coa",
+  "q": "Which sentence belongs in a COA statement?",
+  "o": [
+   "The main effort, 1-79 IN, seizes OBJ DENVER in order to allow 1-82 AR to pass east",
+   "1-79 IN will do its best to support the brigade and stay ready for other tasks",
+   "OBJ DENVER is a hill with good fields of fire that both sides will want to hold",
+   "The brigade has three maneuver battalions, one fires battalion and one BSB"
+  ],
+  "w": "Effort, unit, task, purpose.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa10",
+  "l": "coa",
+  "q": "What does the broad concept describe?",
+  "o": [
+   "How arrayed forces accomplish the mission within the intent",
+   "Which officer briefs each part of the COA decision brief",
+   "How each battalion requests and receives its supplies",
+   "What the rehearsal sequence looks like by phase"
+  ],
+  "w": "It links the main and supporting efforts in time, space and purpose.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa11",
+  "l": "coa",
+  "q": "What is the main output of COA development?",
+  "o": [
+   "COA statements and sketches",
+   "War-game results",
+   "The mission statement",
+   "The approved order"
+  ],
+  "w": "They feed directly into COA analysis.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa12",
+  "l": "coa",
+  "q": "Which pair makes a COA \"suitable\"?",
+  "o": [
+   "It accomplishes the mission and complies with the commander's guidance",
+   "It costs the least in fuel, ammunition and casualties of any COA",
+   "It is clearly different from the others and shows every phase",
+   "It uses every battalion equally and keeps no unit in reserve"
+  ],
+  "w": "Check it against both the mission statement and the planning guidance.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "coa13",
+  "l": "coa",
+  "q": "Where should planners start when they array forces?",
+  "o": [
+   "With the main effort",
+   "With the reserve",
+   "With the sustainment units",
+   "With the headquarters"
+  ],
+  "w": "Resource what matters most first, then the supporting efforts and reserve.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "wgm1",
+  "l": "wgm",
+  "q": "What is the war-game sequence?",
+  "o": [
+   "Action, reaction, counteraction",
+   "Attack, defend, exploit",
+   "Decide, detect, deliver",
+   "Plan, prepare, execute"
+  ],
+  "w": "The side with the initiative acts first.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "wgm2",
+  "l": "wgm",
+  "q": "Time is short and one gap crossing will decide the fight. Which method fits best?",
+  "o": [
+   "Box",
+   "Belt",
+   "Avenue in depth",
+   "Sketch note"
+  ],
+  "w": "Box isolates one critical event and studies it in detail. Sketch note is a way to record, not a method.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "wgm3",
+  "l": "wgm",
+  "q": "Which method divides the area into slices across its width?",
+  "o": [
+   "Belt",
+   "Box",
+   "Avenue in depth",
+   "Synchronization matrix"
+  ],
+  "w": "Belt works well for phases, echeloned defenses and cross-compartmented terrain.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "wgm4",
+  "l": "wgm",
+  "q": "Which method follows one avenue of approach from start to finish?",
+  "o": [
+   "Avenue in depth",
+   "Belt",
+   "Box",
+   "Phase line"
+  ],
+  "w": "Begin with the main effort's avenue.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "wgm5",
+  "l": "wgm",
+  "q": "Which two techniques record war-game results?",
+  "o": [
+   "Synchronization matrix and sketch note",
+   "Belt and box",
+   "Event template and MCOO",
+   "Decision matrix and running estimate"
+  ],
+  "w": "Pick one before you start so the recorder is ready.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "wgm6",
+  "l": "wgm",
+  "q": "Who plays the enemy commander in the war game?",
+  "o": [
+   "S-2",
+   "XO",
+   "S-3",
+   "S-4"
+  ],
+  "w": "A strong S-2 fights to win and does not let the plan off easy.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "wgm7",
+  "l": "wgm",
+  "q": "Which action breaks a war-game rule?",
+  "o": [
+   "Comparing COA 1 with COA 2 while gaming COA 1",
+   "Recording a disadvantage as it appears",
+   "Testing the COA against screening criteria",
+   "Letting the S-2 react freely"
+  ],
+  "w": "Game each COA against the enemy. Compare COAs in the next step.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "wgm8",
+  "l": "wgm",
+  "q": "What is a decision point?",
+  "o": [
+   "A point in space or time where the commander expects to make a key decision",
+   "A point on the ground where contact with the enemy is considered most likely",
+   "The place where the commander and the main command post will be located",
+   "The moment each phase ends and the next phase of the operation begins"
+  ],
+  "w": "Link each one to CCIR, an NAI and the options available.",
+  "r": "FM 5-0; ADP 5-0"
+ },
+ {
+  "id": "wgm9",
+  "l": "wgm",
+  "q": "Which is an output of COA analysis?",
+  "o": [
+   "Refined COAs and potential decision points",
+   "The approved problem and mission statements",
+   "The initial allocation of available time",
+   "WARNORD 1 and the initial guidance"
+  ],
+  "w": "War-game results and initial assessment measures also come out.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "wgm10",
+  "l": "wgm",
+  "q": "What is the staff's usual tool for comparing COAs?",
+  "o": [
+   "Decision matrix",
+   "Synchronization matrix",
+   "Event matrix",
+   "Execution matrix"
+  ],
+  "w": "Weights and criteria come from earlier steps, not from the results.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "wgm11",
+  "l": "wgm",
+  "q": "The commander rejects every COA. What happens next?",
+  "o": [
+   "The staff goes back to COA development",
+   "The staff picks the highest score",
+   "The staff issues WARNORD 3",
+   "The staff restarts with receipt of mission"
+  ],
+  "w": "The commander can also approve one, or approve one with changes.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "wgm12",
+  "l": "wgm",
+  "q": "What does a decision support template show?",
+  "o": [
+   "Decision points, timelines and the areas tied to each decision",
+   "Friendly boundaries, phase lines and fire support measures only",
+   "Doctrinal threat formations with no terrain or weather applied",
+   "The weight and benchmark assigned to each evaluation criterion"
+  ],
+  "w": "The matching matrix lists the conditions and actions for each decision point.",
+  "r": "FM 5-0; ATP 2-01.3"
+ },
+ {
+  "id": "wgm13",
+  "l": "wgm",
+  "q": "What is the best use of a decision matrix score?",
+  "o": [
+   "Support for a staff recommendation",
+   "The automatic winner",
+   "A replacement for the war game",
+   "A grade for each staff section"
+  ],
+  "w": "Test how sensitive the result is. If one weight flips the answer, tell the commander.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "ord1",
+  "l": "ord",
+  "q": "What is the order of the five paragraphs?",
+  "o": [
+   "Situation, mission, execution, sustainment, command and signal",
+   "Mission, situation, execution, command and signal, sustainment",
+   "Situation, execution, mission, sustainment, command and signal",
+   "Situation, mission, command and signal, execution, sustainment"
+  ],
+  "w": "Paragraph 4 was once \"service support.\" It is now sustainment.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord2",
+  "l": "ord",
+  "q": "Where does the commander's intent appear?",
+  "o": [
+   "Paragraph 3",
+   "Paragraph 1",
+   "Paragraph 2",
+   "Paragraph 5"
+  ],
+  "w": "It leads the execution paragraph. Higher's intent is in paragraph 1 under friendly forces.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord3",
+  "l": "ord",
+  "q": "Where do you state the location of the commander and succession of command?",
+  "o": [
+   "Paragraph 5",
+   "Paragraph 1",
+   "Paragraph 3",
+   "Paragraph 4"
+  ],
+  "w": "Both are under command in command and signal.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord4",
+  "l": "ord",
+  "q": "In the November 2024 FM 5-0, what is Annex I?",
+  "o": [
+   "Air Defense",
+   "Not used",
+   "Information Collection",
+   "Inspector General"
+  ],
+  "w": "It was \"not used\" before, and many card decks still say so.",
+  "r": "FM 5-0 (Nov 2024), summary of changes"
+ },
+ {
+  "id": "ord5",
+  "l": "ord",
+  "q": "Which annex is Information Collection?",
+  "o": [
+   "Annex L",
+   "Annex B",
+   "Annex C",
+   "Annex I"
+  ],
+  "w": "Annex B is Intelligence.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord6",
+  "l": "ord",
+  "q": "Which annex is Operational Contract Support?",
+  "o": [
+   "Annex W",
+   "Annex F",
+   "Annex P",
+   "Annex V"
+  ],
+  "w": "Annex P is Host-Nation Support and Annex V is Interagency Coordination.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord7",
+  "l": "ord",
+  "q": "Which annex is Civil Affairs Operations?",
+  "o": [
+   "Annex K",
+   "Annex J",
+   "Annex V",
+   "Annex P"
+  ],
+  "w": "Annex J is Public Affairs.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord8",
+  "l": "ord",
+  "q": "A change moves LD two hours and nothing else. Which order fits?",
+  "o": [
+   "FRAGORD",
+   "OPORD",
+   "WARNORD",
+   "OPLAN"
+  ],
+  "w": "Show all five paragraphs and write \"No change\" where it applies.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord9",
+  "l": "ord",
+  "q": "Does a WARNORD authorize execution?",
+  "o": [
+   "No, unless it specifically says so",
+   "Yes, always",
+   "Only for the main effort",
+   "Only after WARNORD 3"
+  ],
+  "w": "It is notice to prepare. Movement or reconnaissance it directs can be executed.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord10",
+  "l": "ord",
+  "q": "An annex required by SOP is not needed. How do you label it?",
+  "o": [
+   "Omitted",
+   "Not used",
+   "Spare",
+   "No change"
+  ],
+  "w": "\"No change\" is for FRAGORD paragraphs.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord11",
+  "l": "ord",
+  "q": "What is the correct order of attachments, largest to smallest?",
+  "o": [
+   "Annex, appendix, tab, exhibit",
+   "Appendix, annex, exhibit, tab",
+   "Annex, tab, appendix, exhibit",
+   "Tab, annex, appendix, exhibit"
+  ],
+  "w": "Letter, number, letter, number.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord12",
+  "l": "ord",
+  "q": "The staff checks the base order against its own annexes. What is this called?",
+  "o": [
+   "Plans and orders reconciliation",
+   "Plans and orders crosswalk",
+   "Confirmation brief",
+   "Backbrief"
+  ],
+  "w": "Reconciliation is internal. Crosswalk compares with higher and adjacent orders.",
+  "r": "FM 5-0 ch. 5"
+ },
+ {
+  "id": "ord13",
+  "l": "ord",
+  "q": "Which annex does not use the five-paragraph format?",
+  "o": [
+   "Annex A (Task Organization)",
+   "Annex B (Intelligence)",
+   "Annex F (Sustainment)",
+   "Annex H (Signal)"
+  ],
+  "w": "Annex A lists units and relationships in its own format.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord14",
+  "l": "ord",
+  "q": "What belongs in coordinating instructions?",
+  "o": [
+   "Instructions for two or more units that the SOP does not cover",
+   "The task and purpose for one company in the main effort",
+   "The composition, disposition and strength of the enemy",
+   "The commander's location and the succession of command"
+  ],
+  "w": "CCIR, rules of engagement, fire support coordination measures and risk controls are common entries.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord15",
+  "l": "ord",
+  "q": "Where do planning assumptions appear?",
+  "o": [
+   "In the OPLAN",
+   "In every OPORD",
+   "In the FRAGORD",
+   "In Annex A"
+  ],
+  "w": "By the time an OPORD is issued, assumptions should be facts or branches.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord16",
+  "l": "ord",
+  "q": "Your commander may assign tasks and designate objectives for a unit but is not responsible for its administration and logistics. What is the relationship?",
+  "o": [
+   "OPCON",
+   "Attached",
+   "Organic",
+   "General support"
+  ],
+  "w": "An attached unit normally brings sustainment responsibility with it.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord17",
+  "l": "ord",
+  "q": "Which relationship is limited to detailed direction and control of movements or maneuver for a mission?",
+  "o": [
+   "TACON",
+   "OPCON",
+   "ADCON",
+   "Assigned"
+  ],
+  "w": "TACON is the narrower of the two.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord18",
+  "l": "ord",
+  "q": "An artillery battalion answers calls for fire straight from one brigade. What is the support relationship?",
+  "o": [
+   "Direct support",
+   "General support",
+   "Reinforcing",
+   "General support-reinforcing"
+  ],
+  "w": "Direct support answers directly to the supported unit's requests.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord19",
+  "l": "ord",
+  "q": "What did FM 5-0 (2024) add to the base order?",
+  "o": [
+   "A scheme of air defense",
+   "A sixth paragraph",
+   "A scheme of public affairs",
+   "A risk matrix"
+  ],
+  "w": "It matches the new Annex I and the growing unmanned aircraft threat.",
+  "r": "FM 5-0 (Nov 2024), summary of changes"
+ },
+ {
+  "id": "brf1",
+  "l": "brf",
+  "q": "What are the four types of military briefing?",
+  "o": [
+   "Information, decision, mission, staff",
+   "Formal, informal, written, oral",
+   "Warning, operation, fragmentary, confirmation",
+   "Morning, evening, shift change, commander's update"
+  ],
+  "w": "Pick the type first. It drives the structure and the close.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "brf2",
+  "l": "brf",
+  "q": "How does a decision brief end?",
+  "o": [
+   "With a recommendation and a request for a decision",
+   "With an open floor for questions and no close",
+   "With a summary of the facts and assumptions",
+   "With the time and place of the next meeting"
+  ],
+  "w": "If the commander does not decide, ask what else is needed.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "brf3",
+  "l": "brf",
+  "q": "Which brief gives facts and asks for nothing?",
+  "o": [
+   "Information brief",
+   "Decision brief",
+   "Mission brief",
+   "Backbrief"
+  ],
+  "w": "Say up front that it is for information.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "brf4",
+  "l": "brf",
+  "q": "What are the steps of a military briefing?",
+  "o": [
+   "Plan, prepare, execute, assess",
+   "Research, write, rehearse, publish",
+   "Open, brief, close, clean up",
+   "Receive, analyze, develop, compare"
+  ],
+  "w": "Same rhythm as the operations process.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "brf5",
+  "l": "brf",
+  "q": "The commander asks for a number you do not have. What is the best reply?",
+  "o": [
+   "\"I do not have that. I will report it by 1500.\"",
+   "\"It should be about 40, give or take a few.\"",
+   "\"That is not my section, sir. Ask the S-4.\"",
+   "\"It is somewhere in the annex we sent out.\""
+  ],
+  "w": "Be honest, take the due-out, give a time.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "brf6",
+  "l": "brf",
+  "q": "What goes in the opening of an information brief?",
+  "o": [
+   "Greeting, type and classification, purpose and scope, outline",
+   "The recommendation first, then the facts that support it",
+   "A full biography of each briefer and their section",
+   "Comments from the last after action review and due-outs"
+  ],
+  "w": "It tells the listener what is coming and how to treat it.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "car1",
+  "l": "car",
+  "q": "What is the purpose of a combined arms rehearsal?",
+  "o": [
+   "Synchronize maneuver and supporting units on the plan",
+   "Choose between the last two courses of action",
+   "Grade each company commander on the order",
+   "Replace the written order with a verbal one"
+  ],
+  "w": "If big problems surface, fix them with a FRAGORD.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "car2",
+  "l": "car",
+  "q": "Right after the order, company commanders tell the battalion commander their understanding of the intent and tasks. What is this?",
+  "o": [
+   "Confirmation brief",
+   "Backbrief",
+   "Combined arms rehearsal",
+   "Support rehearsal"
+  ],
+  "w": "The backbrief comes later, after they have planned.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "car3",
+  "l": "car",
+  "q": "What happens in a backbrief?",
+  "o": [
+   "Subordinates explain how they intend to accomplish the mission",
+   "The commander repeats the operation order to the whole staff",
+   "The S-2 updates the enemy situation and the weather",
+   "Units physically walk through their battle drills and SOPs"
+  ],
+  "w": "It lets the commander catch gaps before resources move.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "car4",
+  "l": "car",
+  "q": "The fires team rehearses only the fire support plan. Which rehearsal type is this?",
+  "o": [
+   "Support rehearsal",
+   "Combined arms rehearsal",
+   "Confirmation brief",
+   "Battle drill rehearsal"
+  ],
+  "w": "Support rehearsals focus on one function and usually come before the CAR.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "car5",
+  "l": "car",
+  "q": "Which technique gives the most detail and costs the most time and resources?",
+  "o": [
+   "Full dress",
+   "Terrain model",
+   "Sketch map",
+   "Map"
+  ],
+  "w": "It also creates the biggest signature, which matters under constant observation.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "car6",
+  "l": "car",
+  "q": "What are the two main parts of a rehearsal script?",
+  "o": [
+   "Agenda and response sequence",
+   "Situation and mission",
+   "Action and counteraction",
+   "Roster and seating plan"
+  ],
+  "w": "The agenda says what will be covered. The response sequence says who speaks and in what order.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "car7",
+  "l": "car",
+  "q": "What does the recorder do at the end?",
+  "o": [
+   "Restates decisions, coordination and open issues",
+   "Signs and issues the FRAGORD to all units",
+   "Grades each briefer and reports the results",
+   "Collects the maps and closes the terrain model"
+  ],
+  "w": "That record becomes the change to the order.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "car8",
+  "l": "car",
+  "q": "A commander starts redesigning the scheme of maneuver mid-CAR. What should the director do?",
+  "o": [
+   "Note the issue, take it offline, and keep the rehearsal moving",
+   "Stop the rehearsal and restart MDMP from mission analysis",
+   "Let the group vote on the new scheme before moving on",
+   "End the rehearsal and postpone the operation 24 hours"
+  ],
+  "w": "A rehearsal is not a second war game.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "exe1",
+  "l": "exe",
+  "q": "What is the first step of RDSP?",
+  "o": [
+   "Compare the current situation to the order",
+   "Develop a course of action",
+   "Determine the type of decision required",
+   "Implement"
+  ],
+  "w": "You look for variance first.",
+  "r": "ADP 5-0; FM 5-0"
+ },
+ {
+  "id": "exe2",
+  "l": "exe",
+  "q": "How does RDSP differ from MDMP?",
+  "o": [
+   "It seeks a timely, effective solution within the existing intent",
+   "It seeks the best solution by comparing several full COAs",
+   "It is used only by companies and platoons without a staff",
+   "It always produces a complete five-paragraph OPORD"
+  ],
+  "w": "MDMP optimizes. RDSP satisfies the need fast.",
+  "r": "ADP 5-0; FM 5-0"
+ },
+ {
+  "id": "exe3",
+  "l": "exe",
+  "q": "\"Artillery fired 40 rounds at the battery\" is what kind of measure?",
+  "o": [
+   "Measure of performance",
+   "Measure of effectiveness",
+   "Indicator of variance",
+   "Decision point"
+  ],
+  "w": "It tells you a task was done, not that it worked.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "exe4",
+  "l": "exe",
+  "q": "\"Enemy counterbattery fire has stopped\" is what kind of measure?",
+  "o": [
+   "Measure of effectiveness",
+   "Measure of performance",
+   "Friendly force information requirement",
+   "Assumption"
+  ],
+  "w": "It shows a change in enemy behavior.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "exe5",
+  "l": "exe",
+  "q": "What are the activities of assessment?",
+  "o": [
+   "Monitor, evaluate, recommend or direct action",
+   "Plan, prepare and execute the next mission",
+   "Observe, record and archive all reports",
+   "Collect, process and disseminate intelligence"
+  ],
+  "w": "Assessment that does not lead to action is just reporting.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "exe6",
+  "l": "exe",
+  "q": "The enemy reserve moves as planned for in Branch 1, and the commander orders Branch 1. What type of decision is this?",
+  "o": [
+   "Execution decision",
+   "Adjustment decision",
+   "Planning decision",
+   "Variance decision"
+  ],
+  "w": "The order already anticipated it.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "exe7",
+  "l": "exe",
+  "q": "A bridge collapses that nobody planned for, and the commander shifts the main effort. What type of decision is this?",
+  "o": [
+   "Adjustment decision",
+   "Execution decision",
+   "Planned decision",
+   "Administrative decision"
+  ],
+  "w": "It answers something the plan did not anticipate.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "exe8",
+  "l": "exe",
+  "q": "What is variance?",
+  "o": [
+   "A difference between the actual situation and what was forecast",
+   "A delay in getting reports from companies to the command post",
+   "A change in the weather that affects aviation or visibility",
+   "A disagreement between two staff sections over an estimate"
+  ],
+  "w": "Variance can be a threat or an opportunity.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "exe9",
+  "l": "exe",
+  "q": "Which question opens an after action review?",
+  "o": [
+   "What was supposed to happen?",
+   "Who made the mistake?",
+   "What grade do we deserve?",
+   "When do we go home?"
+  ],
+  "w": "Then: what happened, what went right or wrong, and what we do differently.",
+  "r": "FM 7-0; FM 6-0"
+ },
+ {
+  "id": "sus1",
+  "l": "sus",
+  "q": "What are the elements of the sustainment warfighting function?",
+  "o": [
+   "Logistics, financial management, personnel services, health service support",
+   "Supply, maintenance, transportation, general engineering, field services",
+   "Logistics, force protection, contracting, medical evacuation, mortuary affairs",
+   "Manning, arming, fueling, fixing, moving and feeding the force"
+  ],
+  "w": "Contract support cuts across them.",
+  "r": "FM 4-0 (Mar 2026)"
+ },
+ {
+  "id": "sus2",
+  "l": "sus",
+  "q": "Repair parts are which class of supply?",
+  "o": [
+   "Class IX",
+   "Class VII",
+   "Class II",
+   "Class IV"
+  ],
+  "w": "Class VII is major end items. Class IV is construction and barrier material.",
+  "r": "FM 4-0 (Mar 2026)"
+ },
+ {
+  "id": "sus3",
+  "l": "sus",
+  "q": "A deliberate defense usually spikes demand for which class first?",
+  "o": [
+   "Class IV",
+   "Class VI",
+   "Class I",
+   "Class X"
+  ],
+  "w": "Barrier material and the engineer lift to move it need lead time.",
+  "r": "FM 4-0 (Mar 2026)"
+ },
+ {
+  "id": "sus4",
+  "l": "sus",
+  "q": "What makes MEDEVAC different from CASEVAC?",
+  "o": [
+   "Dedicated platforms with en route medical care",
+   "It is always by air",
+   "It is run by the S-1",
+   "It carries only priority patients"
+  ],
+  "w": "CASEVAC uses available vehicles, usually with little or no care on the way.",
+  "r": "FM 4-0; FM 4-02"
+ },
+ {
+  "id": "sus5",
+  "l": "sus",
+  "q": "What are the three parts of operational contract support?",
+  "o": [
+   "Contract support integration, contracting support, contractor management",
+   "Requirements development, contract award, contract closeout",
+   "Theater support, external support, systems support contracts",
+   "Contract planning, purchasing, inspection and vendor payment"
+  ],
+  "w": "The third list is contract types. The fourth describes parts of the workflow.",
+  "r": "ATP 4-10"
+ },
+ {
+  "id": "sus6",
+  "l": "sus",
+  "q": "Which staff section leads Annex W?",
+  "o": [
+   "S-4",
+   "S-3",
+   "S-9",
+   "S-8 or resource manager"
+  ],
+  "w": "Contracting units advise, but the supported unit's logistics staff owns the plan.",
+  "r": "FM 5-0; ATP 4-10"
+ },
+ {
+  "id": "sus7",
+  "l": "sus",
+  "q": "Where do combat trains locate compared with field trains?",
+  "o": [
+   "Closer to the fight",
+   "Farther to the rear",
+   "In the division support area",
+   "At the port"
+  ],
+  "w": "Combat trains give immediate support. Field trains are often in the brigade support area.",
+  "r": "FM 4-0 (Mar 2026)"
+ },
+ {
+  "id": "sus8",
+  "l": "sus",
+  "q": "The brigade relies on contracted bulk water in large-scale combat. What should the order include?",
+  "o": [
+   "A military backup if the contractor cannot deliver",
+   "A statement that contractors must fight",
+   "No mention, since it is a contract matter",
+   "A longer payment schedule"
+  ],
+  "w": "Plan for contractor loss on anything the main effort depends on.",
+  "r": "ATP 4-10"
+ }
+]
