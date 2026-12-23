@@ -9,13 +9,14 @@ course test items, no CUI and nothing about any student. Never add any of those 
 
 | Page | What it does |
 |---|---|
-| Home | Days to class, today's tasks, and 18 lessons drawn as unit symbols: yellow not started, red weak, green in progress, blue secured |
+| Home | Days to class, today's tasks, and 24 lessons drawn as unit symbols: yellow not started, red weak, green in progress, blue secured |
 | Study plan | Spreads every lesson, check, drill and practice product over the days until class starts |
-| Learn | 18 lessons that follow the four course modules |
+| Course days | Only with a class file: what happens each day, what is due, and what to read the night before |
+| Learn | 24 lessons that follow the four course modules |
 | Flashcards | Spaced repetition: cards you miss come back sooner |
 | Practice | Quick 10, one lesson, weak areas, or a timed 50-question recall exam |
 | Graded events | The five assessments: short answer, essay, graphics and overlays, COA sketch, and plans, orders and attachments |
-| Labs | Graphics, symbol builder, orders, process order, risk matrix, planning timeline, decision matrix |
+| Labs | 99 graphics and 45 unit symbols, symbol builder, orders, process order, risk matrix, planning timeline, decision matrix |
 | Library | What changed in doctrine, publications and editions, where sources disagree, cheat sheet, glossary, sources |
 
 Progress stays in each reader's browser. Setup has a backup file for moving it to another device.
@@ -43,12 +44,31 @@ each reader's scores are stored against them.
 A mistake such as a missing comma stops the publish and leaves the live site as it was. The Actions tab says which check
 failed.
 
+## Class files: keep schedules out of this repository
+
+A training schedule, welcome letter or MOI belongs to the class, not to a public site. Never commit one here, and never copy
+its names, phone numbers or room numbers into `site/data/`.
+
+Instead, turn it into a class file and add it on the Setup page. It stays in that browser, adds the Course days page and
+replaces the packing list. When a new schedule comes out, add the new file over the old one. The shape:
+
+```json
+{ "kind": "bsprep-class", "v": 1, "label": "Class 000-00", "when": "months and year", "status": "a warning to show, optional",
+  "days": [ { "n": 1, "title": "Course overview", "blocks": [["Topic", 2, "lesson id, optional"]],
+              "brief": "student brief topic", "due": ["what is due"], "test": ["what is graded"], "prep": ["the night before"] } ],
+  "hours": [["Topic", 25]], "events": { "sar": "how it ran", "sae": "", "go": "", "coa": "", "poa": "" },
+  "ready": [["k_id", "What to bring", "Where that comes from"]], "notes": [["Heading", "Text"]] }
+```
+
+`days` count from 1 with no gaps. Everything after `days` is optional. An AI such as Claude can write one from a schedule.
+
 ## Test it
 
 ```bash
 node battlestaff/tests/unit.mjs      # content, plan and saving: no packages needed
 npm i --no-save playwright axe-core && npx playwright install chromium
 node battlestaff/tests/e2e.mjs       # every page in a real browser, phone and computer, offline too
+ENGINE=webkit node battlestaff/tests/e2e.mjs   # the same in the engine iPhones use (npx playwright install webkit first)
 ```
 
 To open it on your own computer: `python -m http.server -d battlestaff/site`, then http://localhost:8000. Opening

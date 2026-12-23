@@ -4,7 +4,8 @@ import { S } from './state.js';
 import { addDays, daysBetween, toDate } from './ui.js';
 
 export const LOE = { know: 'Learn and recall', write: 'Write', draw: 'Draw', order: 'Orders', mock: 'Mock exams' };
-const ORDER = ['grd', 'sym', 'pln', 'ops', 'man', 'tac', 'coa', 'ipe', 'wgm', 'ord', 'mcc', 'stf', 'prc', 'rsk', 'car', 'exe', 'brf', 'sus'];
+// What is graded first comes first: operations, tactics and C2 (short answers), then symbols and the COA sketch, then orders and MDMP.
+const ORDER = ['grd', 'sym', 'ops', 'tac', 'mcc', 'coa', 'pln', 'man', 'oen', 'ipe', 'ord', 'wgm', 'stf', 'prc', 'bct', 'rsk', 'spc', 'joi', 'car', 'exe', 'utm', 'brf', 'tmd', 'sus'];
 const DRILL = {
   'S:gfx': ['Name the tactical graphics', 10, 'draw', '#symbols'], 'S:unit': ['Name the unit symbols', 8, 'draw', '#symbols'], 'S:build': ['Build unit symbols', 12, 'draw', '#builder'],
   'S:sort': ['Sort lines into OPORD paragraphs', 10, 'order', '#orders'], 'S:annex': ['Match the annexes', 8, 'order', '#orders'], 'S:seq': ['Put the processes in order', 10, 'know', '#sequences'],
@@ -13,7 +14,7 @@ const DRILL = {
 const AFTER = {
   sym: ['S:gfx', 'S:unit'], pln: ['S:seq'], ops: ['S:gfx', 'O:offense'], tac: ['S:gfx', 'S:build'], coa: ['O:coa', 'W:c_state'], wgm: ['X'], ord: ['S:sort', 'S:annex', 'O:defense'], mcc: ['S:gfx'], stf: ['S:sort'], prc: ['W:e_integ'], rsk: ['W:e_mc'], exe: ['W:e_nco'], car: ['S:gfx', 'S:annex'], sus: ['X'],
 };
-const SECOND = ['O:offense', 'Q:weak', 'O:coa', 'S:sort', 'Q:weak', 'X', 'O:defense', 'W:e_ocs', 'S:gfx', 'Q:weak', 'S:unit', 'O:offense', 'X', 'S:seq', 'O:coa', 'Q:weak'];
+const SECOND = ['O:offense', 'Q:weak', 'O:coa', 'O:defense', 'S:gfx', 'W:e_ocs', 'X', 'O:offense', 'S:sort', 'Q:weak', 'O:defense', 'S:unit', 'O:coa', 'S:seq', 'X', 'Q:weak'];
 const PRI = k => /^[LQ]:(?!weak)/.test(k) ? 1 : /^O:|^W:o_|^W:w_/.test(k) ? 2 : 3;
 
 export function describe(key) {

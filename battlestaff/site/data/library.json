@@ -87,6 +87,16 @@
    "Where a unit gathers to prepare for the next task. Labeled AA with a name on the overlay."
   ],
   [
+   "AAR",
+   "After action review",
+   "A guided talk after an event: what was planned, what happened, why, and how to improve."
+  ],
+  [
+   "ABCT",
+   "Armored brigade combat team",
+   "A brigade built around tanks and Bradleys in combined arms battalions."
+  ],
+  [
    "ABF",
    "Attack by fire",
    "A task to engage the enemy from a distance with no friendly force closing on the objective."
@@ -117,6 +127,16 @@
    "A code that shows extra training. Battle staff graduates earn 2S."
   ],
   [
+   "BCT",
+   "Brigade combat team",
+   "The Army's main combined arms, close combat force."
+  ],
+  [
+   "BEB",
+   "Brigade engineer battalion",
+   "A brigade's engineers, plus its intelligence and signal companies."
+  ],
+  [
    "BHL",
    "Battle handover line",
    "The line where responsibility for the fight passes from one unit to another."
@@ -140,6 +160,11 @@
    "C2",
    "Command and control",
    "A commander's exercise of authority and direction over forces to accomplish the mission."
+  ],
+  [
+   "CAB",
+   "Combined arms battalion",
+   "Tank and mechanized infantry companies in one battalion. Also used for combat aviation brigade."
   ],
   [
    "CAR",
@@ -177,6 +202,11 @@
    "One way to accomplish the mission. Staffs develop, war-game and compare several."
   ],
   [
+   "COCOM",
+   "Combatant command (authority)",
+   "Held only by a combatant commander. It cannot be delegated or transferred."
+  ],
+  [
    "COP",
    "Common operational picture",
    "One shared display of relevant information used by more than one command."
@@ -190,6 +220,16 @@
    "D3A",
    "Decide, detect, deliver, assess",
    "The four functions of Army targeting."
+  ],
+  [
+   "D3SOE",
+   "Denied, degraded and disrupted space operational environment",
+   "Conditions in which space support is impaired by the enemy or by nature."
+  ],
+  [
+   "DATE",
+   "Decisive Action Training Environment",
+   "The Army's fictional countries and opposing force for training."
   ],
   [
    "DP",
@@ -292,6 +332,11 @@
    "A target the enemy commander needs to accomplish the mission."
   ],
   [
+   "IBCT",
+   "Infantry brigade combat team",
+   "A light brigade. Deploys fast and suits restrictive terrain."
+  ],
+  [
    "IPB",
    "Intelligence preparation of the battlefield",
    "The old name for IPOE. The four steps are the same."
@@ -305,6 +350,11 @@
    "ISAP",
    "Individual Student Assessment Plan",
    "The course document that sets your graded events, weights, passing standard and retest rules."
+  ],
+  [
+   "JIIM",
+   "Joint, interagency, intergovernmental, multinational",
+   "The mix of partners outside the Army that a plan has to account for."
   ],
   [
    "JPP",
@@ -387,6 +437,16 @@
    "Moving casualties on dedicated medical platforms with care on the way."
   ],
   [
+   "MET",
+   "Mission-essential task",
+   "A collective task a unit must do well to perform its designed mission."
+  ],
+  [
+   "METL",
+   "Mission-essential task list",
+   "A unit's mission-essential tasks, standardized by unit type."
+  ],
+  [
    "METT-TC",
    "Mission, enemy, terrain and weather, troops and support available, time available, civil considerations",
    "The mission variables. The current form adds (I) for informational considerations."
@@ -442,6 +502,11 @@
    "Planning and getting supplies, services and construction from commercial sources. Annex W."
   ],
   [
+   "OE",
+   "Operational environment",
+   "Everything that affects what you can use and what the commander decides."
+  ],
+  [
    "OPCON",
    "Operational control",
    "Authority to organize forces, assign tasks and designate objectives. It does not include administration and logistics."
@@ -480,6 +545,11 @@
    "PMESII-PT",
    "Political, military, economic, social, information, infrastructure, physical environment, time",
    "The operational variables."
+  ],
+  [
+   "PNT",
+   "Position, navigation and timing",
+   "The service GPS provides. Timing keeps networks and fires in step."
   ],
   [
    "PO&A",
@@ -527,6 +597,11 @@
    "A graded event: a few sentences that define, explain and give an example."
   ],
   [
+   "SBCT",
+   "Stryker brigade combat team",
+   "Infantry in wheeled armored vehicles. Fast, with many dismounts."
+  ],
+  [
    "SBF",
    "Support by fire",
    "A task to engage the enemy in support of another force that is maneuvering."
@@ -537,9 +612,19 @@
    "A regular report of a unit's situation."
   ],
   [
+   "SOF",
+   "Special operations forces",
+   "Special Forces, Rangers, special operations aviation, civil affairs and psychological operations."
+  ],
+  [
    "SOP",
    "Standard operating procedure",
    "How a unit does routine things, so the order does not have to say it."
+  ],
+  [
+   "T&EO",
+   "Training and evaluation outline",
+   "The published task, conditions, standards and scored steps for a task."
   ],
   [
    "TACON",
@@ -570,6 +655,11 @@
    "UAS",
    "Unmanned aircraft system",
    "A drone, its control station and its links."
+  ],
+  [
+   "UTM",
+   "Unit training management",
+   "How a unit plans, resources, runs and assesses its training."
   ],
   [
    "WARNORD",
@@ -797,6 +887,55 @@
    "19 Jan 2021",
    1,
    "How a brigade fights."
+  ],
+  [
+   "FM 3-14",
+   "Army Space Operations",
+   "25 Feb 2026",
+   1,
+   "New edition. D3SOE, GPS and satellite support."
+  ],
+  [
+   "FM 3-05",
+   "Army Special Operations",
+   "24 Jun 2025",
+   1,
+   "What special operations forces do and how to work with them."
+  ],
+  [
+   "FM 3-16",
+   "The Army in Multinational Operations",
+   "15 Jul 2024",
+   1,
+   "Working with partner nations."
+  ],
+  [
+   "FM 6-22",
+   "Developing Leaders",
+   "1 Nov 2022, with Change 2",
+   1,
+   "Feedback, coaching and teams."
+  ],
+  [
+   "ADP 7-0",
+   "Training",
+   "31 Jul 2019",
+   0,
+   "Principles of training. Confirm the date."
+  ],
+  [
+   "ATP 6-22.6",
+   "Army Team Building",
+   "Date not checked",
+   0,
+   "Formation, enrichment, sustainment."
+  ],
+  [
+   "TC 7-100 series",
+   "Hybrid threat and opposing force",
+   "Date not checked",
+   0,
+   "The enemy you meet in DATE."
   ],
   [
    "ATP 5-19",

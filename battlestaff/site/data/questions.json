@@ -2689,5 +2689,512 @@
   ],
   "w": "Plan for contractor loss on anything the main effort depends on.",
   "r": "ATP 4-10"
+ },
+ {
+  "id": "oen1",
+  "l": "oen",
+  "q": "You have just received a mission. Which set of variables do you sort the environment into?",
+  "o": [
+   "Mission variables (METT-TC)",
+   "Operational variables (PMESII-PT)",
+   "Civil considerations (ASCOPE)",
+   "The joint functions"
+  ],
+  "w": "PMESII-PT gives the wide picture. Once there is a mission, the relevant facts go into METT-TC (I).",
+  "r": "ADP 5-0"
+ },
+ {
+  "id": "oen2",
+  "l": "oen",
+  "q": "Which one is NOT a domain?",
+  "o": [
+   "Information",
+   "Cyberspace",
+   "Maritime",
+   "Space"
+  ],
+  "w": "The five domains are land, maritime, air, space and cyberspace. Information is one of the three dimensions.",
+  "r": "FM 3-0 (Mar 2025)"
+ },
+ {
+  "id": "oen3",
+  "l": "oen",
+  "q": "Which three dimensions describe an operational environment?",
+  "o": [
+   "Physical, information, human",
+   "Deep, close, rear",
+   "Tactical, operational, strategic",
+   "Friendly, enemy, neutral"
+  ],
+  "w": "Every domain is looked at through the physical, information and human dimensions.",
+  "r": "FM 3-0 (Mar 2025)"
+ },
+ {
+  "id": "oen4",
+  "l": "oen",
+  "q": "Regular troops, militia and a smuggling gang work together against your brigade. What is this?",
+  "o": [
+   "A hybrid threat",
+   "A peer threat",
+   "A proxy force",
+   "An insurgency"
+  ],
+  "w": "A hybrid threat combines regular forces, irregular forces, terrorists or criminals toward goals they share.",
+  "r": "TC 7-100 series"
+ },
+ {
+  "id": "oen5",
+  "l": "oen",
+  "q": "What is DATE?",
+  "o": [
+   "A fictional environment built for training",
+   "A date-time group used in orders",
+   "A database of allied equipment",
+   "A staff method for planning time"
+  ],
+  "w": "The Decisive Action Training Environment supplies invented countries, their conditions and an opposing force.",
+  "r": "TC 7-100 series"
+ },
+ {
+  "id": "oen6",
+  "l": "oen",
+  "q": "Which one is a peer threat method in FM 3-0?",
+  "o": [
+   "Systems warfare",
+   "Economy of force",
+   "Mobile defense",
+   "Unity of effort"
+  ],
+  "w": "The five are information warfare, systems warfare, preclusion, isolation and sanctuary.",
+  "r": "FM 3-0 (Mar 2025)"
+ },
+ {
+  "id": "oen7",
+  "l": "oen",
+  "q": "What is the best way to finish a country brief?",
+  "o": [
+   "Say what it means for the mission",
+   "Read the population figures",
+   "List every political party",
+   "Show the national flag and anthem"
+  ],
+  "w": "Facts help only when the staff knows what to do with them. End with the effect on your unit.",
+  "r": "ATP 2-01.3"
+ },
+ {
+  "id": "joi1",
+  "l": "joi",
+  "q": "Which authority cannot be delegated or transferred?",
+  "o": [
+   "COCOM",
+   "OPCON",
+   "TACON",
+   "Direct support"
+  ],
+  "w": "Only a combatant commander exercises combatant command authority.",
+  "r": "JP 3-0"
+ },
+ {
+  "id": "joi2",
+  "l": "joi",
+  "q": "In joint planning, which step comes right after COA comparison?",
+  "o": [
+   "COA approval",
+   "Plan or order development",
+   "COA development",
+   "Mission analysis"
+  ],
+  "w": "Compare, get the commander's approval, then develop the plan or order. It is the same order as MDMP.",
+  "r": "JP 5-0"
+ },
+ {
+  "id": "joi3",
+  "l": "joi",
+  "q": "A State Department team works beside your brigade. Which word fits?",
+  "o": [
+   "Interagency",
+   "Intergovernmental",
+   "Multinational",
+   "Joint"
+  ],
+  "w": "Interagency means US government departments and agencies.",
+  "r": "JP 3-0"
+ },
+ {
+  "id": "joi4",
+  "l": "joi",
+  "q": "The United Nations and NATO are examples of what kind of organization?",
+  "o": [
+   "Intergovernmental",
+   "Interagency",
+   "Nongovernmental",
+   "Joint"
+  ],
+  "w": "Governments formed them by agreement, so they are intergovernmental.",
+  "r": "JP 3-0"
+ },
+ {
+  "id": "joi5",
+  "l": "joi",
+  "q": "Which one is a joint function but not an Army warfighting function?",
+  "o": [
+   "Information",
+   "Protection",
+   "Sustainment",
+   "Intelligence"
+  ],
+  "w": "The joint list has seven functions. The Army has six and does not list information separately.",
+  "r": "JP 3-0"
+ },
+ {
+  "id": "joi6",
+  "l": "joi",
+  "q": "You coordinate with a charity and a partner army that do not work for you. What are you after?",
+  "o": [
+   "Unity of effort",
+   "Unity of command",
+   "Combatant command",
+   "Tactical control"
+  ],
+  "w": "With no single commander over everyone, cooperation toward shared goals is the aim.",
+  "r": "JP 3-0"
+ },
+ {
+  "id": "joi7",
+  "l": "joi",
+  "q": "A special operations team will be near your objective. What does the staff do first?",
+  "o": [
+   "Coordinate its location, fires and airspace",
+   "Give it a boundary and a phase line",
+   "Put it under tactical control of a company",
+   "Wait until it reports contact"
+  ],
+  "w": "Liaison and deconfliction come first, so nobody engages a friendly team.",
+  "r": "FM 3-05"
+ },
+ {
+  "id": "bct1",
+  "l": "bct",
+  "q": "Which brigade is built around combined arms battalions?",
+  "o": [
+   "Armored brigade combat team",
+   "Stryker brigade combat team",
+   "Infantry brigade combat team",
+   "Maneuver enhancement brigade"
+  ],
+  "w": "Combined arms battalions mix tank and mechanized infantry companies. They are the ABCT's maneuver battalions.",
+  "r": "FM 3-96 (Jan 2021)"
+ },
+ {
+  "id": "bct2",
+  "l": "bct",
+  "q": "The fight is in steep forest and the force must arrive by air in days. Which brigade fits best?",
+  "o": [
+   "Infantry brigade combat team",
+   "Armored brigade combat team",
+   "Stryker brigade combat team",
+   "Field artillery brigade"
+  ],
+  "w": "It deploys fast and works well in restrictive terrain. Its cost is protection and mobility.",
+  "r": "FM 3-96 (Jan 2021)"
+ },
+ {
+  "id": "bct3",
+  "l": "bct",
+  "q": "Which battalion holds the brigade's military intelligence and signal companies?",
+  "o": [
+   "Brigade engineer battalion",
+   "Brigade support battalion",
+   "Cavalry squadron",
+   "Field artillery battalion"
+  ],
+  "w": "In FM 3-96 they sit in the brigade engineer battalion.",
+  "r": "FM 3-96 (Jan 2021)"
+ },
+ {
+  "id": "bct4",
+  "l": "bct",
+  "q": "Which concern should drive an armored brigade's sustainment plan?",
+  "o": [
+   "Fuel",
+   "Water",
+   "Rations",
+   "Mail"
+  ],
+  "w": "Tanks and Bradleys burn fuel even when they sit still. Class III shapes the scheme of sustainment.",
+  "r": "FM 3-96 (Jan 2021)"
+ },
+ {
+  "id": "bct5",
+  "l": "bct",
+  "q": "What is the cavalry squadron's main job?",
+  "o": [
+   "Reconnaissance and security",
+   "Holding the brigade reserve",
+   "Escorting supply convoys",
+   "Breaching obstacle belts"
+  ],
+  "w": "It finds the enemy, answers information requirements and gives early warning and reaction time.",
+  "r": "FM 3-96 (Jan 2021)"
+ },
+ {
+  "id": "bct6",
+  "l": "bct",
+  "q": "What does a brigade usually have to request from division?",
+  "o": [
+   "Attack aviation",
+   "Cannon artillery",
+   "Medical company support",
+   "Fuel distribution"
+  ],
+  "w": "The other three are inside the brigade. Aviation, rockets and air defense come from higher.",
+  "r": "FM 3-96 (Jan 2021)"
+ },
+ {
+  "id": "spc1",
+  "l": "spc",
+  "q": "What does D3SOE describe?",
+  "o": [
+   "Space support that is denied, degraded or disrupted",
+   "A satellite system for missile defense",
+   "A deception plan for ground radars",
+   "A division cell that plans space operations"
+  ],
+  "w": "The name covers any condition, hostile or natural, that impairs space support.",
+  "r": "FM 3-14"
+ },
+ {
+  "id": "spc2",
+  "l": "spc",
+  "q": "A receiver shows a clear position that is 3 km from where the terrain says you are. What is most likely?",
+  "o": [
+   "Spoofing",
+   "Jamming",
+   "Encryption",
+   "Low battery"
+  ],
+  "w": "Jamming takes the answer away. Spoofing gives a wrong answer that looks right.",
+  "r": "FM 3-14"
+ },
+ {
+  "id": "spc3",
+  "l": "spc",
+  "q": "Which PACE plan is weak when satellites are jammed?",
+  "o": [
+   "Two of the first three means use satellites",
+   "FM voice is primary and HF is alternate",
+   "A courier is the emergency means",
+   "HF is primary and FM is alternate"
+  ],
+  "w": "If primary and alternate share one weakness, one attack removes both.",
+  "r": "FM 3-14"
+ },
+ {
+  "id": "spc4",
+  "l": "spc",
+  "q": "Which service from space keeps radio networks and fires in step?",
+  "o": [
+   "Precise timing",
+   "Weather images",
+   "Missile warning",
+   "Satellite photos"
+  ],
+  "w": "GPS timing synchronizes networks. Losing it hurts more than navigation.",
+  "r": "FM 3-14"
+ },
+ {
+  "id": "spc5",
+  "l": "spc",
+  "q": "When should a battalion staff first list what it depends on from space?",
+  "o": [
+   "Mission analysis",
+   "COA comparison",
+   "The rehearsal",
+   "Orders production"
+  ],
+  "w": "Find the dependency early, so risks, requests and backups can shape the COAs.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "spc6",
+  "l": "spc",
+  "q": "GPS drops out on the move. What comes first?",
+  "o": [
+   "Confirm by map, use the backup and report it",
+   "Stop and wait for the signal to return",
+   "Turn off every radio for an hour",
+   "Send the convoy back to the assembly area"
+  ],
+  "w": "Confirm, switch to the backup and report interference so higher can find the source.",
+  "r": "FM 3-14"
+ },
+ {
+  "id": "utm1",
+  "l": "utm",
+  "q": "What is the second step of the eight-step training model?",
+  "o": [
+   "Train and certify leaders",
+   "Conduct a reconnaissance",
+   "Rehearse",
+   "Issue an order"
+  ],
+  "w": "Leaders must be able to do and teach the task before Soldiers arrive.",
+  "r": "FM 7-0 (Jun 2021)"
+ },
+ {
+  "id": "utm2",
+  "l": "utm",
+  "q": "What is the last step of the eight-step training model?",
+  "o": [
+   "Retrain",
+   "Execute",
+   "Rehearse",
+   "After action review"
+  ],
+  "w": "Training ends when the standard is met, so time to retrain belongs on the schedule.",
+  "r": "FM 7-0 (Jun 2021)"
+ },
+ {
+  "id": "utm3",
+  "l": "utm",
+  "q": "What should a unit train on first when time is short?",
+  "o": [
+   "The mission-essential tasks the commander picked",
+   "The tasks Soldiers say they enjoy most",
+   "The tasks with the lowest ammunition cost",
+   "Every task on the list, a little of each"
+  ],
+  "w": "Prioritizing is the commander's most important training decision.",
+  "r": "FM 7-0 (Jun 2021)"
+ },
+ {
+  "id": "utm4",
+  "l": "utm",
+  "q": "Where do you find a task's conditions, standards and scored steps?",
+  "o": [
+   "The training and evaluation outline",
+   "The unit training calendar",
+   "The commander's training guidance",
+   "The range control SOP"
+  ],
+  "w": "Evaluators use the outline so every unit is measured the same way.",
+  "r": "FM 7-0 (Jun 2021)"
+ },
+ {
+  "id": "utm5",
+  "l": "utm",
+  "q": "A platoon can do the task but still has several shortcomings. Which rating fits?",
+  "o": [
+   "P, practiced",
+   "T, fully trained",
+   "U, untrained",
+   "T-, trained"
+  ],
+  "w": "P means basic proficiency with more work needed.",
+  "r": "FM 7-0 (Jun 2021)"
+ },
+ {
+  "id": "utm6",
+  "l": "utm",
+  "q": "Which one is NOT a principle of training?",
+  "o": [
+   "Train to the time available",
+   "Train as you fight",
+   "Train to standard",
+   "Train to sustain"
+  ],
+  "w": "The fourth is train to maintain. Standards, not the clock, decide when you are done.",
+  "r": "ADP 7-0"
+ },
+ {
+  "id": "utm7",
+  "l": "utm",
+  "q": "What is the first question in an after action review?",
+  "o": [
+   "What was supposed to happen?",
+   "Who made the mistake?",
+   "What went right or wrong?",
+   "How do we do better next time?"
+  ],
+  "w": "Start with the plan, then what happened, then why, then how to improve.",
+  "r": "FM 7-0 (Jun 2021)"
+ },
+ {
+  "id": "tmd1",
+  "l": "tmd",
+  "q": "What are the three stages of team building in order?",
+  "o": [
+   "Formation, enrichment, sustainment",
+   "Forming, performing, adjourning",
+   "Reception, integration, retention",
+   "Orientation, conflict, trust"
+  ],
+  "w": "ATP 6-22.6 uses formation, enrichment and sustainment.",
+  "r": "ATP 6-22.6"
+ },
+ {
+  "id": "tmd2",
+  "l": "tmd",
+  "q": "Members trust each other enough to argue about the product. Which stage is this?",
+  "o": [
+   "Enrichment",
+   "Formation",
+   "Sustainment",
+   "Reception"
+  ],
+  "w": "Questioning and testing each other is normal in enrichment.",
+  "r": "ATP 6-22.6"
+ },
+ {
+  "id": "tmd3",
+  "l": "tmd",
+  "q": "You have ten minutes to brief one current issue. What goes first?",
+  "o": [
+   "The point you want them to remember",
+   "The full history of the topic",
+   "Your name, unit and time in service",
+   "The list of references"
+  ],
+  "w": "Lead with the conclusion, then prove it.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "tmd4",
+  "l": "tmd",
+  "q": "Which peer review comment helps most?",
+  "o": [
+   "\"Line 4 has no example. Add a battalion one.\"",
+   "\"Looks good to me, nice work.\"",
+   "\"I would have written it my way.\"",
+   "\"Fix your writing before you turn it in.\""
+  ],
+  "w": "Point to the rubric line, the place in the paper and a fix.",
+  "r": "FM 6-22"
+ },
+ {
+  "id": "tmd5",
+  "l": "tmd",
+  "q": "What does The Defence of Duffer's Drift teach through six dreams?",
+  "o": [
+   "Learning from each failed defense",
+   "Crossing a river under fire",
+   "Moving an army by rail",
+   "Leading a cavalry charge"
+  ],
+  "w": "The same lieutenant defends the same crossing again and again, carrying lessons forward.",
+  "r": "Swinton, 1904"
+ },
+ {
+  "id": "tmd6",
+  "l": "tmd",
+  "q": "A new member joins your staff group in week two. What keeps the team strong?",
+  "o": [
+   "Bring them in fast with roles and rules",
+   "Give them the oldest product to fix",
+   "Let them watch until the course ends",
+   "Restart every product from the beginning"
+  ],
+  "w": "Sustaining a team includes receiving new people quickly and well.",
+  "r": "ATP 6-22.6"
  }
 ]

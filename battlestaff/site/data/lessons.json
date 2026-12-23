@@ -426,6 +426,345 @@
   "short": "Symbols"
  },
  {
+  "id": "oen",
+  "block": 1,
+  "code": "OE",
+  "title": "Operational environment, DATE and culture",
+  "short": "Environment",
+  "mins": 20,
+  "ev": [
+   "sar",
+   "sae"
+  ],
+  "refs": [
+   "FM 3-0 (Mar 2025)",
+   "ADP 5-0",
+   "ATP 2-01.3",
+   "TC 7-100 series"
+  ],
+  "why": "Every plan starts with the environment. You will use these checklists in short answers, in country briefs and all through mission analysis.",
+  "points": [
+   [
+    "Operational environment",
+    "Everything that affects what you can use and what the commander decides: terrain, weather, enemy, friendly forces, people and information. It is wider than the enemy."
+   ],
+   [
+    "Five domains",
+    "Land, maritime, air, space and cyberspace. A brigade fights on land but uses capabilities from all five."
+   ],
+   [
+    "Three dimensions",
+    "Physical, information and human. The same strike can destroy a vehicle (physical), cut a network (information) and break a crew's will (human)."
+   ],
+   [
+    "Operational variables",
+    "PMESII-PT: political, military, economic, social, information, infrastructure, physical environment, time. Use them for the wide picture before you have a mission."
+   ],
+   [
+    "Mission variables",
+    "METT-TC (I): mission, enemy, terrain and weather, troops and support available, time available, civil considerations, with informational considerations in all of them. Use them once you have a mission."
+   ],
+   [
+    "From wide to narrow",
+    "When a mission arrives, pull the facts that matter out of PMESII-PT and sort them into METT-TC (I). The rest is background."
+   ],
+   [
+    "Civil considerations",
+    "ASCOPE: areas, structures, capabilities, organizations, people, events. Good staffs cross it with PMESII to see who matters where."
+   ],
+   [
+    "Threat and hybrid threat",
+    "A threat has both the capability and the intent to harm. A hybrid threat mixes regular forces, irregular forces, terrorists or criminals working toward shared goals."
+   ],
+   [
+    "How a peer threat fights",
+    "FM 3-0 lists five methods: information warfare, systems warfare, preclusion, isolation and sanctuary."
+   ],
+   [
+    "DATE",
+    "Decisive Action Training Environment: the Army's fictional world for training. It has made-up countries with full PMESII-PT data and an opposing force with its own doctrine. Use its names exactly."
+   ],
+   [
+    "Culture",
+    "The shared beliefs, values and habits a group uses to deal with the world. Plan for it: who speaks for the town, what day is market day, what offends."
+   ],
+   [
+    "Country brief",
+    "Walk through PMESII-PT fast, then spend your time on what it means for the unit."
+   ]
+  ],
+  "table": {
+   "cap": "PMESII-PT with a battalion-level example",
+   "head": [
+    "Variable",
+    "A fact worth briefing"
+   ],
+   "rows": [
+    [
+     "Political",
+     "The district governor and the police chief are rivals"
+    ],
+    [
+     "Military",
+     "Border guards have older tanks and good artillery"
+    ],
+    [
+     "Economic",
+     "One cement plant employs half the town"
+    ],
+    [
+     "Social",
+     "Two language groups live on opposite banks"
+    ],
+    [
+     "Information",
+     "Most people get their news from one phone app"
+    ],
+    [
+     "Infrastructure",
+     "Only one bridge carries military traffic"
+    ],
+    [
+     "Physical environment",
+     "Fog until 0900 in the river valley"
+    ],
+    [
+     "Time",
+     "Harvest puts trucks on every road next week"
+    ]
+   ]
+  },
+  "traps": [
+   "Listing facts with no \"so what\" for the mission.",
+   "Mixing up operational variables (PMESII-PT) and mission variables (METT-TC).",
+   "Calling information a domain. It is a dimension.",
+   "Using real country names in a DATE scenario."
+  ],
+  "graded": "Good short answer material: define the variables, say when to use each set, then give one battalion example."
+ },
+ {
+  "id": "bct",
+  "block": 1,
+  "code": "BCT",
+  "title": "Brigade combat teams",
+  "short": "BCTs",
+  "mins": 20,
+  "ev": [
+   "sar",
+   "coa"
+  ],
+  "refs": [
+   "FM 3-96 (Jan 2021)"
+  ],
+  "why": "You plan as a battalion or brigade staff. Knowing what each brigade type can and cannot do keeps your COA feasible.",
+  "points": [
+   [
+    "What a BCT is",
+    "The Army's main combined arms, close combat force. It brings maneuver, fires, engineers, reconnaissance, intelligence, signal and sustainment under one commander."
+   ],
+   [
+    "Infantry BCT",
+    "Light and quick to deploy. Best in cities, forests, mountains and jungle. Weak in protection, tactical mobility and staying power against armor."
+   ],
+   [
+    "Stryker BCT",
+    "Infantry that rides in wheeled armor. Moves fast over long distances and puts many Soldiers on the ground. Less protected than an ABCT."
+   ],
+   [
+    "Armored BCT",
+    "Tanks and Bradleys in combined arms battalions. The most firepower, protection and shock. Heavy to move and hungry for fuel."
+   ],
+   [
+    "Combined arms battalion",
+    "The ABCT's maneuver battalion. It mixes tank companies and mechanized infantry companies."
+   ],
+   [
+    "Cavalry squadron",
+    "The brigade's eyes. It answers PIR, screens and guards, and buys the commander time to decide."
+   ],
+   [
+    "Brigade engineer battalion",
+    "Engineers plus the military intelligence and signal companies. It keeps the brigade moving, protected and connected."
+   ],
+   [
+    "Field artillery battalion",
+    "Cannon fires for the brigade. Towed in infantry and Stryker brigades, self-propelled in armored brigades."
+   ],
+   [
+    "Brigade support battalion",
+    "Supply, maintenance and medical companies, plus a forward support company for each battalion."
+   ],
+   [
+    "What a BCT asks division for",
+    "Attack aviation, rockets, air defense, bridging, more engineers and long-range collection."
+   ],
+   [
+    "Check the current structure",
+    "The Army has been moving some units from brigade to division and turning infantry brigades into mobile brigades. FM 3-96 is from 2021, so use the organization your scenario gives you."
+   ]
+  ],
+  "table": {
+   "cap": "Three brigade types",
+   "head": [
+    "",
+    "Infantry",
+    "Stryker",
+    "Armored"
+   ],
+   "rows": [
+    [
+     "Maneuver battalions",
+     "Infantry",
+     "Stryker infantry",
+     "Combined arms"
+    ],
+    [
+     "Cannons",
+     "105 mm and 155 mm towed",
+     "155 mm towed",
+     "155 mm self-propelled"
+    ],
+    [
+     "Best at",
+     "Restrictive terrain, fast deployment",
+     "Speed with dismounts",
+     "Attacking and defending against armor"
+    ],
+    [
+     "Watch",
+     "Protection, foot speed",
+     "Armor threat",
+     "Fuel, bridges, lift"
+    ]
+   ]
+  },
+  "traps": [
+   "Giving an infantry brigade a long armored fight in open ground.",
+   "Forgetting fuel and bridge weight in an ABCT plan.",
+   "Quoting old troop numbers as current.",
+   "Leaving the cavalry squadron without a security or reconnaissance task."
+  ],
+  "graded": "Useful in COA development. State the unit's strengths and limits, then match the task to them."
+ },
+ {
+  "id": "joi",
+  "block": 1,
+  "code": "JNT",
+  "title": "Joint operations, JPP and special operations",
+  "short": "Joint",
+  "mins": 20,
+  "ev": [
+   "sar"
+  ],
+  "refs": [
+   "JP 3-0",
+   "JP 5-0",
+   "FM 3-05 (Jun 2025)",
+   "FM 3-16 (Jul 2024)"
+  ],
+  "why": "Brigades fight as part of a joint and multinational force. You need the vocabulary, the seven JPP steps, and what special operations forces bring.",
+  "points": [
+   [
+    "Unified action",
+    "Military operations lined up with the work of other agencies, partner nations and organizations to reach unity of effort."
+   ],
+   [
+    "Unity of command",
+    "All forces under one responsible commander for one purpose."
+   ],
+   [
+    "Unity of effort",
+    "Cooperation toward common objectives even when nobody is in charge of everyone. This is what you get with other agencies and nations."
+   ],
+   [
+    "COCOM",
+    "Combatant command authority. Only a combatant commander holds it, and it cannot be delegated or transferred."
+   ],
+   [
+    "OPCON and TACON",
+    "OPCON organizes and employs forces and assigns tasks. TACON is narrower: local direction of movement and maneuver for the mission at hand."
+   ],
+   [
+    "Joint functions",
+    "Seven: command and control, information, intelligence, fires, movement and maneuver, protection, sustainment. The Army's six warfighting functions leave out information as its own function."
+   ],
+   [
+    "Joint planning process",
+    "Seven steps, close to MDMP. The first is planning initiation, not receipt of mission. The last is plan or order development."
+   ],
+   [
+    "Special operations forces",
+    "Special Forces, Rangers, special operations aviation, civil affairs, psychological operations and their support units. Small, regionally trained, hard to replace."
+   ],
+   [
+    "What SOF does",
+    "Core activities include direct action, special reconnaissance, unconventional warfare, foreign internal defense and counterterrorism."
+   ],
+   [
+    "Working with SOF",
+    "Trade liaison officers early, put their teams on your overlay, and coordinate fires and airspace so nobody engages them."
+   ],
+   [
+    "Most SOF missions need help",
+    "Conventional units give them fires, lift, medical care, logistics and quick reaction forces."
+   ]
+  ],
+  "steps": {
+   "cap": "Joint planning process",
+   "items": [
+    "Planning initiation",
+    "Mission analysis",
+    "COA development",
+    "COA analysis and wargaming",
+    "COA comparison",
+    "COA approval",
+    "Plan or order development"
+   ]
+  },
+  "table": {
+   "cap": "Who is who",
+   "head": [
+    "Term",
+    "Means",
+    "Example"
+   ],
+   "rows": [
+    [
+     "Joint",
+     "Two or more US military departments",
+     "Army brigade with Air Force close air support"
+    ],
+    [
+     "Interagency",
+     "US government departments and agencies",
+     "State Department team at the division"
+    ],
+    [
+     "Intergovernmental",
+     "Organizations formed by governments",
+     "United Nations, NATO"
+    ],
+    [
+     "Multinational",
+     "Forces of two or more nations",
+     "Allied battalion under your brigade"
+    ],
+    [
+     "Nongovernmental",
+     "Private, independent groups",
+     "A medical charity in your area"
+    ]
+   ]
+  },
+  "traps": [
+   "Saying COCOM can be delegated.",
+   "Calling NATO interagency. It is intergovernmental.",
+   "Starting JPP with receipt of mission.",
+   "Planning fires without asking where SOF teams are."
+  ],
+  "graded": "Expect to define terms and compare: unity of command and unity of effort, OPCON and TACON, JPP and MDMP."
+ },
+ {
   "id": "mcc",
   "block": 2,
   "code": "C2",
@@ -783,6 +1122,313 @@
   ],
   "graded": "SAR, and the risk portion of orders and COA statements.",
   "short": "Risk"
+ },
+ {
+  "id": "spc",
+  "block": 2,
+  "code": "SPC",
+  "title": "Space in planning and D3SOE",
+  "short": "Space",
+  "mins": 15,
+  "ev": [
+   "sar",
+   "sae"
+  ],
+  "refs": [
+   "FM 3-14 (Feb 2026)",
+   "FM 3-0 (Mar 2025)"
+  ],
+  "why": "A battalion uses space all day without noticing. Good planners know what they lose when it is jammed, and put the backup in the order.",
+  "points": [
+   [
+    "Space is a domain you use",
+    "Position, navigation and timing, satellite communications, missile warning, weather and imagery all come from or through space."
+   ],
+   [
+    "PNT",
+    "Position, navigation and timing. GPS tells you where you are. Its timing also keeps radios, networks and fires in step."
+   ],
+   [
+    "D3SOE",
+    "Denied, degraded and disrupted space operational environment: conditions where space support is impaired by the enemy or by nature. FM 3-14 was reissued in February 2026, so check the current wording."
+   ],
+   [
+    "Jamming",
+    "Noise that drowns the satellite signal. You lose GPS or SATCOM for a time or in an area."
+   ],
+   [
+    "Spoofing",
+    "A false signal that looks real. It is worse than jamming because the device still shows an answer, and the answer is wrong."
+   ],
+   [
+    "Natural causes",
+    "Solar storms, terrain, buildings and heavy trees also block or bend signals. Not every outage is an attack."
+   ],
+   [
+    "First actions",
+    "Suspect it, check it against a map and a second receiver, switch to the backup, and report it as interference."
+   ],
+   [
+    "Protect the signal",
+    "Use keyed military receivers, put terrain or a vehicle between you and the jammer, turn directional antennas, and emit less."
+   ],
+   [
+    "Build the backup in",
+    "PACE for communications, map and compass for movement, a time hack for synchronization, observed fires instead of GPS-guided rounds."
+   ],
+   [
+    "In mission analysis",
+    "List what each section depends on. Turn the serious gaps into risks, assumptions or requests for information."
+   ],
+   [
+    "In the war game",
+    "Jam GPS at the worst moment and see if the plan still works."
+   ],
+   [
+    "Who helps",
+    "Space operations officers work at division and above. At brigade, the S-2, S-3, S-6, fires cell and electromagnetic warfare staff share the job."
+   ]
+  ],
+  "table": {
+   "cap": "If you lose it",
+   "head": [
+    "Space support",
+    "What stops",
+    "Backup"
+   ],
+   "rows": [
+    [
+     "Navigation",
+     "Routes, blue force tracking",
+     "Map, compass, terrain, marked routes"
+    ],
+    [
+     "Timing",
+     "Frequency hopping, digital networks, fires timing",
+     "Time hack, manual net entry"
+    ],
+    [
+     "Satellite communications",
+     "Long-range voice and data",
+     "HF, retransmission, couriers"
+    ],
+    [
+     "Precision guidance",
+     "GPS-guided rounds",
+     "Observed fire, more rounds, laser designation"
+    ],
+    [
+     "Missile warning",
+     "Early alert",
+     "Local alarms, dispersion, dug-in positions"
+    ]
+   ]
+  },
+  "traps": [
+   "Treating space as a division problem.",
+   "Writing a PACE plan where P and A both use satellites.",
+   "Trusting a GPS position that disagrees with the ground.",
+   "Never training without GPS."
+  ],
+  "graded": "Strong essay and short answer topic. Name the threat, the effect on a warfighting function, and the backup you put in the order."
+ },
+ {
+  "id": "utm",
+  "block": 2,
+  "code": "UTM",
+  "title": "Unit training management",
+  "short": "Training",
+  "mins": 25,
+  "ev": [
+   "sar"
+  ],
+  "refs": [
+   "FM 7-0 (Jun 2021)",
+   "ADP 7-0"
+  ],
+  "why": "Staff NCOs run training as well as operations. This is how a battalion decides what to train, resources it, and knows whether it worked.",
+  "points": [
+   [
+    "Commanders own training",
+    "The commander picks the priorities. The staff turns them into time, land, ammunition and evaluators."
+   ],
+   [
+    "Principles of training",
+    "Train as you fight. Train to standard. Train to sustain. Train to maintain."
+   ],
+   [
+    "Mission-essential task",
+    "A collective task the unit must do well to perform its designed mission. The list is the METL, and it is standardized by unit type."
+   ],
+   [
+    "Prioritize",
+    "No unit can train everything. Pick the few tasks that matter most for the next mission and say what you will not train."
+   ],
+   [
+    "Training and evaluation outline",
+    "The published task, conditions and standards, with the steps an evaluator checks. It is the only fair way to score a task."
+   ],
+   [
+    "Proficiency ratings",
+    "T, T-, P, P- and U. The commander decides the rating after looking at evaluations, not feelings."
+   ],
+   [
+    "Plan at three ranges",
+    "Long, mid and short range. Early planning locks land and ammunition. Later planning locks the schedule, trainers and rehearsals."
+   ],
+   [
+    "Training meeting",
+    "The weekly meeting that looks back at what was trained, then forward at what still needs resources. It is not a command and staff meeting."
+   ],
+   [
+    "Crawl, walk, run",
+    "Start slow and simple, add speed and realism, finish at full speed under realistic conditions."
+   ],
+   [
+    "Eight-step training model",
+    "A checklist for one training event. It ends with retraining until the standard is met."
+   ],
+   [
+    "After action review",
+    "Four questions: what was supposed to happen, what happened, what went right or wrong and why, and how to do it better next time."
+   ],
+   [
+    "The staff NCO's part",
+    "Forecast ammunition, reserve ranges, protect the calendar, and make sure trainers are certified before Soldiers arrive."
+   ]
+  ],
+  "steps": {
+   "cap": "Eight-step training model",
+   "items": [
+    "Plan the training event",
+    "Train and certify leaders",
+    "Conduct a reconnaissance",
+    "Issue an order for the event",
+    "Rehearse",
+    "Execute",
+    "Conduct after action reviews",
+    "Retrain"
+   ]
+  },
+  "table": {
+   "cap": "Proficiency ratings",
+   "head": [
+    "Rating",
+    "Name",
+    "In plain words"
+   ],
+   "rows": [
+    [
+     "T",
+     "Fully trained",
+     "Does it to standard with confidence"
+    ],
+    [
+     "T-",
+     "Trained",
+     "Does it well, with small shortcomings"
+    ],
+    [
+     "P",
+     "Practiced",
+     "Can do it, needs more work"
+    ],
+    [
+     "P-",
+     "Marginally practiced",
+     "Struggles, major shortcomings"
+    ],
+    [
+     "U",
+     "Untrained",
+     "Cannot do it yet"
+    ]
+   ]
+  },
+  "traps": [
+   "Rating a task without a training and evaluation outline.",
+   "Skipping leader certification.",
+   "Holding an AAR that is a lecture.",
+   "Leaving no time on the schedule to retrain."
+  ],
+  "graded": "Short answer material. Know the eight steps in order, the five ratings, and what makes a task mission-essential."
+ },
+ {
+  "id": "tmd",
+  "block": 2,
+  "code": "TM",
+  "title": "Teams, short briefs and peer review",
+  "short": "Team",
+  "mins": 15,
+  "ev": [
+   "sar",
+   "sae"
+  ],
+  "refs": [
+   "ATP 6-22.6",
+   "FM 6-22 (Nov 2022)",
+   "FM 6-0 (May 2022)"
+  ],
+  "why": "You will plan with people you have just met, brief them and read each other's writing. Groups that settle in fast get better products.",
+  "points": [
+   [
+    "Three stages of a team",
+    "Formation, enrichment, sustainment."
+   ],
+   [
+    "Formation",
+    "People learn who is who and what the rules are. Set roles, deadlines and file names on the first day."
+   ],
+   [
+    "Enrichment",
+    "Trust grows and people start to challenge each other. Conflict here is normal. Keep it about the product."
+   ],
+   [
+    "Sustainment",
+    "Members say \"we\" and cover for each other. Protect it when tired, rushed or when someone new joins."
+   ],
+   [
+    "Mutual trust",
+    "One of the seven principles of mission command. It is built by doing what you said you would."
+   ],
+   [
+    "How Army classes run",
+    "Many use the experiential learning model: a shared experience, talk it through, take in new information, plan how to use it, then apply it."
+   ],
+   [
+    "The short current-issues brief",
+    "One topic, one source, one \"so what\" for a battalion staff. Finish early."
+   ],
+   [
+    "Lead with the point",
+    "Say what you want them to remember first. Then the facts that prove it. Then one question for the group."
+   ],
+   [
+    "Peer review",
+    "Score the paper against the rubric line by line. Quote the sentence that needs work and offer a better one."
+   ],
+   [
+    "The Defence of Duffer's Drift",
+    "A short 1904 story by E. D. Swinton, free online. A lieutenant defends the same river crossing in six dreams and fixes his mistakes each time. Staff courses use it to teach terrain, security and learning from error."
+   ]
+  ],
+  "steps": {
+   "cap": "A ten-minute brief that works",
+   "items": [
+    "Name the topic and why a battalion staff should care (1 minute)",
+    "Say what doctrine calls it and define it (2 minutes)",
+    "Give one real or DATE example (3 minutes)",
+    "Say what it changes for planners (2 minutes)",
+    "Ask one question and lead the talk (2 minutes)"
+   ]
+  },
+  "traps": [
+   "Reading slides aloud.",
+   "Covering a whole manual in ten minutes.",
+   "Telling a peer \"looks good\" and nothing else.",
+   "Waiting until day three to agree on who does what."
+  ],
+  "graded": "Not a graded event by itself, but it feeds every group product and every peer-reviewed essay."
  },
  {
   "id": "pln",

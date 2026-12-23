@@ -238,6 +238,74 @@
   "m": "The steps are: identify the hazards, assess the hazards, develop controls and make risk decisions, implement controls, and supervise and evaluate. During mission analysis the staff identifies and assesses hazards from the enemy, terrain, weather and troops available. During COA development and the war game it builds controls and checks whether they reduce the risk. At COA approval the commander weighs the residual risk of each COA. Controls then go into the order as coordinating instructions and tasks with a named owner. During preparation and execution leaders supervise and adjust. Residual risk is accepted by the commander with the authority for that level, not by the staff officer who wrote the worksheet."
  },
  {
+  "id": "w_oe",
+  "ev": "sar",
+  "l": "oen",
+  "t": "Operational and mission variables",
+  "mins": 8,
+  "p": "Compare the operational variables and the mission variables. Say when a staff uses each, and give one battalion example of a fact that moves from the first set to the second.",
+  "r": [
+   "Names the operational variables as PMESII-PT",
+   "Names the mission variables as METT-TC, with informational considerations",
+   "Says operational variables give the wide picture before or apart from a mission",
+   "Says mission variables focus the staff once a mission arrives",
+   "Shows one fact moving from PMESII-PT into METT-TC",
+   "Example is at battalion or brigade level"
+  ],
+  "m": "The operational variables, PMESII-PT, describe the whole environment: political, military, economic, social, information, infrastructure, physical environment and time. A staff uses them to understand an area before it has a mission. The mission variables, METT-TC with informational considerations, narrow that picture once the mission arrives. For example, a battalion knows from its infrastructure review that only one bridge in the district carries military traffic. When it is ordered to attack across the river, that fact moves into terrain and becomes a decision point in the plan."
+ },
+ {
+  "id": "w_bct",
+  "ev": "sar",
+  "l": "bct",
+  "t": "Matching a brigade to a task",
+  "mins": 8,
+  "p": "Compare the infantry and armored brigade combat teams. Name one strength and one limitation of each, then say which you would give the main effort in an attack across open farmland, and why.",
+  "r": [
+   "States a correct strength of the infantry BCT",
+   "States a correct limitation of the infantry BCT",
+   "States a correct strength of the armored BCT",
+   "States a correct limitation of the armored BCT",
+   "Chooses the armored BCT for open terrain and ties the choice to mobility, protection or firepower",
+   "Gives the infantry BCT a task that fits, such as clearing a town or securing a flank"
+  ],
+  "m": "The infantry brigade deploys quickly and fights well in towns, forests and mountains, but it lacks protection and tactical mobility. The armored brigade brings firepower, protection and shock through its combined arms battalions, but it needs a great deal of fuel and strong bridges. Across open farmland I would make the armored brigade the main effort, because it can move under fire and mass tanks and Bradleys against an armored enemy. The infantry brigade would support it by clearing the towns on the axis and securing the flank."
+ },
+ {
+  "id": "w_space",
+  "ev": "sar",
+  "l": "spc",
+  "t": "Fighting without GPS",
+  "mins": 8,
+  "p": "Explain D3SOE. Describe two effects it would have on a battalion attack, and the backup you would write into the order for each.",
+  "r": [
+   "Explains D3SOE as denied, degraded and disrupted space support",
+   "Says the cause can be the enemy or nature",
+   "Gives a first specific effect, such as navigation or precision fires",
+   "Gives a second specific effect, such as timing or satellite communications",
+   "Pairs each effect with a workable backup",
+   "Puts the backup somewhere in the order, such as coordinating instructions, Annex D or paragraph 5"
+  ],
+  "m": "D3SOE is an environment where space support is denied, degraded or disrupted by the enemy or by natural causes. In a battalion attack, jamming could take away GPS navigation, so companies might drift off their axis. The order would give phase lines on easy terrain, marked routes and a map check at each one. Jamming could also stop GPS-guided rounds and satellite radio. The fires annex would plan observed fires with more ammunition, and paragraph 5 would give a PACE plan that uses FM voice, HF, retransmission and couriers. The staff would test both in the war game by jamming GPS at the breach."
+ },
+ {
+  "id": "w_utm",
+  "ev": "sar",
+  "l": "utm",
+  "t": "The eight-step training model",
+  "mins": 8,
+  "p": "List the eight steps of the training model in order. Then explain why two of them, leader certification and retraining, are the ones units most often skip and what it costs them.",
+  "r": [
+   "Lists all eight steps",
+   "Puts them in the right order",
+   "Explains that leaders must be able to do and teach the task before Soldiers arrive",
+   "Explains that training ends when the standard is met, not when time runs out",
+   "Gives a cost of skipping each step",
+   "Uses a unit example"
+  ],
+  "m": "The steps are: plan the training event, train and certify leaders, conduct a reconnaissance, issue an order, rehearse, execute, conduct after action reviews, and retrain. Units skip leader certification because it takes time before the event that nobody sees. A company then arrives at a range with squad leaders who teach the drill three different ways. Units skip retraining because the schedule ends when the range closes. The platoon that failed goes home with a P and the same bad habits. Protecting time for both is a staff job."
+ },
+ {
   "id": "e_mc",
   "ev": "sae",
   "l": "mcc",

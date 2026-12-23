@@ -31,7 +31,7 @@ const SHAPE = {
 export const frame = (status, text = '', cls = '') => `<svg class="fr fr-${status} ${cls}" viewBox="0 -1 72 58" aria-hidden="true">${SHAPE[status]}${text ? `<text x="36" y="33.5" text-anchor="middle">${esc(text)}</text>` : ''}</svg>`;
 
 const P = {
-  home: 'M5 21V4M5 5h12l-3 4 3 4H5', plan: 'M4 5h16v15H4zM4 10h16M9 10v10M14.5 10v10M8 3v4M16 3v4', learn: 'M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14',
+  home: 'M5 21V4M5 5h12l-3 4 3 4H5', plan: 'M4 5h16v15H4zM4 10h16M9 10v10M14.5 10v10M8 3v4M16 3v4', course: 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4', learn: 'M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14',
   cards: 'M4 8h12v12H4zM8 8V4h12v12h-4', practice: 'M4 6l2 2 3-4M4 13l2 2 3-4M4 20l2 2 3-4M12 6h8M12 13h8M12 20h8', events: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4', labs: 'M3 7h18v10H3zM3 7l18 10M21 7L3 17M9 3v3M12 3v3M15 3v3',
   progress: 'M4 20V10M10 20V4M16 20v-7M22 20H2', library: 'M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.6l3.8-1 3.9 15.4-3.9 1z', setup: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4', more: 'M5 12h.01M12 12h.01M19 12h.01',
   search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21', close: 'M5 5l14 14M19 5L5 19', check: 'M4 12.5l5 5L20 6', x: 'M6 6l12 12M18 6L6 18', next: 'M9 5l7 7-7 7', back: 'M15 5l-7 7 7 7', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.5 2',

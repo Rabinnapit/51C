@@ -2,12 +2,12 @@
 import { DB, RISK } from './data.js';
 import { S, save, note, drillScore, finishTask, count } from './state.js';
 import { $, $$, esc, icon, pc, bar, drawing, table, dtg, toast, shuffle, plural } from './ui.js';
-import { startQuiz, pick } from './practice.js';
+import { startQuiz, pick, kindOf } from './practice.js';
 
 const card = (h, t, d, score, btn) => `<li class="tile"><div class="grow"><h2>${esc(t)}</h2><p class="mute">${esc(d)}</p></div>${score === null ? '' : `<div class="meter">${bar(score)}<span class="num">${pc(score)}%</span></div>`}${btn || `<a class="btn ghost" href="${h}">Open</a>`}</li>`;
 export function labsView(root) {
   root.innerHTML = `<h1 tabindex="-1">Labs</h1><p class="lead">Short drills for skills you use with your hands, plus tools you can use in class.</p><h2 class="sub">Drills</h2><ul class="tiles">
-    ${card('#symbols', 'Graphics and symbols', 'Name 66 tactical graphics and 36 unit symbols.', drillScore('gfx') * .65 + drillScore('unit') * .35)}
+    ${card('#symbols', 'Graphics and symbols', `Name ${DB.drills.graphics.length} graphics and ${DB.units.length} unit symbols.`, drillScore('gfx') * .65 + drillScore('unit') * .35)}
     ${card('#builder', 'Symbol builder', 'Read a description, then build the unit symbol.', drillScore('build'))}
     ${card('#orders', 'Orders lab', 'Sort lines into the five paragraphs and match annexes.', drillScore('sort') * .6 + drillScore('annex') * .4)}
     ${card('#sequences', 'Process order', 'Put MDMP, IPOE, RDSP and other steps in order.', drillScore('seq'))}
@@ -19,7 +19,7 @@ export function symbolsView(root) {
   root.innerHTML = `<p class="crumb"><a href="#labs">Labs</a></p><h1 tabindex="-1">Graphics and symbols</h1><p class="lead">Drill first, then study what you missed. Missed and new items come up first.</p>
     <div class="row"><button class="btn" id="d-gfx">Drill graphics</button><button class="btn ghost" id="d-unit">Drill unit symbols</button><a class="btn ghost" href="#builder">Build symbols</a></div>
     <div class="row between tools"><label class="search">${icon('search')}<input type="search" id="g-find" placeholder="Filter by name, such as fix or axis"></label></div>
-    <h2>Tactical graphics</h2><ul class="gallery" id="gal">${g.map(x => cell(x[0], x[1], x[2], DB.G[x[0]], '', 'g_' + x[0])).join('')}</ul>
+    ${[['Tactical graphics', x => !['obst', 'post'].includes(kindOf(x[0]))], ['Obstacles and outposts', x => ['obst', 'post'].includes(kindOf(x[0]))]].map(([t, f], i) => `<h2>${t}</h2><ul class="gallery" id="gal${i || ''}">${g.filter(f).map(x => cell(x[0], x[1], x[2], DB.G[x[0]], '', 'g_' + x[0])).join('')}</ul>`).join('')}
     <h2>Unit symbols</h2><ul class="gallery" id="gal2">${DB.units.map(u => cell(u.id, u.n, u.c, u, 'unit', 'u_' + u.id)).join('')}</ul>`;
   $('#d-gfx', root).onclick = () => startQuiz('Tactical graphics', pick.gfx(12), { task: 'S:gfx', back: '#symbols' }); $('#d-unit', root).onclick = () => startQuiz('Unit symbols', pick.unit(12), { task: 'S:unit', back: '#symbols' });
   $('#g-find', root).oninput = e => { const q = e.target.value.trim().toLowerCase(); $$('.gallery li', root).forEach(l => l.hidden = q && !l.textContent.toLowerCase().includes(q)); };
@@ -48,7 +48,7 @@ let lib = null;
 const loadLib = () => lib || (lib = new Promise((ok, bad) => { if (window.ms) return ok(window.ms); const s = document.createElement('script'); s.src = 'vendor/milsymbol.js'; s.onload = () => window.ms ? ok(window.ms) : bad(new Error('ms')); s.onerror = () => { lib = null; bad(new Error('load')); }; document.head.append(s); }));
 const IDENT = [[3, 'Friendly'], [6, 'Hostile'], [4, 'Neutral'], [1, 'Unknown']];
 const ECH = [['00', 'None'], ['12', 'Squad'], ['13', 'Section'], ['14', 'Platoon'], ['15', 'Company'], ['16', 'Battalion'], ['17', 'Regiment or group'], ['18', 'Brigade'], ['21', 'Division'], ['22', 'Corps']];
-const code = b => `130${b.a}10${b.pl ? 1 : 0}${b.hq ? (b.tf ? 6 : 2) : b.tf ? 4 : 0}${b.s || '00'}${DB.U[b.e].e}0000`;
+const code = b => `130${b.a}10${b.pl ? 1 : 0}${b.hq ? (b.tf ? 6 : 2) : b.tf ? 4 : 0}${b.s || '00'}${DB.U[b.e].e}${DB.U[b.e].m || '0000'}`;
 const draw = (ms, b, size = 74) => new ms.Symbol(code(b), { size, infoColor: 'currentColor', outlineWidth: 0, uniqueDesignation: b.t || '', higherFormation: b.m || '', reinforcedReduced: b.rr || '' }).asSVG();
 export const bstate = { a: 3, e: 'inf', s: '16', hq: 0, tf: 0, pl: 0, rr: '', t: '', m: '', task: null, shown: false };
 export function builderView(root) {

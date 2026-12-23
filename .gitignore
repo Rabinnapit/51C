@@ -20,6 +20,11 @@
 *.pptx
 *.xlsx
 
+# Battle Staff Prep: a class schedule is loaded in the browser, never published (battlestaff/README.md)
+/battlestaff/site/data/class.json
+*class file*.json
+*class [0-9]*.json
+
 # Claude Code local permissions
 .claude/settings.local.json
 

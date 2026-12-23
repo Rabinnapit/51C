@@ -1,5 +1,16 @@
 # Changelog
 
+## Battle Staff Prep: six lessons, more symbols, class files (23 December 2026)
+
+- **Six new lessons**, with questions, cards and four writing tasks, from public doctrine: operational environment and
+  DATE, brigade combat teams, joint operations and SOF, space, unit training management, teams and short briefs.
+- **33 more graphics and 9 more unit symbols**: obstacles, wire, mines, outposts, types of offense and defense, and
+  modified units such as airborne and Stryker infantry. Drawn with the same Army renderer as the rest.
+- **Class files.** A reader can add a class schedule on the Setup page. It stays in that browser and adds a Course days
+  page. The public site ships without one, and `tests/unit.mjs` fails if one is ever committed.
+- The study plan now starts with what the course grades first. The home map fits 24 lessons.
+- The browser tests also run in WebKit, the engine iPhones use.
+
 ## New app in this repository, no version change (23 December 2026): Battle Staff Prep
 
 `battlestaff/` is a study app for the Army Battle Staff NCO Course, served at `/51C/battlestaff/`. B2B Exam Prep and

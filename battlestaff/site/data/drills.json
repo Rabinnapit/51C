@@ -878,6 +878,171 @@
    "trp",
    "Target reference point",
    "Cross with a target number"
+  ],
+  [
+   "ambush",
+   "Ambush",
+   "Short lines behind an arc, one arrow out: fire from concealed positions on a moving or halted enemy"
+  ],
+  [
+   "diseng",
+   "Disengage",
+   "Hook with DIS: break contact to do something else or avoid being pinned"
+  ],
+  [
+   "retire",
+   "Retirement",
+   "Hook with R: a force out of contact moves away from the enemy"
+  ],
+  [
+   "areadef",
+   "Area defense",
+   "Open circle of solid triangles, AD: deny the enemy ground for a set time"
+  ],
+  [
+   "mobdef",
+   "Mobile defense",
+   "Solid triangles and a striking arrow, MD: let them in, then destroy them"
+  ],
+  [
+   "mtc",
+   "Movement to contact",
+   "Wide arrow with two lightning arrows ahead: gain or regain contact"
+  ],
+  [
+   "exploit",
+   "Exploitation",
+   "Dashed tail, long arrow: follow success and disorganize the enemy in depth"
+  ],
+  [
+   "pursuit",
+   "Pursuit",
+   "Hook with P around the enemy: catch or cut off a force trying to escape"
+  ],
+  [
+   "bhl",
+   "Battle handover line",
+   "Line labeled BHL at both ends: the fight passes from one unit to the next here"
+  ],
+  [
+   "op",
+   "Observation post",
+   "Empty triangle"
+  ],
+  [
+   "recop",
+   "Reconnaissance outpost",
+   "Triangle with the cavalry slash"
+  ],
+  [
+   "foop",
+   "Forward observer position",
+   "Triangle with the artillery dot"
+  ],
+  [
+   "cbrnop",
+   "CBRN observation outpost",
+   "Triangle with the CBRN symbol and slash"
+  ],
+  [
+   "cop",
+   "Combat outpost",
+   "Triangle with short lines all around: it can hold ground"
+  ],
+  [
+   "oblock",
+   "Obstacle effect: block",
+   "Same shape as the block task, drawn green with no letter: stop the enemy on this approach"
+  ],
+  [
+   "odisrupt",
+   "Obstacle effect: disrupt",
+   "Three uneven arrows, green with no letter: break up timing and formation"
+  ],
+  [
+   "ofix",
+   "Obstacle effect: fix",
+   "Sawtooth arrow, green with no letter: slow the enemy inside the engagement area"
+  ],
+  [
+   "oturn",
+   "Obstacle effect: turn",
+   "Curved arrow, green with no letter: push the enemy where you want them"
+  ],
+  [
+   "minefld",
+   "Minefield",
+   "Box with three circles. Filled circles mean antitank mines"
+  ],
+  [
+   "apmine",
+   "Antipersonnel mine",
+   "Filled circle with two antennas"
+  ],
+  [
+   "atmine",
+   "Antitank mine",
+   "Plain filled circle"
+  ],
+  [
+   "unmine",
+   "Unspecified mine",
+   "Open circle"
+  ],
+  [
+   "abatis",
+   "Abatis",
+   "Line with one peak: felled trees across a route"
+  ],
+  [
+   "rblock",
+   "Roadblock, executed",
+   "Crossed pairs of lines: the block is in place"
+  ],
+  [
+   "atdu",
+   "Antitank ditch, under construction",
+   "Open triangles on a line"
+  ],
+  [
+   "atdc",
+   "Antitank ditch, completed",
+   "Solid triangles on a line"
+  ],
+  [
+   "atdm",
+   "Antitank ditch with antitank mines",
+   "Triangles and dots together"
+  ],
+  [
+   "wuns",
+   "Wire, type unspecified",
+   "Row of X marks, no line"
+  ],
+  [
+   "wsf",
+   "Single wire fence",
+   "Single X marks on a line"
+  ],
+  [
+   "wdf",
+   "Double wire fence",
+   "Pairs of X marks on a line"
+  ],
+  [
+   "wsc",
+   "Single concertina",
+   "Loops on one line"
+  ],
+  [
+   "wdc",
+   "Double-strand concertina",
+   "Loops with a line through them and one below"
+  ],
+  [
+   "wtc",
+   "Triple-strand concertina",
+   "Loops between two lines"
   ]
  ],
  "builds": [
@@ -1027,6 +1192,47 @@
     "a": 3,
     "e": "sig",
     "s": "14"
+   }
+  ],
+  [
+   "b15",
+   "Friendly airborne infantry company, B, of 3-88",
+   {
+    "a": 3,
+    "e": "abn",
+    "s": "15",
+    "t": "B",
+    "m": "3-88"
+   }
+  ],
+  [
+   "b16",
+   "Enemy infantry platoon with snipers, confirmed",
+   {
+    "a": 6,
+    "e": "snip",
+    "s": "14"
+   }
+  ],
+  [
+   "b17",
+   "Friendly Stryker infantry battalion, 4-61, reinforced",
+   {
+    "a": 3,
+    "e": "strk",
+    "s": "16",
+    "t": "4-61",
+    "rr": "+"
+   }
+  ],
+  [
+   "b18",
+   "Friendly bridging engineer company, planned location",
+   {
+    "a": 3,
+    "e": "bren",
+    "s": "15",
+    "pl": 1
    }
   ]
  ]

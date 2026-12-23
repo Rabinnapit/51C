@@ -9,7 +9,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
 const uniq = a => new Set(a).size === a.length;
 
 sec('Content structure');
-ok(DB.lessons.length === 18, '18 lessons'); ok(uniq(DB.lessons.map(l => l.id)), 'lesson ids'); ok(uniq(DB.questions.map(q => q.id)), 'question ids'); ok(uniq(DB.cards.map(c => c.id)), 'card ids'); ok(uniq(DB.written.map(c => c.id)), 'written ids');
+ok(DB.lessons.length === 24, '24 lessons'); ok(DB.lessons.every((l, i) => !i || l.block >= DB.lessons[i - 1].block), 'lessons in module order'); ok(uniq(DB.lessons.map(l => l.id)), 'lesson ids'); ok(uniq(DB.questions.map(q => q.id)), 'question ids'); ok(uniq(DB.cards.map(c => c.id)), 'card ids'); ok(uniq(DB.written.map(c => c.id)), 'written ids');
 ok(uniq(DB.questions.map(q => q.q)), 'no repeated questions'); ok(uniq(DB.cards.map(c => c.f)), 'no repeated card fronts');
 for (const q of DB.questions) { ok(DB.L[q.l], q.id + ' lesson'); ok(q.o.length === 4 && uniq(q.o.map(x => x.toLowerCase())), q.id + ' options'); ok(q.w && q.r && q.q, q.id + ' why and ref'); ok(q.q.length < 190, q.id + ' stem length'); }
 for (const c of DB.cards) ok(DB.L[c.l] && c.f && c.b && c.b.length < 330, c.id);
@@ -60,6 +60,14 @@ const C1 = St.sane({ v: 1, cfg: { created: '2026-12-23', t: 0 } }), C2 = St.sane
 const X = St.sane({ v: 1, exams: Object.fromEntries(Array.from({ length: 90 }, (_, i) => [1000 + i, { t: 1000 + i }])) }); St.trimExams(X); ok(Object.keys(X.exams).length === 60 && X.exams[1089] && !X.exams[1000], 'history keeps the newest 60'); ok(!St.hasWork(St.sane({})) && St.hasWork(A), 'a blank record is not worth saving');
 const R = St.sane({ v: 1, epoch: 99 }); ok(!Object.keys(St.merge(A, R).items).length && !Object.keys(St.merge(R, A).items).length, 'a reset wins on every device');
 for (const junk of [null, 5, 'x', [], {}, { v: 2 }, { v: 1, items: null, cfg: { start: 'soon', mins: 'NaN' } }, { v: 1, cards: [1, 2] }]) { const s = St.sane(junk); ok(U.daysBetween(U.dayStr(), s.cfg.start) === 42 && s.cfg.mins === 45 && typeof s.items === 'object' && !Array.isArray(s.cards), 'bad data is repaired: ' + JSON.stringify(junk)); }
+
+sec('Class files');
+const K = await import('../site/js/course.js'), day = n => ({ n, title: 'Day', blocks: [['Topic', 2, 'tac']] }), cls = { kind: 'bsprep-class', v: 1, label: 'Class 001', days: [day(1), day(2)], ready: [['k_a', 'Orders', 'Letter']] };
+ok(K.good(cls), 'a class file is accepted'); for (const [m, x] of [['nothing', null], ['a backup', { v: 1, items: {} }], ['no days', { ...cls, days: [] }], ['a skipped day', { ...cls, days: [day(1), day(3)] }], ['due dates as text', { ...cls, days: [{ ...day(1), due: 'SAR' }] }], ['a bad checklist id', { ...cls, ready: [['"><img', 'x', 'y']] }]]) ok(!K.good(x), 'refused: ' + m);
+St.S.cfg.start = '2027-02-02'; ok(K.dayDate(1) === '2027-02-02' && K.dayDate(4) === '2027-02-05' && K.dayDate(5) === '2027-02-08' && K.dayDate(22) === '2027-03-03', 'class days skip weekends'); St.S.cfg.start = '2027-02-06'; ok(K.dayDate(1) === '2027-02-08', 'a weekend start moves to Monday');
+ok(!fs.existsSync(path.join(site, 'data/class.json')) && !/class-file/.test(rd('index.html')), 'no class schedule in the public site');
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name === 'node_modules' ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]), packet = walk(path.join(site, '..')).filter(f => /\.(pdf|pptx?|docx?|xlsx?)$/i.test(f) || (/\.json$/i.test(f) && /"kind"\s*:\s*"bsprep-class"/.test(fs.readFileSync(f, 'utf8'))));
+ok(!packet.length, 'this repository is public: remove the class file or course packet ' + packet.map(f => path.basename(f)).join(', '));
 
 sec('Dates');
 ok(U.daysBetween('2026-12-23', '2027-02-01') === 40, '40 days to 1 February'); ok(U.addDays('2026-12-31', 1) === '2027-01-01', 'year rollover'); ok(U.daysBetween('2027-03-13', '2027-03-15') === 2, 'daylight saving change'); ok(U.dtg(new Date(2027, 1, 12, 5, 0)) === '120500FEB27', 'date-time group');

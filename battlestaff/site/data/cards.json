@@ -886,5 +886,137 @@
   "l": "sus",
   "f": "MEDEVAC and CASEVAC",
   "b": "MEDEVAC: dedicated platform with en route care. CASEVAC: any platform, little or no care."
+ },
+ {
+  "id": "c_oen1",
+  "l": "oen",
+  "f": "DATE",
+  "b": "The Army's fictional training environment: invented countries, full conditions and an opposing force with its own doctrine"
+ },
+ {
+  "id": "c_oen2",
+  "l": "oen",
+  "f": "Domain or dimension?",
+  "b": "Domains are where you operate: land, maritime, air, space, cyberspace. Dimensions are how effects work: physical, information, human."
+ },
+ {
+  "id": "c_oen3",
+  "l": "oen",
+  "f": "From PMESII-PT to METT-TC (I)",
+  "b": "PMESII-PT is the wide picture before a mission. Once the mission arrives, sort what matters into METT-TC (I)."
+ },
+ {
+  "id": "c_oen4",
+  "l": "oen",
+  "f": "Hybrid threat",
+  "b": "Regular forces, irregular forces, terrorists or criminals working together toward goals they share"
+ },
+ {
+  "id": "c_oen5",
+  "l": "oen",
+  "f": "Five peer threat methods",
+  "b": "Information warfare, systems warfare, preclusion, isolation, sanctuary"
+ },
+ {
+  "id": "c_joi1",
+  "l": "joi",
+  "f": "Joint planning process, seven steps",
+  "b": "Planning initiation, mission analysis, COA development, COA analysis and wargaming, COA comparison, COA approval, plan or order development"
+ },
+ {
+  "id": "c_joi2",
+  "l": "joi",
+  "f": "Seven joint functions",
+  "b": "Command and control, information, intelligence, fires, movement and maneuver, protection, sustainment"
+ },
+ {
+  "id": "c_joi3",
+  "l": "joi",
+  "f": "Unity of command and unity of effort",
+  "b": "Command: one commander over all forces. Effort: cooperation toward common objectives without one commander."
+ },
+ {
+  "id": "c_joi4",
+  "l": "joi",
+  "f": "Interagency or intergovernmental?",
+  "b": "Interagency: US departments and agencies. Intergovernmental: bodies formed by governments, such as the UN or NATO."
+ },
+ {
+  "id": "c_bct1",
+  "l": "bct",
+  "f": "Three brigade combat teams",
+  "b": "Infantry: restrictive terrain and fast deployment. Stryker: speed with many dismounts. Armored: firepower, protection and shock."
+ },
+ {
+  "id": "c_bct2",
+  "l": "bct",
+  "f": "Combined arms battalion",
+  "b": "The ABCT's maneuver battalion: tank and mechanized infantry companies together"
+ },
+ {
+  "id": "c_bct3",
+  "l": "bct",
+  "f": "Brigade engineer battalion",
+  "b": "Engineers, plus the military intelligence and signal companies"
+ },
+ {
+  "id": "c_spc1",
+  "l": "spc",
+  "f": "D3SOE",
+  "b": "Denied, degraded and disrupted space operational environment"
+ },
+ {
+  "id": "c_spc2",
+  "l": "spc",
+  "f": "Jamming or spoofing?",
+  "b": "Jamming drowns the signal, so you get no answer. Spoofing sends a false signal, so you get a wrong answer that looks right."
+ },
+ {
+  "id": "c_spc3",
+  "l": "spc",
+  "f": "GPS is gone. Three backups",
+  "b": "Map, compass and terrain for movement. A time hack for synchronization. HF or relay for communications."
+ },
+ {
+  "id": "c_utm1",
+  "l": "utm",
+  "f": "Eight-step training model",
+  "b": "Plan, train and certify leaders, recon, issue the order, rehearse, execute, AAR, retrain"
+ },
+ {
+  "id": "c_utm2",
+  "l": "utm",
+  "f": "Principles of training",
+  "b": "Train as you fight, to standard, to sustain, to maintain"
+ },
+ {
+  "id": "c_utm3",
+  "l": "utm",
+  "f": "Mission-essential task",
+  "b": "A collective task the unit must do well to perform its designed mission"
+ },
+ {
+  "id": "c_utm4",
+  "l": "utm",
+  "f": "T, T-, P, P-, U",
+  "b": "Fully trained, trained, practiced, marginally practiced, untrained"
+ },
+ {
+  "id": "c_tmd1",
+  "l": "tmd",
+  "f": "Three stages of a team",
+  "b": "Formation, enrichment, sustainment"
+ },
+ {
+  "id": "c_tmd2",
+  "l": "tmd",
+  "f": "A brief in one line",
+  "b": "Lead with the point, prove it with facts, finish with the so what"
+ },
+ {
+  "id": "c_tmd3",
+  "l": "tmd",
+  "f": "The Defence of Duffer's Drift",
+  "b": "E. D. Swinton, 1904. One river crossing, six dreams, and better tactics after each failure."
  }
 ]
