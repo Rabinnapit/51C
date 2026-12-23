@@ -9,7 +9,7 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
 const uniq = a => new Set(a).size === a.length;
 
 sec('Content structure');
-ok(DB.lessons.length === 27, '27 lessons'); ok(DB.lessons.every((l, i) => !i || l.block >= DB.lessons[i - 1].block), 'lessons in module order'); ok(uniq(DB.lessons.map(l => l.id)), 'lesson ids'); ok(uniq(DB.questions.map(q => q.id)), 'question ids'); ok(uniq(DB.cards.map(c => c.id)), 'card ids'); ok(uniq(DB.written.map(c => c.id)), 'written ids');
+ok(DB.lessons.length === 28, '28 lessons'); ok([1, 2, 3, 4].map(b => DB.lessons.filter(l => l.block === b).length).join() === '8,8,8,4', 'the home map has full rows'); ok(DB.lessons.every((l, i) => !i || l.block >= DB.lessons[i - 1].block), 'lessons in module order'); ok(uniq(DB.lessons.map(l => l.id)), 'lesson ids'); ok(uniq(DB.questions.map(q => q.id)), 'question ids'); ok(uniq(DB.cards.map(c => c.id)), 'card ids'); ok(uniq(DB.written.map(c => c.id)), 'written ids');
 ok(uniq(DB.questions.map(q => q.q)), 'no repeated questions'); ok(uniq(DB.cards.map(c => c.f)), 'no repeated card fronts');
 for (const q of DB.questions) { ok(DB.L[q.l], q.id + ' lesson'); ok(q.o.length === 4 && uniq(q.o.map(x => x.toLowerCase())), q.id + ' options'); ok(q.w && q.r && q.q, q.id + ' why and ref'); ok(q.q.length < 190, q.id + ' stem length'); }
 for (const c of DB.cards) ok(DB.L[c.l] && c.f && c.b && c.b.length < 330, c.id);
@@ -39,6 +39,8 @@ ok(!/\bADRP\b/.test(JSON.stringify([DB.cards, DB.questions.map(q => q.r), DB.les
 const exp = 'EH EH H H M|EH H H M L|H M M L L|M L L L L'; ok(RISK.m.map(r => r.join(' ')).join('|') === exp, 'risk matrix'); ok(DB.L.rsk.table.rows.map(r => r.slice(1).join(' ')).join('|') === exp, 'risk table in the lesson matches the drill');
 ok(DB.seq.q_mdmp[3].length === 7 && DB.L.pln.table.rows.length === 7, 'MDMP has seven steps'); ok(DB.L.ops.table.rows.length === 9, 'nine imperatives'); ok(DB.seq.q_tlp[3].length === 8, 'eight TLPs'); ok(DB.L.sus.table.rows.length === 10, 'ten classes of supply');
 ok(DB.L.man.steps.items.length === 17, 'mission analysis has 17 steps'); ok(DB.L.pln.table2.rows.length === 7, 'inputs for all seven steps'); ok(DB.L.joi.table.rows.length === 12, 'twelve joint principles'); ok(DB.L.jpp.steps.items.length === 7 && DB.L.jpp.table.rows.length === 7, 'JPP has seven steps');
+ok(DB.L.stb.steps.items.length === 6 && DB.L.stb.table2.rows.length === 3, 'six stability tasks, three kinds of duty status'); ok(DB.L.tac.points.filter(p => p[0] === 'Forms of maneuver' && /frontal attack/.test(p[1])).length === 1 && !/frontal assault/i.test(JSON.stringify([DB.cards, DB.questions.map(q => q.o[0]), DB.lessons.map(l => l.points), DB.written.map(w => w.m)])), 'frontal attack, as FM 3-90 (2023) has it');
+ok(!/decisive action/i.test(JSON.stringify([DB.cards, DB.written, DB.lessons.map(l => l.steps)])), 'decisive action is not taught as a current term'); ok(!/\bto defeat\b/i.test(JSON.stringify([DB.drills.scenario, DB.written.filter(w => /poa|coa/.test(w.ev)).map(w => w.m), DB.overlays.map(o => [o.order, o.items])])), 'practice orders use listed tactical mission tasks');
 ok(!/ATP 6-22\.6|TC 7-100 series|TC 7-100\.2/.test(JSON.stringify([DB.lessons.map(l => l.refs), DB.questions.map(q => q.r), DB.library.pubs])), 'no reference that is off the current lists');
 ok(!/—/.test(JSON.stringify(DB.lessons) + JSON.stringify(DB.questions) + JSON.stringify(DB.cards) + JSON.stringify(DB.written)), 'plain punctuation');
 const longest = DB.questions.filter(q => q.o[0].length > 1.25 * Math.max(...q.o.slice(1).map(x => x.length))).length; ok(longest / DB.questions.length < .2, `correct answer stands out by length in only ${longest} of ${DB.questions.length}`);
@@ -51,6 +53,7 @@ for (const n of [1, 2, 3, 5, 8, 14, 21, 40, 69, 120, 300]) for (const mins of [2
   for (const x of ['O:offense', 'O:coa', 'O:defense', 'W:e_integ', 'W:e_mc', 'W:o_mission', 'W:o_warno', 'W:w_mdo', 'L:sym', 'L:ops', 'L:tac', 'L:man', 'L:ord']) ok(p.all.some(t => t.key === x), `${k}: ${x} stays however short the time`);
   if (n >= 40 && mins >= 45) ok(!p.out.length, k + ': every lesson fits');
   ok(p.days.every(d => d.tasks[0].key === 'C'), k + ': daily cards'); ok(p.all.every(t => t.t && t.m > 0 && t.h.startsWith('#')), k + ': tasks complete'); ok(p.weeks.flatMap(w => w.days).length === n, k + ': weeks');
+  if (n >= 21 && mins >= 60) ok(p.days.every(d => d.m <= mins * 1.4 + 10), `${k}: heavy days are evened out (longest ${Math.max(...p.days.map(d => d.m))})`);
   if (n >= 21 && mins >= 45) { const over = p.days.filter(d => d.m > mins * 1.6 + 25); ok(!over.length, `${k}: no day far over the limit (${over.map(d => d.d + ' ' + d.m)})`); ok(p.days.filter(d => d.tasks.length === 1).length <= 1, k + ': no empty days'); }
   if (n >= 8) ok(p.days.slice(-2).every(d => d.light), k + ': light finish');
 }

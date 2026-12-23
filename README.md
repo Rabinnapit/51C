@@ -18,7 +18,7 @@ The two apps share one code base (`CONTRACT.md`) and will be fused into one care
 ## Battle Staff Prep, in the same repository
 
 `battlestaff/` holds **Battle Staff Prep**, an unofficial study app for the Army Battle Staff NCO Course: a day-by-day
-plan, 27 lessons, flashcards, questions, timed writing practice, overlay and COA sketch drills, and orders drills. The
+plan, 28 lessons, flashcards, questions, timed writing practice, overlay and COA sketch drills, and orders drills. The
 same workflow publishes it at https://rabinnapit.github.io/51C/battlestaff/. It works offline after the first open. All of
 its study content is plain JSON; `battlestaff/README.md` says how to change it. Unlike the other two apps it has no build
 step and does not share their code.

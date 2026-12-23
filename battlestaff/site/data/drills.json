@@ -21,7 +21,7 @@
    "line": "PL DATE"
   }
  ],
- "scenario": "3rd Brigade, 52nd Infantry Division (3/52 ABCT) attacks east at 120500FEB27 to defeat an enemy mechanized battalion west of PL CEDAR and let the division pass its reserve forward. PL ASH is the line of departure. TF 1-79 IN is the brigade main effort in the center. 2-79 IN attacks on its north flank and 6-52 CAV guards its south flank. 1-82 AR follows and is ready to pass through. The enemy defends OBJ LION with one mechanized infantry platoon and OBJ TIGER with another, with drones overhead and obstacles west of both. TF 1-79 has A, B and C Companies (mechanized infantry), a scout platoon, a mortar platoon and an attached engineer company (A/2-52 EN). The brigade order arrived at 101700FEB27. Do not fire within 500 meters of the hospital in KESSLER.",
+ "scenario": "3rd Brigade, 52nd Infantry Division (3/52 ABCT) attacks east at 120500FEB27 to destroy an enemy mechanized battalion west of PL CEDAR and let the division pass its reserve forward. PL ASH is the line of departure. TF 1-79 IN is the brigade main effort in the center. 2-79 IN attacks on its north flank and 6-52 CAV guards its south flank. 1-82 AR follows and is ready to pass through. The enemy defends OBJ LION with one mechanized infantry platoon and OBJ TIGER with another, with drones overhead and obstacles west of both. TF 1-79 has A, B and C Companies (mechanized infantry), a scout platoon, a mortar platoon and an attached engineer company (A/2-52 EN). The brigade order arrived at 101700FEB27. Do not fire within 500 meters of the hospital in KESSLER.",
  "annexes": [
   [
    "A",
@@ -570,6 +570,29 @@
     "The commander checks the decision point",
     "Units state their end posture",
     "Reset for the next event"
+   ]
+  ],
+  [
+   "q_contact",
+   "tac",
+   "Put the actions on contact in order",
+   [
+    "React",
+    "Develop the situation",
+    "Choose an action",
+    "Execute and report"
+   ]
+  ],
+  [
+   "q_tier",
+   "stb",
+   "Put the levels of a disaster response in order",
+   [
+    "Local authorities respond",
+    "Neighboring jurisdictions send help",
+    "The state uses its own agencies and National Guard",
+    "Other states help under mutual aid agreements",
+    "The governor asks for federal help"
    ]
   ]
  ],

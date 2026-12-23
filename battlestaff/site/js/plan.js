@@ -5,7 +5,7 @@ import { addDays, daysBetween, toDate } from './ui.js';
 
 export const LOE = { know: 'Learn and recall', write: 'Write', draw: 'Draw', order: 'Orders', mock: 'Mock exams' };
 // What is graded first comes first: operations, tactics and C2 (short answers), then symbols and the COA sketch, then orders and MDMP.
-const ORDER = ['grd', 'sym', 'ops', 'tac', 'mcc', 'coa', 'pln', 'man', 'oen', 'ipe', 'ord', 'wgm', 'stf', 'prc', 'adm', 'bct', 'rsk', 'spc', 'joi', 'jpp', 'car', 'exe', 'utm', 'sof', 'brf', 'tmd', 'sus'];
+const ORDER = ['grd', 'sym', 'ops', 'tac', 'mcc', 'stb', 'coa', 'pln', 'man', 'oen', 'ipe', 'ord', 'wgm', 'stf', 'prc', 'adm', 'bct', 'rsk', 'spc', 'joi', 'jpp', 'car', 'exe', 'utm', 'sof', 'brf', 'tmd', 'sus'];
 const DRILL = {
   'S:gfx': ['Name the tactical graphics', 10, 'draw', '#symbols'], 'S:unit': ['Name the unit symbols', 8, 'draw', '#symbols'], 'S:build': ['Build unit symbols', 12, 'draw', '#builder'], 'S:eq': ['Name equipment and places', 8, 'draw', '#symbols'], 'S:mdmp': ['Match MDMP products to steps', 10, 'know', '#sequences'],
   'S:sort': ['Sort lines into OPORD paragraphs', 10, 'order', '#orders'], 'S:annex': ['Match the annexes', 8, 'order', '#orders'], 'S:seq': ['Put the processes in order', 10, 'know', '#sequences'],
@@ -18,7 +18,7 @@ const SECOND = ['O:offense', 'Q:weak', 'O:coa', 'O:defense', 'S:gfx', 'W:e_ocs',
 // When time is short, graded writing and drawing outlast the background lessons. A plus sign means the second time.
 const set = s => new Set(s.split(' ')), lessons = s => s.split(' ').map(x => `L:${x} Q:${x}`).join(' ');
 const ALWAYS = set(lessons('grd sym ops tac mcc coa pln man ipe ord') + ' S:gfx S:unit S:mdmp S:sort S:annex O:offense O:coa O:defense W:e_integ W:e_mc W:o_mission W:o_warno W:w_mdo W:w_intent W:w_tasks');
-const MOSTLY = set(lessons('wgm car prc stf rsk oen') + ' S:seq O:offense+ X W:c_state W:o_intent W:o_tasks W:o_frago W:o_taskorg W:w_xwalk W:w_ipoe W:w_wg W:w_c2');
+const MOSTLY = set(lessons('wgm car prc stf rsk oen stb') + ' S:seq O:offense+ X W:c_state W:o_intent W:o_tasks W:o_frago W:o_taskorg W:w_xwalk W:w_ipoe W:w_wg W:w_c2');
 const tier = k => ALWAYS.has(k) ? 1 : MOSTLY.has(k) ? 2 : /^[LQ]:/.test(k) ? 3 : 4;
 
 export function describe(key) {
@@ -55,6 +55,8 @@ export function plan() {
     while (i < list.length) { const m = describe(list[i]).m; if (used && (used + m - target > Math.min(x < 2 ? 10 : 16, target - used) || list.length - i <= after)) break; d.tasks.push(list[i++]); used += m; left -= m; }
   });
   const lastDay = work[work.length - 1]; while (i < list.length && lastDay) lastDay.tasks.push(list[i++]);
+  // Long tasks can pile up at the end. Hand the first task of a heavy day back to the day before while that evens the two out.
+  const load = d => sum(d.tasks); for (let turn = 0; turn < 3; turn++) for (let x = work.length - 1; x > 0; x--) { const a = work[x - 1], b = work[x]; while (b.tasks.length > 1 && load(a) + describe(b.tasks[0]).m < load(b)) a.tasks.push(b.tasks.shift()); }
   days.filter(d => d.light).forEach((d, x) => d.tasks.push(x === 0 ? 'K' : 'Q:weak', ...(x === 0 ? ['Q:weak'] : ['S:gfx'])));
   const seen = {};
   for (const d of days) { d.tasks = ['C', ...d.tasks].map(key => { seen[key] = (seen[key] || 0) + 1; return { id: `${key}#${seen[key]}@${created}`, key, day: d.d, ...describe(key) }; }); d.m = d.tasks.reduce((s, t) => s + t.m, 0); }

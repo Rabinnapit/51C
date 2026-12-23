@@ -358,6 +358,40 @@
   "m": "TF 1-79 Infantry, brigade main effort. At this event I cross PL ASH at 120500FEB27 with C Company in the lead, A Company on the south axis and B Company moving to support by fire. The attached engineers follow C Company. My task is to seize OBJ LION in order to let 1-82 AR pass east. I cross when brigade fires on OBJ LION begin. My scouts are already watching the obstacles west of the objectives. I coordinate with 2-79 IN on my northern boundary, with 6-52 CAV on my southern boundary, and with the brigade fires cell. The 500-meter no-fire area around the hospital in KESSLER is on every overlay. I report crossing PL ASH to brigade on the command net. At the end of this event all three companies are east of PL ASH and moving. TF 1-79 complete."
  },
  {
+  "id": "w_def",
+  "ev": "sar",
+  "l": "tac",
+  "t": "Area defense or mobile defense",
+  "mins": 8,
+  "p": "Compare an area defense with a mobile defense. Say when a commander would choose each one, and give a battalion task and purpose in both.",
+  "r": [
+   "Area defense denies the enemy terrain for a set time",
+   "Mobile defense destroys the enemy with a striking force",
+   "Names both the fixing force and the striking force",
+   "Says divisions and larger normally run a mobile defense",
+   "Gives a reason to choose each: terrain, depth, mobility or the enemy",
+   "Gives a battalion task and purpose in each"
+  ],
+  "m": "An area defense denies the enemy a piece of ground for a set time. Most of the force holds prepared positions that support each other, and fires destroy the enemy in engagement areas. A mobile defense is about the enemy, not the ground. A fixing force shapes and holds the enemy while a striking force, built from most of the combat power, delivers one decisive attack. It needs depth and a striking force that can outmove the enemy, so divisions and larger formations normally run it. A commander picks an area defense when terrain must be held, when there is little depth, or when the force cannot move fast enough. A mobile defense fits when giving up ground will expose the enemy. In an area defense, a battalion might retain a crossing site in order to let the division reserve pass. In a mobile defense, the same battalion might fix the lead enemy brigade in order to let the striking force attack its flank."
+ },
+ {
+  "id": "w_stb",
+  "ev": "sar",
+  "l": "stb",
+  "t": "Stability and DSCA compared",
+  "mins": 8,
+  "p": "Compare a stability operation with defense support of civil authorities: where each happens, who leads, and what limits the use of force. Give one battalion example of each.",
+  "r": [
+   "Stability is outside the United States and DSCA is in the homeland",
+   "Who leads in each, and that DSCA starts with a civil request",
+   "Rules of engagement overseas, rules for the use of force at home",
+   "Names a legal limit at home, such as the Posse Comitatus Act or duty status",
+   "Says when each one ends",
+   "One battalion example of each"
+  ],
+  "m": "Both missions put Soldiers beside civilians who need help, but almost everything around the mission changes. A stability operation happens outside the United States. The force supports the host nation, or a transitional authority if there is no government, until legitimate civil authorities take control. Rules of engagement govern the use of force. Defense support of civil authorities happens at home. It starts with a request, civil authorities stay in charge, and orders still come through the military chain. Rules for the use of force apply, and they hold Soldiers to the least force that will work. The Posse Comitatus Act also keeps federal troops out of civil law enforcement unless the Constitution or Congress allows it. Overseas, a battalion that takes a town might guard a clinic and escort water trucks until aid groups arrive. At home, the same battalion might clear debris and deliver water where the county asks, record every cost, and leave when the county can carry on alone."
+ },
+ {
   "id": "e_mc",
   "ev": "sae",
   "l": "mcc",
@@ -491,7 +525,7 @@
    "States that it does not authorize execution, or what may start now",
    "Acknowledge line"
   ],
-  "m": "WARNORD 01 to OPORD 27-01 (TF 1-79 IN). Time zone used throughout the order: ZULU.\n1. SITUATION. 3/52 ABCT attacks east to defeat an enemy mechanized battalion west of PL CEDAR. We expect one mechanized platoon each on OBJ LION and OBJ TIGER, obstacles to the west, and constant drone observation. A/2-52 EN attaches effective 110600.\n2. MISSION. Be prepared to attack at 120500FEB27 to seize OBJ LION in order to allow 1-82 AR to pass east.\n3. EXECUTION. Type of operation: attack. Timeline: order received 101700; LD 120500; 36 hours total. TF OPORD NLT 110500. Company backbriefs 111100. CAR 111500. Scouts depart AA HAWK 102100 to observe the obstacle belt and confirm crossing sites on the stream. Companies begin breach rehearsals and vehicle checks now.\n4. SUSTAINMENT. Priority of maintenance: C Company, engineers, B Company. Upload to basic load by 111200.\n5. COMMAND AND SIGNAL. Emission control level in effect; use of cell phones is prohibited. Main CP at AA HAWK. This WARNORD authorizes scout movement and preparation only. ACKNOWLEDGE."
+  "m": "WARNORD 01 to OPORD 27-01 (TF 1-79 IN). Time zone used throughout the order: ZULU.\n1. SITUATION. 3/52 ABCT attacks east to destroy an enemy mechanized battalion west of PL CEDAR. We expect one mechanized platoon each on OBJ LION and OBJ TIGER, obstacles to the west, and constant drone observation. A/2-52 EN attaches effective 110600.\n2. MISSION. Be prepared to attack at 120500FEB27 to seize OBJ LION in order to allow 1-82 AR to pass east.\n3. EXECUTION. Type of operation: attack. Timeline: order received 101700; LD 120500; 36 hours total. TF OPORD NLT 110500. Company backbriefs 111100. CAR 111500. Scouts depart AA HAWK 102100 to observe the obstacle belt and confirm crossing sites on the stream. Companies begin breach rehearsals and vehicle checks now.\n4. SUSTAINMENT. Priority of maintenance: C Company, engineers, B Company. Upload to basic load by 111200.\n5. COMMAND AND SIGNAL. Emission control level in effect; use of cell phones is prohibited. Main CP at AA HAWK. This WARNORD authorizes scout movement and preparation only. ACKNOWLEDGE."
  },
  {
   "id": "o_tasks",

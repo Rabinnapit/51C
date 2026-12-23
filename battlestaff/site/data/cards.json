@@ -117,13 +117,13 @@
   "id": "c_tac3",
   "l": "tac",
   "f": "Three variations of retrograde",
-  "b": "Delay, withdraw, retire"
+  "b": "Delay, withdraw, retirement"
  },
  {
   "id": "c_tac4",
   "l": "tac",
-  "f": "Forms of maneuver (2023)",
-  "b": "Envelopment, frontal assault, infiltration, penetration, turning movement"
+  "f": "Five forms of maneuver (2023)",
+  "b": "Envelopment, frontal attack, infiltration, penetration, turning movement"
  },
  {
   "id": "c_tac5",
@@ -1132,5 +1132,155 @@
   "l": "man",
   "f": "Nine things mission analysis hands on",
   "b": "Problem statement, mission statement, initial intent, planning guidance, CCIR and EEFI, updated IPOE and running estimates, assumptions, evaluation criteria, WARNORD 2"
+ },
+ {
+  "id": "c_tac23",
+  "l": "tac",
+  "f": "Four variations of the attack (2023)",
+  "b": "Ambush, counterattack, raid, spoiling attack"
+ },
+ {
+  "id": "c_tac24",
+  "l": "tac",
+  "f": "Feint and demonstration",
+  "b": "Both are tactical deception. Feint: makes contact to mislead. Demonstration: a show of force where no decision is sought."
+ },
+ {
+  "id": "c_tac25",
+  "l": "tac",
+  "f": "Three variations of an area defense",
+  "b": "Defense of a linear obstacle, perimeter defense, reverse slope defense"
+ },
+ {
+  "id": "c_tac26",
+  "l": "tac",
+  "f": "Five fundamentals of security",
+  "b": "Early and accurate warning. Reaction time and maneuver space. Orient on what you protect. Continuous reconnaissance. Maintain enemy contact."
+ },
+ {
+  "id": "c_tac27",
+  "l": "tac",
+  "f": "Seven fundamentals of reconnaissance",
+  "b": "Continuous. None in reserve. Orient on the objective. Report rapidly and accurately. Retain freedom of maneuver. Gain and maintain contact. Develop the situation rapidly."
+ },
+ {
+  "id": "c_tac28",
+  "l": "tac",
+  "f": "Three types of relief in place",
+  "b": "Sequential: one element after another. Simultaneous: all at once. Staggered: the situation sets the order."
+ },
+ {
+  "id": "c_tac29",
+  "l": "tac",
+  "f": "Nine enabling operations (2023)",
+  "b": "Reconnaissance, security, troop movement, relief in place, passage of lines, mobility, countermobility, linkup, tactical deception"
+ },
+ {
+  "id": "c_tac30",
+  "l": "tac",
+  "f": "Actions on contact (2023)",
+  "b": "React. Develop the situation. Choose an action. Execute and report."
+ },
+ {
+  "id": "c_tac31",
+  "l": "tac",
+  "f": "Primary, alternate, supplementary, subsequent positions",
+  "b": "Primary: covers the most likely avenue of approach. Alternate: same job when the primary cannot be held. Supplementary: covers a different avenue. Subsequent: where you expect to move during the fight."
+ },
+ {
+  "id": "c_tac32",
+  "l": "tac",
+  "f": "Off the list of tactical mission tasks since 2023",
+  "b": "Ambush and defeat. Give a listed task instead, such as destroy, neutralize or fix."
+ },
+ {
+  "id": "c_ops14",
+  "l": "ops",
+  "f": "Four defeat mechanisms",
+  "b": "Destroy, dislocate, disintegrate, isolate"
+ },
+ {
+  "id": "c_stb1",
+  "l": "stb",
+  "f": "Six Army stability tasks",
+  "b": "Establish civil security. Support civil control. Restore essential services. Support governance. Support economic and infrastructure development. Conduct security cooperation."
+ },
+ {
+  "id": "c_stb2",
+  "l": "stb",
+  "f": "The minimum you owe civilians in any operation",
+  "b": "Security, food, water, shelter and emergency medical care"
+ },
+ {
+  "id": "c_stb3",
+  "l": "stb",
+  "f": "Four stability mechanisms",
+  "b": "Compel, control, influence, support"
+ },
+ {
+  "id": "c_stb4",
+  "l": "stb",
+  "f": "Three stages of a stability effort",
+  "b": "Initial response, transformation, fostering sustainability"
+ },
+ {
+  "id": "c_stb5",
+  "l": "stb",
+  "f": "Five end states of a stability effort",
+  "b": "Safe and secure environment, rule of law, social well-being, stable governance, sustainable economy"
+ },
+ {
+  "id": "c_stb6",
+  "l": "stb",
+  "f": "Stability or DSCA?",
+  "b": "Outside the United States: stability operation. In the homeland, after a civil request: defense support of civil authorities."
+ },
+ {
+  "id": "c_stb7",
+  "l": "stb",
+  "f": "Four core DSCA tasks",
+  "b": "Support for domestic disasters, for domestic CBRN incidents, for civilian law enforcement, and other designated support"
+ },
+ {
+  "id": "c_stb8",
+  "l": "stb",
+  "f": "Four marks of a DSCA mission",
+  "b": "Law defines the support. Civil authorities are in charge. The military leaves when they can manage. Every cost is recorded."
+ },
+ {
+  "id": "c_stb9",
+  "l": "stb",
+  "f": "Immediate response authority",
+  "b": "On a civil request, with no time to call higher: save lives, prevent suffering, limit great property damage. Normally over within 72 hours. No policing of civilians."
+ },
+ {
+  "id": "c_stb10",
+  "l": "stb",
+  "f": "Posse Comitatus Act",
+  "b": "Keeps federal troops out of civil law enforcement unless the Constitution or Congress allows it. Guard units under a governor are not covered."
+ },
+ {
+  "id": "c_stb11",
+  "l": "stb",
+  "f": "State active duty, Title 32, Title 10",
+  "b": "State active duty: governor, state money. Title 32: governor, federal money. Title 10: President, federal money."
+ },
+ {
+  "id": "c_stb12",
+  "l": "stb",
+  "f": "ROE and RUF",
+  "b": "ROE: overseas, permissive. RUF: at home, restrictive, the least force that will work."
+ },
+ {
+  "id": "c_stb13",
+  "l": "stb",
+  "f": "Dual status commander",
+  "b": "One officer, agreed by the President and the governor, who commands federal and state forces together. Their missions stay separate."
+ },
+ {
+  "id": "c_stb14",
+  "l": "stb",
+  "f": "Six phases of a DSCA response",
+  "b": "Shape, anticipate, respond, operate, stabilize, transition"
  }
 ]

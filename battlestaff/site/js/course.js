@@ -24,6 +24,8 @@ export function dayDate(n) { const d = toDate(S.cfg.start), off = () => d.getDay
 export const classToday = () => S.cfg.set && DB.klass ? DB.klass.days.find(d => dayDate(d.n) === dayStr()) || null : null;
 const hrs = h => h >= 1 ? `${h} h` : `${Math.round(h * 60)} min`;
 const tags = d => `${(d.test || []).length ? '<span class="tag no">Graded</span>' : ''}${(d.due || []).length ? '<span class="tag no">Due</span>' : ''}${(d.open || []).length ? '<span class="tag">Opens</span>' : ''}`;
+// A block names one lesson, or a list of them when the class covered several at once.
+const topic = b => { const a = [].concat(b[2] || []).filter(id => DB.L[id]), link = (id, t) => `<a href="#learn-${id}">${esc(t)}</a>`; return a.length > 1 ? `${esc(b[0])}: ${a.map(id => link(id, DB.L[id].short)).join(', ')}` : a.length ? link(a[0], b[0]) : esc(b[0]); };
 const alerts = d => [...(d.test || []), ...(d.due || [])].map(x => `<p class="warn">${esc(x)}</p>`).join('') + (d.open || []).map(x => `<p>${esc(x)}</p>`).join('');
 export const todayCard = d => `<section class="note"><strong>Day ${d.n}: ${esc(d.title)}</strong>${alerts(d)}<p><a href="#course-${d.n}">Open today's plan</a></p></section>`;
 // One course lesson: what it asks for and what to read. Shown on the matching lesson page and on Course days.
@@ -43,7 +45,7 @@ export function courseView(root, open) {
     ${(k.editions || []).length ? `<h2>Editions: cited and current</h2>${table(['Publication', 'The sheets cite', 'Current'], k.editions)}` : ''}
     <h2>Day by day</h2>${k.days.map(d => `<details class="cday ${d.n === now ? 'today' : ''}" id="day-${d.n}" ${d.n === cur ? 'open' : ''}><summary><b>Day ${d.n}</b><span class="grow">${esc(d.title)}</span>${tags(d)}</summary><div>${when(d)}
       ${alerts(d)}
-      <ul class="blocks">${d.blocks.map(b => `<li><span class="grow">${DB.L[b[2]] ? `<a href="#learn-${b[2]}">${esc(b[0])}</a>` : esc(b[0])}</span>${b[1] ? `<span class="num mute">${hrs(+b[1])}</span>` : ''}</li>`).join('')}</ul>
+      <ul class="blocks">${d.blocks.map(b => `<li><span class="grow">${topic(b)}</span>${b[1] ? `<span class="num mute">${hrs(+b[1])}</span>` : ''}</li>`).join('')}</ul>
       ${d.brief ? `<p><b>Student brief that morning:</b> ${esc(d.brief)}</p>` : ''}${(d.prep || []).length ? `<p><b>The night before</b></p><ul class="traps ok">${d.prep.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></details>`).join('')}
     ${(k.notes || []).length ? `<h2>Good to know</h2><dl class="points">${k.notes.map(n => `<div><dt>${esc(n[0])}</dt><dd>${esc(n[1])}</dd></div>`).join('')}</dl>` : ''}`;
   if (cur) requestAnimationFrame(() => $('#day-' + cur, root)?.scrollIntoView({ block: 'start' }));

@@ -46,9 +46,39 @@
    "FM 3-0 (2022 and 2025)"
   ],
   [
-   "Frontal attack; flank attack as its own form",
-   "Frontal assault; five forms of maneuver",
+   "Frontal assault (ADP 3-90, 2019); flank attack as its own form",
+   "Frontal attack; five forms of maneuver",
    "FM 3-90 (May 2023)"
+  ],
+  [
+   "Ambush and defeat as tactical mission tasks",
+   "Both are off the list. Ambush is a variation of the attack.",
+   "FM 3-90 (May 2023)"
+  ],
+  [
+   "Feint and demonstration as attacks",
+   "Tactical deception. The attack has four variations: ambush, counterattack, raid, spoiling attack.",
+   "FM 3-90 (May 2023)"
+  ],
+  [
+   "Forms of the defense",
+   "Variations of an area defense: linear obstacle, perimeter, reverse slope",
+   "FM 3-90 (May 2023)"
+  ],
+  [
+   "Eight forms of contact",
+   "Nine. Influence was added.",
+   "FM 3-90 (May 2023)"
+  ],
+  [
+   "Decisive action",
+   "Dropped as a term. Name the operations: offense, defense, stability, or DSCA.",
+   "ADP 3-0 (Mar 2025)"
+  ],
+  [
+   "Posse Comitatus Act names only the Army and Air Force",
+   "Since December 2021 it also names the Navy, Marine Corps and Space Force",
+   "18 U.S.C. 1385"
   ],
   [
    "MDMP in FM 6-0 (2014)",
@@ -267,6 +297,11 @@
    "The Army's fictional countries and opposing force for training."
   ],
   [
+   "DCO",
+   "Defense coordinating officer",
+   "The Defense Department officer on a FEMA regional team who coordinates military support."
+  ],
+  [
    "DP",
    "Decision point",
    "A point in space or time where the commander expects to make a key decision."
@@ -275,6 +310,11 @@
    "DS",
    "Direct support",
    "A support relationship. The supporting unit answers the supported unit's requests directly."
+  ],
+  [
+   "DSCA",
+   "Defense support of civil authorities",
+   "Military help in the homeland after civil authorities ask for it."
   ],
   [
    "DSM",
@@ -307,6 +347,11 @@
    "Friendly information the enemy must not learn. It is protected, not collected, and is not part of CCIR."
   ],
   [
+   "EMAC",
+   "Emergency management assistance compact",
+   "The agreement states use to send each other help, including National Guard units."
+  ],
+  [
    "FASDC",
    "Feasible, acceptable, suitable, distinguishable, complete",
    "The five screening criteria every COA must pass."
@@ -315,6 +360,11 @@
    "FEBA",
    "Forward edge of the battle area",
    "The foremost limit of the area where ground combat units defend, excluding security forces."
+  ],
+  [
+   "FEMA",
+   "Federal Emergency Management Agency",
+   "Usually the lead federal agency after a disaster."
   ],
   [
    "FFA",
@@ -330,6 +380,11 @@
    "FLOT",
    "Forward line of own troops",
    "The most forward positions of friendly forces at a given time."
+  ],
+  [
+   "FPOL",
+   "Forward passage of lines",
+   "Moving through another unit's positions toward the enemy."
   ],
   [
    "FRAGORD",
@@ -385,6 +440,11 @@
    "IPOE",
    "Intelligence preparation of the operational environment",
    "Analyzing enemy, terrain, weather and civil considerations to see how they affect operations."
+  ],
+  [
+   "IRA",
+   "Immediate response authority",
+   "Lets a commander help at once, on a civil request, to save lives or limit great damage."
   ],
   [
    "ISAP",
@@ -522,9 +582,19 @@
    "An area where fires are not allowed, with limited exceptions."
   ],
   [
+   "NIMS",
+   "National Incident Management System",
+   "Shared terms and structure that let many agencies manage one incident."
+  ],
+  [
    "NLT",
    "No later than",
    "Sets the latest acceptable time."
+  ],
+  [
+   "NRF",
+   "National Response Framework",
+   "The national guide to how every level of government responds to an incident."
   ],
   [
    "OAKOC",
@@ -565,6 +635,11 @@
    "PACE",
    "Primary, alternate, contingency, emergency",
    "The order in which a unit uses its means of communication."
+  ],
+  [
+   "PCA",
+   "Posse Comitatus Act",
+   "The law that keeps federal troops out of civil law enforcement unless the Constitution or Congress allows it."
   ],
   [
    "PIR",
@@ -627,9 +702,19 @@
    "Where units reserve ranges and training areas."
   ],
   [
+   "RIP",
+   "Relief in place",
+   "One unit takes over the area and mission of the unit already there."
+  ],
+  [
    "ROE",
    "Rules of engagement",
    "Directives that say when and how forces may use force."
+  ],
+  [
+   "RUF",
+   "Rules for the use of force",
+   "Limits on force for missions in the homeland, used in place of ROE."
   ],
   [
    "SAE",
@@ -667,6 +752,11 @@
    "How a unit does routine things, so the order does not have to say it."
   ],
   [
+   "SRUF",
+   "Standing rules for the use of force",
+   "The RUF that apply to federal forces at home."
+  ],
+  [
    "T&EO",
    "Training and evaluation outline",
    "The published task, conditions, standards and scored steps for a task."
@@ -675,6 +765,11 @@
    "TACON",
    "Tactical control",
    "Authority limited to detailed direction and control of movement or maneuver for a mission."
+  ],
+  [
+   "TAG",
+   "The adjutant general",
+   "Commands a state's National Guard for the governor."
   ],
   [
    "TAI",
@@ -862,14 +957,28 @@
    "Tactics",
    "1 May 2023",
    1,
-   "Offense, defense, tactical mission tasks."
+   "Offense, defense, tactical mission tasks. Newer than ADP 3-90, so use its terms."
   ],
   [
    "ADP 3-90",
    "Offense and Defense",
    "31 Jul 2019",
    1,
-   "Characteristics of the offense and defense."
+   "Characteristics of the offense and defense. FM 3-90 has since changed some of its terms."
+  ],
+  [
+   "ADP 3-07",
+   "Stability",
+   "31 Jul 2019",
+   1,
+   "The six stability tasks and what every unit owes civilians."
+  ],
+  [
+   "ADP 3-28",
+   "Defense Support of Civil Authorities",
+   "31 Jul 2019",
+   1,
+   "Core tasks, duty status and the limits on missions at home."
   ],
   [
    "FM 1-02.1",
@@ -1152,6 +1261,11 @@
    "US Army C5ISR mil-sym-ts renderer",
    "https://github.com/missioncommand/mil-sym-ts",
    "Draws the tactical graphics here"
+  ],
+  [
+   "18 U.S.C. 1385, Posse Comitatus Act (Cornell Law School)",
+   "https://www.law.cornell.edu/uscode/text/18/1385",
+   "The act as amended in December 2021"
   ]
  ]
 }

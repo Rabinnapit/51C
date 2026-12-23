@@ -269,7 +269,7 @@
    "Screen, guard, cover",
    "Perimeter defense, linear defense, strong point"
   ],
-  "w": "Retrograde has three variations: delay, withdraw and retire.",
+  "w": "Retrograde has three variations: delay, withdraw and retirement.",
   "r": "FM 3-90 (May 2023)"
  },
  {
@@ -386,7 +386,7 @@
    "Guard",
    "Local security"
   ],
-  "w": "A covering force is self-contained. A guard relies on the main body's support.",
+  "w": "Cover goes to a force that can fight on its own. A guard relies on the main body's support.",
   "r": "FM 3-90 (May 2023)"
  },
  {
@@ -407,12 +407,12 @@
   "l": "tac",
   "q": "Which list shows the forms of maneuver in FM 3-90 (2023)?",
   "o": [
-   "Envelopment, frontal assault, infiltration, penetration, turning movement",
+   "Envelopment, frontal attack, infiltration, penetration, turning movement",
    "Screen, guard, cover, area security, local security",
    "Movement to contact, attack, exploitation, pursuit, raid",
-   "Delay, withdraw, retire, relief in place, passage of lines"
+   "Delay, withdraw, retirement, relief in place, passage of lines"
   ],
-  "w": "Older decks say \"frontal attack\" and add flank attack as its own form.",
+  "w": "ADP 3-90 (2019) says \"frontal assault.\" FM 3-90 went back to \"frontal attack\" in 2023 and dropped flank attack as a term.",
   "r": "FM 3-90 (May 2023)"
  },
  {
@@ -423,7 +423,7 @@
    "Suppress",
    "Destroy",
    "Neutralize",
-   "Defeat"
+   "Isolate"
   ],
   "w": "Suppression is temporary. It lasts about as long as the fires do.",
   "r": "FM 3-90 (May 2023)"
@@ -3716,5 +3716,330 @@
   ],
   "w": "Culture is learned and shared, and it keeps changing. Check what you think you know.",
   "r": "FM 3-24"
+ },
+ {
+  "id": "tac17",
+  "l": "tac",
+  "q": "FM 3-90 (2023) gives the attack four variations. Which list is right?",
+  "o": [
+   "Ambush, counterattack, raid, spoiling attack",
+   "Feint, demonstration, raid, spoiling attack",
+   "Envelopment, penetration, infiltration, raid",
+   "Search and attack, cordon and search, raid, ambush"
+  ],
+  "w": "ADP 3-90 (2019) counts feint and demonstration too, but the 2023 manual moved both to tactical deception. Search and attack belongs to movement to contact.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac18",
+  "l": "tac",
+  "q": "A company makes contact only to mislead the enemy about where the main attack will come. What is it conducting?",
+  "o": [
+   "A feint",
+   "A demonstration",
+   "A spoiling attack",
+   "A reconnaissance in force"
+  ],
+  "w": "A demonstration is a show of force without seeking a decision. A spoiling attack breaks up an enemy attack that is still forming.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac19",
+  "l": "tac",
+  "q": "Scouts find an enemy battalion forming up to attack at dawn. You hit it first to break up its plan. Which attack is this?",
+  "o": [
+   "Spoiling attack",
+   "Counterattack",
+   "Raid",
+   "Ambush"
+  ],
+  "w": "A counterattack answers an enemy attack that is already under way.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac20",
+  "l": "tac",
+  "q": "A unit takes an enemy radar site, destroys it, and leaves on a planned route. Which variation of the attack is this?",
+  "o": [
+   "Raid",
+   "Ambush",
+   "Counterattack",
+   "Spoiling attack"
+  ],
+  "w": "A raid holds its objective only for a short time. The withdrawal is planned from the start.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac21",
+  "l": "tac",
+  "q": "What is the trade-off in a simultaneous relief in place?",
+  "o": [
+   "Fastest to finish, but easiest for the enemy to detect",
+   "Slowest to finish, but hardest for the enemy to detect",
+   "Needs the least planning, but the most ammunition",
+   "Keeps both units forward, but doubles the frontage"
+  ],
+  "w": "All elements are relieved at once. Sequential and staggered reliefs take longer.",
+  "r": "ADP 3-90 (Jul 2019)"
+ },
+ {
+  "id": "tac22",
+  "l": "tac",
+  "q": "Your battalion moves through another battalion's positions toward the enemy. What is this?",
+  "o": [
+   "A forward passage of lines",
+   "A relief in place",
+   "A rearward passage of lines",
+   "A linkup"
+  ],
+  "w": "In a relief in place you take over the other unit's area and mission. In a passage of lines you go through it.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac23",
+  "l": "tac",
+  "q": "In a passage of lines, when does responsibility for the area usually change hands?",
+  "o": [
+   "When about two-thirds of the passing force is through",
+   "When the first vehicle crosses the line of departure",
+   "When the last vehicle clears the passage point",
+   "When the two commanders meet at the contact point"
+  ],
+  "w": "Higher headquarters can set another trigger. If it does not, the two commanders agree on the time and tell everyone.",
+  "r": "ADP 3-90 (Jul 2019)"
+ },
+ {
+  "id": "tac24",
+  "l": "tac",
+  "q": "Which of these is a fundamental of reconnaissance, not of security?",
+  "o": [
+   "Do not keep reconnaissance assets in reserve",
+   "Provide reaction time and maneuver space",
+   "Orient on the force, area or facility you protect",
+   "Provide early and accurate warning"
+  ],
+  "w": "Reconnaissance orients on its objective. Security orients on what it protects. Both keep contact with the enemy.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac25",
+  "l": "tac",
+  "q": "Which three are variations of an area defense in FM 3-90 (2023)?",
+  "o": [
+   "Linear obstacle, perimeter, reverse slope",
+   "Delay, withdraw, retirement",
+   "Screen, guard, cover",
+   "Battle position, strong point, sector"
+  ],
+  "w": "ADP 3-90 (2019) calls the same three \"forms of the defense.\"",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac26",
+  "l": "tac",
+  "q": "Which form of contact did FM 3-90 (2023) add to make nine?",
+  "o": [
+   "Influence",
+   "Obstacle",
+   "Aerial",
+   "Non-hostile"
+  ],
+  "w": "The other eight are visual, direct, indirect, non-hostile, obstacle, aerial, CBRN and electromagnetic.",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "tac27",
+  "l": "tac",
+  "q": "Which two did FM 3-90 (2023) take off the list of tactical mission tasks?",
+  "o": [
+   "Ambush and defeat",
+   "Seize and secure",
+   "Fix and block",
+   "Clear and reduce"
+  ],
+  "w": "Ambush is a variation of the attack. Give a listed task such as destroy, neutralize or fix instead of \"defeat.\"",
+  "r": "FM 3-90 (May 2023)"
+ },
+ {
+  "id": "ops14",
+  "l": "ops",
+  "q": "You win a position that makes the enemy's prepared defense worthless. The enemy must now move or be cut up. Which defeat mechanism is this?",
+  "o": [
+   "Dislocate",
+   "Destroy",
+   "Isolate",
+   "Disintegrate"
+  ],
+  "w": "Isolate seals the enemy off from help. Disintegrate breaks enemy command and control. Destroy leaves the force combat-ineffective.",
+  "r": "ADP 3-07 (Jul 2019)"
+ },
+ {
+  "id": "ops15",
+  "l": "ops",
+  "q": "Which term did ADP 3-0 drop in March 2025?",
+  "o": [
+   "Decisive action",
+   "Consolidate gains",
+   "Main effort",
+   "Stability operation"
+  ],
+  "w": "It meant offense, defense, and stability or DSCA done at the same time. Now name the operations you are combining.",
+  "r": "ADP 3-0 (Mar 2025)"
+ },
+ {
+  "id": "stb1",
+  "l": "stb",
+  "q": "Which one is NOT one of the six Army stability tasks?",
+  "o": [
+   "Support domestic law enforcement",
+   "Restore essential services",
+   "Conduct security cooperation",
+   "Support governance"
+  ],
+  "w": "That is a DSCA task. The other three stability tasks are civil security, civil control, and economic and infrastructure development.",
+  "r": "ADP 3-07 (Jul 2019)"
+ },
+ {
+  "id": "stb2",
+  "l": "stb",
+  "q": "Which stability task was added in 2019 to make six?",
+  "o": [
+   "Conduct security cooperation",
+   "Establish civil security",
+   "Restore essential services",
+   "Support civil control"
+  ],
+  "w": "Study decks built on the 2012 manual list only five.",
+  "r": "ADP 3-07 (Jul 2019)"
+ },
+ {
+  "id": "stb3",
+  "l": "stb",
+  "q": "Your brigade controls a town in the middle of an attack. What is the least it must see to for the civilians there?",
+  "o": [
+   "Security, food, water, shelter and emergency medical care",
+   "Courts, schools, elections and a working town market",
+   "Power, fuel, road repair and pay for local workers",
+   "Nothing, until the enemy in its area is destroyed"
+  ],
+  "w": "These are the minimum-essential stability tasks: establish civil security and provide for immediate needs. The law requires them.",
+  "r": "ADP 3-07 (Jul 2019)"
+ },
+ {
+  "id": "stb4",
+  "l": "stb",
+  "q": "A brigade in the attack cannot meet the minimum needs of civilians in its area. What does doctrine expect?",
+  "o": [
+   "Pass the need to the next higher headquarters",
+   "Halt the attack until the need has been met",
+   "Leave the need for aid groups to discover",
+   "Hand the need down to the lead battalion"
+  ],
+  "w": "A follow and support brigade may take it on. The duty does not go away, so somebody has to own it.",
+  "r": "ADP 3-07 (Jul 2019)"
+ },
+ {
+  "id": "stb5",
+  "l": "stb",
+  "q": "Which four are the stability mechanisms?",
+  "o": [
+   "Compel, control, influence, support",
+   "Destroy, dislocate, disintegrate, isolate",
+   "Shape, prevent, win, consolidate gains",
+   "Prepare, respond, stabilize, transition"
+  ],
+  "w": "The second list is the defeat mechanisms. Those act on the enemy, and these act on the population.",
+  "r": "ADP 3-07 (Jul 2019)"
+ },
+ {
+  "id": "stb6",
+  "l": "stb",
+  "q": "At a flood site, who leads the response once your battalion arrives?",
+  "o": [
+   "Civil authorities, while your orders still come through the military chain",
+   "Your battalion commander, because the unit brings the most people",
+   "Whichever leader got there first, until the governor names another",
+   "The lead federal agency, which takes command of your companies"
+  ],
+  "w": "Civil authorities set priorities, but they do not give orders to military units.",
+  "r": "ADP 3-28 (Jul 2019)"
+ },
+ {
+  "id": "stb7",
+  "l": "stb",
+  "q": "A tornado has trapped people near your post. The mayor asks for help and there is no time to call higher. What lets the commander act?",
+  "o": [
+   "Immediate response authority",
+   "The Posse Comitatus Act",
+   "The Insurrection Act",
+   "Standing rules of engagement"
+  ],
+  "w": "It covers saving lives, preventing suffering and limiting great property damage. It normally ends within 72 hours.",
+  "r": "ADP 3-28 (Jul 2019)"
+ },
+ {
+  "id": "stb8",
+  "l": "stb",
+  "q": "Who is NOT covered by the Posse Comitatus Act?",
+  "o": [
+   "Guard Soldiers under a governor's command",
+   "Regular Army Soldiers working on state land",
+   "Army Reserve Soldiers on active duty",
+   "Guard Soldiers called into federal service"
+  ],
+  "w": "State law may still limit them. Once in federal service, Guard units are Title 10 forces and the act applies.",
+  "r": "ADP 3-28 (Jul 2019)"
+ },
+ {
+  "id": "stb9",
+  "l": "stb",
+  "q": "Guard Soldiers are working in Title 32 status. Who commands them, and who pays?",
+  "o": [
+   "The governor commands and federal money pays",
+   "The President commands and the state pays",
+   "The governor commands and the state pays",
+   "The President commands and federal money pays"
+  ],
+  "w": "State active duty: governor and state money. Title 10: President and federal money.",
+  "r": "ADP 3-28 (Jul 2019)"
+ },
+ {
+  "id": "stb10",
+  "l": "stb",
+  "q": "How do rules for the use of force differ from rules of engagement?",
+  "o": [
+   "They hold you to the least force needed, at home",
+   "They allow more force, because the area is known",
+   "They apply to military police, wherever they serve",
+   "They start when the President declares a disaster"
+  ],
+  "w": "ROE are permissive and RUF are restrictive. Both leave you the right of self-defense.",
+  "r": "ADP 3-28 (Jul 2019)"
+ },
+ {
+  "id": "stb11",
+  "l": "stb",
+  "q": "What is the military end state in a DSCA mission?",
+  "o": [
+   "Civil authorities can carry on without military help",
+   "The area is back to the way it was before",
+   "The governor lifts the state of emergency",
+   "The federal money for the disaster runs out"
+  ],
+  "w": "Life may be far from normal when you leave. Plan the handover early and report when civil authorities can manage.",
+  "r": "ADP 3-28 (Jul 2019)"
+ },
+ {
+  "id": "stb12",
+  "l": "stb",
+  "q": "One officer commands federal troops and a state's Guard at a big disaster. What is this called?",
+  "o": [
+   "Dual status command",
+   "Parallel command",
+   "Unified command",
+   "Tactical control"
+  ],
+  "w": "The President and the governor agree to it. The two forces still get separate missions. In parallel command, each chain keeps its own commander.",
+  "r": "ADP 3-28 (Jul 2019)"
  }
 ]

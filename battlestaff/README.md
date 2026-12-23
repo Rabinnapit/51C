@@ -9,10 +9,10 @@ course test items, no CUI and nothing about any student. Never add any of those 
 
 | Page | What it does |
 |---|---|
-| Home | Days to class, today's tasks, and 27 lessons drawn as unit symbols: yellow not started, red weak, green in progress, blue secured |
+| Home | Days to class, today's tasks, and 28 lessons drawn as unit symbols: yellow not started, red weak, green in progress, blue secured |
 | Study plan | Spreads every lesson, check, drill and practice product over the days until class starts |
 | Course days | Only with a class file: what happens each day, what is due, what to read for each course lesson |
-| Learn | 27 lessons that follow the four course modules |
+| Learn | 28 lessons that follow the four course modules |
 | Flashcards | Spaced repetition: cards you miss come back sooner |
 | Practice | Quick 10, one lesson, weak areas, or a timed 50-question recall exam |
 | Graded events | The five assessments: short answer, essay, graphics and overlays, COA sketch, and plans, orders and attachments |

@@ -1,13 +1,17 @@
 // Loads the study content once and builds lookups.
 export const DB = {};
 const FILES = ['lessons', 'questions', 'cards', 'written', 'drills', 'graphics', 'units', 'overlays', 'library'];
-export async function loadData(onStep) {
-  let n = 0;
-  await Promise.all(FILES.map(async f => {
+// Safari can fail every request for a moment after a fast reload, so ask three times before giving up.
+async function get(f) {
+  for (let turn = 1; ; turn++) try {
     const r = await fetch(`data/${f}.json`, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`${f} ${r.status}`);
-    DB[f] = await r.json(); onStep?.(++n, FILES.length);
-  }));
+    return await r.json();
+  } catch (e) { if (turn === 3) throw e; await new Promise(go => setTimeout(go, 300 * turn)); }
+}
+export async function loadData(onStep) {
+  let n = 0;
+  await Promise.all(FILES.map(async f => { DB[f] = await get(f); onStep?.(++n, FILES.length); }));
   const by = (a, k = 'id') => Object.fromEntries(a.map(x => [x[k], x]));
   DB.L = by(DB.lessons); DB.Q = by(DB.questions); DB.C = by(DB.cards); DB.W = by(DB.written); DB.G = by(DB.graphics); DB.U = by(DB.units); DB.equip = DB.units.filter(u => u.g); DB.units = DB.units.filter(u => !u.g); DB.O = by(DB.overlays);
   DB.gName = Object.fromEntries(DB.drills.graphics.map(g => [g[0], g[1]])); DB.gClue = Object.fromEntries(DB.drills.graphics.map(g => [g[0], g[2]]));

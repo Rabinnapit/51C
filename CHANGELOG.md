@@ -1,5 +1,21 @@
 # Changelog
 
+## Battle Staff Prep: stability and civil support, tactics matched to FM 3-90 (23 December 2026)
+
+- **New lesson:** stability operations and defense support of civil authorities, from ADP 3-07 and ADP 3-28: the six
+  stability tasks, what every unit owes civilians, duty status, immediate response authority, the Posse Comitatus Act and
+  rules for the use of force. It has 12 questions, 14 cards, a short answer task and a put-in-order drill.
+- **Corrected:** the guide gave "frontal assault" as the FM 3-90 (2023) term. That manual went back to "frontal attack";
+  ADP 3-90 (2019) is the one that says "frontal assault."
+- **Tactics lesson:** variations of the attack and of an area defense, fundamentals of security and reconnaissance, relief
+  in place, passage of lines, actions on contact, and a table of where ADP 3-90 and FM 3-90 differ. 11 questions, 10
+  cards and a short answer task. Practice orders say "destroy" where they said "defeat," which is off the task list.
+- **Study plan:** long tasks no longer pile up on the last study day. **Home map:** the environment lesson moved to module
+  2 and the joint planning process to module 3, so every row is full, and labels no longer touch on narrow screens.
+- **Class files:** one block of class hours can link to more than one lesson.
+- **Start-up:** study content that fails to arrive is asked for three times before the page reloads. In the Safari engine a
+  fast reload could fail every request at once, about one time in eight.
+
 ## Battle Staff Prep: three lessons, MDMP products drill, corrected references (23 December 2026)
 
 - **Three new lessons:** special operations forces, the joint planning process beside MDMP, and Army design methodology.
