@@ -1,5 +1,22 @@
 # Changelog
 
+## Battle Staff Prep: checked against the publications (23 December 2026)
+
+- **Corrected:** the war game has nine steps in FM 5-0 (May 2022), starting with issuing guidance. The six combined arms
+  rehearsal steps now follow FM 6-0. Mission analysis ends in FM 5-0 (May 2022) order: initial intent, briefing,
+  evaluation criteria, planning guidance, WARNORD 2. The November 2024 FM 5-0 was not available to check those two
+  lists. The five RDSP steps use the 2022 wording. Sustainment has nine principles in the 2026 manuals. ADP 4-0 is
+  shown as March 2026 with Change 1.
+- **Added:** 24 questions, 17 cards, two put-in-order drills and one history writing task (the Moselle crossings, 1944),
+  across planning, preparation, execution, staff work, liaison and PACE, culture, multinational command, orbits, the
+  opposing force's zones, ammunition forecasting and brigade cannons.
+- **9 more graphics:** control, exfiltration, demonstration, feint, withdraw under pressure, forward and rearward passage
+  of lines, infiltration lane, cordon. 108 in all.
+- **Library:** AR 5-13, JP 3-14, TC 7-100.2, TP 525-3-1 and TP 525-92 added, with a note where a newer edition has
+  replaced one. TC 7-100.2 is cited again, only for the opposing force's zones.
+- **Speed check:** the study data grew past the old 600 KB limit. The test now limits what a phone downloads (about
+  145 KB, compressed) to 200 KB.
+
 ## Battle Staff Prep: stability and civil support, tactics matched to FM 3-90 (23 December 2026)
 
 - **New lesson:** stability operations and defense support of civil authorities, from ADP 3-07 and ADP 3-28: the six

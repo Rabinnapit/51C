@@ -16,7 +16,7 @@ course test items, no CUI and nothing about any student. Never add any of those 
 | Flashcards | Spaced repetition: cards you miss come back sooner |
 | Practice | Quick 10, one lesson, weak areas, or a timed 50-question recall exam |
 | Graded events | The five assessments: short answer, essay, graphics and overlays, COA sketch, and plans, orders and attachments |
-| Labs | 99 graphics, 45 unit symbols and 30 equipment, installation and activity symbols; symbol builder, orders, MDMP products, process order, risk matrix, planning timeline, decision matrix |
+| Labs | 108 graphics, 45 unit symbols and 30 equipment, installation and activity symbols; symbol builder, orders, MDMP products, process order, risk matrix, planning timeline, decision matrix |
 | Library | What changed in doctrine, publications and editions, where sources disagree, cheat sheet, glossary, sources |
 
 Progress stays in each reader's browser. Setup has a backup file for moving it to another device.

@@ -7,7 +7,7 @@ import { ai, grade, gradeText, aiError, hideAI } from './ai.js';
 export const run = { quiz: null, cards: null, timers: {} };   // plain data, so an app update can restore it
 
 // ---- questions of every type resolve to one shape
-const KIND = { line: ['boundary', 'pl', 'feba', 'flot', 'loc', 'ld', 'loa', 'fcl', 'pld', 'fscl', 'cfl', 'rfl', 'msr', 'bhl'], area: ['aa', 'obj', 'bp', 'sp', 'ea', 'nai', 'tai', 'atkpos', 'obelt', 'nfa', 'rfa', 'ffa'], arrow: ['axm', 'axs', 'axa', 'doam', 'doas', 'ctratk'], point: ['ckpt', 'contact', 'coord', 'dp', 'pp', 'trp'], post: ['op', 'recop', 'foop', 'cbrnop', 'cop'], obst: ['oblock', 'odisrupt', 'ofix', 'oturn', 'minefld', 'apmine', 'atmine', 'unmine', 'abatis', 'rblock', 'atdu', 'atdc', 'atdm', 'wuns', 'wsf', 'wdf', 'wsc', 'wdc', 'wtc'] };
+const KIND = { line: ['boundary', 'pl', 'feba', 'flot', 'loc', 'ld', 'loa', 'fcl', 'pld', 'fscl', 'cfl', 'rfl', 'msr', 'bhl', 'infil'], area: ['aa', 'obj', 'bp', 'sp', 'ea', 'nai', 'tai', 'atkpos', 'obelt', 'nfa', 'rfa', 'ffa'], arrow: ['axm', 'axs', 'axa', 'doam', 'doas', 'ctratk'], point: ['ckpt', 'contact', 'coord', 'dp', 'pp', 'trp'], post: ['op', 'recop', 'foop', 'cbrnop', 'cop'], obst: ['oblock', 'odisrupt', 'ofix', 'oturn', 'minefld', 'apmine', 'atmine', 'unmine', 'abatis', 'rblock', 'atdu', 'atdc', 'atdm', 'wuns', 'wsf', 'wdf', 'wsc', 'wdc', 'wtc'] };
 export const kindOf = k => Object.keys(KIND).find(x => KIND[x].includes(k)) || 'task';
 const peers = k => DB.drills.graphics.map(g => g[0]).filter(x => x !== k && kindOf(x) === kindOf(k) && DB.gName[x] !== DB.gName[k]);
 // Longest draft, in characters. The saved record holds every draft at once and must stay under 256 KiB.

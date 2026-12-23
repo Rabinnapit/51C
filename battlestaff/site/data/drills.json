@@ -438,13 +438,15 @@
    "wgm",
    "Put the war-game steps in order",
    [
+    "Issue guidance",
     "Gather the tools",
     "List all friendly forces",
     "List assumptions",
     "List critical events and decision points",
     "Select the method",
     "Select the recording technique",
-    "War-game and assess the results"
+    "War-game and assess the results",
+    "Conduct a war-game briefing (optional)"
    ]
   ],
   [
@@ -464,10 +466,10 @@
    "Put the RDSP steps in order",
    [
     "Compare the current situation to the order",
-    "Determine the type of decision required",
+    "Determine that a decision, and what type, is required",
     "Develop a course of action",
     "Refine and validate the course of action",
-    "Implement"
+    "Issue and implement the order"
    ]
   ],
   [
@@ -562,14 +564,14 @@
   [
    "q_carev",
    "car",
-   "Put one CAR event in order",
+   "Put the rehearsal steps in order",
    [
-    "Enemy forces are set",
-    "Friendly forces are set",
-    "The enemy moves",
-    "The commander checks the decision point",
-    "Units state their end posture",
-    "Reset for the next event"
+    "Enemy forces deploy",
+    "Friendly forces deploy",
+    "Action starts and the enemy moves",
+    "The commander decides at a decision point",
+    "The phase reaches its end state",
+    "Reset for the next branch"
    ]
   ],
   [
@@ -593,6 +595,34 @@
     "The state uses its own agencies and National Guard",
     "Other states help under mutual aid agreements",
     "The governor asks for federal help"
+   ]
+  ],
+  [
+   "q_reht",
+   "car",
+   "Order the rehearsal techniques, least to most resources",
+   [
+    "Network",
+    "Map",
+    "Sketch map",
+    "Digital terrain model",
+    "Terrain model",
+    "Key leader",
+    "Full dress"
+   ]
+  ],
+  [
+   "q_aps",
+   "pln",
+   "Put the Army problem solving steps in order",
+   [
+    "Gather information",
+    "Identify the problem",
+    "Develop criteria",
+    "Generate possible solutions",
+    "Analyze the solutions",
+    "Compare the solutions",
+    "Make and implement the decision"
    ]
   ]
  ],
@@ -1091,6 +1121,51 @@
    "wtc",
    "Triple-strand concertina",
    "Loops between two lines"
+  ],
+  [
+   "control",
+   "Control",
+   "Two arrows forming a circle, letter C"
+  ],
+  [
+   "exfil",
+   "Exfiltrate",
+   "Winding arrow leaving, letters EX"
+  ],
+  [
+   "demo",
+   "Demonstration",
+   "Hook with DEM: a show of force without contact"
+  ],
+  [
+   "feint",
+   "Feint",
+   "Dashed chevron that goes ahead of an attack arrow: contact made to mislead"
+  ],
+  [
+   "wdp",
+   "Withdraw under pressure",
+   "Hooked arrow, letters WP"
+  ],
+  [
+   "polf",
+   "Forward passage of lines",
+   "C-shaped hook and an arrow forward, P(F)"
+  ],
+  [
+   "polr",
+   "Rearward passage of lines",
+   "Hook and an arrow back, P(R)"
+  ],
+  [
+   "infil",
+   "Infiltration lane",
+   "Two near-parallel lines with a name between them"
+  ],
+  [
+   "cordon",
+   "Cordon and search",
+   "Two arcs with inward triangles, one arrowhead, C/S"
   ]
  ],
  "builds": [
@@ -1325,7 +1400,7 @@
    "Initial commander's intent",
    1,
    "o",
-   "The commander issues it after the mission analysis briefing"
+   "A short statement of purpose, key tasks and end state that guides COA development"
   ],
   [
    "x7",

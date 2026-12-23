@@ -99,6 +99,11 @@
    "After action reviews in FM 7-0 only",
    "TC 7-0.1, After Action Reviews (Feb 2025), with new circulars on training meetings, planning an event, and evaluation outlines",
    "Army Publishing Directorate"
+  ],
+  [
+   "Eight principles of sustainment",
+   "Nine. Synchronization was added.",
+   "ADP 4-0 and FM 4-0 (2026)"
   ]
  ],
  "checked": "23 December 2026",
@@ -1032,7 +1037,7 @@
   [
    "ADP 4-0",
    "Sustainment",
-   "18 Aug 2026, with Change 1",
+   "Mar 2026, with Change 1 Aug 2026",
    1,
    "New edition."
   ],
@@ -1100,6 +1105,13 @@
    "Principles of training."
   ],
   [
+   "AR 5-13",
+   "Army Munitions Requirements, Prioritization, and Authorizations Management Policy",
+   "31 Mar 2021",
+   0,
+   "Ammunition forecasting and the lockout window."
+  ],
+  [
    "TC 7-0.1",
    "After Action Reviews",
    "13 Feb 2025",
@@ -1140,6 +1152,13 @@
    "31 Jul 2019, with Change 2",
    1,
    "Leadership, and the three stages of a team."
+  ],
+  [
+   "TC 7-100.2",
+   "Opposing Force Tactics",
+   "9 Dec 2011",
+   0,
+   "The enemy's zones. Off the Army's current list; use it where your course asks."
   ],
   [
    "TC 7-100.4",
@@ -1221,9 +1240,30 @@
   [
    "JP 3-16",
    "Multinational Operations",
-   "Date not checked",
+   "1 Mar 2019, validated Feb 2021",
    0,
    "Alliances, coalitions and the six tenets."
+  ],
+  [
+   "JP 3-14",
+   "Space Operations",
+   "10 Apr 2018, with Change 1",
+   0,
+   "Replaced in August 2023 by Joint Space Operations. Used here only for the basic orbits."
+  ],
+  [
+   "TP 525-3-1",
+   "The U.S. Army in Multi-Domain Operations 2028",
+   "Dec 2018",
+   0,
+   "The 2018 concept behind multidomain operations. FM 3-0 is the doctrine now."
+  ],
+  [
+   "TP 525-92",
+   "The Operational Environment and the Changing Character of Warfare",
+   "Oct 2019",
+   0,
+   "Background only. TRADOC replaced it in 2024 with The Operational Environment 2024-2034: Large-Scale Combat Operations."
   ]
  ],
  "sources": [
@@ -1266,6 +1306,11 @@
    "18 U.S.C. 1385, Posse Comitatus Act (Cornell Law School)",
    "https://www.law.cornell.edu/uscode/text/18/1385",
    "The act as amended in December 2021"
+  ],
+  [
+   "The Lorraine Campaign, H. M. Cole, U.S. Army",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-Lorraine/index.html",
+   "Official history behind the Moselle writing task."
   ]
  ]
 }

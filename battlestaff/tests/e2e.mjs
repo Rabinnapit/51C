@@ -1,6 +1,7 @@
 // End-to-end tests in a real browser. Once: npm i --no-save playwright axe-core && npx playwright install chromium
 // Then: node battlestaff/tests/e2e.mjs [words from a test name]     PW and AXE can point at copies installed elsewhere.
 // ENGINE=webkit runs the same tests in the engine iPhones use (npx playwright install webkit).
+import zlib from 'zlib';
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { createRequire } from 'module';
 const here = path.dirname(fileURLToPath(import.meta.url)), site = path.join(here, '../site'); const require = createRequire(process.env.PW || import.meta.url); const ENGINE = process.env.ENGINE || 'chromium', engine = require('playwright')[ENGINE];
 const AXE = fs.readFileSync(process.env.AXE || require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -158,6 +159,6 @@ await test('text is never below 13px', async open => { const p = await open(); c
 await test('focus moves to the new page heading', async open => { const p = await open(); await p.click('#tabs [data-nav=learn]'); await p.waitForTimeout(60); eq(await p.evaluate(() => document.activeElement.tagName + document.activeElement.textContent), 'H1Learn'); });
 
 console.log('Speed');
-await test('opens quickly on a phone', async open => { const p = await open({ noload: true }); const t = Date.now(); await p.load(); const ms = Date.now() - t; const kb = fs.readdirSync(path.join(site, 'data')).reduce((a, f) => a + fs.statSync(path.join(site, 'data', f)).size, 0) / 1024; yes(ms < 3000, ms + ' ms'); yes(kb < 600, kb + ' KB of data'); yes(!(await p.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('milsymbol')))), 'symbol library loads only when needed'); console.log(`        ready in ${ms} ms, ${Math.round(kb)} KB of study data`); });
+await test('opens quickly on a phone', async open => { const p = await open({ noload: true }); const t = Date.now(); await p.load(); const ms = Date.now() - t; const files = fs.readdirSync(path.join(site, 'data')).map(f => fs.readFileSync(path.join(site, 'data', f))), kb = files.reduce((a, b) => a + b.length, 0) / 1024, sent = files.reduce((a, b) => a + zlib.gzipSync(b).length, 0) / 1024; yes(ms < 3000, ms + ' ms'); yes(sent < 200, sent + ' KB sent'); yes(kb < 800, kb + ' KB of data'); yes(!(await p.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('milsymbol')))), 'symbol library loads only when needed'); console.log(`        ready in ${ms} ms, ${Math.round(kb)} KB of study data, about ${Math.round(sent)} KB compressed`); });
 
 await browser.close(); srv.close(); console.log(`\n${pass} passed, ${bad.length} failed, ${((Date.now() - t00) / 1000).toFixed(0)}s`); if (bad.length) console.log('Failed: ' + bad.join('; ')); process.exit(bad.length ? 1 : 0);

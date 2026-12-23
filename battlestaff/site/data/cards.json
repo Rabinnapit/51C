@@ -135,7 +135,7 @@
   "id": "c_tac6",
   "l": "tac",
   "f": "Characteristics of the defense",
-  "b": "Disruption, flexibility, maneuver, mass and concentration, operations in depth, preparation, security"
+  "b": "Disruption, flexibility, maneuver, mass and concentration, depth, preparation, security"
  },
  {
   "id": "c_tac7",
@@ -183,7 +183,7 @@
   "id": "c_tac14",
   "l": "tac",
   "f": "Turn",
-  "b": "Force the enemy from one avenue of approach or mobility corridor to another"
+  "b": "Force the enemy from one avenue of approach or movement corridor to another"
  },
  {
   "id": "c_tac15",
@@ -537,7 +537,7 @@
   "id": "c_pln9",
   "l": "pln",
   "f": "Typical split of the headquarters' planning time",
-  "b": "A common rule of thumb: mission analysis 30%, COA development 20%, analysis, comparison and decision 30%, orders production 20%"
+  "b": "FM 5-0 (2022) table: mission analysis 30%, COA development 20%, analysis, comparison and decision 30%, orders 20%. Its text gives receipt 5% and analysis through decision 25%."
  },
  {
   "id": "c_ipe1",
@@ -639,7 +639,7 @@
   "id": "c_man8",
   "l": "man",
   "f": "Mission analysis brief: core content",
-  "b": "Higher's mission and intent (two up), IPOE, tasks, facts, assumptions, constraints, forces and shortfalls, risk, CCIR and EEFI, timeline, proposed problem and mission statements"
+  "b": "Mission and intent one and two levels up, IPOE, tasks, facts, assumptions, constraints, forces and shortfalls, risk, CCIR and EEFI, collection plan, timeline, proposed problem and mission statements and evaluation criteria"
  },
  {
   "id": "c_coa1",
@@ -692,8 +692,8 @@
  {
   "id": "c_wgm3",
   "l": "wgm",
-  "f": "Eight war-game steps",
-  "b": "Gather tools; list friendly forces; list assumptions; list critical events and decision points; select method; select recording technique; war-game and assess; brief (optional)"
+  "f": "Nine war-game steps (FM 5-0, 2022)",
+  "b": "Issue guidance; gather tools; list friendly forces; list assumptions; list critical events and decision points; select method; select recording technique; war-game and assess; brief (optional)"
  },
  {
   "id": "c_wgm4",
@@ -831,7 +831,7 @@
   "id": "c_exe1",
   "l": "exe",
   "f": "Five steps of RDSP",
-  "b": "Compare the situation to the order; determine the type of decision; develop a COA; refine and validate; implement"
+  "b": "Compare the situation to the order; determine that a decision, and what type, is required; develop a COA; refine and validate; issue and implement the order"
  },
  {
   "id": "c_exe2",
@@ -1124,8 +1124,8 @@
  {
   "id": "c_car5",
   "l": "car",
-  "f": "How one CAR event runs",
-  "b": "Enemy set, friendly set, enemy moves, decision point, end state, reset"
+  "f": "Six rehearsal steps",
+  "b": "Deploy enemy forces, deploy friendly forces, initiate action, reach decision points, achieve end state, reset"
  },
  {
   "id": "c_man9",
@@ -1306,5 +1306,107 @@
   "l": "stb",
   "f": "Homeland defense and DSCA",
   "b": "Homeland defense: protects the country from outside threats, led by the Defense Department. DSCA: helps civil authorities, who stay in charge."
+ },
+ {
+  "id": "c_car6",
+  "l": "car",
+  "f": "Seven rehearsal techniques, least to most resources",
+  "b": "Network, map, sketch map, digital terrain model, terrain model, key leader, full dress"
+ },
+ {
+  "id": "c_pln10",
+  "l": "pln",
+  "f": "Army problem solving: seven steps",
+  "b": "Gather information; identify the problem; develop criteria; generate solutions; analyze; compare; make and implement the decision"
+ },
+ {
+  "id": "c_pln11",
+  "l": "pln",
+  "f": "Key components of a plan",
+  "b": "Mission statement, commander's intent, concept of operations"
+ },
+ {
+  "id": "c_prc11",
+  "l": "prc",
+  "f": "Three principles of the operations process",
+  "b": "Drive it; build and maintain situational understanding; apply critical and creative thinking"
+ },
+ {
+  "id": "c_prc12",
+  "l": "prc",
+  "f": "Five functions of preparation",
+  "b": "Improve situational understanding; common understanding of the plan; train on critical tasks; task-organize and integrate; position forces and resources"
+ },
+ {
+  "id": "c_exe6",
+  "l": "exe",
+  "f": "Three forms of adjustment",
+  "b": "Reallocate resources (simplest); change the concept of operations; change the mission (last resort)"
+ },
+ {
+  "id": "c_ops15",
+  "l": "ops",
+  "f": "Culminating point",
+  "b": "Where a force can no longer continue its form of operations; the limit of operational reach"
+ },
+ {
+  "id": "c_stf9",
+  "l": "stf",
+  "f": "Four functions of liaison",
+  "b": "Monitor operations; coordinate among staffs; advise on capabilities; help pass information"
+ },
+ {
+  "id": "c_stf10",
+  "l": "stf",
+  "f": "PACE plan",
+  "b": "Primary, alternate, contingency, emergency. The alternate must not fail along with the primary."
+ },
+ {
+  "id": "c_utm7",
+  "l": "utm",
+  "f": "Ammunition forecast lockout, CONUS",
+  "b": "90 days: the current month plus the next two. Inside it, reductions only."
+ },
+ {
+  "id": "c_oen6",
+  "l": "oen",
+  "f": "Mirror imaging",
+  "b": "Assuming others see events the way you do"
+ },
+ {
+  "id": "c_oen7",
+  "l": "oen",
+  "f": "Green cell",
+  "b": "An ad hoc group that gives the population's point of view"
+ },
+ {
+  "id": "c_joi8",
+  "l": "joi",
+  "f": "Three multinational command structures",
+  "b": "Integrated, lead nation, parallel"
+ },
+ {
+  "id": "c_spc4",
+  "l": "spc",
+  "f": "LEO, MEO, GEO, HEO",
+  "b": "Low: close, short passes. Medium: GPS. Geosynchronous: keeps pace with the Earth. Highly elliptical: long dwell at high latitudes."
+ },
+ {
+  "id": "c_coa7",
+  "l": "coa",
+  "f": "Opposing force zones (TC 7-100.2)",
+  "b": "Disruption, battle, support, divided by the battle line and the support line"
+ },
+ {
+  "id": "c_bct4",
+  "l": "bct",
+  "f": "Infantry BCT cannons (FM 3-96)",
+  "b": "Two batteries of 105 mm and one of 155 mm, towed"
+ },
+ {
+  "id": "c_sus6",
+  "l": "sus",
+  "f": "Nine principles of sustainment",
+  "b": "Integration, anticipation, responsiveness, simplicity, economy, survivability, continuity, improvisation, synchronization"
  }
 ]

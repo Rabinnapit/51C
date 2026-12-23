@@ -151,7 +151,7 @@
    "Realistic example",
    "Notes change is issued by FRAGORD"
   ],
-  "m": "MDMP is a deliberate process that develops and compares COAs to find the best solution. RDSP is used in execution to find a timely and effective solution inside the current intent, mission and concept of operations. Its steps are: compare the current situation to the order, determine the type of decision required, develop a COA, refine and validate the COA, and implement. For example, scouts report that the enemy reserve is moving two hours early. The current operations cell sees the variance, recognizes that it threatens the main effort, recommends shifting attack aviation and the reserve company, checks the change with fires and sustainment, and issues a FRAGORD. There is no time to restart MDMP."
+  "m": "MDMP is a deliberate process that develops and compares COAs to find the best solution. RDSP is used in execution to find a timely and effective solution inside the current intent, mission and concept of operations. Its steps are: compare the current situation to the order, determine that a decision, and what type, is required, develop a COA, refine and validate the COA, and issue and implement the order. For example, scouts report that the enemy reserve is moving two hours early. The current operations cell sees the variance, recognizes that it threatens the main effort, recommends shifting attack aviation and the reserve company, checks the change with fires and sustainment, and issues a FRAGORD. There is no time to restart MDMP."
  },
  {
   "id": "w_xwalk",
@@ -390,6 +390,22 @@
    "One battalion example of each"
   ],
   "m": "Both missions put Soldiers beside civilians who need help, but almost everything around the mission changes. A stability operation happens outside the United States. The force supports the host nation, or a transitional authority if there is no government, until legitimate civil authorities take control. Rules of engagement govern the use of force. Defense support of civil authorities happens at home. It starts with a request, civil authorities stay in charge, and orders still come through the military chain. Rules for the use of force apply, and they hold Soldiers to the least force that will work. The Posse Comitatus Act also keeps federal troops out of civil law enforcement unless the Constitution or Congress allows it. Overseas, a battalion that takes a town might guard a clinic and escort water trucks until aid groups arrive. At home, the same battalion might clear debris and deliver water where the county asks, record every cost, and leave when the county can carry on alone."
+ },
+ {
+  "id": "w_moselle",
+  "ev": "sar",
+  "l": "ops",
+  "t": "Culmination at the Moselle, 1944",
+  "mins": 10,
+  "p": "History case. In September 1944 fuel ran short and the US XX Corps waited five days before it could push on to the Moselle. On 3 September its G-2 still saw every sign of enemy withdrawal. At Dornot on 8 September the crossing started late, with assault boats slow to arrive, confused command on a crowded road, no surprise left and enemy fire from both banks. The small bridgehead had no room to grow and was pulled back. Near Arnaville the crossing went in at about 0200 on 10 September, caught the enemy by surprise, used smoke and had air, artillery and tank destroyer support, and engineers began a bridge that night. Explain the pause with operational reach and culmination, compare the two crossings, and give two lessons for a battalion staff.",
+  "r": [
+   "Ties the pause to operational reach: the corps could not go on with the fuel it had",
+   "Notes that the estimate of withdrawal was soon out of date while the enemy reinforced",
+   "Dornot: late start, confused command, lost surprise, fire from both banks, no room in the bridgehead",
+   "Arnaville: surprise, smoke, air and fire support, and an engineer bridge",
+   "Two staff lessons, such as forecasting fuel, settling who commands a crossing or updating the enemy estimate"
+  ],
+  "m": "The fuel shortage cut the corps' operational reach. It could not continue the pursuit on the supply it had, so the drive stalled while the enemy reinforced around Metz. The view on 3 September that the enemy was withdrawing was soon out of date, which is why running estimates must keep changing. At Dornot the attack started late on a crowded road with confused command, surprise was gone and the enemy fired from both banks, so the small bridgehead could not grow and was withdrawn. At Arnaville the crossing went in before dawn while the enemy's attention was on Dornot, so it achieved surprise. Smoke, artillery, tank destroyers and air support protected the site, and engineers started a bridge that night. Two lessons: forecast fuel before it limits the plan, and settle command, crossing means and fire support before committing to a crossing."
  },
  {
   "id": "e_mc",

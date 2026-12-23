@@ -62,7 +62,8 @@
   ],
   "refs": [
    "ADP 3-0 (Mar 2025)",
-   "FM 3-0 (Mar 2025)"
+   "FM 3-0 (Mar 2025)",
+   "ADP 5-0 (Jul 2019)"
   ],
   "why": "This is the vocabulary graders expect in essays. The March 2025 editions changed some of it.",
   "points": [
@@ -101,6 +102,14 @@
    [
     "Operational framework",
     "Assigned areas; deep, close and rear operations; main effort, supporting effort, reserve."
+   ],
+   [
+    "Elements of operational art",
+    "Planning tools: end state and conditions, centers of gravity, decisive points, lines of operations and of effort, tempo, phasing and transitions, operational reach, culmination, basing and risk."
+   ],
+   [
+    "Culminating point",
+    "The limit of operational reach: the force can no longer continue its form of operations, offense or defense."
    ],
    [
     "Mission variables",
@@ -208,7 +217,7 @@
    ],
    [
     "Characteristics of the defense",
-    "Disruption, flexibility, maneuver, mass and concentration, operations in depth, preparation, security."
+    "Disruption, flexibility, maneuver, mass and concentration, depth, preparation, security. ADP 3-90 (2019) words the fifth as operations in depth."
    ],
    [
     "Security operations",
@@ -724,7 +733,7 @@
    ],
    [
     "Combined arms battalion",
-    "The ABCT's maneuver battalion. It mixes tank companies and mechanized infantry companies."
+    "The ABCT's maneuver battalion, mixing tank and mechanized infantry companies. In FM 3-96 (2021) two have two armor companies and one mechanized, and the third has the reverse."
    ],
    [
     "Cavalry squadron",
@@ -768,9 +777,9 @@
     ],
     [
      "Cannons",
-     "105 mm and 155 mm towed",
-     "155 mm towed",
-     "155 mm self-propelled"
+     "Two 105 mm batteries and one 155 mm, towed",
+     "Three 155 mm batteries, towed",
+     "Three 155 mm batteries, self-propelled"
     ],
     [
      "Best at",
@@ -851,6 +860,10 @@
    [
     "Alliance or coalition",
     "An alliance is a formal, long-term agreement, such as NATO or the one between the United States and the Republic of Korea. A coalition forms for one common action."
+   ],
+   [
+    "Multinational command structures",
+    "Integrated: a named commander with a staff from several nations. Lead nation: all forces come under one nation, whose command and staff dominate, while the others keep their units intact. Parallel: no single commander, so avoid it if you can."
    ],
    [
     "Six multinational tenets",
@@ -1179,6 +1192,18 @@
     "Directs, coordinates and synchronizes the staff. Runs the MDMP timeline and the war game."
    ],
    [
+    "Effective staff member",
+    "Competent, brings clarity, takes initiative, thinks critically and creatively, is adaptive, flexible, disciplined and self-confident, and plays on the team."
+   ],
+   [
+    "Common staff duties",
+    "Thirteen: manage information, keep running estimates, analyze problems, do IPB, develop information requirements, advise, recommend, write plans and orders, supervise, manage risk, assess, inspect and assist, and do staff administration."
+   ],
+   [
+    "Liaison functions",
+    "Monitor operations, coordinate among staffs, advise on capabilities, and help pass information."
+   ],
+   [
     "Running estimate",
     "A staff section's continuous assessment: is the current operation on track with the commander's intent, and are future operations supportable?"
    ],
@@ -1201,6 +1226,10 @@
    [
     "Battle rhythm",
     "A deliberate cycle of command, staff and unit activities that synchronizes current and future operations."
+   ],
+   [
+    "PACE plan",
+    "Primary, alternate, contingency, emergency. The alternate must not fail for the same reason as the primary. Build plans around movement and maneuver, intelligence, fires and sustainment. They go in Annex H."
    ],
    [
     "Your lane as the NCO",
@@ -1276,12 +1305,24 @@
     "Plan, prepare, execute, and continuously assess. The commander drives it."
    ],
    [
+    "Principles of the operations process",
+    "Drive the process, build and maintain situational understanding, and apply critical and creative thinking."
+   ],
+   [
     "Five integrating processes",
     "IPOE, information collection, targeting, risk management, knowledge management."
    ],
    [
     "Continuing activities",
     "Liaison, information collection, security operations, protection, terrain management, airspace control."
+   ],
+   [
+    "Preparation functions",
+    "Improve situational understanding, build a common understanding of the plan, train on critical tasks, task-organize and integrate the force, and position forces and resources."
+   ],
+   [
+    "Preparation activities",
+    "Liaison, information collection, security operations, troop movement, task organization, new units and Soldiers, training, pre-operations checks, sustainment and network preparation, terrain, confirmation briefs, rehearsals, the plans-to-operations transition, plan changes and supervision."
    ],
    [
     "CCIR",
@@ -1293,7 +1334,7 @@
    ],
    [
     "Information collection",
-    "Plan requirements and assess collection, task and direct collection, execute collection. The S-3 tasks; the S-2 leads requirements."
+    "Collection management, task and direct collection, execute collection. Collection management plans requirements and assesses collection. The S-3 tasks; the S-2 leads requirements."
    ],
    [
     "Targeting (D3A)",
@@ -1428,7 +1469,8 @@
   ],
   "refs": [
    "FM 3-14 (Feb 2026)",
-   "FM 3-0 (Mar 2025)"
+   "FM 3-0 (Mar 2025)",
+   "JP 3-14 (Apr 2018, C1 Oct 2020)"
   ],
   "why": "A battalion uses space all day without noticing. Good planners know what they lose when it is jammed, and put the backup in the order.",
   "points": [
@@ -1439,6 +1481,10 @@
    [
     "PNT",
     "Position, navigation and timing. GPS tells you where you are. Its timing also keeps radios, networks and fires in step."
+   ],
+   [
+    "Orbits",
+    "Low Earth orbit: close, sharp images, short passes. Medium: GPS and some communications. Geosynchronous: keeps pace with the Earth, used for communications, weather and missile warning. Highly elliptical: lingers over high latitudes."
    ],
    [
     "D3SOE",
@@ -1590,15 +1636,23 @@
    ],
    [
     "Culture",
-    "The shared beliefs, values and habits a group uses to deal with the world. People learn it, share it, and change it over time."
+    "A web of meaning a group shares. It shapes how people see events, its parts connect, it is learned and shared, and people create it, so it can change."
+   ],
+   [
+    "Mirror imaging",
+    "Assuming others see events the way you do. Counter it by taking their point of view. FM 3-24 points to patterns to read: environment, economy, social structure, political behavior and beliefs."
    ],
    [
     "Read a culture",
     "Ask who people listen to, which groups matter, what they value, how they settle disputes, and which stories they tell about themselves."
    ],
    [
+    "Green cell",
+    "An ad hoc working group that gives the population's point of view, formed at receipt of mission. A cultural adviser can help."
+   ],
+   [
     "Who helps you read it",
-    "Civil affairs, foreign area officers, cultural advisers and interpreters. Check one source against another."
+    "Civil affairs, foreign area officers, cultural advisers and interpreters. Check one source against another. FM 3-24 still lists the Human Terrain System, which ended in 2014."
    ],
    [
     "Country brief",
@@ -1677,6 +1731,10 @@
     "Formation, enrichment, sustainment."
    ],
    [
+    "Army team building",
+    "A continuous process that enables a group to reach its goals and get better at it. Teamwork shows in climate, identity and cohesion."
+   ],
+   [
     "Formation",
     "People learn who is who and what the rules are. Set roles, deadlines and file names on the first day."
    ],
@@ -1745,7 +1803,8 @@
    "FM 7-0 (Jun 2021)",
    "ADP 7-0 (Apr 2024)",
    "TC 7-0.1 to TC 7-0.4 (2025)",
-   "TC 6-0.2 (Jul 2025)"
+   "TC 6-0.2 (Jul 2025)",
+   "AR 5-13 (2021)"
   ],
   "why": "Staff NCOs run training as well as operations. This is how a battalion decides what to train, resources it, and knows whether it worked.",
   "points": [
@@ -1800,6 +1859,10 @@
    [
     "The staff NCO's part",
     "Forecast ammunition, reserve ranges, protect the calendar, and make sure trainers are certified before Soldiers arrive."
+   ],
+   [
+    "Ammunition forecasting",
+    "Forecast what you will use and do not front-load. Inside the lockout window you may lower a forecast but not raise it. In CONUS that is the current month plus the next two; OCONUS windows vary. Unforecasted requests can be refused and cost extra."
    ]
   ],
   "steps": {
@@ -1903,7 +1966,8 @@
   ],
   "refs": [
    "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)",
-   "ADP 5-0 (Jul 2019)"
+   "ADP 5-0 (Jul 2019)",
+   "FM 5-0 (May 2022)"
   ],
   "why": "Everything in the biggest module hangs on seven steps, three WARNORDs and one clock.",
   "points": [
@@ -1920,12 +1984,20 @@
     "Used when the problem is unfamiliar. Frame the environment and the problem before detailed planning. It has its own lesson."
    ],
    [
+    "Army problem solving",
+    "For problems outside operations planning: gather information, identify the problem, develop criteria, generate solutions, analyze, compare, then make and implement the decision."
+   ],
+   [
     "Joint planning process",
     "Seven similar steps that start with planning initiation. It has its own lesson, with the two processes side by side."
    ],
    [
     "One-third, two-thirds",
     "Use no more than one third of the time to execution. Give subordinates the rest."
+   ],
+   [
+    "Planning time split",
+    "FM 5-0 (2022) table for the headquarters' third: mission analysis 30%, COA development 20%, analysis through decision 30%, orders 20%. Its text gives receipt 5% and analysis through decision 25%."
    ],
    [
     "Parallel planning",
@@ -1938,6 +2010,10 @@
    [
     "Saving time",
     "More commander involvement, tighter guidance, fewer COAs, parallel and collaborative planning, liaison officers. You shorten steps; you do not skip them."
+   ],
+   [
+    "Key parts of a plan",
+    "The mission statement, the commander's intent and the concept of operations."
    ]
   ],
   "table": {
@@ -2208,7 +2284,8 @@
    "poa"
   ],
   "refs": [
-   "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)"
+   "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)",
+   "FM 5-0 (May 2022), for the step order"
   ],
   "why": "Weak mission analysis produces weak COAs. This step gives you the mission statement you will be graded on.",
   "steps": {
@@ -2226,10 +2303,10 @@
     "Update the plan for using available time",
     "Develop a proposed problem statement",
     "Develop a proposed mission statement",
-    "Present the mission analysis briefing",
     "Develop and issue the initial commander's intent",
-    "Develop and issue initial planning guidance",
+    "Present the mission analysis briefing",
     "Develop COA evaluation criteria",
+    "Develop and issue initial planning guidance",
     "Issue WARNORD 2"
    ]
   },
@@ -2265,6 +2342,10 @@
    [
     "Evaluation criteria",
     "Set before COA analysis so nobody tilts the comparison. Define each, give a benchmark and a weight."
+   ],
+   [
+    "Order of the last steps",
+    "FM 5-0 (May 2022) puts the initial intent before the briefing. The commander may issue intent and guidance during the briefing or soon after. Older study sets show the briefing first."
    ]
   ],
   "traps": [
@@ -2286,7 +2367,8 @@
    "go"
   ],
   "refs": [
-   "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)"
+   "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)",
+   "TC 7-100.2 (Dec 2011)"
   ],
   "why": "The COA sketch is its own graded event. The FM tells you what belongs on it, so learn that list.",
   "steps": {
@@ -2306,6 +2388,14 @@
    [
     "Screening criteria: FASDC",
     "Feasible, acceptable, suitable, distinguishable, complete. Every COA must pass all five."
+   ],
+   [
+    "Opposing force zones",
+    "TC 7-100.2 divides the enemy's area into disruption, battle and support zones, sometimes with attack and kill zones. The battle line separates battle from disruption; the support line separates support from battle."
+   ],
+   [
+    "Disruption zone",
+    "Where the enemy attacks your engineers, strips your reconnaissance, makes you deploy early and deceives you. The close fight comes in the battle zone. Battalions and below usually have no disruption zone of their own."
    ],
    [
     "Feasible",
@@ -2399,12 +2489,14 @@
    "coa"
   ],
   "refs": [
-   "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)"
+   "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)",
+   "FM 5-0 (May 2022), for the nine steps"
   ],
   "why": "This is where the staff earns its keep. The outputs become the decision support products and the synchronization matrix.",
   "steps": {
-   "cap": "Eight war-game steps",
+   "cap": "Nine war-game steps",
    "items": [
+    "Issue guidance",
     "Gather the tools",
     "List all friendly forces",
     "List assumptions",
@@ -2419,6 +2511,10 @@
    [
     "Cycle",
     "Action, reaction, counteraction. The side with the initiative goes first."
+   ],
+   [
+    "Issue guidance",
+    "Before the game, say who takes part and by what technique, how many COAs, the objective, the method, how results are recorded and the period covered."
    ],
    [
     "Belt",
@@ -2783,7 +2879,7 @@
    ],
    [
     "Techniques",
-    "From full dress (most detail, most resources) through terrain model down to sketch map and map (least time and space)."
+    "Seven, from least to most time and resources: network, map, sketch map, digital terrain model, terrain model, key leader, full dress. Operations security risk grows with them."
    ],
    [
     "Script",
@@ -2791,7 +2887,7 @@
    ],
    [
     "Recorder",
-    "Captures coordination made and unresolved issues, then restates them at the end. Changes go out in a FRAGORD."
+    "Captures the coordination made and the changes. At the end, restates them and estimates how long the written FRAGORD will take."
    ]
   ],
   "steps": {
@@ -2813,35 +2909,35 @@
   "graded": "Culminating event. Rehearse out loud with the seven-line pattern above.",
   "short": "Rehearsals",
   "table": {
-   "cap": "How one event runs",
+   "cap": "The six rehearsal steps (FM 6-0)",
    "head": [
     "Step",
     "Who does what"
    ],
    "rows": [
     [
-     "1 Enemy set",
-     "The S-2 places enemy forces and says what they are doing"
+     "1 Enemy forces deploy",
+     "The S-2 places the enemy and briefs the most likely course of action"
     ],
     [
-     "2 Friendly set",
-     "Units place themselves and say where they are"
+     "2 Friendly forces deploy",
+     "The S-3, then units, place themselves: task and purpose, task organization, strength"
     ],
     [
-     "3 Enemy moves",
-     "The S-2 plays a thinking enemy: hard, but fair"
+     "3 Action starts",
+     "The director states the first event and the S-2 moves the enemy"
     ],
     [
-     "4 Decision point",
-     "The commander checks the trigger, then keeps going or orders a branch"
+     "4 Decision points",
+     "The commander stays with the plan or takes a branch"
     ],
     [
      "5 End state",
-     "Each unit states its posture and strength"
+     "The phase is complete, such as objective consolidated and casualties evacuated"
     ],
     [
      "6 Reset",
-     "The recorder reads back changes, then the next event begins"
+     "The commander names the next branch; the director resets to its decision point"
     ]
    ]
   }
@@ -2859,17 +2955,18 @@
   "refs": [
    "ADP 5-0 (Jul 2019)",
    "FM 5-0 (Nov 2024)",
-   "FM 6-0 (May 2022)"
+   "FM 6-0 (May 2022)",
+   "FM 5-0 (May 2022), for the RDSP step names"
   ],
   "why": "Plans change on contact. You need to explain how a staff decides fast and how it knows it is winning.",
   "steps": {
    "cap": "Rapid decision-making and synchronization process",
    "items": [
     "Compare the current situation to the order",
-    "Determine the type of decision required",
+    "Determine that a decision, and what type, is required",
     "Develop a course of action",
     "Refine and validate the course of action",
-    "Implement"
+    "Issue and implement the order"
    ]
   },
   "points": [
@@ -2887,7 +2984,7 @@
    ],
    [
     "Adjustment decision",
-    "Changes the plan to answer something unanticipated."
+    "Changes the plan to answer something unanticipated, in one of three ways: reallocate resources (the simplest), change the concept of operations, or change the mission (the last resort)."
    ],
    [
     "Assessment",
@@ -2933,6 +3030,10 @@
    [
     "Four elements",
     "Logistics, financial management, personnel services, health service support."
+   ],
+   [
+    "Nine principles",
+    "Integration, anticipation, responsiveness, simplicity, economy, survivability, continuity, improvisation and synchronization. The 2019 manual listed eight."
    ],
    [
     "MEDEVAC and CASEVAC",

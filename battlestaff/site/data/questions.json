@@ -334,7 +334,7 @@
    "Contain",
    "Neutralize"
   ],
-  "w": "Turn moves the enemy from one avenue of approach or mobility corridor to another.",
+  "w": "Turn moves the enemy from one avenue of approach or movement corridor to another.",
   "r": "FM 3-90 (May 2023)"
  },
  {
@@ -1692,15 +1692,15 @@
  {
   "id": "man13",
   "l": "man",
-  "q": "What does the commander issue after the mission analysis brief?",
+  "q": "During or soon after the mission analysis briefing, what does the commander issue?",
   "o": [
    "Initial intent and planning guidance",
    "The final OPORD",
    "The decision support matrix",
    "The rehearsal script"
   ],
-  "w": "The commander approves the mission and problem statements, then guides COA development.",
-  "r": "FM 5-0 ch. 5"
+  "w": "The commander also approves the mission and problem statements, the collection plan and the CCIR.",
+  "r": "FM 5-0 (May 2022), ch. 5"
  },
  {
   "id": "coa1",
@@ -2453,7 +2453,7 @@
    "Grades each briefer and reports the results",
    "Collects the maps and closes the terrain model"
   ],
-  "w": "That record becomes the change to the order.",
+  "w": "Those go into the written FRAGORD, and the recorder estimates how long writing it will take.",
   "r": "FM 6-0 (May 2022)"
  },
  {
@@ -2476,8 +2476,8 @@
   "o": [
    "Compare the current situation to the order",
    "Develop a course of action",
-   "Determine the type of decision required",
-   "Implement"
+   "Determine that a decision is required",
+   "Issue and implement the order"
   ],
   "w": "You look for variance first.",
   "r": "ADP 5-0; FM 5-0"
@@ -3681,28 +3681,28 @@
  {
   "id": "car9",
   "l": "car",
-  "q": "At each CAR event, who usually speaks first?",
+  "q": "After the rehearsal director states the first event, who normally acts?",
   "o": [
-   "The S-2, playing the enemy",
+   "The S-2, moving the enemy",
    "The main effort commander",
    "The executive officer",
    "The S-4, on supply status"
   ],
-  "w": "The enemy acts, then friendly units answer. That keeps the rehearsal honest.",
-  "r": "FM 6-0"
+  "w": "The S-2 moves the enemy as the situation template shows, then friendly units respond.",
+  "r": "FM 6-0 (May 2022)"
  },
  {
   "id": "car10",
   "l": "car",
-  "q": "The CAR reaches a planned decision point. What happens next?",
+  "q": "The rehearsal reaches a decision point. What does the commander decide?",
   "o": [
-   "The commander checks whether the trigger has been met",
-   "The S-3 writes a new course of action on the spot",
-   "Every unit moves back to its start position",
-   "The S-2 stops playing the enemy for the day"
+   "Whether to stay with the plan or take a branch",
+   "Which company gets a new course of action written",
+   "Whether every unit returns to its start position",
+   "Whether the S-2 should stop playing the enemy"
   ],
-  "w": "The rehearsal tests the decision: what the commander needs to see, and what happens after.",
-  "r": "FM 6-0"
+  "w": "If the commander takes a branch, they say why, and the rehearsal runs that branch to its end.",
+  "r": "FM 6-0 (May 2022)"
  },
  {
   "id": "oen8",
@@ -4041,5 +4041,317 @@
   ],
   "w": "The President and the governor agree to it. The two forces still get separate missions. In parallel command, each chain keeps its own commander.",
   "r": "ADP 3-28 (Jul 2019)"
+ },
+ {
+  "id": "wgm14",
+  "l": "wgm",
+  "q": "Under FM 5-0 (2022), what is the first war-game step?",
+  "o": [
+   "Issue guidance",
+   "Gather the tools",
+   "List all friendly forces",
+   "Select the method"
+  ],
+  "w": "Guidance comes first: technique, participants, number of COAs and how to record. Then gather the tools.",
+  "r": "FM 5-0 (May 2022)"
+ },
+ {
+  "id": "car11",
+  "l": "car",
+  "q": "What does the commander do at the reset step of a rehearsal?",
+  "o": [
+   "Names the next branch to rehearse",
+   "Grades each briefer on the last event",
+   "Signs the FRAGORD before anyone leaves",
+   "Releases subordinates to issue new orders"
+  ],
+  "w": "The director then resets to the decision point where that branch begins and states the criteria for it.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "car12",
+  "l": "car",
+  "q": "Which rehearsal technique takes the least time and resources?",
+  "o": [
+   "Network",
+   "Key leader",
+   "Sketch map",
+   "Terrain model"
+  ],
+  "w": "FM 6-0 lists seven, from least to most: network, map, sketch map, digital terrain model, terrain model, key leader, full dress.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "pln13",
+  "l": "pln",
+  "q": "In FM 5-0's example timeline, what share of the headquarters' planning time goes to mission analysis?",
+  "o": [
+   "30 percent",
+   "10 percent",
+   "20 percent",
+   "50 percent"
+  ],
+  "w": "Everything later rests on it. COA development gets 20 percent and orders 20 percent.",
+  "r": "FM 5-0 (May 2022)"
+ },
+ {
+  "id": "pln14",
+  "l": "pln",
+  "q": "The motor pool keeps failing inspections and no operation is involved. Which method fits?",
+  "o": [
+   "Army problem solving",
+   "The military decision-making process",
+   "Troop leading procedures",
+   "Rapid decision-making and synchronization"
+  ],
+  "w": "It is made for problems outside operations planning: define the problem, set criteria, then test solutions.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "pln15",
+  "l": "pln",
+  "q": "Which three are the key components of a plan?",
+  "o": [
+   "Mission statement, commander's intent and concept of operations",
+   "Situation paragraph, task organization and fire support annex",
+   "Commander's intent, running estimates and synchronization matrix",
+   "Mission statement, evaluation criteria and decision support matrix"
+  ],
+  "w": "The rest of the order supports these three.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "exe10",
+  "l": "exe",
+  "q": "Which adjustment should a commander use only as a last resort?",
+  "o": [
+   "Change the mission",
+   "Reallocate resources",
+   "Change the concept of operations",
+   "Commit a planned branch"
+  ],
+  "w": "Reallocating resources is the simplest. A new mission must still meet the higher commander's intent.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "prc13",
+  "l": "prc",
+  "q": "Which is one of the three principles of the operations process?",
+  "o": [
+   "Drive the operations process",
+   "Mass the effects of all fires",
+   "Keep a reserve in every phase",
+   "Plan from the bottom up"
+  ],
+  "w": "The other two are build and maintain situational understanding, and apply critical and creative thinking.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "prc14",
+  "l": "prc",
+  "q": "Confirmation briefs and the plans-to-operations transition mainly serve which preparation function?",
+  "o": [
+   "A common understanding of the plan",
+   "Positioning forces and resources",
+   "Task-organizing and integrating the force",
+   "Training on critical tasks"
+  ],
+  "w": "Rehearsals help here too. Each preparation activity supports one or more of the five functions.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "ops16",
+  "l": "ops",
+  "q": "A force is out of fuel and can no longer keep attacking. What has it reached?",
+  "o": [
+   "Its culminating point",
+   "Its decisive point",
+   "Its limit of advance",
+   "Its center of gravity"
+  ],
+  "w": "Culmination is the limit of operational reach, for an attacker or a defender.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "ops17",
+  "l": "ops",
+  "q": "Which is an element of operational art?",
+  "o": [
+   "Lines of effort",
+   "Economy of force",
+   "Unity of command",
+   "Mutual trust"
+  ],
+  "w": "Others include end state, centers of gravity, decisive points, tempo, operational reach and risk.",
+  "r": "ADP 5-0 (Jul 2019)"
+ },
+ {
+  "id": "stf13",
+  "l": "stf",
+  "q": "Which is one of the four basic functions of liaison?",
+  "o": [
+   "Monitor operations",
+   "Approve fragmentary orders",
+   "Command attached units",
+   "Rate subordinate leaders"
+  ],
+  "w": "The others are coordinate among staffs, advise on capabilities and help pass information.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "stf14",
+  "l": "stf",
+  "q": "Your primary and alternate means both ride the same data network. What is wrong with the PACE plan?",
+  "o": [
+   "If the primary drops, the alternate may drop with it",
+   "The alternate must always be a runner sent on foot",
+   "Data systems may not appear in any part of a PACE plan",
+   "Only the S-6 may choose the means for each echelon"
+  ],
+  "w": "Redundancy is the point, so pick an alternate that fails for different reasons.",
+  "r": "FM 6-0 (May 2022)"
+ },
+ {
+  "id": "utm13",
+  "l": "utm",
+  "q": "In CONUS, how far ahead is the ammunition forecast locked out?",
+  "o": [
+   "90 days",
+   "30 days",
+   "60 days",
+   "180 days"
+  ],
+  "w": "The current month plus the next two. Inside it you may reduce a forecast but not raise it.",
+  "r": "AR 5-13 (2021)"
+ },
+ {
+  "id": "utm14",
+  "l": "utm",
+  "q": "Inside the ammunition lockout window, what may a unit still do to its forecast?",
+  "o": [
+   "Reduce it",
+   "Raise it",
+   "Double it for a new event",
+   "Move it to any date"
+  ],
+  "w": "Reductions are allowed. Increases are not, and unforecasted requests can be refused.",
+  "r": "AR 5-13 (2021)"
+ },
+ {
+  "id": "oen9",
+  "l": "oen",
+  "q": "A planner expects villagers to see a night raid the way his own Soldiers would. What error is this?",
+  "o": [
+   "Mirror imaging",
+   "Information overload",
+   "Variance",
+   "Culmination"
+  ],
+  "w": "He assumes others see events as he does. Check it against what people there actually value.",
+  "r": "FM 3-24"
+ },
+ {
+  "id": "oen10",
+  "l": "oen",
+  "q": "What is a green cell for?",
+  "o": [
+   "To argue how the population would see the plan",
+   "To play the enemy commander in the war game",
+   "To check orders for format before release",
+   "To manage ammunition and range requests"
+  ],
+  "w": "Form it at receipt of mission so the population's view shapes planning early.",
+  "r": "FM 3-24"
+ },
+ {
+  "id": "joi14",
+  "l": "joi",
+  "q": "Which multinational command structure has no single commander?",
+  "o": [
+   "Parallel",
+   "Integrated",
+   "Lead nation",
+   "Supporting"
+  ],
+  "w": "It is the loosest and hardest to coordinate, so avoid it if you can.",
+  "r": "JP 3-16"
+ },
+ {
+  "id": "joi15",
+  "l": "joi",
+  "q": "In which structure does one nation dominate the staff while the others keep their units intact?",
+  "o": [
+   "Lead nation",
+   "Integrated",
+   "Parallel",
+   "Unified command"
+  ],
+  "w": "An integrated structure has one named commander and a staff from all the nations.",
+  "r": "JP 3-16"
+ },
+ {
+  "id": "spc7",
+  "l": "spc",
+  "q": "GPS satellites fly in which kind of orbit?",
+  "o": [
+   "Medium Earth orbit",
+   "Low Earth orbit",
+   "Geosynchronous orbit",
+   "Highly elliptical orbit"
+  ],
+  "w": "Low orbit suits imagery, geosynchronous suits communications and warning, elliptical covers high latitudes.",
+  "r": "JP 3-14"
+ },
+ {
+  "id": "coa14",
+  "l": "coa",
+  "q": "In the opposing force layout, what separates the battle zone from the disruption zone?",
+  "o": [
+   "The battle line",
+   "The support line",
+   "The line of departure",
+   "The limit of advance"
+  ],
+  "w": "The support line separates the support zone from the battle zone.",
+  "r": "TC 7-100.2"
+ },
+ {
+  "id": "coa15",
+  "l": "coa",
+  "q": "Which is a job of the enemy's disruption zone?",
+  "o": [
+   "Strip your reconnaissance",
+   "Protect the supply base",
+   "Fight the main close battle",
+   "Rest the reserve force"
+  ],
+  "w": "It also attacks engineers, forces early deployment and deceives you about where the enemy is.",
+  "r": "TC 7-100.2"
+ },
+ {
+  "id": "bct7",
+  "l": "bct",
+  "q": "In FM 3-96, what cannons does an infantry BCT's artillery battalion have?",
+  "o": [
+   "Two 105 mm batteries and one 155 mm battery",
+   "Three 155 mm self-propelled batteries",
+   "Three 105 mm batteries and no 155 mm",
+   "Two rocket batteries and one 155 mm battery"
+  ],
+  "w": "Stryker brigades have three towed 155 mm batteries. Armored brigades have three self-propelled.",
+  "r": "FM 3-96 (Jan 2021)"
+ },
+ {
+  "id": "sus9",
+  "l": "sus",
+  "q": "Which principle of sustainment did the 2026 manuals add?",
+  "o": [
+   "Synchronization",
+   "Anticipation",
+   "Improvisation",
+   "Simplicity"
+  ],
+  "w": "The 2019 list had eight. The 2026 editions of ADP 4-0 and FM 4-0 list nine.",
+  "r": "ADP 4-0 and FM 4-0 (2026)"
  }
 ]
