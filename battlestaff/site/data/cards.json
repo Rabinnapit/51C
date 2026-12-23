@@ -1282,5 +1282,29 @@
   "l": "stb",
   "f": "Six phases of a DSCA response",
   "b": "Shape, anticipate, respond, operate, stabilize, transition"
+ },
+ {
+  "id": "c_tac33",
+  "l": "tac",
+  "f": "Purpose of an offensive operation",
+  "b": "Defeat or destroy enemy forces, and gain control of terrain, resources and population centers"
+ },
+ {
+  "id": "c_tac34",
+  "l": "tac",
+  "f": "Purpose of a defensive operation",
+  "b": "Defeat an enemy attack, gain time, and set conditions for the offense or for stability operations"
+ },
+ {
+  "id": "c_stb15",
+  "l": "stb",
+  "f": "Six purposes of DSCA",
+  "b": "Save lives. Restore essential services. Maintain or restore law and order. Protect infrastructure and property. Support or restore local government. Help other agencies succeed."
+ },
+ {
+  "id": "c_stb16",
+  "l": "stb",
+  "f": "Homeland defense and DSCA",
+  "b": "Homeland defense: protects the country from outside threats, led by the Defense Department. DSCA: helps civil authorities, who stay in charge."
  }
 ]
