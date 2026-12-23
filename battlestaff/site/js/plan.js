@@ -12,10 +12,14 @@ const DRILL = {
   'Q:weak': ['Questions from your weak areas', 12, 'know', '#practice'], 'X': ['Recall exam, 50 questions', 45, 'mock', '#practice'], 'K': ['Pack and check paperwork', 20, 'know', '#plan'], 'C': ['Flashcards due', 10, 'know', '#cards'],
 };
 const AFTER = {
-  sym: ['S:gfx', 'S:unit'], pln: ['S:seq'], ops: ['S:gfx', 'O:offense'], tac: ['S:gfx', 'S:build'], coa: ['O:coa', 'W:c_state'], wgm: ['X'], ord: ['S:sort', 'S:annex', 'O:defense'], mcc: ['S:gfx'], stf: ['S:sort'], prc: ['W:e_integ'], rsk: ['W:e_mc'], exe: ['W:e_nco'], car: ['S:gfx', 'S:annex'], sus: ['X'],
+  sym: ['S:gfx', 'S:unit'], pln: ['S:seq'], ops: ['S:gfx', 'O:offense'], tac: ['S:gfx', 'S:build'], coa: ['O:coa', 'W:c_state'], wgm: ['X'], ord: ['S:sort', 'S:annex', 'O:defense'], mcc: ['S:gfx'], stf: ['S:sort'], prc: ['W:e_integ'], rsk: ['W:e_mc'], spc: ['O:coa'], exe: ['W:e_nco'], car: ['S:gfx', 'S:annex'], brf: ['O:offense'], sus: ['X'],
 };
 const SECOND = ['O:offense', 'Q:weak', 'O:coa', 'O:defense', 'S:gfx', 'W:e_ocs', 'X', 'O:offense', 'S:sort', 'Q:weak', 'O:defense', 'S:unit', 'O:coa', 'S:seq', 'X', 'Q:weak'];
-const PRI = k => /^[LQ]:(?!weak)/.test(k) ? 1 : /^O:|^W:o_|^W:w_/.test(k) ? 2 : 3;
+// When time is short, graded writing and drawing outlast the background lessons. A plus sign means the second time.
+const set = s => new Set(s.split(' ')), lessons = s => s.split(' ').map(x => `L:${x} Q:${x}`).join(' ');
+const ALWAYS = set(lessons('grd sym ops tac mcc coa pln man ipe ord') + ' S:gfx S:unit S:sort S:annex O:offense O:coa O:defense W:e_integ W:e_mc W:o_mission W:o_warno W:w_mdo W:w_intent W:w_tasks');
+const MOSTLY = set(lessons('wgm car prc stf rsk oen') + ' S:seq O:offense+ X W:c_state W:o_intent W:o_tasks W:o_frago W:o_taskorg W:w_xwalk W:w_ipoe W:w_wg W:w_c2');
+const tier = k => ALWAYS.has(k) ? 1 : MOSTLY.has(k) ? 2 : /^[LQ]:/.test(k) ? 3 : 4;
 
 export function describe(key) {
   const [a, b] = key.split(':');
@@ -39,8 +43,9 @@ export function plan() {
   }
   list = list.filter(x => !before(x) || /^S:|^X$/.test(x));
   const room = Math.max(10, mins - 10), cap = (n - light) * room, sum = a => a.reduce((s, x) => s + describe(x).m, 0);
-  let total = sum(list);
-  for (const p of [3, 2]) for (let i = list.length - 1; i >= 0 && total > cap * 1.05; i--) if (PRI(list[i]) === p) total -= describe(list.splice(i, 1)[0]).m;
+  let total = sum(list); const nth = {}, rank = list.map(x => { nth[x] = (nth[x] || 0) + 1; return tier(nth[x] > 1 ? x + '+' : x); });
+  for (const p of [4, 3, 2]) for (let i = list.length - 1; i >= 0 && total > cap * 1.05; i--) if (rank[i] === p) { rank.splice(i, 1); total -= describe(list.splice(i, 1)[0]).m; }
+  const out = ORDER.filter(l => !list.includes('L:' + l) && !before('L:' + l) && !S.read[l]);
   for (let j = 0; total < cap * .93; j++) { const k = SECOND[j % SECOND.length]; list.push(k); total += describe(k).m; }
   const need = Math.max(room, Math.ceil(total / Math.max(1, n - light)));
   // Fill each day in order, aiming for an even load. A long task may stand alone on its day.
@@ -54,7 +59,7 @@ export function plan() {
   const seen = {};
   for (const d of days) { d.tasks = ['C', ...d.tasks].map(key => { seen[key] = (seen[key] || 0) + 1; return { id: `${key}#${seen[key]}@${created}`, key, day: d.d, ...describe(key) }; }); d.m = d.tasks.reduce((s, t) => s + t.m, 0); }
   const weeks = []; days.forEach((d, x) => { const w = Math.floor(x / 7); (weeks[w] = weeks[w] || { i: w, days: [] }).days.push(d); });
-  const all = days.flatMap(d => d.tasks); cache = { k, v: { days, weeks, all, n, pace: Math.round(all.reduce((s, t) => s + t.m, 0) / n), tight: need > room * 1.25 } };
+  const all = days.flatMap(d => d.tasks); cache = { k, v: { days, weeks, all, n, out, pace: Math.round(all.reduce((s, t) => s + t.m, 0) / n), tight: need > room * 1.25 } };
   return cache.v;
 }
 export const hookPlan = () => { DB.planTasks = () => plan().all; };

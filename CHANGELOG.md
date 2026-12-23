@@ -8,7 +8,8 @@
   modified units such as airborne and Stryker infantry. Drawn with the same Army renderer as the rest.
 - **Class files.** A reader can add a class schedule on the Setup page. It stays in that browser and adds a Course days
   page. The public site ships without one, and `tests/unit.mjs` fails if one is ever committed.
-- The study plan now starts with what the course grades first. The home map fits 24 lessons.
+- The study plan now starts with what the course grades first. When time is short it keeps the graded writing and
+  drawing, and names the background lessons it leaves out. The home map fits 24 lessons.
 - The browser tests also run in WebKit, the engine iPhones use.
 
 ## New app in this repository, no version change (23 December 2026): Battle Staff Prep

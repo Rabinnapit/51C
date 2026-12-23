@@ -43,7 +43,9 @@ sec('Study plan');
 for (const n of [1, 2, 3, 5, 8, 14, 21, 40, 69, 120, 300]) for (const mins of [20, 30, 45, 60, 90, 120]) {
   St.S.cfg.created = '2026-12-23'; St.S.cfg.start = U.addDays('2026-12-23', n); St.S.cfg.mins = mins; const p = Pl.plan(), k = `${n} days at ${mins}`;
   ok(p.days.length === n && p.days[0].d === '2026-12-23' && p.days[n - 1].d === U.addDays(St.S.cfg.start, -1), k + ': dates'); ok(uniq(p.all.map(t => t.id)), k + ': unique task ids');
-  for (const l of DB.lessons) ok(p.all.filter(t => t.key === 'L:' + l.id).length === 1, `${k}: lesson ${l.id} once`);
+  for (const l of DB.lessons) ok(p.all.filter(t => t.key === 'L:' + l.id).length === (p.out.includes(l.id) ? 0 : 1), `${k}: lesson ${l.id} once, or named as left out`);
+  for (const x of ['O:offense', 'O:coa', 'O:defense', 'W:e_integ', 'W:e_mc', 'W:o_mission', 'W:o_warno', 'W:w_mdo', 'L:sym', 'L:ops', 'L:tac', 'L:man', 'L:ord']) ok(p.all.some(t => t.key === x), `${k}: ${x} stays however short the time`);
+  if (n >= 40 && mins >= 45) ok(!p.out.length, k + ': every lesson fits');
   ok(p.days.every(d => d.tasks[0].key === 'C'), k + ': daily cards'); ok(p.all.every(t => t.t && t.m > 0 && t.h.startsWith('#')), k + ': tasks complete'); ok(p.weeks.flatMap(w => w.days).length === n, k + ': weeks');
   if (n >= 21 && mins >= 45) { const over = p.days.filter(d => d.m > mins * 1.6 + 25); ok(!over.length, `${k}: no day far over the limit (${over.map(d => d.d + ' ' + d.m)})`); ok(p.days.filter(d => d.tasks.length === 1).length <= 1, k + ': no empty days'); }
   if (n >= 8) ok(p.days.slice(-2).every(d => d.light), k + ': light finish');
