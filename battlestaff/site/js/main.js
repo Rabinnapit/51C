@@ -34,7 +34,7 @@ const passive = () => { const a = location.hash.slice(1).split('-')[0]; return !
 async function start(kept) {
   loadLocal(); shell();
   try { await loadData((n, all) => { const e = $('#boot'); if (e) e.textContent = `Loading study content, ${n} of ${all}`; }); }
-  catch { root.innerHTML = '<div class="empty"><h1 tabindex="-1">The study content did not load</h1><p>Check your connection, then try again.</p><button class="btn" id="again">Try again</button></div>'; $('#again').onclick = () => { root.innerHTML = '<p class="mute pad" id="boot">Loading study content</p>'; start(kept); }; return; }
+  catch { if (window.restart?.()) return; root.innerHTML = '<div class="empty"><h1 tabindex="-1">The study content did not load</h1><p>Check your connection, then try again.</p><button class="btn" id="again">Try again</button></div>'; $('#again').onclick = () => { root.innerHTML = '<p class="mute pad" id="boot">Loading study content</p>'; start(kept); }; return; }
   await loadClass(); if (DB.klass) shell(); hookPlan();
   if (kept?.run) { Object.assign(P.run, kept.run); for (const k in P.run.timers) { const t = P.run.timers[k]; if (t.on && Date.now() - t.on > 36e5) t.on = 0; } }
   if (kept?.lab) { Object.assign(L.bstate, kept.lab.b); Object.assign(L.plan0, kept.lab.p); Object.assign(L.mx, kept.lab.m); }
@@ -42,7 +42,7 @@ async function start(kept) {
   addEventListener('keydown', e => { if ($('#dialog').open) return; if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !e.target.matches('input,textarea,select')) { e.preventDefault(); V.openSearch(); return; } P.quizKeys(e); P.cardKeys(e); });
   addEventListener('pagehide', () => push()); addEventListener('resize', fitScroll); new MutationObserver(fitScroll).observe(root, { childList: true });
   onChange(why => { if (why === 'sync') paintSync(); else if (why === 'remote' && passive()) route(false); });
-  route(); paintSync(); initAI(); connect(); document.documentElement.classList.add('is-ready');
+  route(); paintSync(); initAI(); connect(); document.documentElement.classList.add('is-ready'); if (/[?&]again=/.test(location.search) && !window.failed) history.replaceState(history.state, '', location.pathname + location.hash);
 }
 // The website keeps a saved copy for days with no signal (sw.js). Inside claude.ai the page around the app does the loading.
 if (!window.claude && 'serviceWorker' in navigator && /^http/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

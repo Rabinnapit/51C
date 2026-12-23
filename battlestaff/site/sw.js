@@ -10,17 +10,26 @@ const FILES = ['./', 'manifest.webmanifest', 'css/app.css', 'vendor/milsymbol.js
   ...['main', 'ui', 'data', 'state', 'plan', 'ai', 'practice', 'labs', 'views', 'course'].map(f => `js/${f}.js`),
   ...['lessons', 'questions', 'cards', 'written', 'drills', 'graphics', 'units', 'overlays', 'library'].map(f => `data/${f}.json`)];
 
-let slow = 0;
+// slow: answer from the saved copy at once, and refresh it behind the page. dead: the network just failed, so leave it alone for
+// 10 seconds. Safari can break a page that is being served from the saved copy while other requests are failing behind it.
+let slow = 0, dead = 0;
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bsprep-site-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url);
   if (q.method !== 'GET' || u.origin !== self.location.origin || !u.pathname.startsWith(ROOT)) return;
-  const page = q.mode === 'navigate', key = page ? ROOT : u.pathname;
-  const fresh = fetch(u.href, { cache: 'no-cache' }).then(r => { if (r.ok) { const copy = r.clone(); return caches.open(CACHE).then(c => c.put(key, copy)).then(() => r, () => r); } return r; });
-  e.waitUntil(fresh.catch(() => {}));
+  const key = q.mode === 'navigate' ? ROOT : u.pathname;
+  const get = () => {
+    const f = fetch(u.href, { cache: 'no-cache' }).then(r => {
+      if (!r.ok) return r;
+      const copy = r.clone(); return caches.open(CACHE).then(c => c.put(key, copy)).then(() => r, () => r);
+    }, x => { dead = Date.now() + 10000; throw x; });
+    e.waitUntil(f.catch(() => {})); return f;
+  };
   e.respondWith(caches.match(key).then(old => {
-    if (!old) return fresh;
+    if (!old) return get();
+    if (navigator.onLine === false || Date.now() < dead) return old;
+    const fresh = get();
     if (Date.now() < slow) return old;
     return new Promise(ok => {
       const t = setTimeout(() => { slow = Date.now() + 20000; ok(old); }, 3000);

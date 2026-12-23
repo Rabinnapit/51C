@@ -10,6 +10,9 @@
   page. The public site ships without one, and `tests/unit.mjs` fails if one is ever committed.
 - The study plan now starts with what the course grades first. When time is short it keeps the graded writing and
   drawing, and names the background lessons it leaves out. The home map fits 24 lessons.
+- **Offline start on iPhones is fixed.** Opened with no connection, the page could stick on "Loading" in Safari's
+  engine. The offline worker now stops trying the network after one failure, and a page that misses a file starts again
+  by itself, twice at most, then shows a button.
 - The browser tests also run in WebKit, the engine iPhones use.
 
 ## New app in this repository, no version change (23 December 2026): Battle Staff Prep

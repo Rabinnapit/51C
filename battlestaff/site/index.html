@@ -12,6 +12,20 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/public-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// If a file does not arrive, start again without being asked, twice at most. Then show a button instead of "Loading" forever.
+// The count rides in the address (?again=1), because Safari can lose session storage when a page reloads this fast.
+function restart() {
+  if (window.failed) return window.failed === 'again';
+  var n = +(/[?&]again=(\d)/.exec(location.search) || [])[1] || 0; window.failed = n < 2 ? 'again' : 'stop';
+  if (n < 2) setTimeout(function () { location.replace(location.pathname + '?again=' + (n + 1) + location.hash); }, 400 * (n + 1));
+  return n < 2;
+}
+addEventListener('error', function (e) {
+  var t = e.target, b; if (!t || (t.tagName !== 'SCRIPT' && t.rel !== 'stylesheet') || restart()) return;
+  if ((b = document.getElementById('boot'))) { b.innerHTML = 'Part of the page did not load. Check your connection.<br><button class="btn" id="again">Try again</button>'; document.getElementById('again').onclick = function () { location.reload(); }; }
+}, true);
+</script>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>

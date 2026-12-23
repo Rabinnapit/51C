@@ -55,7 +55,7 @@ replaces the packing list. When a new schedule comes out, add the new file over 
 ```json
 { "kind": "bsprep-class", "v": 1, "label": "Class 000-00", "when": "months and year", "status": "a warning to show, optional",
   "days": [ { "n": 1, "title": "Course overview", "blocks": [["Topic", 2, "lesson id, optional"]],
-              "brief": "student brief topic", "due": ["what is due"], "test": ["what is graded"], "prep": ["the night before"] } ],
+              "brief": "student brief topic", "open": ["what opens"], "due": ["what is due"], "test": ["what is graded"], "prep": ["the night before"] } ],
   "hours": [["Topic", 25]], "events": { "sar": "how it ran", "sae": "", "go": "", "coa": "", "poa": "" },
   "ready": [["k_id", "What to bring", "Where that comes from"]], "notes": [["Heading", "Text"]] }
 ```
