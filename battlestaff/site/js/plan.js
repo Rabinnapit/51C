@@ -5,19 +5,19 @@ import { addDays, daysBetween, toDate } from './ui.js';
 
 export const LOE = { know: 'Learn and recall', write: 'Write', draw: 'Draw', order: 'Orders', mock: 'Mock exams' };
 // What is graded first comes first: operations, tactics and C2 (short answers), then symbols and the COA sketch, then orders and MDMP.
-const ORDER = ['grd', 'sym', 'ops', 'tac', 'mcc', 'coa', 'pln', 'man', 'oen', 'ipe', 'ord', 'wgm', 'stf', 'prc', 'bct', 'rsk', 'spc', 'joi', 'car', 'exe', 'utm', 'brf', 'tmd', 'sus'];
+const ORDER = ['grd', 'sym', 'ops', 'tac', 'mcc', 'coa', 'pln', 'man', 'oen', 'ipe', 'ord', 'wgm', 'stf', 'prc', 'adm', 'bct', 'rsk', 'spc', 'joi', 'jpp', 'car', 'exe', 'utm', 'sof', 'brf', 'tmd', 'sus'];
 const DRILL = {
-  'S:gfx': ['Name the tactical graphics', 10, 'draw', '#symbols'], 'S:unit': ['Name the unit symbols', 8, 'draw', '#symbols'], 'S:build': ['Build unit symbols', 12, 'draw', '#builder'],
+  'S:gfx': ['Name the tactical graphics', 10, 'draw', '#symbols'], 'S:unit': ['Name the unit symbols', 8, 'draw', '#symbols'], 'S:build': ['Build unit symbols', 12, 'draw', '#builder'], 'S:eq': ['Name equipment and places', 8, 'draw', '#symbols'], 'S:mdmp': ['Match MDMP products to steps', 10, 'know', '#sequences'],
   'S:sort': ['Sort lines into OPORD paragraphs', 10, 'order', '#orders'], 'S:annex': ['Match the annexes', 8, 'order', '#orders'], 'S:seq': ['Put the processes in order', 10, 'know', '#sequences'],
   'Q:weak': ['Questions from your weak areas', 12, 'know', '#practice'], 'X': ['Recall exam, 50 questions', 45, 'mock', '#practice'], 'K': ['Pack and check paperwork', 20, 'know', '#plan'], 'C': ['Flashcards due', 10, 'know', '#cards'],
 };
 const AFTER = {
-  sym: ['S:gfx', 'S:unit'], pln: ['S:seq'], ops: ['S:gfx', 'O:offense'], tac: ['S:gfx', 'S:build'], coa: ['O:coa', 'W:c_state'], wgm: ['X'], ord: ['S:sort', 'S:annex', 'O:defense'], mcc: ['S:gfx'], stf: ['S:sort'], prc: ['W:e_integ'], rsk: ['W:e_mc'], spc: ['O:coa'], exe: ['W:e_nco'], car: ['S:gfx', 'S:annex'], brf: ['O:offense'], sus: ['X'],
+  sym: ['S:gfx', 'S:unit'], pln: ['S:seq'], man: ['S:mdmp'], bct: ['S:eq'], ops: ['S:gfx', 'O:offense'], tac: ['S:gfx', 'S:build'], coa: ['O:coa', 'W:c_state'], wgm: ['S:mdmp', 'X'], ord: ['S:sort', 'S:annex', 'O:defense'], mcc: ['S:gfx'], stf: ['S:sort'], prc: ['W:e_integ'], rsk: ['W:e_mc'], spc: ['O:coa'], exe: ['W:e_nco'], car: ['S:gfx', 'S:annex'], brf: ['O:offense'], sus: ['X'],
 };
 const SECOND = ['O:offense', 'Q:weak', 'O:coa', 'O:defense', 'S:gfx', 'W:e_ocs', 'X', 'O:offense', 'S:sort', 'Q:weak', 'O:defense', 'S:unit', 'O:coa', 'S:seq', 'X', 'Q:weak'];
 // When time is short, graded writing and drawing outlast the background lessons. A plus sign means the second time.
 const set = s => new Set(s.split(' ')), lessons = s => s.split(' ').map(x => `L:${x} Q:${x}`).join(' ');
-const ALWAYS = set(lessons('grd sym ops tac mcc coa pln man ipe ord') + ' S:gfx S:unit S:sort S:annex O:offense O:coa O:defense W:e_integ W:e_mc W:o_mission W:o_warno W:w_mdo W:w_intent W:w_tasks');
+const ALWAYS = set(lessons('grd sym ops tac mcc coa pln man ipe ord') + ' S:gfx S:unit S:mdmp S:sort S:annex O:offense O:coa O:defense W:e_integ W:e_mc W:o_mission W:o_warno W:w_mdo W:w_intent W:w_tasks');
 const MOSTLY = set(lessons('wgm car prc stf rsk oen') + ' S:seq O:offense+ X W:c_state W:o_intent W:o_tasks W:o_frago W:o_taskorg W:w_xwalk W:w_ipoe W:w_wg W:w_c2');
 const tier = k => ALWAYS.has(k) ? 1 : MOSTLY.has(k) ? 2 : /^[LQ]:/.test(k) ? 3 : 4;
 

@@ -59,6 +59,16 @@
    "Any ADRP",
    "Retired. Use the matching ADP or FM.",
    "Army Publishing Directorate"
+  ],
+  [
+   "ATP 6-22.6, Army Team Building",
+   "Off the current list. Use ADP 6-22 and FM 6-22 for the stages of a team.",
+   "Army Publishing Directorate"
+  ],
+  [
+   "After action reviews in FM 7-0 only",
+   "TC 7-0.1, After Action Reviews (Feb 2025), with new circulars on training meetings, planning an event, and evaluation outlines",
+   "Army Publishing Directorate"
   ]
  ],
  "checked": "23 December 2026",
@@ -69,7 +79,7 @@
   ],
   [
    "Annex N",
-   "An Army training task from January 2025 lists Space Operations. Some study sets list it as spare. Check the attachments table in FM 5-0."
+   "Space Operations. FM 5-0 gave it a format in Change 1 (November 2022). Older study sets still call it spare."
   ],
   [
    "Passing score",
@@ -127,6 +137,16 @@
    "A code that shows extra training. Battle staff graduates earn 2S."
   ],
   [
+   "ATN",
+   "Army Training Network",
+   "Army website with training doctrine, task lists and guides."
+  ],
+  [
+   "ATRRS",
+   "Army Training Requirements and Resources System",
+   "Where the Army books seats in schools and courses."
+  ],
+  [
    "BCT",
    "Brigade combat team",
    "The Army's main combined arms, close combat force."
@@ -182,6 +202,11 @@
    "An attack by part or all of a defending force against an attacking enemy."
   ],
   [
+   "CATS",
+   "Combined Arms Training Strategies",
+   "Ready-made training plans for each kind of unit and task."
+  ],
+  [
    "CCIR",
    "Commander's critical information requirement",
    "Information the commander needs to make a timely decision. It has two parts: PIR and FFIR."
@@ -205,6 +230,16 @@
    "COCOM",
    "Combatant command (authority)",
    "Held only by a combatant commander. It cannot be delegated or transferred."
+  ],
+  [
+   "CONOPS",
+   "Concept of operations",
+   "A clear statement of how the force will do the mission."
+  ],
+  [
+   "CONPLAN",
+   "Concept plan",
+   "An operation plan in short form. It needs more detail before anyone can execute it."
   ],
   [
    "COP",
@@ -255,6 +290,11 @@
    "DTG",
    "Date-time group",
    "Day, time, time zone, month and year in one string, such as 120500FEB27."
+  ],
+  [
+   "DTMS",
+   "Digital Training Management System",
+   "Where units keep training calendars, records and proficiency ratings."
   ],
   [
    "EA",
@@ -582,6 +622,11 @@
    "A line between converging friendly forces. No fires cross it without coordination."
   ],
   [
+   "RFMSS",
+   "Range Facility Management Support System",
+   "Where units reserve ranges and training areas."
+  ],
+  [
    "ROE",
    "Rules of engagement",
    "Directives that say when and how forces may use force."
@@ -637,6 +682,11 @@
    "A place where you can acquire and engage high-value targets."
   ],
   [
+   "TAMIS",
+   "Total Ammunition Management Information System",
+   "Where units forecast and request ammunition."
+  ],
+  [
    "TF",
    "Task force",
    "A unit built for a mission from parts of other units."
@@ -652,9 +702,19 @@
    "An easy-to-see point used to start, distribute and control fires."
   ],
   [
+   "TSOC",
+   "Theater special operations command",
+   "The headquarters that controls special operations in one theater."
+  ],
+  [
    "UAS",
    "Unmanned aircraft system",
    "A drone, its control station and its links."
+  ],
+  [
+   "USSOCOM",
+   "US Special Operations Command",
+   "The command that organizes, trains and equips special operations forces."
   ],
   [
    "UTM",
@@ -903,6 +963,13 @@
    "What special operations forces do and how to work with them."
   ],
   [
+   "ADP 3-05",
+   "Army Special Operations",
+   "31 Jul 2019, with Change 1",
+   1,
+   "Special warfare and surgical strike."
+  ],
+  [
    "FM 3-16",
    "The Army in Multinational Operations",
    "15 Jul 2024",
@@ -919,50 +986,106 @@
   [
    "ADP 7-0",
    "Training",
-   "31 Jul 2019",
-   0,
-   "Principles of training. Confirm the date."
+   "29 Apr 2024",
+   1,
+   "Principles of training."
   ],
   [
-   "ATP 6-22.6",
-   "Army Team Building",
-   "Date not checked",
-   0,
-   "Formation, enrichment, sustainment."
+   "TC 7-0.1",
+   "After Action Reviews",
+   "13 Feb 2025",
+   1,
+   "How to run an AAR."
   ],
   [
-   "TC 7-100 series",
-   "Hybrid threat and opposing force",
-   "Date not checked",
-   0,
-   "The enemy you meet in DATE."
+   "TC 7-0.2",
+   "Training Meetings",
+   "9 Jun 2025",
+   1,
+   "What a training meeting is for."
+  ],
+  [
+   "TC 7-0.3",
+   "Plan an Event",
+   "23 Sep 2025",
+   1,
+   "Planning one training event."
+  ],
+  [
+   "TC 7-0.4",
+   "Training and Evaluation Outlines",
+   "26 Aug 2025",
+   1,
+   "How a task is scored."
+  ],
+  [
+   "TC 6-0.2",
+   "Training the Command and Control Warfighting Function for Battalions and Brigades",
+   "30 Jul 2025",
+   1,
+   "How staffs are trained and evaluated."
+  ],
+  [
+   "ADP 6-22",
+   "Army Leadership and the Profession",
+   "31 Jul 2019, with Change 2",
+   1,
+   "Leadership, and the three stages of a team."
+  ],
+  [
+   "TC 7-100.4",
+   "Hybrid Threat Force Structure Organizational Guide",
+   "4 Jun 2015",
+   1,
+   "The enemy you meet in DATE. The other TC 7-100 books are off the current list."
   ],
   [
    "ATP 5-19",
    "Risk Management",
-   "Nov 2021",
-   0,
-   "Risk matrix and DD Form 2977. Confirm the date."
+   "9 Nov 2021",
+   1,
+   "Risk matrix and DD Form 2977."
+  ],
+  [
+   "ATP 5-0.1",
+   "Army Design Methodology",
+   "1 Jul 2015, with Change 1",
+   1,
+   "Framing a problem before MDMP."
+  ],
+  [
+   "ATP 6-0.5",
+   "Command Post Organization and Operations",
+   "1 Mar 2017",
+   1,
+   "Command posts and decision support products."
+  ],
+  [
+   "ATP 5-0.2-1",
+   "Staff Reference Guide, Volume I",
+   "7 Dec 2020",
+   1,
+   "Checklists and planning factors. Older than the 2024 FM 5-0, so formats may differ."
   ],
   [
    "ATP 4-10",
    "Operational Contract Support",
-   "Date not checked",
-   0,
+   "2 Dec 2025, with Change 1",
+   1,
    "Annex W background."
   ],
   [
    "ATP 6-01.1",
    "Knowledge Management",
-   "Mar 2015",
-   0,
-   "Knowledge management steps. Confirm the date."
+   "11 Mar 2024",
+   1,
+   "New edition. The five steps in this guide come from the 2015 book, so confirm them."
   ],
   [
    "TC 3-25.26",
    "Map Reading and Land Navigation",
-   "Date not checked",
-   0,
+   "15 Nov 2013",
+   1,
    "How to build an overlay and its marginal data."
   ],
   [
@@ -971,6 +1094,27 @@
    "Date not checked",
    0,
    "Joint planning process."
+  ],
+  [
+   "JP 3-0",
+   "Joint Campaigns and Operations",
+   "Date not checked",
+   0,
+   "Joint functions and the twelve principles."
+  ],
+  [
+   "JP 3-05",
+   "Joint Doctrine for Special Operations",
+   "Date not checked",
+   0,
+   "What makes an operation special."
+  ],
+  [
+   "JP 3-16",
+   "Multinational Operations",
+   "Date not checked",
+   0,
+   "Alliances, coalitions and the six tenets."
   ]
  ],
  "sources": [

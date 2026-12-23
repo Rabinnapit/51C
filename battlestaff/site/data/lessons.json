@@ -307,12 +307,24 @@
     "The main icon sits in the center. A modifier above it adds a capability; one below adds mobility, such as airborne or wheeled."
    ],
    [
+    "Equipment",
+    "Friendly equipment, such as a tank or howitzer, sits in a circle. Hostile equipment still sits in a diamond."
+   ],
+   [
+    "Installations and activities",
+    "An installation has a black bar on top of its frame. An activity, such as an IED explosion, has black blocks in the corners."
+   ],
+   [
     "Marks on top = size",
     "Dots for squad to platoon, bars for company to regiment, Xs for brigade and up."
    ],
    [
     "Text around it",
     "Unit designation lower left, higher headquarters lower right, reinforced (+), reduced (-) or both (±) upper right."
+   ],
+   [
+    "Country codes",
+    "Three letters name the nation on a multinational overlay: USA, KOR, GBR."
    ],
    [
     "Headquarters",
@@ -431,16 +443,17 @@
   "code": "OE",
   "title": "Operational environment, DATE and culture",
   "short": "Environment",
-  "mins": 20,
+  "mins": 18,
   "ev": [
    "sar",
    "sae"
   ],
   "refs": [
    "FM 3-0 (Mar 2025)",
-   "ADP 5-0",
-   "ATP 2-01.3",
-   "TC 7-100 series"
+   "ADP 5-0 (Jul 2019)",
+   "ATP 2-01.3 with C3",
+   "FM 3-24",
+   "TC 7-100.4 (Jun 2015)"
   ],
   "why": "Every plan starts with the environment. You will use these checklists in short answers, in country briefs and all through mission analysis.",
   "points": [
@@ -486,11 +499,19 @@
    ],
    [
     "Culture",
-    "The shared beliefs, values and habits a group uses to deal with the world. Plan for it: who speaks for the town, what day is market day, what offends."
+    "The shared beliefs, values and habits a group uses to deal with the world. People learn it, share it, and change it over time."
+   ],
+   [
+    "Read a culture",
+    "Ask who people listen to, which groups matter, what they value, how they settle disputes, and which stories they tell about themselves."
+   ],
+   [
+    "Who helps you read it",
+    "Civil affairs, foreign area officers, cultural advisers and interpreters. Check one source against another."
    ],
    [
     "Country brief",
-    "Walk through PMESII-PT fast, then spend your time on what it means for the unit."
+    "An information brief. Open with greeting, classification, purpose and outline. Move fast through PMESII-PT, then spend your time on what it means for the unit. Close with a summary and questions."
    ]
   ],
   "table": {
@@ -548,7 +569,7 @@
   "code": "BCT",
   "title": "Brigade combat teams",
   "short": "BCTs",
-  "mins": 20,
+  "mins": 12,
   "ev": [
    "sar",
    "coa"
@@ -650,20 +671,24 @@
   "id": "joi",
   "block": 1,
   "code": "JNT",
-  "title": "Joint operations, JPP and special operations",
+  "title": "Joint, interorganizational and multinational operations",
   "short": "Joint",
-  "mins": 20,
+  "mins": 15,
   "ev": [
    "sar"
   ],
   "refs": [
    "JP 3-0",
-   "JP 5-0",
-   "FM 3-05 (Jun 2025)",
+   "JP 3-08",
+   "JP 3-16",
    "FM 3-16 (Jul 2024)"
   ],
-  "why": "Brigades fight as part of a joint and multinational force. You need the vocabulary, the seven JPP steps, and what special operations forces bring.",
+  "why": "Brigades fight beside other services, agencies and nations. You need the vocabulary, the twelve principles, and what makes a partnership work.",
   "points": [
+   [
+    "Joint operation",
+    "Military action by two or more military departments under one joint force commander."
+   ],
    [
     "Unified action",
     "Military operations lined up with the work of other agencies, partner nations and organizations to reach unity of effort."
@@ -677,6 +702,14 @@
     "Cooperation toward common objectives even when nobody is in charge of everyone. This is what you get with other agencies and nations."
    ],
    [
+    "Twelve principles",
+    "The nine principles of war, plus restraint, perseverance and legitimacy."
+   ],
+   [
+    "Joint functions",
+    "Seven: command and control, information, intelligence, fires, movement and maneuver, protection, sustainment. The Army's six warfighting functions leave out information as its own function."
+   ],
+   [
     "COCOM",
     "Combatant command authority. Only a combatant commander holds it, and it cannot be delegated or transferred."
    ],
@@ -685,43 +718,87 @@
     "OPCON organizes and employs forces and assigns tasks. TACON is narrower: local direction of movement and maneuver for the mission at hand."
    ],
    [
-    "Joint functions",
-    "Seven: command and control, information, intelligence, fires, movement and maneuver, protection, sustainment. The Army's six warfighting functions leave out information as its own function."
+    "Interorganizational cooperation",
+    "Working with US agencies, state and local governments, other governments, international and private organizations. You coordinate. You do not command."
    ],
    [
-    "Joint planning process",
-    "Seven steps, close to MDMP. The first is planning initiation, not receipt of mission. The last is plan or order development."
+    "Alliance or coalition",
+    "An alliance is a formal, long-term agreement, such as NATO or the one between the United States and the Republic of Korea. A coalition forms for one common action."
    ],
    [
-    "Special operations forces",
-    "Special Forces, Rangers, special operations aviation, civil affairs, psychological operations and their support units. Small, regionally trained, hard to replace."
+    "Six multinational tenets",
+    "Respect, rapport, knowledge of partners, patience, mission focus, and team-building with trust and confidence."
    ],
    [
-    "What SOF does",
-    "Core activities include direct action, special reconnaissance, unconventional warfare, foreign internal defense and counterterrorism."
-   ],
-   [
-    "Working with SOF",
-    "Trade liaison officers early, put their teams on your overlay, and coordinate fires and airspace so nobody engages them."
-   ],
-   [
-    "Most SOF missions need help",
-    "Conventional units give them fires, lift, medical care, logistics and quick reaction forces."
+    "National caveats",
+    "Limits a nation puts on its own troops. Ask about them early and plan around them."
    ]
   ],
-  "steps": {
-   "cap": "Joint planning process",
-   "items": [
-    "Planning initiation",
-    "Mission analysis",
-    "COA development",
-    "COA analysis and wargaming",
-    "COA comparison",
-    "COA approval",
-    "Plan or order development"
+  "table": {
+   "cap": "Twelve principles of joint operations",
+   "head": [
+    "Principle",
+    "In plain words"
+   ],
+   "rows": [
+    [
+     "Objective",
+     "Aim every action at one clear, reachable goal"
+    ],
+    [
+     "Offensive",
+     "Take the initiative and keep it"
+    ],
+    [
+     "Mass",
+     "Concentrate effects at the right place and time"
+    ],
+    [
+     "Maneuver",
+     "Put the enemy at a disadvantage"
+    ],
+    [
+     "Economy of force",
+     "Spend the least on secondary efforts"
+    ],
+    [
+     "Unity of command",
+     "One responsible commander per objective"
+    ],
+    [
+     "Security",
+     "Give the enemy no unexpected advantage"
+    ],
+    [
+     "Surprise",
+     "Strike when or where they are not ready"
+    ],
+    [
+     "Simplicity",
+     "Clear plans, short orders"
+    ],
+    [
+     "Restraint",
+     "Use no more force than the goal needs"
+    ],
+    [
+     "Perseverance",
+     "Stay until the end state is reached"
+    ],
+    [
+     "Legitimacy",
+     "Be legal and moral, and be seen that way"
+    ]
    ]
   },
-  "table": {
+  "traps": [
+   "Saying COCOM can be delegated.",
+   "Calling NATO interagency. It is intergovernmental.",
+   "Forgetting the three joint additions to the principles of war.",
+   "Giving orders to a partner you only coordinate with."
+  ],
+  "graded": "Expect to define terms and compare: unity of command and unity of effort, OPCON and TACON, alliance and coalition.",
+  "table2": {
    "cap": "Who is who",
    "head": [
     "Term",
@@ -755,14 +832,102 @@
      "A medical charity in your area"
     ]
    ]
+  }
+ },
+ {
+  "id": "sof",
+  "block": 1,
+  "code": "SOF",
+  "title": "Special operations forces",
+  "short": "SOF",
+  "mins": 12,
+  "ev": [
+   "sar"
+  ],
+  "refs": [
+   "FM 3-05 (Jun 2025)",
+   "ADP 3-05 (Jul 2019, C1)",
+   "JP 3-05"
+  ],
+  "why": "Your brigade may share ground with special operations teams. Know who they are, what they are for, and how to keep from hitting each other.",
+  "points": [
+   [
+    "What makes it special",
+    "Six marks, and one is enough: time-sensitive, clandestine or covert, low visibility, done with or through local forces, heavy on regional and cultural knowledge, higher risk."
+   ],
+   [
+    "USSOCOM",
+    "US Special Operations Command. It organizes, trains and equips special operations forces from every service."
+   ],
+   [
+    "Service components",
+    "The Army, Navy, Air Force and Marine Corps each provide a special operations command to USSOCOM."
+   ],
+   [
+    "TSOC",
+    "Theater special operations command. It controls special operations in one theater for the combatant commander. SOCKOR does this in Korea."
+   ],
+   [
+    "Army special operations",
+    "Special Forces, Rangers, special operations aviation, civil affairs and psychological operations."
+   ],
+   [
+    "Special warfare and surgical strike",
+    "Special warfare works with and through partners over time. Surgical strike is precise direct action against a chosen target."
+   ],
+   [
+    "Core activities",
+    "They include direct action, special reconnaissance, unconventional warfare, foreign internal defense, security force assistance and counterterrorism."
+   ],
+   [
+    "Across the continuum",
+    "Cooperation: train partners and gain access. Competition below armed conflict: shape and deter without open fighting. Armed conflict: raids, deep reconnaissance and support to resistance."
+   ],
+   [
+    "Work with them early",
+    "Trade liaison officers, plot their teams, and agree on fire support coordination measures and airspace before anyone moves."
+   ],
+   [
+    "They need you too",
+    "Most missions depend on conventional fires, lift, medical care, supply and quick reaction forces."
+   ]
+  ],
+  "table": {
+   "cap": "Army special operations forces",
+   "head": [
+    "Force",
+    "Known for"
+   ],
+   "rows": [
+    [
+     "Special Forces",
+     "Small teams that train and fight beside partners"
+    ],
+    [
+     "Rangers",
+     "Raids and seizing airfields"
+    ],
+    [
+     "Special operations aviation",
+     "Night insertion and extraction"
+    ],
+    [
+     "Civil affairs",
+     "Working with local governments and people"
+    ],
+    [
+     "Psychological operations",
+     "Influencing foreign audiences"
+    ]
+   ]
   },
   "traps": [
-   "Saying COCOM can be delegated.",
-   "Calling NATO interagency. It is intergovernmental.",
-   "Starting JPP with receipt of mission.",
-   "Planning fires without asking where SOF teams are."
+   "Treating special operations forces as extra infantry.",
+   "Leaving their teams off the fires overlay.",
+   "Calling your cavalry squadron's work special reconnaissance.",
+   "Mixing up who owns what: USSOCOM builds the force, the theater command employs it."
   ],
-  "graded": "Expect to define terms and compare: unity of command and unity of effort, OPCON and TACON, JPP and MDMP."
+  "graded": "Short answer material. Name the six marks, explain what a TSOC does, and give two ways your staff would coordinate with a team in your area."
  },
  {
   "id": "mcc",
@@ -1068,7 +1233,7 @@
    ],
    [
     "In MDMP",
-    "Begins with mission analysis and carries through war-gaming and the order."
+    "FM 5-0 names it in mission analysis, but open the DD Form 2977 at receipt of mission and update it at every step through the order."
    ]
   ],
   "table": {
@@ -1129,7 +1294,7 @@
   "code": "SPC",
   "title": "Space in planning and D3SOE",
   "short": "Space",
-  "mins": 15,
+  "mins": 12,
   "ev": [
    "sar",
    "sae"
@@ -1175,6 +1340,10 @@
    [
     "Build the backup in",
     "PACE for communications, map and compass for movement, a time hack for synchronization, observed fires instead of GPS-guided rounds."
+   ],
+   [
+    "Where it goes in the order",
+    "Annex N, Space Operations. Say what you depend on, what the enemy may deny, and the backup."
    ],
    [
     "In mission analysis",
@@ -1238,13 +1407,15 @@
   "code": "UTM",
   "title": "Unit training management",
   "short": "Training",
-  "mins": 25,
+  "mins": 20,
   "ev": [
    "sar"
   ],
   "refs": [
    "FM 7-0 (Jun 2021)",
-   "ADP 7-0"
+   "ADP 7-0 (Apr 2024)",
+   "TC 7-0.1 to TC 7-0.4 (2025)",
+   "TC 6-0.2 (Jul 2025)"
   ],
   "why": "Staff NCOs run training as well as operations. This is how a battalion decides what to train, resources it, and knows whether it worked.",
   "points": [
@@ -1271,6 +1442,10 @@
    [
     "Proficiency ratings",
     "T, T-, P, P- and U. The commander decides the rating after looking at evaluations, not feelings."
+   ],
+   [
+    "Staff task crosswalk",
+    "A chart that starts with the unit's mission-essential tasks and lists the staff tasks that make each one possible, who owns them, and how they are rated."
    ],
    [
     "Plan at three ranges",
@@ -1351,7 +1526,40 @@
    "Holding an AAR that is a lecture.",
    "Leaving no time on the schedule to retrain."
   ],
-  "graded": "Short answer material. Know the eight steps in order, the five ratings, and what makes a task mission-essential."
+  "graded": "Short answer material. Know the eight steps in order, the five ratings, and what makes a task mission-essential.",
+  "table2": {
+   "cap": "Training systems to know",
+   "head": [
+    "System",
+    "Use it to"
+   ],
+   "rows": [
+    [
+     "ATN, Army Training Network",
+     "Find doctrine, task lists and how-to guides"
+    ],
+    [
+     "DTMS, Digital Training Management System",
+     "Build the calendar, record training, report ratings"
+    ],
+    [
+     "CATS, Combined Arms Training Strategies",
+     "Pull a ready-made training plan for a task"
+    ],
+    [
+     "RFMSS, Range Facility Management Support System",
+     "Reserve ranges and training areas"
+    ],
+    [
+     "TAMIS, Total Ammunition Management Information System",
+     "Forecast and request ammunition"
+    ],
+    [
+     "ATRRS, Army Training Requirements and Resources System",
+     "Book school seats"
+    ]
+   ]
+  }
  },
  {
   "id": "tmd",
@@ -1359,14 +1567,14 @@
   "code": "TM",
   "title": "Teams, short briefs and peer review",
   "short": "Team",
-  "mins": 15,
+  "mins": 10,
   "ev": [
    "sar",
    "sae"
   ],
   "refs": [
-   "ATP 6-22.6",
-   "FM 6-22 (Nov 2022)",
+   "ADP 6-22 (Jul 2019, C2)",
+   "FM 6-22 (Nov 2022, C2)",
    "FM 6-0 (May 2022)"
   ],
   "why": "You will plan with people you have just met, brief them and read each other's writing. Groups that settle in fast get better products.",
@@ -1431,6 +1639,127 @@
   "graded": "Not a graded event by itself, but it feeds every group product and every peer-reviewed essay."
  },
  {
+  "id": "jpp",
+  "block": 2,
+  "code": "JPP",
+  "title": "Joint planning process",
+  "short": "JPP",
+  "mins": 15,
+  "ev": [
+   "sar"
+  ],
+  "refs": [
+   "JP 5-0",
+   "FM 5-0 (Nov 2024, C1 Aug 2025)"
+  ],
+  "why": "The joint headquarters above you plans with JPP. Map it onto MDMP and you can read its products and know what comes next.",
+  "points": [
+   [
+    "Planning initiation",
+    "Starts when a senior leader sees a need to plan. It can begin from strategic guidance, before any order exists."
+   ],
+   [
+    "Mission analysis",
+    "What must be done, why, and within what limits. Ends with a mission statement, commander's intent, CCIR and planning guidance."
+   ],
+   [
+    "Limitations",
+    "The joint word for limits on action. A constraint is something you must do. A restraint is something you must not do. The Army calls both constraints."
+   ],
+   [
+    "COA development",
+    "Each COA says who, what, when, where, why and how."
+   ],
+   [
+    "Validity tests",
+    "Adequate, feasible, acceptable, distinguishable, complete. Where joint says adequate, FM 5-0 says suitable."
+   ],
+   [
+    "COA analysis and wargaming",
+    "Action, reaction and counteraction against the enemy's most likely and most dangerous COAs."
+   ],
+   [
+    "COA comparison",
+    "Each COA is measured against the criteria, not against the other COAs."
+   ],
+   [
+    "COA approval",
+    "The staff recommends and the commander decides. The result goes up as the commander's estimate."
+   ],
+   [
+    "Plan or order development",
+    "The approved COA becomes a concept of operations, then a full plan or order."
+   ],
+   [
+    "Operational design",
+    "The joint partner of Army design methodology: understand the situation and the problem, then shape an approach."
+   ]
+  ],
+  "steps": {
+   "cap": "Joint planning process",
+   "items": [
+    "Planning initiation",
+    "Mission analysis",
+    "COA development",
+    "COA analysis and wargaming",
+    "COA comparison",
+    "COA approval",
+    "Plan or order development"
+   ]
+  },
+  "table": {
+   "cap": "JPP beside MDMP",
+   "head": [
+    "JPP step",
+    "MDMP step",
+    "Watch for"
+   ],
+   "rows": [
+    [
+     "1 Planning initiation",
+     "1 Receipt of mission",
+     "Joint planning can start without an order"
+    ],
+    [
+     "2 Mission analysis",
+     "2 Mission analysis",
+     "Joint splits limits into constraints and restraints"
+    ],
+    [
+     "3 COA development",
+     "3 COA development",
+     "Joint tests adequate, the Army tests suitable"
+    ],
+    [
+     "4 COA analysis and wargaming",
+     "4 COA analysis (war game)",
+     "Same action, reaction, counteraction"
+    ],
+    [
+     "5 COA comparison",
+     "5 COA comparison",
+     "Criteria are set before the war game in both"
+    ],
+    [
+     "6 COA approval",
+     "6 COA approval",
+     "Joint sends a commander's estimate up, the Army sends WARNORD 3 down"
+    ],
+    [
+     "7 Plan or order development",
+     "7 Orders production, dissemination and transition",
+     "Joint adds the list of who deploys and when"
+    ]
+   ]
+  },
+  "traps": [
+   "Starting JPP with receipt of mission.",
+   "Calling a must-not-do a constraint in a joint product. It is a restraint.",
+   "Writing suitable for a joint COA test. JP 5-0 says adequate."
+  ],
+  "graded": "Short answer material. Put the seven steps in order, then compare one step with MDMP."
+ },
+ {
   "id": "pln",
   "block": 3,
   "code": "MDM",
@@ -1456,11 +1785,11 @@
    ],
    [
     "Army design methodology",
-    "Used when the problem is unfamiliar. Frame the environment and the problem before detailed planning."
+    "Used when the problem is unfamiliar. Frame the environment and the problem before detailed planning. It has its own lesson."
    ],
    [
     "Joint planning process",
-    "Seven similar steps that start with planning initiation. Know that it lines up with MDMP."
+    "Seven similar steps that start with planning initiation. It has its own lesson, with the two processes side by side."
    ],
    [
     "One-third, two-thirds",
@@ -1496,19 +1825,19 @@
     ],
     [
      "3 COA development",
-     "COA statements and sketches, revised planning guidance"
+     "COA statements and sketches with a tentative task organization, revised planning guidance, updated estimates and assumptions"
     ],
     [
      "4 COA analysis (war game)",
-     "Refined COAs, potential decision points, war-game results, initial assessment measures"
+     "Refined COAs, potential decision points, war-game results, initial assessment measures, updated estimates and assumptions"
     ],
     [
      "5 COA comparison",
-     "Evaluated COAs, recommended COA and the reasons for it"
+     "Evaluated COAs, recommended COA and the reasons for it, updated estimates and assumptions"
     ],
     [
      "6 COA approval",
-     "Approved COA with changes, refined intent, CCIR and EEFI, final planning guidance, WARNORD 3"
+     "Approved COA with changes, refined intent, CCIR and EEFI, updated assumptions, WARNORD 3"
     ],
     [
      "7 Orders production, dissemination and transition",
@@ -1521,7 +1850,143 @@
    "Calling the third WARNORD after COA comparison. It follows COA approval."
   ],
   "graded": "SAR on steps and outputs; PO&A for writing WARNORDs.",
-  "short": "MDMP"
+  "short": "MDMP",
+  "table2": {
+   "cap": "What goes into each step",
+   "head": [
+    "Step",
+    "Key inputs"
+   ],
+   "rows": [
+    [
+     "1 Receipt of mission",
+     "Higher headquarters' plan or order, or a new mission the commander sees coming"
+    ],
+    [
+     "2 Mission analysis",
+     "Commander's initial guidance, higher's order and intelligence products, products from other organizations, design products if there are any"
+    ],
+    [
+     "3 COA development",
+     "Mission statement; initial intent, planning guidance, CCIR and EEFI; updated IPOE and running estimates; assumptions"
+    ],
+    [
+     "4 COA analysis (war game)",
+     "Updated running estimates, revised planning guidance, COA statements and sketches, updated assumptions"
+    ],
+    [
+     "5 COA comparison",
+     "Updated running estimates, refined COAs, evaluation criteria, war-game results, updated assumptions"
+    ],
+    [
+     "6 COA approval",
+     "Updated running estimates, evaluated COAs, recommended COA, updated assumptions"
+    ],
+    [
+     "7 Orders production, dissemination and transition",
+     "Approved COA with changes, refined intent, CCIR and EEFI, updated assumptions"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "adm",
+  "block": 3,
+  "code": "ADM",
+  "title": "Army design methodology",
+  "short": "Design",
+  "mins": 10,
+  "ev": [
+   "sar"
+  ],
+  "refs": [
+   "ATP 5-0.1 (Jul 2015, C1)",
+   "ADP 5-0 (Jul 2019)",
+   "FM 5-0 (Nov 2024, C1 Aug 2025)"
+  ],
+  "why": "MDMP works when you know what the problem is. When you do not, design helps you find it first.",
+  "points": [
+   [
+    "What it is",
+    "Critical and creative thinking to understand an unfamiliar problem and choose a broad approach before detailed planning."
+   ],
+   [
+    "Frame the environment",
+    "Describe the situation now and the end state the commander wants."
+   ],
+   [
+    "Frame the problem",
+    "Find what stands between the two. Write it as a short problem statement."
+   ],
+   [
+    "Frame the solution",
+    "Choose the operational approach: the broad actions that would solve the problem. It is not a COA yet."
+   ],
+   [
+    "Reframe",
+    "Go back when the facts change, an assumption fails or progress stops."
+   ],
+   [
+    "Well-structured problem",
+    "People agree on the problem and on the answer. Use an SOP or go straight to planning."
+   ],
+   [
+    "Medium-structured problem",
+    "People agree on the problem but see several good answers. MDMP with more than one COA fits."
+   ],
+   [
+    "Ill-structured problem",
+    "People do not even agree on what the problem is. Start with design."
+   ],
+   [
+    "Key ideas",
+    "Critical thinking, creative thinking, collaboration and dialogue, systems thinking, framing, visual modeling and narrative."
+   ],
+   [
+    "Integrated planning",
+    "Conceptual planning asks what to do and why. Detailed planning works out how. Good staffs do both and keep them connected."
+   ],
+   [
+    "What MDMP gets from it",
+    "The environment frame, the problem statement and the operational approach go into mission analysis."
+   ]
+  ],
+  "table": {
+   "cap": "Which tool for which problem",
+   "head": [
+    "Kind of problem",
+    "Agree on the problem?",
+    "Agree on the answer?",
+    "Start with"
+   ],
+   "rows": [
+    [
+     "Well structured",
+     "Yes",
+     "Yes",
+     "SOP or MDMP"
+    ],
+    [
+     "Medium structured",
+     "Yes",
+     "No",
+     "MDMP with several COAs"
+    ],
+    [
+     "Ill structured",
+     "No",
+     "No",
+     "Design, then MDMP"
+    ]
+   ]
+  },
+  "traps": [
+   "Using design on a routine problem. It costs time you do not have.",
+   "Jumping to a solution before the problem is framed.",
+   "Listing symptoms as the problem.",
+   "Confusing the operational approach with a COA. The approach is broad. A COA is detailed enough to war-game."
+  ],
+  "graded": "Short answer material. Define the three kinds of problem, name the frames in order, and say what design hands to MDMP."
  },
  {
   "id": "ipe",
@@ -1615,7 +2080,7 @@
   ],
   "why": "Weak mission analysis produces weak COAs. This step gives you the mission statement you will be graded on.",
   "steps": {
-   "cap": "What the staff does",
+   "cap": "What the staff does: 17 steps",
    "items": [
     "Analyze the higher headquarters' plan or order",
     "Perform initial IPOE",
@@ -1627,9 +2092,11 @@
     "Develop initial CCIR and EEFI",
     "Develop the initial information collection plan",
     "Update the plan for using available time",
-    "Develop a proposed problem statement and mission statement",
+    "Develop a proposed problem statement",
+    "Develop a proposed mission statement",
     "Present the mission analysis briefing",
-    "Issue the commander's initial intent and planning guidance",
+    "Develop and issue the initial commander's intent",
+    "Develop and issue initial planning guidance",
     "Develop COA evaluation criteria",
     "Issue WARNORD 2"
    ]
@@ -1897,6 +2364,10 @@
     "A plan not yet executed. Assumptions appear here, not in an OPORD."
    ],
    [
+    "Kinds of plan",
+    "Supporting plan: backs up another command's plan. CONPLAN: an OPLAN in short form. Branch: an option for something that might happen. Sequel: the operation that follows this one."
+   ],
+   [
     "Coordinating instructions",
     "Instructions that apply to two or more units and are not in the SOP: CCIR, EEFI, fire support coordination and airspace measures, rules of engagement, risk controls."
    ],
@@ -1971,7 +2442,7 @@
   "block": 4,
   "code": "BRF",
   "title": "Military briefings",
-  "mins": 15,
+  "mins": 10,
   "ev": [
    "sar"
   ],
@@ -2087,14 +2558,47 @@
    "Briefing your whole order. Speak only to this event."
   ],
   "graded": "Culminating event. Rehearse out loud with the seven-line pattern above.",
-  "short": "Rehearsals"
+  "short": "Rehearsals",
+  "table": {
+   "cap": "How one event runs",
+   "head": [
+    "Step",
+    "Who does what"
+   ],
+   "rows": [
+    [
+     "1 Enemy set",
+     "The S-2 places enemy forces and says what they are doing"
+    ],
+    [
+     "2 Friendly set",
+     "Units place themselves and say where they are"
+    ],
+    [
+     "3 Enemy moves",
+     "The S-2 plays a thinking enemy: hard, but fair"
+    ],
+    [
+     "4 Decision point",
+     "The commander checks the trigger, then keeps going or orders a branch"
+    ],
+    [
+     "5 End state",
+     "Each unit states its posture and strength"
+    ],
+    [
+     "6 Reset",
+     "The recorder reads back changes, then the next event begins"
+    ]
+   ]
+  }
  },
  {
   "id": "exe",
   "block": 4,
   "code": "EXE",
   "title": "Execution, RDSP and assessment",
-  "mins": 20,
+  "mins": 15,
   "ev": [
    "sar",
    "sae"
@@ -2161,7 +2665,7 @@
   "block": 4,
   "code": "SUS",
   "title": "Sustainment and contract support for planners",
-  "mins": 20,
+  "mins": 15,
   "ev": [
    "poa",
    "sar"
@@ -2256,6 +2760,6 @@
    "Forgetting Class IV and engineer lift in a defense."
   ],
   "graded": "PO&A paragraph 4, Annex F and Annex W.",
-  "short": "Sustainment"
+  "short": "Sustain"
  }
 ]

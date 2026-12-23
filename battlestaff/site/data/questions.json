@@ -2740,7 +2740,7 @@
    "An insurgency"
   ],
   "w": "A hybrid threat combines regular forces, irregular forces, terrorists or criminals toward goals they share.",
-  "r": "TC 7-100 series"
+  "r": "TC 7-100.4"
  },
  {
   "id": "oen5",
@@ -2753,7 +2753,7 @@
    "A staff method for planning time"
   ],
   "w": "The Decisive Action Training Environment supplies invented countries, their conditions and an opposing force.",
-  "r": "TC 7-100 series"
+  "r": "Decisive Action Training Environment"
  },
  {
   "id": "oen6",
@@ -2796,7 +2796,7 @@
  },
  {
   "id": "joi2",
-  "l": "joi",
+  "l": "jpp",
   "q": "In joint planning, which step comes right after COA comparison?",
   "o": [
    "COA approval",
@@ -2861,7 +2861,7 @@
  },
  {
   "id": "joi7",
-  "l": "joi",
+  "l": "sof",
   "q": "A special operations team will be near your objective. What does the staff do first?",
   "o": [
    "Coordinate its location, fires and airspace",
@@ -3104,7 +3104,7 @@
    "Train to sustain"
   ],
   "w": "The fourth is train to maintain. Standards, not the clock, decide when you are done.",
-  "r": "ADP 7-0"
+  "r": "ADP 7-0 (Apr 2024)"
  },
  {
   "id": "utm7",
@@ -3129,8 +3129,8 @@
    "Reception, integration, retention",
    "Orientation, conflict, trust"
   ],
-  "w": "ATP 6-22.6 uses formation, enrichment and sustainment.",
-  "r": "ATP 6-22.6"
+  "w": "Army doctrine uses formation, enrichment and sustainment.",
+  "r": "ADP 6-22"
  },
  {
   "id": "tmd2",
@@ -3143,7 +3143,7 @@
    "Reception"
   ],
   "w": "Questioning and testing each other is normal in enrichment.",
-  "r": "ATP 6-22.6"
+  "r": "ADP 6-22"
  },
  {
   "id": "tmd3",
@@ -3195,6 +3195,526 @@
    "Restart every product from the beginning"
   ],
   "w": "Sustaining a team includes receiving new people quickly and well.",
-  "r": "ATP 6-22.6"
+  "r": "ADP 6-22"
+ },
+ {
+  "id": "adm1",
+  "l": "adm",
+  "q": "The staff cannot agree on what the real problem is. Which kind of problem is this?",
+  "o": [
+   "Ill structured",
+   "Medium structured",
+   "Well structured",
+   "Time sensitive"
+  ],
+  "w": "Disagreement about the problem itself marks an ill-structured problem. Start with design.",
+  "r": "ATP 5-0.1"
+ },
+ {
+  "id": "adm2",
+  "l": "adm",
+  "q": "Everyone agrees on the problem, but three different answers look workable. Which kind of problem is this?",
+  "o": [
+   "Medium structured",
+   "Ill structured",
+   "Well structured",
+   "Badly framed"
+  ],
+  "w": "Agreement on the problem but not the answer is medium structured. MDMP with several COAs fits it.",
+  "r": "ATP 5-0.1"
+ },
+ {
+  "id": "adm3",
+  "l": "adm",
+  "q": "You have framed the operational environment. What do you frame next?",
+  "o": [
+   "The problem",
+   "The solution",
+   "The main effort",
+   "The enemy reserve"
+  ],
+  "w": "Environment, problem, solution. Framing the answer before the problem is the common mistake.",
+  "r": "ATP 5-0.1"
+ },
+ {
+  "id": "adm4",
+  "l": "adm",
+  "q": "What is an operational approach?",
+  "o": [
+   "A broad description of how to solve the problem",
+   "A detailed scheme of maneuver for the main effort",
+   "A timeline for the staff during planning",
+   "A list of enemy courses of action"
+  ],
+  "w": "It is broader than a COA. Detailed planning turns it into one.",
+  "r": "ADP 5-0"
+ },
+ {
+  "id": "adm5",
+  "l": "adm",
+  "q": "Which event is a good reason to reframe?",
+  "o": [
+   "A key assumption turns out to be false",
+   "The first WARNORD goes out on time",
+   "The commander approves the COA",
+   "A company asks for more ammunition"
+  ],
+  "w": "Reframe when the facts change, an assumption fails or progress stops.",
+  "r": "ATP 5-0.1"
+ },
+ {
+  "id": "adm6",
+  "l": "adm",
+  "q": "Integrated planning joins which two kinds of planning?",
+  "o": [
+   "Conceptual and detailed",
+   "Deliberate and hasty",
+   "Joint and combined",
+   "Offensive and defensive"
+  ],
+  "w": "Conceptual planning asks what and why. Detailed planning works out how.",
+  "r": "ADP 5-0"
+ },
+ {
+  "id": "adm7",
+  "l": "adm",
+  "q": "Design products go into which step of MDMP?",
+  "o": [
+   "Mission analysis",
+   "COA comparison",
+   "COA approval",
+   "Orders production"
+  ],
+  "w": "The environment frame, problem statement and approach give mission analysis a head start.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "sof1",
+  "l": "sof",
+  "q": "Which one is a mark of special operations?",
+  "o": [
+   "Work with or through local forces",
+   "Massed armor in open ground",
+   "Long halts in assembly areas",
+   "Fixed positions along a border"
+  ],
+  "w": "The six marks also include time sensitivity, low visibility and higher risk.",
+  "r": "JP 3-05"
+ },
+ {
+  "id": "sof2",
+  "l": "sof",
+  "q": "Who controls special operations inside one theater?",
+  "o": [
+   "The theater special operations command",
+   "The nearest brigade combat team",
+   "The Army G-3 at the Pentagon",
+   "The host nation's interior ministry"
+  ],
+  "w": "The TSOC does it for the combatant commander.",
+  "r": "JP 3-05"
+ },
+ {
+  "id": "sof3",
+  "l": "sof",
+  "q": "Which command organizes, trains and equips US special operations forces?",
+  "o": [
+   "USSOCOM",
+   "USTRANSCOM",
+   "USINDOPACOM",
+   "USCYBERCOM"
+  ],
+  "w": "USSOCOM builds the force. Theater commands employ it.",
+  "r": "JP 3-05"
+ },
+ {
+  "id": "sof4",
+  "l": "sof",
+  "q": "Which Army force is best known for raids and seizing airfields?",
+  "o": [
+   "Rangers",
+   "Civil affairs",
+   "Psychological operations",
+   "Special Forces"
+  ],
+  "w": "The Ranger regiment is the Army's large raid force.",
+  "r": "FM 3-05"
+ },
+ {
+  "id": "sof5",
+  "l": "sof",
+  "q": "Which Army special operations force works most with local governments and communities?",
+  "o": [
+   "Civil affairs",
+   "Rangers",
+   "Special operations aviation",
+   "Special Forces"
+  ],
+  "w": "Civil affairs teams link the commander with local leaders and institutions.",
+  "r": "FM 3-05"
+ },
+ {
+  "id": "sof6",
+  "l": "sof",
+  "q": "A special operations team is operating in your area. What belongs on the fires overlay?",
+  "o": [
+   "A measure that protects its location, such as a no-fire area",
+   "Nothing, because its location is too sensitive to plan around",
+   "Only the team's call sign and radio frequency",
+   "A target number for each team member"
+  ],
+  "w": "Fire support coordination measures keep your own fires off a friendly team.",
+  "r": "FM 3-05"
+ },
+ {
+  "id": "sof7",
+  "l": "sof",
+  "q": "In peacetime, a Special Forces team trains a partner army. Which part of the competition continuum is that?",
+  "o": [
+   "Cooperation",
+   "Armed conflict",
+   "Crisis response",
+   "Large-scale combat"
+  ],
+  "w": "Joint doctrine calls work with willing partners cooperation.",
+  "r": "JP 3-0"
+ },
+ {
+  "id": "jpp1",
+  "l": "jpp",
+  "q": "Which step starts the joint planning process?",
+  "o": [
+   "Planning initiation",
+   "Receipt of mission",
+   "Mission analysis",
+   "Problem framing"
+  ],
+  "w": "Receipt of mission belongs to MDMP. JPP can start before any order exists.",
+  "r": "JP 5-0"
+ },
+ {
+  "id": "jpp2",
+  "l": "jpp",
+  "q": "What does joint doctrine call something you must not do?",
+  "o": [
+   "A restraint",
+   "A constraint",
+   "An assumption",
+   "A branch"
+  ],
+  "w": "Joint limitations split in two: constraints are musts, restraints are must-nots.",
+  "r": "JP 5-0"
+ },
+ {
+  "id": "jpp3",
+  "l": "jpp",
+  "q": "Which joint COA test goes by a different name in FM 5-0?",
+  "o": [
+   "Adequate",
+   "Feasible",
+   "Acceptable",
+   "Complete"
+  ],
+  "w": "Joint says adequate where the Army says suitable. The other four match.",
+  "r": "JP 5-0; FM 5-0"
+ },
+ {
+  "id": "jpp4",
+  "l": "jpp",
+  "q": "How is a COA judged during JPP comparison?",
+  "o": [
+   "Against the evaluation criteria",
+   "Against the other COAs, side by side",
+   "By a vote of the staff directors",
+   "By cost and schedule alone"
+  ],
+  "w": "Each COA is measured on its own against the criteria. Then the results are laid out for the commander.",
+  "r": "JP 5-0"
+ },
+ {
+  "id": "jpp5",
+  "l": "jpp",
+  "q": "What does an approved joint COA become first?",
+  "o": [
+   "A concept of operations",
+   "A fragmentary order",
+   "A running estimate",
+   "A situation report"
+  ],
+  "w": "The concept of operations is then built into a full plan or order.",
+  "r": "JP 5-0"
+ },
+ {
+  "id": "jpp6",
+  "l": "jpp",
+  "q": "Which MDMP step lines up with planning initiation?",
+  "o": [
+   "Receipt of mission",
+   "COA development",
+   "COA approval",
+   "Orders production"
+  ],
+  "w": "Both are step 1. The rest of the steps line up one for one.",
+  "r": "JP 5-0; FM 5-0"
+ },
+ {
+  "id": "joi8",
+  "l": "joi",
+  "q": "Which principle did joint doctrine add to the nine principles of war?",
+  "o": [
+   "Legitimacy",
+   "Simplicity",
+   "Security",
+   "Surprise"
+  ],
+  "w": "The three additions are restraint, perseverance and legitimacy.",
+  "r": "JP 3-0"
+ },
+ {
+  "id": "joi9",
+  "l": "joi",
+  "q": "Staying committed until the end state is reached is which principle?",
+  "o": [
+   "Perseverance",
+   "Objective",
+   "Restraint",
+   "Offensive"
+  ],
+  "w": "Perseverance prepares the force and the public for a long commitment.",
+  "r": "JP 3-0"
+ },
+ {
+  "id": "joi10",
+  "l": "joi",
+  "q": "The United States and the Republic of Korea share a formal, long-term defense agreement. What is that?",
+  "o": [
+   "An alliance",
+   "A coalition",
+   "An interagency team",
+   "A joint task force"
+  ],
+  "w": "Alliances are formal and long term. Coalitions form for one common action.",
+  "r": "JP 3-16"
+ },
+ {
+  "id": "joi11",
+  "l": "joi",
+  "q": "Two nations join for a single operation with no long-term agreement. What is that?",
+  "o": [
+   "A coalition",
+   "An alliance",
+   "A combatant command",
+   "A joint force"
+  ],
+  "w": "A coalition exists for a common action and can end when that action does.",
+  "r": "JP 3-16"
+ },
+ {
+  "id": "joi12",
+  "l": "joi",
+  "q": "A partner nation will not let its troops patrol at night. What is that limit called?",
+  "o": [
+   "A national caveat",
+   "A phase line",
+   "A branch plan",
+   "An essential task"
+  ],
+  "w": "Nations keep control over how their troops are used. Ask early and plan around it.",
+  "r": "FM 3-16"
+ },
+ {
+  "id": "joi13",
+  "l": "joi",
+  "q": "Which one is a tenet of multinational operations?",
+  "o": [
+   "Rapport",
+   "Tempo",
+   "Audacity",
+   "Depth"
+  ],
+  "w": "Tempo and audacity describe the offense. Depth is a tenet of Army operations.",
+  "r": "JP 3-16"
+ },
+ {
+  "id": "utm8",
+  "l": "utm",
+  "q": "Which system do you use to reserve a live-fire range?",
+  "o": [
+   "RFMSS",
+   "TAMIS",
+   "ATRRS",
+   "DTMS"
+  ],
+  "w": "The Range Facility Management Support System schedules ranges and training areas.",
+  "r": "TC 25-8"
+ },
+ {
+  "id": "utm9",
+  "l": "utm",
+  "q": "Which system forecasts and requests training ammunition?",
+  "o": [
+   "TAMIS",
+   "RFMSS",
+   "ATN",
+   "ATRRS"
+  ],
+  "w": "The Total Ammunition Management Information System handles forecasts and requests.",
+  "r": "AR 5-13"
+ },
+ {
+  "id": "utm10",
+  "l": "utm",
+  "q": "A Soldier needs a seat in a school. Which system books it?",
+  "o": [
+   "ATRRS",
+   "DTMS",
+   "RFMSS",
+   "TAMIS"
+  ],
+  "w": "The Army Training Requirements and Resources System holds school seats.",
+  "r": "AR 350-10"
+ },
+ {
+  "id": "utm11",
+  "l": "utm",
+  "q": "Where does a unit record training and report task proficiency?",
+  "o": [
+   "DTMS",
+   "ATN",
+   "TAMIS",
+   "ATRRS"
+  ],
+  "w": "The Digital Training Management System holds the calendar, records and ratings.",
+  "r": "FM 7-0 (Jun 2021)"
+ },
+ {
+  "id": "utm12",
+  "l": "utm",
+  "q": "What does a staff task crosswalk connect?",
+  "o": [
+   "Staff tasks and the unit's mission-essential tasks",
+   "Annex titles and the staff sections that write them",
+   "Ammunition types and the weapons that fire them",
+   "School seats and the Soldiers who need them"
+  ],
+  "w": "It shows which staff work makes each mission-essential task possible, and who owns it.",
+  "r": "TC 6-0.2 (Jul 2025)"
+ },
+ {
+  "id": "sym16",
+  "l": "sym",
+  "q": "Which frame does a friendly equipment symbol use?",
+  "o": [
+   "Circle",
+   "Rectangle",
+   "Diamond",
+   "Square"
+  ],
+  "w": "Friendly units sit in a rectangle. Friendly equipment, such as a tank or howitzer, sits in a circle.",
+  "r": "FM 1-02.2"
+ },
+ {
+  "id": "sym17",
+  "l": "sym",
+  "q": "What marks a symbol as an installation, such as a hospital?",
+  "o": [
+   "A black bar on top of the frame",
+   "A staff line at the lower left",
+   "A dashed outline",
+   "Three dots above the frame"
+  ],
+  "w": "The bar sits on the frame of any identity: friendly, hostile, neutral or unknown.",
+  "r": "FM 1-02.2"
+ },
+ {
+  "id": "sym18",
+  "l": "sym",
+  "q": "A unit symbol carries the letters KOR. What do they tell you?",
+  "o": [
+   "The country the unit belongs to",
+   "The unit's higher headquarters",
+   "How the unit moves",
+   "That the unit is reduced"
+  ],
+  "w": "Three-letter country codes tell partner units apart on a shared overlay.",
+  "r": "FM 1-02.2"
+ },
+ {
+  "id": "ord20",
+  "l": "ord",
+  "q": "What is a branch?",
+  "o": [
+   "An option built into the plan for something that might happen",
+   "The operation that follows once this one succeeds",
+   "A plan in short form that needs more detail",
+   "An order that changes an earlier order"
+  ],
+  "w": "A branch answers \"what if.\" A sequel answers \"what next.\"",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord21",
+  "l": "ord",
+  "q": "What is a sequel?",
+  "o": [
+   "The operation that follows, based on how this one ends",
+   "An option inside the plan for an enemy surprise",
+   "A second copy of the order for adjacent units",
+   "The war-game record for a rejected COA"
+  ],
+  "w": "Plan sequels for success, for a stalemate and for a setback.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "ord22",
+  "l": "ord",
+  "q": "An operation plan in short form that needs more work before use is called what?",
+  "o": [
+   "A CONPLAN",
+   "A WARNORD",
+   "A FRAGORD",
+   "A supporting plan"
+  ],
+  "w": "A concept plan leaves out detail. It must be expanded into an OPLAN or OPORD.",
+  "r": "FM 5-0"
+ },
+ {
+  "id": "car9",
+  "l": "car",
+  "q": "At each CAR event, who usually speaks first?",
+  "o": [
+   "The S-2, playing the enemy",
+   "The main effort commander",
+   "The executive officer",
+   "The S-4, on supply status"
+  ],
+  "w": "The enemy acts, then friendly units answer. That keeps the rehearsal honest.",
+  "r": "FM 6-0"
+ },
+ {
+  "id": "car10",
+  "l": "car",
+  "q": "The CAR reaches a planned decision point. What happens next?",
+  "o": [
+   "The commander checks whether the trigger has been met",
+   "The S-3 writes a new course of action on the spot",
+   "Every unit moves back to its start position",
+   "The S-2 stops playing the enemy for the day"
+  ],
+  "w": "The rehearsal tests the decision: what the commander needs to see, and what happens after.",
+  "r": "FM 6-0"
+ },
+ {
+  "id": "oen8",
+  "l": "oen",
+  "q": "Which statement about culture is right?",
+  "o": [
+   "People learn it, and it changes over time",
+   "It is the same everywhere inside one country",
+   "It matters only after the fighting stops",
+   "It can be read from a map of the area"
+  ],
+  "w": "Culture is learned and shared, and it keeps changing. Check what you think you know.",
+  "r": "FM 3-24"
  }
 ]

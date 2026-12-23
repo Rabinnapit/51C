@@ -84,7 +84,7 @@ export function finishTask(key) { const list = DB.planTasks?.() || []; const t =
 // ---- scoring
 const got = ids => ids.length ? ids.filter(i => S.items[i]?.l).length / ids.length : 0;
 export const drillIds = {
-  gfx: () => DB.drills.graphics.map(g => 'g_' + g[0]), unit: () => DB.units.map(u => 'u_' + u.id), sort: () => DB.drills.sorter.map(s => 'p_' + s[0]), annex: () => DB.drills.annexQuiz.map(a => 'a_' + a),
+  gfx: () => DB.drills.graphics.map(g => 'g_' + g[0]), unit: () => DB.units.map(u => 'u_' + u.id), eq: () => DB.equip.map(u => 'u_' + u.id), mdmp: () => DB.drills.mdmp.map(m => 'm_' + m[0]), sort: () => DB.drills.sorter.map(s => 'p_' + s[0]), annex: () => DB.drills.annexQuiz.map(a => 'a_' + a),
   risk: () => RISK.sev.flatMap((_, i) => RISK.prob.map((_, j) => `r_${i}${j}`)), seq: l => DB.drills.sequences.filter(s => !l || s[1] === l).map(s => s[0]), build: () => DB.drills.builds.map(b => 'b_' + b[0]),
 };
 export const drillScore = k => got(drillIds[k]());

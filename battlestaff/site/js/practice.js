@@ -10,15 +10,18 @@ export const run = { quiz: null, cards: null, timers: {} };   // plain data, so 
 const KIND = { line: ['boundary', 'pl', 'feba', 'flot', 'loc', 'ld', 'loa', 'fcl', 'pld', 'fscl', 'cfl', 'rfl', 'msr', 'bhl'], area: ['aa', 'obj', 'bp', 'sp', 'ea', 'nai', 'tai', 'atkpos', 'obelt', 'nfa', 'rfa', 'ffa'], arrow: ['axm', 'axs', 'axa', 'doam', 'doas', 'ctratk'], point: ['ckpt', 'contact', 'coord', 'dp', 'pp', 'trp'], post: ['op', 'recop', 'foop', 'cbrnop', 'cop'], obst: ['oblock', 'odisrupt', 'ofix', 'oturn', 'minefld', 'apmine', 'atmine', 'unmine', 'abatis', 'rblock', 'atdu', 'atdc', 'atdm', 'wuns', 'wsf', 'wdf', 'wsc', 'wdc', 'wtc'] };
 export const kindOf = k => Object.keys(KIND).find(x => KIND[x].includes(k)) || 'task';
 const peers = k => DB.drills.graphics.map(g => g[0]).filter(x => x !== k && kindOf(x) === kindOf(k) && DB.gName[x] !== DB.gName[k]);
+// Longest draft, in characters. The saved record holds every draft at once and must stay under 256 KiB.
+export const ROOM = { sar: 3000, coa: 4500, poa: 4500, sae: 7000 };
 export function resolve(it, seed) {
   const r = rng(seed);
   const pack = (right, wrong, f) => { const o = shuffle([{ v: right, ok: 1 }, ...shuffle(wrong, r).slice(0, 3).map(v => ({ v }))], r); return { opts: o.map(x => f(x.v)), a: o.findIndex(x => x.ok) }; };
   if (it.t === 'q') { const q = DB.Q[it.id], o = shuffle(q.o.map((x, i) => ({ x, ok: i === 0 })), r); return { rec: q.id, l: q.l, stem: q.q, opts: o.map(z => esc(z.x)), a: o.findIndex(z => z.ok), why: q.w, ref: q.r }; }
   if (it.t === 'gfx') return { rec: 'g_' + it.id, l: 'sym', stem: 'What is this graphic?', art: drawing(DB.G[it.id]), ...pack(it.id, peers(it.id), k => esc(DB.gName[k])), why: DB.gClue[it.id] + '.', ref: 'FM 1-02.2' };
   if (it.t === 'gfr') return { rec: 'g_' + it.id, l: 'sym', stem: `Which graphic means "${DB.gName[it.id]}"?`, pics: 1, ...pack(it.id, peers(it.id), k => drawing(DB.G[k])), why: DB.gClue[it.id] + '.', ref: 'FM 1-02.2' };
-  if (it.t === 'unit') { const u = DB.U[it.id]; return { rec: 'u_' + it.id, l: 'sym', stem: 'What kind of unit is this?', art: drawing(u, 'unit'), ...pack(it.id, DB.units.map(x => x.id).filter(x => x !== it.id), k => esc(DB.U[k].n)), why: `${u.n}: ${u.c}.`, ref: 'FM 1-02.2' }; }
+  if (it.t === 'unit') { const u = DB.U[it.id]; return { rec: 'u_' + it.id, l: 'sym', stem: { eq: 'What equipment is this?', in: 'What installation is this?', ac: 'What activity is this?' }[u.g] || 'What kind of unit is this?', art: drawing(u, 'unit'), ...pack(it.id, (u.g ? DB.equip.filter(x => x.g === u.g) : DB.units).map(x => x.id).filter(x => x !== it.id), k => esc(DB.U[k].n)), why: `${u.n}: ${u.c}.`, ref: 'FM 1-02.2' }; }
   if (it.t === 'annex') { const a = DB.annex[it.id], all = DB.drills.annexQuiz.filter(x => x !== it.id), flip = r() < .5; return { rec: 'a_' + it.id, l: 'ord', stem: flip ? `Which annex is ${a[1]}?` : `What is Annex ${a[0]}?`, ...pack(it.id, all, k => flip ? 'Annex ' + k : esc(DB.annex[k][1])), why: `Annex ${a[0]} is ${a[1]}. Lead: ${a[2]}. ${a[3]}.`, ref: 'FM 5-0' }; }
   if (it.t === 'sort') { const s = DB.sort[it.id]; return { rec: 'p_' + it.id, l: 'ord', stem: 'Which paragraph does this line belong in?', quote: s[1], opts: DB.drills.paras.map(esc), a: s[2], why: s[3] + '.', ref: 'FM 5-0', fixed: 1 }; }
+  if (it.t === 'mdmp') { const m = DB.prod[it.id]; return { rec: 'm_' + it.id, l: 'pln', stem: m[3] === 'i' ? 'Which MDMP step needs this before it can start?' : 'Which MDMP step produces this?', quote: m[1], opts: DB.drills.steps7.map(s => esc(s.slice(2))), a: m[2], why: m[4] + '.', ref: 'FM 5-0, chapter 5', fixed: 1 }; }
   if (it.t === 'risk') { const [i, j] = it.id.split('').map(Number), k = RISK.m[i][j], keys = ['EH', 'H', 'M', 'L']; return { rec: 'r_' + it.id, l: 'rsk', stem: `${RISK.sev[i]} severity, ${RISK.prob[j].toLowerCase()} probability. What is the risk level?`, opts: keys.map(x => `${RISK.n[x]} (${x})`), a: keys.indexOf(k), why: `${RISK.sev[i]} and ${RISK.prob[j].toLowerCase()} is ${RISK.n[k].toLowerCase()}.`, ref: 'ATP 5-19', fixed: 1 }; }
   if (it.t === 'seq') { const s = DB.seq[it.id]; let o = shuffle(s[3].map((x, i) => i), r); if (o.every((x, i) => x === i)) o = o.reverse(); return { rec: it.id, l: s[1], stem: s[2], seq: s[3], show: o, why: s[3].map((x, i) => `${i + 1}. ${x}`).join('  '), ref: DB.L[s[1]].refs[0] }; }
 }
@@ -26,6 +29,8 @@ export const pick = {
   lesson: id => [...shuffle(DB.L[id].qs.map(q => ({ t: 'q', id: q }))), ...DB.drills.sequences.filter(s => s[1] === id).map(s => ({ t: 'seq', id: s[0] }))],
   gfx: (n = 12) => weighted(DB.drills.graphics.map(g => g[0]), 'g_', n).map((id, i) => ({ t: i % 3 === 2 ? 'gfr' : 'gfx', id })),
   unit: (n = 12) => weighted(DB.units.map(u => u.id), 'u_', n).map(id => ({ t: 'unit', id })),
+  eq: (n = 12) => weighted(DB.equip.map(u => u.id), 'u_', n).map(id => ({ t: 'unit', id })),
+  mdmp: (n = 12) => weighted(DB.drills.mdmp.map(m => m[0]), 'm_', n).map(id => ({ t: 'mdmp', id })),
   sort: (n = 12) => weighted(DB.drills.sorter.map(s => s[0]), 'p_', n).map(id => ({ t: 'sort', id })),
   annex: (n = 12) => weighted(DB.drills.annexQuiz, 'a_', n).map(id => ({ t: 'annex', id })),
   risk: (n = 10) => weighted(RISK.sev.flatMap((_, i) => RISK.prob.map((_, j) => `${i}${j}`)), 'r_', n).map(id => ({ t: 'risk', id })),
@@ -92,7 +97,7 @@ function results(root, z) {
 }
 export function quizKeys(e) {
   if (location.hash !== '#session' || !run.quiz || run.quiz.done || e.target.matches('input,textarea,select')) return;
-  const n = '1234'.indexOf(e.key), l = 'abcd'.indexOf(e.key.toLowerCase()), k = n >= 0 ? n : l; if (k >= 0) { const b = $(`.opt[data-i="${k}"]:not([disabled])`); if (b) { b.click(); e.preventDefault(); } }
+  const n = '1234567'.indexOf(e.key), l = 'abcdefg'.indexOf(e.key.toLowerCase()), k = n >= 0 ? n : l; if (k >= 0) { const b = $(`.opt[data-i="${k}"]:not([disabled])`); if (b) { b.click(); e.preventDefault(); } }
 }
 
 // ---- flashcards
@@ -132,7 +137,7 @@ export function writeView(root, id) {
   root.innerHTML = `<p class="crumb"><a href="#event-${w.ev}">${EVENTS[w.ev].n}</a></p><h1 tabindex="-1">${esc(w.t)}</h1>
     <div class="row between"><p class="mute">${w.words ? `Aim for about ${w.words} words. ` : ''}${past ? `Best score ${pc(past.s)}%, ${plural(past.n, 'try', 'tries')}.` : 'Not tried yet.'}</p>${tm.html}</div>
     <p class="lead ask">${esc(w.p)}</p>${w.sc || w.ev === 'poa' ? `<details class="scn" ${w.sc ? 'open' : ''}><summary>Practice scenario</summary><p>${esc(DB.drills.scenario)}</p></details>` : ''}${w.ev === 'coa' ? '<p><a href="#overlay-coa">Open the brigade COA sketch drill</a></p>' : ''}
-    <label for="ans" class="lab">Your answer</label><textarea id="ans" rows="${w.ev === 'sae' ? 16 : 9}" placeholder="Write it as you would hand it in." maxlength="6000">${esc(draft)}</textarea>
+    <label for="ans" class="lab">Your answer</label><textarea id="ans" rows="${w.ev === 'sae' ? 16 : 9}" placeholder="Write it as you would hand it in." maxlength="${ROOM[w.ev]}">${esc(draft)}</textarea>
     <div class="row between"><span class="mute small" id="wc"></span><span class="mute small" id="saved">${draft ? 'Draft restored' : ''}</span></div>
     <div class="row"><button class="btn" id="check">Check my answer</button><button class="btn ghost ai-only" id="ask-ai">Get feedback from Claude</button><button class="btn ghost not-ai" id="cp-ai">Copy for your own AI</button></div>
     <div id="ai-out" aria-live="polite"></div>

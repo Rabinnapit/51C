@@ -7,21 +7,21 @@ import { startQuiz, pick, kindOf } from './practice.js';
 const card = (h, t, d, score, btn) => `<li class="tile"><div class="grow"><h2>${esc(t)}</h2><p class="mute">${esc(d)}</p></div>${score === null ? '' : `<div class="meter">${bar(score)}<span class="num">${pc(score)}%</span></div>`}${btn || `<a class="btn ghost" href="${h}">Open</a>`}</li>`;
 export function labsView(root) {
   root.innerHTML = `<h1 tabindex="-1">Labs</h1><p class="lead">Short drills for skills you use with your hands, plus tools you can use in class.</p><h2 class="sub">Drills</h2><ul class="tiles">
-    ${card('#symbols', 'Graphics and symbols', `Name ${DB.drills.graphics.length} graphics and ${DB.units.length} unit symbols.`, drillScore('gfx') * .65 + drillScore('unit') * .35)}
+    ${card('#symbols', 'Graphics and symbols', `Name ${DB.drills.graphics.length} graphics, ${DB.units.length} unit symbols and ${DB.equip.length} equipment, installation and activity symbols.`, drillScore('gfx') * .65 + drillScore('unit') * .35)}
     ${card('#builder', 'Symbol builder', 'Read a description, then build the unit symbol.', drillScore('build'))}
     ${card('#orders', 'Orders lab', 'Sort lines into the five paragraphs and match annexes.', drillScore('sort') * .6 + drillScore('annex') * .4)}
-    ${card('#sequences', 'Process order', 'Put MDMP, IPOE, RDSP and other steps in order.', drillScore('seq'))}
+    ${card('#sequences', 'Process lab', 'Know what goes into and out of each MDMP step, and put steps in order.', drillScore('mdmp') * .6 + drillScore('seq') * .4)}
     ${card('#risk', 'Risk matrix', 'Know all 20 cells without looking.', drillScore('risk'))}</ul>
     <h2 class="sub">Tools</h2><ul class="tiles">${card('#clock', 'Planning timeline', 'Turn two date-time groups into a one-third, two-thirds timeline.', null)}${card('#matrix', 'Decision matrix', 'Weight criteria, score COAs, and see if the answer is stable.', null)}</ul>`;
 }
 export function symbolsView(root) {
   const g = DB.drills.graphics, seen = k => S.items[k]; const cell = (id, n, clue, d, cls, k) => `<li class="${seen(k) ? (S.items[k].l ? 'ok' : 'no') : ''}"><div class="art sm">${drawing(d, cls)}</div><strong>${esc(n)}</strong><span class="mute small">${esc(clue)}</span></li>`;
   root.innerHTML = `<p class="crumb"><a href="#labs">Labs</a></p><h1 tabindex="-1">Graphics and symbols</h1><p class="lead">Drill first, then study what you missed. Missed and new items come up first.</p>
-    <div class="row"><button class="btn" id="d-gfx">Drill graphics</button><button class="btn ghost" id="d-unit">Drill unit symbols</button><a class="btn ghost" href="#builder">Build symbols</a></div>
+    <div class="row"><button class="btn" id="d-gfx">Drill graphics</button><button class="btn ghost" id="d-unit">Drill unit symbols</button><button class="btn ghost" id="d-eq">Drill equipment and places</button><a class="btn ghost" href="#builder">Build symbols</a></div>
     <div class="row between tools"><label class="search">${icon('search')}<input type="search" id="g-find" placeholder="Filter by name, such as fix or axis"></label></div>
     ${[['Tactical graphics', x => !['obst', 'post'].includes(kindOf(x[0]))], ['Obstacles and outposts', x => ['obst', 'post'].includes(kindOf(x[0]))]].map(([t, f], i) => `<h2>${t}</h2><ul class="gallery" id="gal${i || ''}">${g.filter(f).map(x => cell(x[0], x[1], x[2], DB.G[x[0]], '', 'g_' + x[0])).join('')}</ul>`).join('')}
-    <h2>Unit symbols</h2><ul class="gallery" id="gal2">${DB.units.map(u => cell(u.id, u.n, u.c, u, 'unit', 'u_' + u.id)).join('')}</ul>`;
-  $('#d-gfx', root).onclick = () => startQuiz('Tactical graphics', pick.gfx(12), { task: 'S:gfx', back: '#symbols' }); $('#d-unit', root).onclick = () => startQuiz('Unit symbols', pick.unit(12), { task: 'S:unit', back: '#symbols' });
+    ${[['Unit symbols', DB.units], ['Equipment', DB.equip.filter(u => u.g === 'eq')], ['Installations', DB.equip.filter(u => u.g === 'in')], ['Activities', DB.equip.filter(u => u.g === 'ac')]].map(([t, a], i) => `<h2>${t}</h2><ul class="gallery" id="gal${i + 2}">${a.map(u => cell(u.id, u.n, u.c, u, 'unit', 'u_' + u.id)).join('')}</ul>`).join('')}`;
+  $('#d-gfx', root).onclick = () => startQuiz('Tactical graphics', pick.gfx(12), { task: 'S:gfx', back: '#symbols' }); $('#d-unit', root).onclick = () => startQuiz('Unit symbols', pick.unit(12), { task: 'S:unit', back: '#symbols' }); $('#d-eq', root).onclick = () => startQuiz('Equipment and places', pick.eq(12), { task: 'S:eq', back: '#symbols' });
   $('#g-find', root).oninput = e => { const q = e.target.value.trim().toLowerCase(); $$('.gallery li', root).forEach(l => l.hidden = q && !l.textContent.toLowerCase().includes(q)); };
 }
 export function ordersView(root) {
@@ -31,9 +31,10 @@ export function ordersView(root) {
   $('#d-sort', root).onclick = () => startQuiz('Paragraph sorter', pick.sort(12), { task: 'S:sort', back: '#orders' }); $('#d-annex', root).onclick = () => startQuiz('Annex match', pick.annex(12), { task: 'S:annex', back: '#orders' });
 }
 export function sequencesView(root) {
-  root.innerHTML = `<p class="crumb"><a href="#labs">Labs</a></p><h1 tabindex="-1">Process order</h1><p class="lead">Short answers often ask for steps in order. Tap them into place.</p><div class="row"><button class="btn" id="mix">Mixed set of 6</button></div>
+  root.innerHTML = `<p class="crumb"><a href="#labs">Labs</a></p><h1 tabindex="-1">Process lab</h1><p class="lead">Know what each step takes in, what it hands on, and what comes next.</p>
+    <ul class="tiles">${card('', 'MDMP products', '12 products. Pick the step that makes or needs each one.', drillScore('mdmp'), '<button class="btn" id="d-mdmp">Start</button>')}${card('', 'Steps in order', 'A mixed set of 6. Tap the steps into place.', drillScore('seq'), '<button class="btn" id="mix">Start</button>')}</ul><p><a href="#learn-pln">See both MDMP tables</a></p><h2>One process at a time</h2>
     <ul class="list">${DB.drills.sequences.map(s => `<li><button class="line" data-s="${s[0]}" id="${s[0]}"><span class="grow"><strong>${esc(s[2])}</strong><span class="mute small">${plural(s[3].length, 'step')}</span></span><span class="tag ${S.items[s[0]] ? (S.items[s[0]].l ? 'ok' : 'no') : ''}">${S.items[s[0]] ? (S.items[s[0]].l ? 'Correct last time' : 'Missed last time') : 'Not tried'}</span></button></li>`).join('')}</ul>`;
-  $('#mix', root).onclick = () => startQuiz('Process order', pick.seq(), { task: 'S:seq', back: '#sequences' }); $$('[data-s]', root).forEach(b => b.onclick = () => startQuiz(DB.seq[b.dataset.s][2], [{ t: 'seq', id: b.dataset.s }], { back: '#sequences' }));
+  $('#d-mdmp', root).onclick = () => startQuiz('MDMP products', pick.mdmp(12), { task: 'S:mdmp', back: '#sequences' }); $('#mix', root).onclick = () => startQuiz('Process order', pick.seq(), { task: 'S:seq', back: '#sequences' }); $$('[data-s]', root).forEach(b => b.onclick = () => startQuiz(DB.seq[b.dataset.s][2], [{ t: 'seq', id: b.dataset.s }], { back: '#sequences' }));
 }
 export function riskView(root) {
   root.innerHTML = `<p class="crumb"><a href="#labs">Labs</a></p><h1 tabindex="-1">Risk matrix</h1><p class="lead">Tap a cell to check yourself, or run the drill.</p><div class="row"><button class="btn" id="d-risk">Start 10-cell drill</button><button class="btn ghost" id="hide">Show all</button></div>

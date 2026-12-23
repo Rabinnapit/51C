@@ -1,5 +1,18 @@
 # Changelog
 
+## Battle Staff Prep: three lessons, MDMP products drill, corrected references (23 December 2026)
+
+- **Three new lessons:** special operations forces, the joint planning process beside MDMP, and Army design methodology.
+  The joint lesson now covers the twelve principles, interorganizational cooperation and multinational tenets.
+- **MDMP products drill:** 30 products, each matched to the step that makes or needs it, with an inputs table in the MDMP
+  lesson. Mission analysis now shows all 17 steps.
+- **30 more symbols:** equipment, installations and activities, with their own drill.
+- **Three writing tasks:** compare JPP and MDMP, build a staff task crosswalk, script one rehearsal event.
+- **References checked again** against the Army Publishing Directorate lists. ADP 7-0 is the April 2024 edition; ATP 6-22.6
+  and most of the TC 7-100 series are off the lists and no longer cited; Annex N is Space Operations.
+- A class file can carry course lesson sheets. Their readings then show on the matching lesson page, in that browser only.
+- Short-answer drafts are capped at 3,000 characters, so the saved record stays well under its limit.
+
 ## Battle Staff Prep: six lessons, more symbols, class files (23 December 2026)
 
 - **Six new lessons**, with questions, cards and four writing tasks, from public doctrine: operational environment and

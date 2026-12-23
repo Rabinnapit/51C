@@ -105,7 +105,7 @@
    "N",
    "Space Operations",
    "Space operations officer",
-   "Listed as spare in some study sets. Check the attachments table in your FM 5-0"
+   "Space support, effects on GPS and satellite communications, requests to higher"
   ],
   [
    "O",
@@ -194,6 +194,7 @@
   "K",
   "L",
   "M",
+  "N",
   "P",
   "Q",
   "R",
@@ -535,7 +536,7 @@
   ],
   [
    "q_jpp",
-   "pln",
+   "jpp",
    "Put the joint planning process in order",
    [
     "Planning initiation",
@@ -545,6 +546,30 @@
     "COA comparison",
     "COA approval",
     "Plan or order development"
+   ]
+  ],
+  [
+   "q_adm",
+   "adm",
+   "Put the work of Army design in order",
+   [
+    "Frame the operational environment",
+    "Frame the problem",
+    "Frame the solution",
+    "Develop the plan"
+   ]
+  ],
+  [
+   "q_carev",
+   "car",
+   "Put one CAR event in order",
+   [
+    "Enemy forces are set",
+    "Friendly forces are set",
+    "The enemy moves",
+    "The commander checks the decision point",
+    "Units state their end posture",
+    "Reset for the next event"
    ]
   ]
  ],
@@ -1235,5 +1260,226 @@
     "pl": 1
    }
   ]
+ ],
+ "mdmp": [
+  [
+   "x1",
+   "Commander's initial guidance",
+   0,
+   "o",
+   "The commander gives first guidance as soon as the mission arrives"
+  ],
+  [
+   "x2",
+   "Initial allocation of time",
+   0,
+   "o",
+   "Time is divided before any analysis starts"
+  ],
+  [
+   "x3",
+   "WARNORD 1",
+   0,
+   "o",
+   "It closes receipt of mission so subordinates can start moving"
+  ],
+  [
+   "x4",
+   "Problem statement",
+   1,
+   "o",
+   "Mission analysis names what stands between now and the end state"
+  ],
+  [
+   "x5",
+   "Mission statement",
+   1,
+   "o",
+   "Who, what, when, where and why come out of mission analysis"
+  ],
+  [
+   "x6",
+   "Initial commander's intent",
+   1,
+   "o",
+   "The commander issues it after the mission analysis briefing"
+  ],
+  [
+   "x7",
+   "Initial CCIR and EEFI",
+   1,
+   "o",
+   "They start here and are refined at COA approval"
+  ],
+  [
+   "x8",
+   "Updated IPOE products",
+   1,
+   "o",
+   "Initial IPOE is done inside mission analysis"
+  ],
+  [
+   "x9",
+   "COA evaluation criteria",
+   1,
+   "o",
+   "They are set before any COA exists, so nobody tilts the comparison"
+  ],
+  [
+   "x10",
+   "WARNORD 2",
+   1,
+   "o",
+   "It carries the mission statement and intent to subordinates"
+  ],
+  [
+   "x11",
+   "COA statements and sketches",
+   2,
+   "o",
+   "They are what the staff takes into the war game"
+  ],
+  [
+   "x12",
+   "Tentative task organization for each COA",
+   2,
+   "o",
+   "Headquarters are assigned while the COAs are built"
+  ],
+  [
+   "x13",
+   "Revised planning guidance",
+   2,
+   "o",
+   "The commander adjusts guidance after the COA briefing"
+  ],
+  [
+   "x14",
+   "Refined COAs",
+   3,
+   "o",
+   "The war game fixes what it finds"
+  ],
+  [
+   "x15",
+   "Potential decision points",
+   3,
+   "o",
+   "They show up when you play the enemy's reaction"
+  ],
+  [
+   "x16",
+   "War-game results",
+   3,
+   "o",
+   "The synchronization matrix and the notes feed the comparison"
+  ],
+  [
+   "x17",
+   "Initial assessment measures",
+   3,
+   "o",
+   "The war game shows what you will need to watch"
+  ],
+  [
+   "x18",
+   "Evaluated COAs",
+   4,
+   "o",
+   "Each COA is scored against the criteria"
+  ],
+  [
+   "x19",
+   "Recommended COA",
+   4,
+   "o",
+   "The staff recommends here. The commander has not decided yet"
+  ],
+  [
+   "x20",
+   "Approved COA with any changes",
+   5,
+   "o",
+   "Only the commander approves"
+  ],
+  [
+   "x21",
+   "Refined commander's intent, CCIR and EEFI",
+   5,
+   "o",
+   "They are refined to fit the COA the commander picked"
+  ],
+  [
+   "x22",
+   "WARNORD 3",
+   5,
+   "o",
+   "It follows the decision so subordinates can finish their plans"
+  ],
+  [
+   "x23",
+   "Approved plan or order",
+   6,
+   "o",
+   "This is the product of the last step"
+  ],
+  [
+   "x24",
+   "Subordinates who understand the plan",
+   6,
+   "o",
+   "An order nobody understands is not finished. Confirmation briefs prove it"
+  ],
+  [
+   "x25",
+   "Design products, if there are any",
+   1,
+   "i",
+   "They tell mission analysis what the problem is"
+  ],
+  [
+   "x26",
+   "Higher headquarters' intelligence products",
+   1,
+   "i",
+   "Initial IPOE starts from what higher already knows"
+  ],
+  [
+   "x27",
+   "COA statements and sketches",
+   3,
+   "i",
+   "You war-game what COA development produced"
+  ],
+  [
+   "x28",
+   "War-game results",
+   4,
+   "i",
+   "Comparison uses what the war game showed"
+  ],
+  [
+   "x29",
+   "Recommended COA",
+   5,
+   "i",
+   "The commander decides on the recommendation"
+  ],
+  [
+   "x30",
+   "Approved COA with any changes",
+   6,
+   "i",
+   "The order is written from the COA the commander approved"
+  ]
+ ],
+ "steps7": [
+  "1 Receipt of mission",
+  "2 Mission analysis",
+  "3 COA development",
+  "4 COA analysis (war game)",
+  "5 COA comparison",
+  "6 COA approval",
+  "7 Orders production"
  ]
 }

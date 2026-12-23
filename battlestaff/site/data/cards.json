@@ -529,7 +529,7 @@
  },
  {
   "id": "c_pln8",
-  "l": "pln",
+  "l": "jpp",
   "f": "Seven steps of the joint planning process",
   "b": "Planning initiation; mission analysis; COA development; COA analysis and war-gaming; COA comparison; COA approval; plan or order development"
  },
@@ -740,8 +740,8 @@
  {
   "id": "c_ord4",
   "l": "ord",
-  "f": "Annexes P to S",
-  "b": "P Host-Nation Support, Q Knowledge Management, R Reports, S Special Technical Operations"
+  "f": "Annexes N to S",
+  "b": "N Space Operations, P Host-Nation Support, Q Knowledge Management, R Reports, S Special Technical Operations"
  },
  {
   "id": "c_ord5",
@@ -919,9 +919,9 @@
  },
  {
   "id": "c_joi1",
-  "l": "joi",
-  "f": "Joint planning process, seven steps",
-  "b": "Planning initiation, mission analysis, COA development, COA analysis and wargaming, COA comparison, COA approval, plan or order development"
+  "l": "jpp",
+  "f": "JPP and MDMP: three differences",
+  "b": "JPP starts with planning initiation. It tests adequate, not suitable. It splits limits into constraints and restraints."
  },
  {
   "id": "c_joi2",
@@ -1018,5 +1018,119 @@
   "l": "tmd",
   "f": "The Defence of Duffer's Drift",
   "b": "E. D. Swinton, 1904. One river crossing, six dreams, and better tactics after each failure."
+ },
+ {
+  "id": "c_adm1",
+  "l": "adm",
+  "f": "Three frames of Army design",
+  "b": "The operational environment, the problem, and the solution (the operational approach)"
+ },
+ {
+  "id": "c_adm2",
+  "l": "adm",
+  "f": "Well, medium and ill structured",
+  "b": "Well: agree on the problem and the answer. Medium: agree on the problem only. Ill: agree on neither."
+ },
+ {
+  "id": "c_adm3",
+  "l": "adm",
+  "f": "Conceptual and detailed planning",
+  "b": "Conceptual: what to do and why. Detailed: how, with times, units and resources."
+ },
+ {
+  "id": "c_adm4",
+  "l": "adm",
+  "f": "When to reframe",
+  "b": "The facts change, a key assumption fails, or progress stops"
+ },
+ {
+  "id": "c_sof1",
+  "l": "sof",
+  "f": "Six marks of special operations",
+  "b": "Time-sensitive; clandestine or covert; low visibility; with or through local forces; regional and cultural expertise; higher risk"
+ },
+ {
+  "id": "c_sof2",
+  "l": "sof",
+  "f": "USSOCOM and a TSOC",
+  "b": "USSOCOM organizes, trains and equips the force. A theater special operations command employs it in one theater."
+ },
+ {
+  "id": "c_sof3",
+  "l": "sof",
+  "f": "Five Army special operations forces",
+  "b": "Special Forces, Rangers, special operations aviation, civil affairs, psychological operations"
+ },
+ {
+  "id": "c_sof4",
+  "l": "sof",
+  "f": "Special warfare and surgical strike",
+  "b": "Special warfare: with and through partners, over time. Surgical strike: precise direct action."
+ },
+ {
+  "id": "c_jpp1",
+  "l": "jpp",
+  "f": "Constraint and restraint in joint planning",
+  "b": "Constraint: must do. Restraint: must not do. Both are limitations."
+ },
+ {
+  "id": "c_jpp2",
+  "l": "jpp",
+  "f": "Joint COA validity tests",
+  "b": "Adequate, feasible, acceptable, distinguishable, complete"
+ },
+ {
+  "id": "c_joi5",
+  "l": "joi",
+  "f": "Twelve principles of joint operations",
+  "b": "Objective, offensive, mass, maneuver, economy of force, unity of command, security, surprise, simplicity, plus restraint, perseverance, legitimacy"
+ },
+ {
+  "id": "c_joi6",
+  "l": "joi",
+  "f": "Six multinational tenets",
+  "b": "Respect, rapport, knowledge of partners, patience, mission focus, team-building with trust and confidence"
+ },
+ {
+  "id": "c_joi7",
+  "l": "joi",
+  "f": "Alliance or coalition?",
+  "b": "Alliance: formal and long term. Coalition: for one common action."
+ },
+ {
+  "id": "c_utm5",
+  "l": "utm",
+  "f": "Five training systems",
+  "b": "ATN: doctrine and guides. DTMS: calendar and records. RFMSS: ranges. TAMIS: ammunition. ATRRS: school seats."
+ },
+ {
+  "id": "c_utm6",
+  "l": "utm",
+  "f": "Staff task crosswalk",
+  "b": "For each mission-essential task: the staff tasks that support it, the section that owns each, and how you know it was done to standard"
+ },
+ {
+  "id": "c_sym11",
+  "l": "sym",
+  "f": "Unit, equipment, installation, activity",
+  "b": "Friendly unit: rectangle. Equipment: circle. Installation: black bar on top. Activity: black blocks in the corners."
+ },
+ {
+  "id": "c_ord12",
+  "l": "ord",
+  "f": "Branch or sequel?",
+  "b": "Branch: \"what if,\" an option inside this operation. Sequel: \"what next,\" the operation after this one."
+ },
+ {
+  "id": "c_car5",
+  "l": "car",
+  "f": "How one CAR event runs",
+  "b": "Enemy set, friendly set, enemy moves, decision point, end state, reset"
+ },
+ {
+  "id": "c_man9",
+  "l": "man",
+  "f": "Nine things mission analysis hands on",
+  "b": "Problem statement, mission statement, initial intent, planning guidance, CCIR and EEFI, updated IPOE and running estimates, assumptions, evaluation criteria, WARNORD 2"
  }
 ]

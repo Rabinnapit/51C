@@ -9,9 +9,9 @@ export async function loadData(onStep) {
     DB[f] = await r.json(); onStep?.(++n, FILES.length);
   }));
   const by = (a, k = 'id') => Object.fromEntries(a.map(x => [x[k], x]));
-  DB.L = by(DB.lessons); DB.Q = by(DB.questions); DB.C = by(DB.cards); DB.W = by(DB.written); DB.G = by(DB.graphics); DB.U = by(DB.units); DB.O = by(DB.overlays);
+  DB.L = by(DB.lessons); DB.Q = by(DB.questions); DB.C = by(DB.cards); DB.W = by(DB.written); DB.G = by(DB.graphics); DB.U = by(DB.units); DB.equip = DB.units.filter(u => u.g); DB.units = DB.units.filter(u => !u.g); DB.O = by(DB.overlays);
   DB.gName = Object.fromEntries(DB.drills.graphics.map(g => [g[0], g[1]])); DB.gClue = Object.fromEntries(DB.drills.graphics.map(g => [g[0], g[2]]));
-  DB.sort = Object.fromEntries(DB.drills.sorter.map(s => [s[0], s])); DB.seq = Object.fromEntries(DB.drills.sequences.map(s => [s[0], s])); DB.annex = Object.fromEntries(DB.drills.annexes.map(a => [a[0], a])); DB.build = Object.fromEntries(DB.drills.builds.map(b => [b[0], b]));
+  DB.sort = Object.fromEntries(DB.drills.sorter.map(s => [s[0], s])); DB.seq = Object.fromEntries(DB.drills.sequences.map(s => [s[0], s])); DB.annex = Object.fromEntries(DB.drills.annexes.map(a => [a[0], a])); DB.build = Object.fromEntries(DB.drills.builds.map(b => [b[0], b])); DB.prod = Object.fromEntries(DB.drills.mdmp.map(m => [m[0], m]));
   for (const l of DB.lessons) { l.qs = DB.questions.filter(q => q.l === l.id).map(q => q.id); l.cs = DB.cards.filter(c => c.l === l.id).map(c => c.id); l.ws = DB.written.filter(w => w.l === l.id).map(w => w.id); }
   return DB;
 }

@@ -306,6 +306,58 @@
   "m": "The steps are: plan the training event, train and certify leaders, conduct a reconnaissance, issue an order, rehearse, execute, conduct after action reviews, and retrain. Units skip leader certification because it takes time before the event that nobody sees. A company then arrives at a range with squad leaders who teach the drill three different ways. Units skip retraining because the schedule ends when the range closes. The platoon that failed goes home with a P and the same bad habits. Protecting time for both is a staff job."
  },
  {
+  "id": "w_jpp",
+  "ev": "sar",
+  "l": "jpp",
+  "t": "JPP and MDMP",
+  "mins": 8,
+  "p": "Compare the joint planning process and MDMP. Name what is the same and two things that differ, and say why a brigade staff should care.",
+  "r": [
+   "Both have seven steps",
+   "JPP starts with planning initiation, MDMP with receipt of mission",
+   "Joint tests for adequate, the Army for suitable",
+   "Joint splits limitations into constraints and restraints",
+   "Says why a brigade staff should care",
+   "Gives a short example"
+  ],
+  "m": "Both processes have seven steps, and the middle five match: mission analysis, then developing, war-gaming, comparing and approving courses of action. They start differently. JPP begins with planning initiation, which can come from strategic guidance before any order exists. MDMP begins with receipt of mission. The words differ too. Joint planners ask whether a COA is adequate where the Army asks whether it is suitable. They split limitations into constraints, things you must do, and restraints, things you must not do. A brigade staff should care because it works from joint products. If the task force order says \"restraint: no fires within 500 meters of the port,\" the brigade writes that down as a constraint in its own mission analysis."
+ },
+ {
+  "id": "w_xmet",
+  "ev": "sar",
+  "l": "utm",
+  "t": "Build a staff task crosswalk",
+  "mins": 10,
+  "p": "Your battalion's mission-essential task is Conduct an Area Defense. List three staff tasks that make it possible. For each, name the section that owns it and one way to tell it was done to standard.",
+  "r": [
+   "Three staff tasks, not company tasks",
+   "Each task clearly supports the area defense",
+   "One owning section for each",
+   "A standard you could check for each",
+   "More than one warfighting function",
+   "Says how the result is rated or recorded"
+  ],
+  "m": "First, plan the engagement areas and obstacles. The S-3 owns it with the engineers. It is to standard when every engagement area on the overlay has a unit, a trigger and a covered obstacle before the rehearsal. Second, run information collection. The S-2 writes the requirements and the S-3 tasks the collectors. It is to standard when every PIR has an NAI, an asset and a time the answer is needed. Third, plan resupply and casualty evacuation. The S-4 owns it with the S-1 and the medical platoon. It is to standard when ammunition is staged forward, routes are on the overlay and the aid station grid is in the order. An evaluator scores each task against its training and evaluation outline, and the unit records the result in DTMS."
+ },
+ {
+  "id": "w_car",
+  "ev": "sar",
+  "l": "car",
+  "t": "Script one CAR event",
+  "mins": 10,
+  "sc": 1,
+  "p": "You speak for TF 1-79 IN at the brigade rehearsal. The event is crossing PL ASH. Write what you will say in under a minute.",
+  "r": [
+   "Unit and where it is at this event",
+   "Task and purpose",
+   "The move and what triggers it",
+   "Coordination with adjacent and supporting units",
+   "The report and who gets it",
+   "Posture at the end, and nothing about later events"
+  ],
+  "m": "TF 1-79 Infantry, brigade main effort. At this event I cross PL ASH at 120500FEB27 with C Company in the lead, A Company on the south axis and B Company moving to support by fire. The attached engineers follow C Company. My task is to seize OBJ LION in order to let 1-82 AR pass east. I cross when brigade fires on OBJ LION begin. My scouts are already watching the obstacles west of the objectives. I coordinate with 2-79 IN on my northern boundary, with 6-52 CAV on my southern boundary, and with the brigade fires cell. The 500-meter no-fire area around the hospital in KESSLER is on every overlay. I report crossing PL ASH to brigade on the command net. At the end of this event all three companies are east of PL ASH and moving. TF 1-79 complete."
+ },
+ {
   "id": "e_mc",
   "ev": "sae",
   "l": "mcc",

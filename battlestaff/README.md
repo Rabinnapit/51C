@@ -9,14 +9,14 @@ course test items, no CUI and nothing about any student. Never add any of those 
 
 | Page | What it does |
 |---|---|
-| Home | Days to class, today's tasks, and 24 lessons drawn as unit symbols: yellow not started, red weak, green in progress, blue secured |
+| Home | Days to class, today's tasks, and 27 lessons drawn as unit symbols: yellow not started, red weak, green in progress, blue secured |
 | Study plan | Spreads every lesson, check, drill and practice product over the days until class starts |
-| Course days | Only with a class file: what happens each day, what is due, and what to read the night before |
-| Learn | 24 lessons that follow the four course modules |
+| Course days | Only with a class file: what happens each day, what is due, what to read for each course lesson |
+| Learn | 27 lessons that follow the four course modules |
 | Flashcards | Spaced repetition: cards you miss come back sooner |
 | Practice | Quick 10, one lesson, weak areas, or a timed 50-question recall exam |
 | Graded events | The five assessments: short answer, essay, graphics and overlays, COA sketch, and plans, orders and attachments |
-| Labs | 99 graphics and 45 unit symbols, symbol builder, orders, process order, risk matrix, planning timeline, decision matrix |
+| Labs | 99 graphics, 45 unit symbols and 30 equipment, installation and activity symbols; symbol builder, orders, MDMP products, process order, risk matrix, planning timeline, decision matrix |
 | Library | What changed in doctrine, publications and editions, where sources disagree, cheat sheet, glossary, sources |
 
 Progress stays in each reader's browser. Setup has a backup file for moving it to another device.
@@ -57,7 +57,10 @@ replaces the packing list. When a new schedule comes out, add the new file over 
   "days": [ { "n": 1, "title": "Course overview", "blocks": [["Topic", 2, "lesson id, optional"]],
               "brief": "student brief topic", "open": ["what opens"], "due": ["what is due"], "test": ["what is graded"], "prep": ["the night before"] } ],
   "hours": [["Topic", 25]], "events": { "sar": "how it ran", "sae": "", "go": "", "coa": "", "poa": "" },
-  "ready": [["k_id", "What to bring", "Where that comes from"]], "notes": [["Heading", "Text"]] }
+  "ready": [["k_id", "What to bring", "Where that comes from"]], "notes": [["Heading", "Text"]],
+  "sheets": [ { "c": "lesson number", "t": "title", "h": 2, "l": ["lesson ids in this app"], "goal": "what you must be able to do",
+                "read": [["FM 5-0 (Nov 2024)", "paragraphs"]], "p": 12, "m": 20, "hand": "handouts", "note": "a tip" } ],
+  "sheetsFrom": "where the sheets came from", "editions": [["FM 5-0", "edition cited", "current edition"]] }
 ```
 
 `days` count from 1 with no gaps. Everything after `days` is optional. An AI such as Claude can write one from a schedule.
