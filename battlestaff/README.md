@@ -14,12 +14,15 @@ course test items, no CUI and nothing about any student. Never add any of those 
 | Course days | Only with a class file: what happens each day, what is due, what to read for each course lesson |
 | Learn | 28 lessons that follow the four course modules |
 | Flashcards | Spaced repetition: cards you miss come back sooner |
-| Practice | Quick 10, one lesson, weak areas, or a timed 50-question recall exam |
+| Practice | Quick 10, one lesson, weak areas, a timed 50-question recall exam, or a placement check that lets you skip lessons you know |
 | Graded events | The five assessments: short answer, essay, graphics and overlays, COA sketch, and plans, orders and attachments |
 | Labs | 108 graphics, 45 unit symbols and 30 equipment, installation and activity symbols; symbol builder, orders, MDMP products, process order, risk matrix, planning timeline, decision matrix |
 | Library | What changed in doctrine, publications and editions, where sources disagree, cheat sheet, glossary, sources |
 
-Progress stays in each reader's browser. Setup has a backup file for moving it to another device.
+Progress stays in each reader's browser. Setup has a backup file for moving it to another device, and the steps to save the site
+as an app. On iPhone the saved app keeps its own record, so save it before studying.
+
+Readers can report a wrong answer from any question. Reports arrive as public GitHub issues.
 
 ## Update the study content
 
@@ -29,9 +32,9 @@ The site updates in a few minutes and shows the change the next time the page is
 | File | One entry looks like |
 |---|---|
 | `lessons.json` | `title`, `why`, `points` (heading, text), optional `steps` and `table`, `traps` (common mistakes), `graded`, `refs` |
-| `questions.json` | `q` the question, `o` four options with **the right one first** (the app shuffles them), `w` why, `r` reference, `l` the lesson id |
+| `questions.json` | `q` the question, `o` four options with **the right one first** (the app shuffles them; keep the right one from always being the longest), `w` why, `r` reference, `l` the lesson id |
 | `cards.json` | `f` front, `b` back, `l` the lesson id |
-| `written.json` | `p` the prompt, `r` the scoring lines, `m` a model answer, `mins`, `ev` the graded event |
+| `written.json` | `p` the prompt, `r` the scoring lines, `m` a model answer, `x` a full example (essays only), `mins`, `ev` the graded event |
 | `drills.json` | The practice scenario, annexes, order lines to sort, process steps, and the names of the graphics |
 | `library.json` | `changes`, `pubs` (number, title, edition, 1 if the edition is confirmed, why it matters), `conflicts`, `packing`, `glossary`, `sources`, and `checked`, the date shown to readers |
 

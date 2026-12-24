@@ -1,15 +1,15 @@
 // Builds a day-by-day plan from today to the class start date.
 import { DB } from './data.js';
-import { S } from './state.js';
-import { addDays, daysBetween, toDate } from './ui.js';
+import { S, deckSize } from './state.js';
+import { addDays, daysBetween } from './ui.js';
 
 export const LOE = { know: 'Learn and recall', write: 'Write', draw: 'Draw', order: 'Orders', mock: 'Mock exams' };
 // What is graded first comes first: operations, tactics and C2 (short answers), then symbols and the COA sketch, then orders and MDMP.
 const ORDER = ['grd', 'sym', 'ops', 'tac', 'mcc', 'stb', 'coa', 'pln', 'man', 'oen', 'ipe', 'ord', 'wgm', 'stf', 'prc', 'adm', 'bct', 'rsk', 'spc', 'joi', 'jpp', 'car', 'exe', 'utm', 'sof', 'brf', 'tmd', 'sus'];
 const DRILL = {
-  'S:gfx': ['Name the tactical graphics', 10, 'draw', '#symbols'], 'S:unit': ['Name the unit symbols', 8, 'draw', '#symbols'], 'S:build': ['Build unit symbols', 12, 'draw', '#builder'], 'S:eq': ['Name equipment and places', 8, 'draw', '#symbols'], 'S:mdmp': ['Match MDMP products to steps', 10, 'know', '#sequences'],
-  'S:sort': ['Sort lines into OPORD paragraphs', 10, 'order', '#orders'], 'S:annex': ['Match the annexes', 8, 'order', '#orders'], 'S:seq': ['Put the processes in order', 10, 'know', '#sequences'],
-  'Q:weak': ['Questions from your weak areas', 12, 'know', '#practice'], 'X': ['Recall exam, 50 questions', 45, 'mock', '#practice'], 'K': ['Pack and check paperwork', 20, 'know', '#plan'], 'C': ['Flashcards due', 10, 'know', '#cards'],
+  'S:gfx': ['Name the tactical graphics', 10, 'draw', '#start-gfx'], 'S:unit': ['Name the unit symbols', 8, 'draw', '#start-unit'], 'S:build': ['Build unit symbols', 12, 'draw', '#builder'], 'S:eq': ['Name equipment and places', 8, 'draw', '#start-eq'], 'S:mdmp': ['Match MDMP products to steps', 10, 'know', '#start-mdmp'],
+  'S:sort': ['Sort lines into OPORD paragraphs', 10, 'order', '#start-sort'], 'S:annex': ['Match the annexes', 8, 'order', '#start-annex'], 'S:seq': ['Put the processes in order', 10, 'know', '#start-seq'],
+  'Q:weak': ['Questions from your weak areas', 12, 'know', '#start-weak'], 'X': ['Recall exam, 50 questions', 45, 'mock', '#start-exam'], 'K': ['Pack and check paperwork', 20, 'know', '#plan-kit'], 'C': ['Flashcards due', 10, 'know', '#cards'],
 };
 const AFTER = {
   sym: ['S:gfx', 'S:unit'], pln: ['S:seq'], man: ['S:mdmp'], bct: ['S:eq'], ops: ['S:gfx', 'O:offense'], tac: ['S:gfx', 'S:build'], coa: ['O:coa', 'W:c_state'], wgm: ['S:mdmp', 'X'], ord: ['S:sort', 'S:annex', 'O:defense'], mcc: ['S:gfx'], stf: ['S:sort'], prc: ['W:e_integ'], rsk: ['W:e_mc'], spc: ['O:coa'], exe: ['W:e_nco'], car: ['S:gfx', 'S:annex'], brf: ['O:offense'], sus: ['X'],
@@ -24,28 +24,29 @@ const tier = k => ALWAYS.has(k) ? 1 : MOSTLY.has(k) ? 2 : /^[LQ]:/.test(k) ? 3 :
 export function describe(key) {
   const [a, b] = key.split(':');
   if (a === 'L') { const l = DB.L[b]; return { t: l.title, sub: 'Lesson', m: l.mins, loe: 'know', h: '#learn-' + b }; }
-  if (a === 'Q' && b !== 'weak') { const l = DB.L[b]; return { t: l.short + ': check your recall', sub: 'Questions', m: 8, loe: 'know', h: '#learn-' + b }; }
+  if (a === 'Q' && b !== 'weak') { const l = DB.L[b]; return { t: l.short + ': check your recall', sub: 'Questions', m: 8, loe: 'know', h: '#start-q-' + b }; }
   if (a === 'W') { const w = DB.W[b]; return { t: w.t, sub: { sar: 'Short answer', sae: 'Essay', poa: 'Orders writing', coa: 'COA statement' }[w.ev], m: w.mins, loe: w.ev === 'poa' ? 'order' : w.ev === 'coa' ? 'draw' : 'write', h: '#write-' + b.replace('_', '-') }; }
   if (a === 'O') { const o = DB.O[b]; return { t: o.t, sub: 'Draw on paper', m: o.mins, loe: 'draw', h: '#overlay-' + b }; }
-  const d = DRILL[key]; return { t: d[0], sub: 'Drill', m: d[1], loe: d[2], h: d[3] };
+  const d = DRILL[key]; return { t: d[0], sub: 'Drill', m: key === 'C' ? Math.round(deckSize() / 3) : d[1], loe: d[2], h: d[3] };
 }
 let cache = { k: '' };
 export function plan() {
-  const { start, created, mins } = S.cfg, k = [start, created, mins].join('|');
+  const { start, created, mins } = S.cfg, skip = S.cfg.skip.filter(x => DB.L[x]), k = [start, created, mins, skip].join('|');
   if (cache.k === k) return cache.v;
-  const t0 = toDate(created).getTime(), before = key => Object.entries(S.tasks).some(([id, ts]) => id.startsWith(key + '#') && ts > 0 && ts < t0);
+  // Done under an earlier plan, including earlier today, so a new plan leaves it out.
+  const before = key => Object.entries(S.tasks).some(([id, ts]) => id.startsWith(key + '#') && ts > 0 && id.split('@')[1] < created);
   const n = Math.max(1, daysBetween(created, start)), light = n >= 8 ? 2 : n >= 4 ? 1 : 0, days = Array.from({ length: n }, (_, i) => ({ d: addDays(created, i), tasks: [], light: i >= n - light }));
   let list = [];
   for (const l of ORDER) {
-    list.push('L:' + l, 'Q:' + l);
+    if (!skip.includes(l)) list.push('L:' + l); list.push('Q:' + l);
     for (const w of DB.written) if (w.l === l && (w.ev === 'sar' || w.ev === 'poa')) list.push('W:' + w.id);
     list.push(...(AFTER[l] || []));
   }
   list = list.filter(x => !before(x) || /^S:|^X$/.test(x));
-  const room = Math.max(10, mins - 10), cap = (n - light) * room, sum = a => a.reduce((s, x) => s + describe(x).m, 0);
+  const room = Math.max(10, mins - describe('C').m), cap = (n - light) * room, sum = a => a.reduce((s, x) => s + describe(x).m, 0);
   let total = sum(list); const nth = {}, rank = list.map(x => { nth[x] = (nth[x] || 0) + 1; return tier(nth[x] > 1 ? x + '+' : x); });
   for (const p of [4, 3, 2]) for (let i = list.length - 1; i >= 0 && total > cap * 1.05; i--) if (rank[i] === p) { rank.splice(i, 1); total -= describe(list.splice(i, 1)[0]).m; }
-  const out = ORDER.filter(l => !list.includes('L:' + l) && !before('L:' + l) && !S.read[l]);
+  const out = ORDER.filter(l => !list.includes('L:' + l) && !before('L:' + l) && !S.read[l] && !skip.includes(l));
   for (let j = 0; total < cap * .93; j++) { const k = SECOND[j % SECOND.length]; list.push(k); total += describe(k).m; }
   const need = Math.max(room, Math.ceil(total / Math.max(1, n - light)));
   // Fill each day in order, aiming for an even load. A long task may stand alone on its day.
@@ -61,7 +62,7 @@ export function plan() {
   const seen = {};
   for (const d of days) { d.tasks = ['C', ...d.tasks].map(key => { seen[key] = (seen[key] || 0) + 1; return { id: `${key}#${seen[key]}@${created}`, key, day: d.d, ...describe(key) }; }); d.m = d.tasks.reduce((s, t) => s + t.m, 0); }
   const weeks = []; days.forEach((d, x) => { const w = Math.floor(x / 7); (weeks[w] = weeks[w] || { i: w, days: [] }).days.push(d); });
-  const all = days.flatMap(d => d.tasks); cache = { k, v: { days, weeks, all, n, out, pace: Math.round(all.reduce((s, t) => s + t.m, 0) / n), tight: need > room * 1.25 } };
+  const all = days.flatMap(d => d.tasks); cache = { k, v: { days, weeks, all, n, out, skip, pace: Math.round(all.reduce((s, t) => s + t.m, 0) / n), tight: need > room * 1.25 } };
   return cache.v;
 }
 export const hookPlan = () => { DB.planTasks = () => plan().all; };

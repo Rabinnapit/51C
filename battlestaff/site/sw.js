@@ -7,7 +7,7 @@
 const CACHE = 'bsprep-site-1', ROOT = new URL('./', self.location).pathname;
 const FILES = ['./', 'manifest.webmanifest', 'css/app.css', 'vendor/milsymbol.js', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   ...['400', '600', '700', '800'].map(w => `fonts/public-sans-${w}.woff2`),
-  ...['main', 'ui', 'data', 'state', 'plan', 'ai', 'practice', 'labs', 'views', 'course'].map(f => `js/${f}.js`),
+  ...['main', 'ui', 'data', 'state', 'plan', 'ai', 'practice', 'labs', 'views', 'course', 'install'].map(f => `js/${f}.js`),
   ...['lessons', 'questions', 'cards', 'written', 'drills', 'graphics', 'units', 'overlays', 'library'].map(f => `data/${f}.json`)];
 
 // slow: answer from the saved copy at once, and refresh it behind the page. dead: the network just failed, so leave it alone for

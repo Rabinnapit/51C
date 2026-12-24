@@ -1,5 +1,22 @@
 # Changelog
 
+## Battle Staff Prep: practice users (24 December 2026)
+
+Simulated users went through the app before real ones: a new student, an average one, an expert, one short on time, an
+instructor and one using a keyboard and screen reader. These are scripted walkthroughs, not people.
+
+- **Saved as an app:** Setup shows the install button or the iPhone steps. The first screen points to it.
+- **Nothing lost:** an open quiz, exam or card deck comes back after the app closes, and its clock stops while closed.
+- **Placement check:** two questions per lesson. Lessons with both right can be skipped and put back.
+- **Easier start:** a short guide for new visitors, today's list above the map on phones, one Start button, and plan tasks that
+  open the drill they name. Lesson pages explain their acronyms. Search finds "wargame".
+- **Fairer questions:** picking the longest option used to score 44%. It now scores 17%, and a test keeps it under 33%.
+- **Flashcards:** a day's deck stops at 20, 30 or 45 cards, with room kept for new ones.
+- **Essays:** each of the four essay tasks has a full example near 450 words. Very short answers get a warning.
+- **Fixed:** quitting an exam early no longer ticks it off, and a new plan no longer repeats lessons finished that day.
+  Screen readers now read the flashcard and its answer.
+- **Reports:** any question can be reported on GitHub.
+
 ## Battle Staff Prep: checked against the publications (23 December 2026)
 
 - **Corrected:** the war game has nine steps in FM 5-0 (May 2022), starting with issuing guidance. The six combined arms

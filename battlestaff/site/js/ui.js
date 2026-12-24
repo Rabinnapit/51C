@@ -2,6 +2,8 @@
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// A new report on the public GitHub page, with the question named so it can be found.
+export const issue = (id, stem = '') => 'https://github.com/Rabinnapit/51C/issues/new?title=' + encodeURIComponent('Battle Staff Prep: ' + (id ? 'question ' + id : 'problem')) + '&body=' + encodeURIComponent((id ? `Question ${id}: ${stem}\n\n` : '') + 'What is wrong:\n\n\nWhat it should say, and the source (FM, paragraph):\n\n\nPlease leave out names, unit plans, CUI and real test questions.');
 export const pc = x => Math.round((x || 0) * 100);
 export const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 export const plural = (n, w, p) => `${n} ${n === 1 ? w : p || w + 's'}`;

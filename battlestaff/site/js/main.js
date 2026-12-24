@@ -16,12 +16,13 @@ const root = $('#view');
 let first = true;
 function route(focus = true) {
   const h = location.hash.slice(1), [a, ...rest] = h.split('-'), id = rest.join('-'); let ok = true;
+  if (a === 'start' && P.homeOf(id)) { history.replaceState(history.state, '', P.homeOf(id)); route(focus); P.startTask(id); return; }
   root.className = 'v-' + (a || 'home');
-  if (a === 'learn' && id) ok = V.lessonView(root, id); else if (a === 'course') courseView(root, +id || 0); else if (a === 'event') ok = V.eventView(root, id); else if (a === 'write') ok = P.writeView(root, id.replace('-', '_')); else if (a === 'overlay') ok = P.overlayView(root, id); else if (PAGE[a] && !id) PAGE[a](root); else { V.homeView(root); if (h && h !== 'home') ok = false; }
+  if (a === 'learn' && id) ok = V.lessonView(root, id); else if (a === 'course') courseView(root, +id || 0); else if (a === 'event') ok = V.eventView(root, id); else if (a === 'write') ok = P.writeView(root, id.replace('-', '_')); else if (a === 'overlay') ok = P.overlayView(root, id); else if (h === 'plan-kit') { V.planView(root); $('#kit', root).scrollIntoView(); } else if (h === 'setup-app') V.setupAt(root); else if (PAGE[a] && !id) PAGE[a](root); else { V.homeView(root); if (h && h !== 'home') ok = false; }
   if (ok === false) { root.className = 'v-home'; V.homeView(root); }
   const cur = ok === false || !a ? 'home' : PARENT[a] || a;
   $$('[data-nav]').forEach(x => { const on = x.dataset.nav === cur || (x.dataset.nav === 'more' && ['plan', 'course', 'events', 'labs', 'progress', 'library', 'setup'].includes(cur)); x.toggleAttribute('data-on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
-  if (!first && focus) { scrollTo(0, 0); $('h1', root)?.focus({ preventScroll: true }); } first = false;
+  if (!first && focus && !['setup-app', 'plan-kit'].includes(h)) { scrollTo(0, 0); $('h1', root)?.focus({ preventScroll: true }); } first = false;
 }
 function shell() {
   $('#rail-nav').innerHTML = NAV.filter(([k]) => k !== 'course' || DB.klass).map(([k, t, i]) => `<a href="#${k}" data-nav="${k}">${icon(i)}<span>${t}</span></a>`).join('');
@@ -35,12 +36,12 @@ async function start(kept) {
   loadLocal(); shell();
   try { await loadData((n, all) => { const e = $('#boot'); if (e) e.textContent = `Loading study content, ${n} of ${all}`; }); }
   catch { if (window.restart?.()) return; root.innerHTML = '<div class="empty"><h1 tabindex="-1">The study content did not load</h1><p>Check your connection, then try again.</p><button class="btn" id="again">Try again</button></div>'; $('#again').onclick = () => { root.innerHTML = '<p class="mute pad" id="boot">Loading study content</p>'; start(kept); }; return; }
-  await loadClass(); if (DB.klass) shell(); hookPlan();
+  await loadClass(); if (DB.klass) shell(); hookPlan(); P.restoreRun();
   if (kept?.run) { Object.assign(P.run, kept.run); for (const k in P.run.timers) { const t = P.run.timers[k]; if (t.on && Date.now() - t.on > 36e5) t.on = 0; } }
   if (kept?.lab) { Object.assign(L.bstate, kept.lab.b); Object.assign(L.plan0, kept.lab.p); Object.assign(L.mx, kept.lab.m); }
   addEventListener('hashchange', () => { if ($('#dialog').open) $('#dialog').close(); route(); });
   addEventListener('keydown', e => { if ($('#dialog').open) return; if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !e.target.matches('input,textarea,select')) { e.preventDefault(); V.openSearch(); return; } P.quizKeys(e); P.cardKeys(e); });
-  addEventListener('pagehide', () => push()); addEventListener('resize', fitScroll); new MutationObserver(fitScroll).observe(root, { childList: true });
+  addEventListener('pagehide', () => { P.keepRun(); push(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) P.keepRun(); }); addEventListener('app-offer', () => { if (location.hash.startsWith('#setup')) route(false); }); addEventListener('resize', fitScroll); new MutationObserver(fitScroll).observe(root, { childList: true });
   onChange(why => { if (why === 'sync') paintSync(); else if (why === 'remote' && passive()) route(false); });
   route(); paintSync(); initAI(); connect(); document.documentElement.classList.add('is-ready'); if (/[?&]again=/.test(location.search) && !window.failed) history.replaceState(history.state, '', location.pathname + location.hash);
 }

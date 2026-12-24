@@ -4,14 +4,14 @@ import { dayStr, addDays, clamp } from './ui.js';
 const KEY = 'bsprep.v1';
 // Until the reader sets a class date the plan covers the next six weeks. A copy of the page can carry its own: <meta name="class-start" content="YYYY-MM-DD">.
 const guess = () => (typeof document !== 'undefined' && document.querySelector('meta[name="class-start"]')?.content) || addDays(dayStr(), 42);
-const blank = () => ({ v: 1, epoch: 0, cfg: { start: guess(), mins: 45, created: dayStr(), set: false, t: 0 }, items: {}, cards: {}, wr: {}, ov: {}, read: {}, tasks: {}, pack: {}, exams: {}, log: {}, dr: {} });
+const blank = () => ({ v: 1, epoch: 0, cfg: { start: guess(), mins: 45, created: dayStr(), set: false, skip: [], t: 0 }, items: {}, cards: {}, wr: {}, ov: {}, read: {}, tasks: {}, pack: {}, exams: {}, log: {}, dr: {} });
 export let S = blank();
 export const sync = { mode: 'starting', note: '' };
 const subs = new Set(); export const onChange = f => subs.add(f);
 const tell = why => subs.forEach(f => f(why));
 
 export function sane(x) { const b = blank(); if (!x || typeof x !== 'object' || x.v !== 1) return b; for (const k in b) if (typeof b[k] === 'object') { b[k] = { ...b[k], ...(x[k] && typeof x[k] === 'object' && !Array.isArray(x[k]) ? x[k] : {}) }; } else if (typeof x[k] === typeof b[k]) b[k] = x[k];
-  if (!/^\d{4}-\d\d-\d\d$/.test(b.cfg.start)) b.cfg.start = guess(); if (!/^\d{4}-\d\d-\d\d$/.test(b.cfg.created)) b.cfg.created = dayStr(); b.cfg.mins = clamp(+b.cfg.mins || 45, 15, 240); return b; }
+  if (!/^\d{4}-\d\d-\d\d$/.test(b.cfg.start)) b.cfg.start = guess(); if (!/^\d{4}-\d\d-\d\d$/.test(b.cfg.created)) b.cfg.created = dayStr(); b.cfg.mins = clamp(+b.cfg.mins || 45, 15, 240); b.cfg.skip = Array.isArray(b.cfg.skip) ? b.cfg.skip.filter(x => typeof x === 'string').slice(0, 40) : []; return b; }
 
 // Merge two records from two devices: the newest entry wins, item by item; daily counts keep the larger.
 export function merge(a, b) {
@@ -71,7 +71,7 @@ function listen() {
   });
 }
 export function replaceState(x) { S = sane(x); trimExams(S); S.epoch = Date.now(); S.cfg.t = Date.now(); save(); }
-export function resetAll() { const c = { ...S.cfg, created: dayStr(), t: Date.now() }; S = blank(); S.cfg = c; S.epoch = Date.now(); save(); }
+export function resetAll() { const c = { ...S.cfg, created: dayStr(), skip: [], t: Date.now() }; S = blank(); S.cfg = c; S.epoch = Date.now(); save(); }
 
 // ---- recording
 export function count(f, n = 1) { const d = dayStr(); S.log[d] = S.log[d] || {}; S.log[d][f] = (S.log[d][f] || 0) + n; }
@@ -121,6 +121,10 @@ export function rate(id, g) {
   const c = S.cards[id] || { b: 0, n: 0 }, b = g === 0 ? 0 : g === 1 ? Math.max(1, c.b) : g === 2 ? Math.min(5, c.b + 1) : Math.min(5, c.b + 2);
   const d = new Date(); d.setDate(d.getDate() + (g === 0 ? 0 : g === 1 ? 1 : GAP[b])); S.cards[id] = { b, n: (c.n || 0) + 1, d: dayStr(d), t: Date.now() }; count('c');
 }
+// A day's deck stays near ten minutes. Without a limit, someone who misses a lot of cards ends up owing over a hundred a day.
+export const deckSize = () => S.cfg.mins < 30 ? 20 : S.cfg.mins < 60 ? 30 : 45;
+// Reviews first, but a fifth of the deck is always kept for new cards, so reviews never crowd out new material.
+export function deck() { const size = deckSize(), d = due(12), old = d.old.slice(0, size - Math.min(d.fresh.length, size / 5)), fresh = d.fresh.slice(0, size - old.length); return { size, due: d.old.length, old, fresh, later: d.old.length - old.length }; }
 export function due(limitNew = 12, lesson) {
   const today = dayStr(), pool = DB.cards.filter(c => !lesson || c.l === lesson), old = pool.filter(c => S.cards[c.id] && S.cards[c.id].d <= today).sort((a, b) => (S.cards[a.id].b - S.cards[b.id].b) || (S.cards[a.id].d < S.cards[b.id].d ? -1 : 1));
   const seen = l => S.read[l] || DB.L[l].cs.some(c => S.cards[c]); const fresh = pool.filter(c => !S.cards[c.id]); fresh.sort((a, b) => (seen(b.l) ? 1 : 0) - (seen(a.l) ? 1 : 0));

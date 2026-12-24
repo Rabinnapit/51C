@@ -24,6 +24,12 @@ for (const s of DB.drills.sequences) ok(uniq(s[3]) && s[3].length >= 4 && DB.L[s
 for (const o of DB.overlays) { ok(o.svg.length > 5000 && o.items.length >= 20 && uniq(o.items) && o.order.length >= 8, 'overlay ' + o.id); ok(!/undefined|NaN|ERROR/.test(o.svg), 'overlay svg clean ' + o.id); }
 ok(uniq(DB.library.glossary.map(g => g[0])), 'glossary unique'); for (const s of DB.library.sources) ok(/^https:\/\//.test(s[1]), 'source https ' + s[0]); for (const g of DB.library.glossary) ok(g.length === 3 && g[1] && /\.$/.test(g[2]) && g[2].length < 160, 'glossary meaning ' + g[0]);
 
+{ // A test-taker who knows nothing should not score by looking at the shape of the options.
+  const by = pickLen => DB.questions.reduce((s, q) => { const n = q.o.map(x => x.length), m = pickLen(...n); return s + (n[0] === m ? 1 / n.filter(x => x === m).length : 0); }, 0) / DB.questions.length;
+  ok(by(Math.max) < .33, 'the longest option is not a giveaway: ' + by(Math.max).toFixed(2)); ok(by(Math.min) < .33, 'the shortest option is not a giveaway: ' + by(Math.min).toFixed(2));
+}
+for (const w of DB.written.filter(w => w.ev === 'sae')) { const n = w.x?.split(/\s+/).length || 0; ok(n > w.words * .85 && n < w.words * 1.15, w.id + ' has a full example essay at the length asked: ' + n); }
+
 sec('The site as files');
 const rd = f => fs.readFileSync(path.join(site, f), 'utf8'), list = d => fs.readdirSync(path.join(site, d)).map(f => d + '/' + f), sw = rd('sw.js'), inSw = new Function('self', sw.slice(sw.indexOf('const CACHE'), sw.indexOf('self.addEventListener')) + 'return FILES;')({ location: 'https://x/a/sw.js' });
 for (const f of inSw) ok(f === './' || fs.existsSync(path.join(site, f)), 'offline list names a real file: ' + f); for (const f of [...list('js'), ...list('data'), ...list('css'), ...list('fonts').filter(f => /woff2$/.test(f)), ...list('vendor')]) ok(inSw.includes(f), 'works offline: ' + f);
