@@ -285,7 +285,7 @@
   "id": "c_sym9",
   "l": "sym",
   "f": "FSCL, CFL, RFL",
-  "b": "FSCL: short of it the ground commander controls attacks; beyond it, inform affected commanders. CFL: conventional surface fires beyond it need no extra coordination. RFL: no fires across it between converging forces without coordination."
+  "b": "FSCL: short of it the ground commander controls attacks; beyond it, coordinate with affected commanders before firing. CFL: conventional surface fires beyond it need no extra coordination. RFL: no fires across it between converging forces without coordination."
  },
  {
   "id": "c_sym10",
@@ -404,8 +404,8 @@
  {
   "id": "c_prc3",
   "l": "prc",
-  "f": "Six continuing activities",
-  "b": "Liaison, information collection, security operations, protection, terrain management, airspace control"
+  "f": "Nine duties of a unit assigned an area of operations",
+  "b": "Terrain management, information collection, civil affairs operations, movement control, clearance of fires, security, personnel recovery, airspace management, minimum-essential stability tasks"
  },
  {
   "id": "c_prc4",
@@ -519,7 +519,7 @@
   "id": "c_pln6",
   "l": "pln",
   "f": "Ways to shorten MDMP",
-  "b": "More commander involvement, directive guidance, fewer COAs, parallel and collaborative planning, use of LNOs"
+  "b": "More commander involvement, directive guidance, fewer COAs, parallel and collaborative planning, liaison officers"
  },
  {
   "id": "c_pln7",
@@ -536,8 +536,8 @@
  {
   "id": "c_pln9",
   "l": "pln",
-  "f": "Typical split of the headquarters' planning time",
-  "b": "FM 5-0 (2022) table: mission analysis 30%, COA development 20%, analysis, comparison and decision 30%, orders 20%. Its text gives receipt 5% and analysis through decision 25%."
+  "f": "Example split of the headquarters' planning time",
+  "b": "Mission analysis 30%, COA development 20%, war game through decision 30%, orders 20%"
  },
  {
   "id": "c_ipe1",
@@ -1208,7 +1208,7 @@
  {
   "id": "c_stb2",
   "l": "stb",
-  "f": "The minimum you owe civilians in any operation",
+  "f": "The minimum you must do for civilians in any operation",
   "b": "Security, food, water, shelter and emergency medical care"
  },
  {
@@ -1389,7 +1389,7 @@
   "id": "c_spc4",
   "l": "spc",
   "f": "LEO, MEO, GEO, HEO",
-  "b": "Low: close, short passes. Medium: GPS. Geosynchronous: keeps pace with the Earth. Highly elliptical: long dwell at high latitudes."
+  "b": "Low: close, short passes. Medium: GPS. Geosynchronous: turns with the Earth. Highly elliptical: long dwell at high latitudes."
  },
  {
   "id": "c_coa7",
@@ -1408,5 +1408,17 @@
   "l": "sus",
   "f": "Nine principles of sustainment",
   "b": "Integration, anticipation, responsiveness, simplicity, economy, survivability, continuity, improvisation, synchronization"
+ },
+ {
+  "id": "c_sus7",
+  "l": "sus",
+  "f": "Unauthorized commitment",
+  "b": "A deal made by someone without contracting authority. It must be ratified before anyone is paid."
+ },
+ {
+  "id": "c_sus8",
+  "l": "sus",
+  "f": "What a COR cannot do",
+  "b": "Change the price, the quantity or the terms. Only the contracting officer can."
  }
 ]

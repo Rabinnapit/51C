@@ -1,50 +1,77 @@
-// Quiz, flashcard, written and overlay sessions.
-import { DB, EVENTS, RISK } from './data.js';
-import { S, save, note, count, finishTask, rate, GAP, status, trimExams, deck } from './state.js';
-import { $, $$, esc, icon, pc, clock, rng, shuffle, drawing, bar, issue, table, toast, ask, plural, niceDay, dayStr, addDays } from './ui.js';
-import { ai, grade, gradeText, aiError, hideAI } from './ai.js';
+// Quiz and flashcard sessions.
+import { DB, RISK, termsIn } from './data.js';
+import { S, save, note, count, spend, finishTask, rate, GAP, status, trimExams, deck, deckSize } from './state.js';
+import { $, $$, esc, icon, pc, clock, rng, shuffle, drawing, bar, issue, toast, ask, choose, plural, dayStr } from './ui.js';
 
-export const run = { quiz: null, cards: null, timers: {} };   // plain data, so an app update can restore it
-// An open quiz, exam or deck is also kept in this browser. Phones close web pages without asking. Clocks stop while the app is closed.
-const KEEP = 'bsprep.run';
+export const run = { quiz: null, parked: [], cards: null, timers: {} };   // plain data, so an app update can restore it
+// Open work is also kept in this browser. Phones close web pages without asking. Clocks stop while the app is closed.
+const KEEP = 'bsprep.run', begun = z => !!z && !z.done && (Object.keys(z.ans).length > 0 || !!z.part);
+export const spent = z => z.acc + (z.on ? (Date.now() - z.on) / 1000 : 0);
+const still = z => ({ ...z, acc: spent(z), on: 0 });
+export function pauseQuiz() { const z = run.quiz; if (z?.on) { z.acc = spent(z); z.on = 0; } }
 export function keepRun() {
   try {
-    const quiz = run.quiz && !run.quiz.done ? run.quiz : null, cards = run.cards?.q.length ? run.cards : null, timers = Object.fromEntries(Object.entries(run.timers).filter(([, t]) => t.on || t.acc));
-    if (quiz || cards || Object.keys(timers).length) localStorage.setItem(KEEP, JSON.stringify({ v: 1, t: Date.now(), quiz, cards, timers })); else localStorage.removeItem(KEEP);
+    const quiz = run.quiz && !run.quiz.done ? still(run.quiz) : null, cards = run.cards?.q.length ? run.cards : null, timers = Object.fromEntries(Object.entries(run.timers).filter(([, t]) => t.on || t.acc || t.gap));
+    if (quiz || run.parked.length || cards || Object.keys(timers).length) localStorage.setItem(KEEP, JSON.stringify({ v: 2, t: Date.now(), quiz, parked: run.parked, cards, timers })); else localStorage.removeItem(KEEP);
   } catch { /* storage is blocked */ }
 }
 export function restoreRun() {
   try {
-    const x = JSON.parse(localStorage.getItem(KEEP)); if (x?.v !== 1) return; const away = Math.max(0, Date.now() - x.t); if (away > 14 * 864e5) return;
-    if (x.quiz?.items?.length && x.quiz.i < x.quiz.items.length && x.quiz.items.every(it => resolve(it, 1))) run.quiz = { ...x.quiz, t0: x.quiz.t0 + away };
+    const x = JSON.parse(localStorage.getItem(KEEP)); if (!x || x.v > 2) return; const away = Math.max(0, Date.now() - x.t); if (away > 14 * 864e5) return;
+    const good = z => z?.items?.length && z.i < z.items.length && z.items.every(it => resolve(it, 1)), fix = z => ({ key: z.task || z.title, part: null, ...z, acc: z.acc ?? Math.max(0, (x.t - (z.t0 || x.t)) / 1000), on: 0 });
+    if (good(x.quiz)) run.quiz = fix(x.quiz); run.parked = (x.parked || []).filter(good).map(fix);
     if (x.cards?.q?.length && x.cards.q.every(id => DB.C[id])) run.cards = { ...x.cards, t0: x.cards.t0 + away };
-    for (const [k, t] of Object.entries(x.timers || {})) run.timers[k] = { acc: (+t.acc || 0) + (t.on ? Math.max(0, x.t - t.on) / 1000 : 0), on: 0 };
+    // Every clock stopped when the page closed. A drawing is done on paper, so its page offers to count the time the app was away.
+    for (const [k, t] of Object.entries(x.timers || {})) run.timers[k] = { acc: (+t.acc || 0) + (t.on ? Math.max(0, x.t - t.on) / 1000 : 0), on: 0, ...(t.on && /^ov/.test(k) && away > 12e4 && away < 54e5 ? { gap: Math.round(away / 1000) } : t.gap ? { gap: t.gap } : {}) };
   } catch { /* the content changed or the record is damaged: start clean */ }
 }
-export function dropRun() { run.quiz = null; run.cards = null; run.timers = {}; keepRun(); }
+// What was open on another device comes along with its record. It never pushes out what is open here.
+export const openRun = () => { try { return JSON.parse(localStorage.getItem(KEEP)) || undefined; } catch { return undefined; } };
+export function adoptRun(x) {
+  if (!x || typeof x !== 'object') return; const mine = { quiz: run.quiz, parked: run.parked, cards: run.cards, timers: { ...run.timers } }; run.quiz = null; run.parked = []; run.cards = null;
+  try { localStorage.setItem(KEEP, JSON.stringify(x)); } catch { /* storage is blocked */ } restoreRun(); const theirs = [run.quiz, ...run.parked].filter(z => z && begun(z)), here = [mine.quiz, ...mine.parked].filter(z => z && begun(z)), cards = mine.cards?.q.length ? mine.cards : run.cards;
+  const all = [...here, ...theirs.filter(z => !here.some(h => h.key === z.key))]; run.quiz = all[0] || null; run.parked = all.slice(1, 5); run.cards = cards || null;
+  for (const [k, t] of Object.entries(mine.timers)) if (t.on || t.acc >= (run.timers[k]?.acc || 0)) run.timers[k] = t; keepRun();
+}
+export function dropRun() { run.quiz = null; run.parked = []; run.cards = null; run.timers = {}; keepRun(); }
 
 // ---- questions of every type resolve to one shape
 const KIND = { line: ['boundary', 'pl', 'feba', 'flot', 'loc', 'ld', 'loa', 'fcl', 'pld', 'fscl', 'cfl', 'rfl', 'msr', 'bhl', 'infil'], area: ['aa', 'obj', 'bp', 'sp', 'ea', 'nai', 'tai', 'atkpos', 'obelt', 'nfa', 'rfa', 'ffa'], arrow: ['axm', 'axs', 'axa', 'doam', 'doas', 'ctratk'], point: ['ckpt', 'contact', 'coord', 'dp', 'pp', 'trp'], post: ['op', 'recop', 'foop', 'cbrnop', 'cop'], obst: ['oblock', 'odisrupt', 'ofix', 'oturn', 'minefld', 'apmine', 'atmine', 'unmine', 'abatis', 'rblock', 'atdu', 'atdc', 'atdm', 'wuns', 'wsf', 'wdf', 'wsc', 'wdc', 'wtc'] };
 export const kindOf = k => Object.keys(KIND).find(x => KIND[x].includes(k)) || 'task';
-const peers = k => DB.drills.graphics.map(g => g[0]).filter(x => x !== k && kindOf(x) === kindOf(k) && DB.gName[x] !== DB.gName[k]);
+// These pictures print their own name, such as LOA or RIP, so the drill asks what they mean.
+const TELLS = 'pl feba flot loc ld loa fcl pld aa obj ea nai tai atkpos fscl cfl rfl nfa rfa ffa msr rip bhl ctratk ckpt pp diseng areadef mobdef exfil demo wdp polf polr cordon withdraw fix occupy turn guard neutralize'.split(' ');
+// Tasks that carry the same single letter. Side by side they make you look at the shape, not only the letter.
+const LETTER = ['block breach bypass', 'canalize clear contain cover control', 'delay disrupt destroy', 'isolate interdict', 'penetrate pursuit', 'retain retire', 'secure seize screen suppress'].map(t => t.split(' '));
+const twins = k => (LETTER.find(a => a.includes(k)) || []).filter(x => x !== k);
+export const tells = k => TELLS.includes(k);
+// Meanings too close to put side by side as wrong answers.
+const NEAR = [['withdraw', 'diseng', 'wdp', 'retire', 'polr', 'delay'], ['fix', 'contain', 'isolate', 'block'], ['guard', 'cover'], ['retain', 'secure', 'control', 'areadef'], ['exploit', 'pursuit'], ['seize', 'occupy', 'clear'], ['suppress', 'neutralize', 'interdict'], ['breach', 'penetrate'], ['demo', 'feint'], ['mtc', 'exploit'], ['obj', 'ea'], ['axm', 'doam'], ['axs', 'doas'], ['bhl', 'polf', 'polr'], ['contact', 'coord'], ['ld', 'pld', 'atkpos']];
+const peers = (k, far) => DB.drills.graphics.map(g => g[0]).filter(x => x !== k && kindOf(x) === kindOf(k) && DB.gName[x] !== DB.gName[k] && !(far && NEAR.some(n => n.includes(x) && n.includes(k))));
 // Longest draft, in characters. The saved record holds every draft at once and must stay under 256 KiB.
 export const ROOM = { sar: 3000, coa: 4500, poa: 4500, sae: 7000 };
 export function resolve(it, seed) {
   const r = rng(seed);
-  const pack = (right, wrong, f) => { const o = shuffle([{ v: right, ok: 1 }, ...shuffle(wrong, r).slice(0, 3).map(v => ({ v }))], r); return { opts: o.map(x => f(x.v)), a: o.findIndex(x => x.ok) }; };
-  if (it.t === 'q') { const q = DB.Q[it.id], o = shuffle(q.o.map((x, i) => ({ x, ok: i === 0 })), r); return { rec: q.id, l: q.l, stem: q.q, opts: o.map(z => esc(z.x)), a: o.findIndex(z => z.ok), why: q.w, ref: q.r }; }
-  if (it.t === 'gfx') return { rec: 'g_' + it.id, l: 'sym', stem: 'What is this graphic?', art: drawing(DB.G[it.id]), ...pack(it.id, peers(it.id), k => esc(DB.gName[k])), why: DB.gClue[it.id] + '.', ref: 'FM 1-02.2' };
-  if (it.t === 'gfr') return { rec: 'g_' + it.id, l: 'sym', stem: `Which graphic means "${DB.gName[it.id]}"?`, pics: 1, ...pack(it.id, peers(it.id), k => drawing(DB.G[k])), why: DB.gClue[it.id] + '.', ref: 'FM 1-02.2' };
-  if (it.t === 'unit') { const u = DB.U[it.id]; return { rec: 'u_' + it.id, l: 'sym', stem: { eq: 'What equipment is this?', in: 'What installation is this?', ac: 'What activity is this?' }[u.g] || 'What kind of unit is this?', art: drawing(u, 'unit'), ...pack(it.id, (u.g ? DB.equip.filter(x => x.g === u.g) : DB.units).map(x => x.id).filter(x => x !== it.id), k => esc(DB.U[k].n)), why: `${u.n}: ${u.c}.`, ref: 'FM 1-02.2' }; }
-  if (it.t === 'annex') { const a = DB.annex[it.id], all = DB.drills.annexQuiz.filter(x => x !== it.id), flip = r() < .5; return { rec: 'a_' + it.id, l: 'ord', stem: flip ? `Which annex is ${a[1]}?` : `What is Annex ${a[0]}?`, ...pack(it.id, all, k => flip ? 'Annex ' + k : esc(DB.annex[k][1])), why: `Annex ${a[0]} is ${a[1]}. Lead: ${a[2]}. ${a[3]}.`, ref: 'FM 5-0' }; }
-  if (it.t === 'sort') { const s = DB.sort[it.id]; return { rec: 'p_' + it.id, l: 'ord', stem: 'Which paragraph does this line belong in?', quote: s[1], opts: DB.drills.paras.map(esc), a: s[2], why: s[3] + '.', ref: 'FM 5-0', fixed: 1 }; }
-  if (it.t === 'mdmp') { const m = DB.prod[it.id]; return { rec: 'm_' + it.id, l: 'pln', stem: m[3] === 'i' ? 'Which MDMP step needs this before it can start?' : 'Which MDMP step produces this?', quote: m[1], opts: DB.drills.steps7.map(s => esc(s.slice(2))), a: m[2], why: m[4] + '.', ref: 'FM 5-0, chapter 5', fixed: 1 }; }
-  if (it.t === 'risk') { const [i, j] = it.id.split('').map(Number), k = RISK.m[i][j], keys = ['EH', 'H', 'M', 'L']; return { rec: 'r_' + it.id, l: 'rsk', stem: `${RISK.sev[i]} severity, ${RISK.prob[j].toLowerCase()} probability. What is the risk level?`, opts: keys.map(x => `${RISK.n[x]} (${x})`), a: keys.indexOf(k), why: `${RISK.sev[i]} and ${RISK.prob[j].toLowerCase()} is ${RISK.n[k].toLowerCase()}.`, ref: 'ATP 5-19', fixed: 1 }; }
-  if (it.t === 'seq') { const s = DB.seq[it.id]; let o = shuffle(s[3].map((x, i) => i), r); if (o.every((x, i) => x === i)) o = o.reverse(); return { rec: it.id, l: s[1], stem: s[2], seq: s[3], show: o, why: s[3].map((x, i) => `${i + 1}. ${x}`).join('  '), ref: DB.L[s[1]].refs[0] }; }
+  const pack = (right, wrong, f, say, first = []) => { const o = shuffle([{ v: right, ok: 1 }, ...[...shuffle(first, r).slice(0, 2), ...shuffle(wrong.filter(x => !first.includes(x)), r)].slice(0, 3).map(v => ({ v }))], r); return { opts: o.map(x => f(x.v)), say: o.map(x => (say || f)(x.v)), a: o.findIndex(x => x.ok) }; };
+  const pic = k => drawing(DB.G[k], '', 'Picture: ' + DB.gClue[k]), low = t => t[0].toLowerCase() + t.slice(1), G = /^gf/.test(it.t), look = G && `Look for: ${low(DB.gClue[it.id])}.`, g = G && { rec: 'g_' + it.id, l: 'sym', why: { gfx: `${DB.gMean[it.id]}. ${look}`, gfr: `${DB.gMean[it.id]}.`, gfm: `This is "${DB.gName[it.id]}". ${look}`, gfp: `This is "${DB.gName[it.id]}".` }[it.t], ref: 'FM 1-02.2' };
+  if (it.t === 'q') { const q = DB.Q[it.id], o = shuffle(q.o.map((x, i) => ({ x, ok: i === 0 })), r); return { rec: q.id, l: q.l, stem: q.q, opts: o.map(z => esc(z.x)), say: o.map(z => z.x), a: o.findIndex(z => z.ok), why: q.w, ref: q.r }; }
+  if (it.t === 'gfx') return { ...g, stem: 'What is this graphic?', art: pic(it.id), ...pack(it.id, peers(it.id), k => esc(DB.gName[k]), k => DB.gName[k], twins(it.id)) };
+  if (it.t === 'gfr') return { ...g, stem: `Which graphic means "${DB.gName[it.id]}"?`, pics: 1, ...pack(it.id, peers(it.id), pic, k => `${DB.gName[k]} (${low(DB.gClue[k])})`, twins(it.id)) };
+  if (it.t === 'gfm') return { ...g, stem: 'What does this graphic tell you?', art: pic(it.id), ...pack(it.id, peers(it.id, 1), k => esc(DB.gMean[k]), k => DB.gMean[k]) };
+  if (it.t === 'gfp') return { ...g, stem: `Which graphic would you draw? ${DB.gMean[it.id]}.`, pics: 1, ...pack(it.id, peers(it.id, 1), pic, k => `${DB.gName[k]} (${low(DB.gClue[k])})`) };
+  if (it.t === 'unit') { const u = DB.U[it.id]; return { rec: 'u_' + it.id, l: 'sym', stem: { eq: 'What equipment is this?', in: 'What installation is this?', ac: 'What activity is this?' }[u.g] || 'What kind of unit is this?', art: drawing(u, 'unit', 'Picture: ' + u.c), ...pack(it.id, (u.g ? DB.equip.filter(x => x.g === u.g) : DB.units).map(x => x.id).filter(x => x !== it.id), k => esc(DB.U[k].n), k => DB.U[k].n), why: `Look for: ${low(u.c)}.`, ref: 'FM 1-02.2' }; }
+  if (it.t === 'annex') { const a = DB.annex[it.id], all = DB.drills.annexQuiz.filter(x => x !== it.id), flip = r() < .5, f = k => flip ? 'Annex ' + k : DB.annex[k][1]; return { rec: 'a_' + it.id, l: 'ord', stem: flip ? `Which annex is ${a[1]}?` : `What is Annex ${a[0]}?`, ...pack(it.id, all, k => esc(f(k)), f), why: `Annex ${a[0]} is ${a[1]}. Lead: ${a[2]}. ${a[3]}.`, ref: 'FM 5-0' }; }
+  if (it.t === 'sort') { const s = DB.sort[it.id]; return { rec: 'p_' + it.id, l: 'ord', stem: 'Which paragraph does this line belong in?', quote: s[1], opts: DB.drills.paras.map(esc), say: DB.drills.paras, a: s[2], why: s[3] + '.', ref: 'FM 5-0', fixed: 1 }; }
+  if (it.t === 'mdmp') { const m = DB.prod[it.id], o = DB.drills.steps7.map(s => s.slice(2)); return { rec: 'm_' + it.id, l: 'pln', stem: m[3] === 'i' ? 'Which MDMP step needs this before it can start?' : 'Which MDMP step produces this?', quote: m[1], opts: o.map(esc), say: o, a: m[2], why: m[4] + '.', ref: 'FM 5-0, chapter 5', fixed: 1 }; }
+  if (it.t === 'risk') { const [i, j] = it.id.split('').map(Number), k = RISK.m[i][j], keys = ['EH', 'H', 'M', 'L'], o = keys.map(x => `${RISK.n[x]} (${x})`); return { rec: 'r_' + it.id, l: 'rsk', stem: `${RISK.sev[i]} severity, ${RISK.prob[j].toLowerCase()} probability. What is the risk level?`, opts: o, say: o, a: keys.indexOf(k), why: `${RISK.sev[i]} and ${RISK.prob[j].toLowerCase()} is ${RISK.n[k].toLowerCase()}.`, ref: 'ATP 5-19', fixed: 1 }; }
+  if (it.t === 'seq') { const s = DB.seq[it.id]; let o = shuffle(s[3].map((x, i) => i), r); if (o.every((x, i) => x === i)) o = o.reverse(); return { rec: it.id, l: s[1], stem: s[2], seq: s[3], show: o, why: '', ref: s[4] }; }
 }
+// Graphics alternate between naming the picture, choosing it, and saying what it is for.
+const gq = (id, i) => ({ t: tells(id) ? ['gfm', 'gfp'][i % 2] : ['gfx', 'gfr', 'gfm', 'gfp'][i % 4], id });
+// The exam takes questions you have not tried before it repeats any.
+const freshFirst = (list, n) => { const a = shuffle(list); return [...a.filter(q => !S.items[q.id]), ...a.filter(q => S.items[q.id])].slice(0, n); };
 export const pick = {
   lesson: id => [...shuffle(DB.L[id].qs.map(q => ({ t: 'q', id: q }))), ...DB.drills.sequences.filter(s => s[1] === id).map(s => ({ t: 'seq', id: s[0] }))],
-  gfx: (n = 12) => weighted(DB.drills.graphics.map(g => g[0]), 'g_', n).map((id, i) => ({ t: i % 3 === 2 ? 'gfr' : 'gfx', id })),
+  gfx: (n = 12) => weighted(DB.drills.graphics.map(g => g[0]), 'g_', n).map(gq),
   unit: (n = 12) => weighted(DB.units.map(u => u.id), 'u_', n).map(id => ({ t: 'unit', id })),
   eq: (n = 12) => weighted(DB.equip.map(u => u.id), 'u_', n).map(id => ({ t: 'unit', id })),
   mdmp: (n = 12) => weighted(DB.drills.mdmp.map(m => m[0]), 'm_', n).map(id => ({ t: 'mdmp', id })),
@@ -57,8 +84,10 @@ export const pick = {
   place: () => DB.lessons.flatMap(l => shuffle(l.qs).slice(0, 2)).map(id => ({ t: 'q', id })),
   missed: (n = 15) => shuffle(DB.questions.filter(q => S.items[q.id] && !S.items[q.id].l)).slice(0, n).map(q => ({ t: 'q', id: q.id })),
   weak: (n = 15) => { const bad = DB.lessons.filter(l => status(l.id) === 'hostile').map(l => l.id), pool = DB.questions.filter(q => (S.items[q.id] && !S.items[q.id].l) || bad.includes(q.l)); const a = shuffle(pool).slice(0, n); if (a.length < n) for (const x of weighted(DB.questions.map(q => q.id), '', n * 2)) { if (a.length >= n) break; if (!a.some(q => q.id === x)) a.push(DB.Q[x]); } return a.map(q => ({ t: 'q', id: q.id })); },
-  exam: (n = 50) => { const mdmp = DB.questions.filter(q => ['pln', 'ipe', 'man', 'coa', 'wgm', 'ord'].includes(q.l)), rest = DB.questions.filter(q => !mdmp.includes(q)), k = Math.round(n * .6); return shuffle([...shuffle(mdmp).slice(0, k), ...shuffle(rest).slice(0, n - k)]).map(q => ({ t: 'q', id: q.id })); },
+  exam: (n = 50) => { const mdmp = DB.questions.filter(q => ['pln', 'ipe', 'man', 'coa', 'wgm', 'ord'].includes(q.l)), rest = DB.questions.filter(q => !mdmp.includes(q)), k = Math.round(n * .6); return shuffle([...freshFirst(mdmp, k), ...freshFirst(rest, n - k)]).map(q => ({ t: 'q', id: q.id })); },
 };
+// Every question and order drill that belongs to one lesson. The same number shows wherever the lesson quiz can start.
+export const sizeOf = id => DB.L[id].qs.length + DB.drills.sequences.filter(s => s[1] === id).length;
 // Missed items come up first, then new ones. New questions from lessons already read come before the rest.
 const met = id => { const l = DB.Q[id]?.l; return !l || S.read[l] || S.cfg.skip.includes(l); };
 function weighted(ids, pre, n) { return shuffle(ids).map(id => { const x = S.items[pre + id]; return { id, w: !x ? met(id) ? 1 : 2 : x.l ? 3 + x.n * .1 : 0 }; }).sort((a, b) => a.w - b.w).slice(0, n).map(x => x.id).sort(() => Math.random() - .5); }
@@ -67,156 +96,136 @@ function weighted(ids, pre, n) { return shuffle(ids).map(id => { const x = S.ite
 const START = {
   gfx: () => ['Tactical graphics', pick.gfx(12), 'S:gfx', '#symbols'], unit: () => ['Unit symbols', pick.unit(12), 'S:unit', '#symbols'], eq: () => ['Equipment and places', pick.eq(12), 'S:eq', '#symbols'],
   mdmp: () => ['MDMP products', pick.mdmp(12), 'S:mdmp', '#sequences'], seq: () => ['Process order', pick.seq(), 'S:seq', '#sequences'], sort: () => ['Paragraph sorter', pick.sort(12), 'S:sort', '#orders'], annex: () => ['Annex match', pick.annex(12), 'S:annex', '#orders'],
-  weak: () => ['Weak areas', pick.weak(15), 'Q:weak', '#practice'], exam: () => ['Recall exam', pick.exam(50), 'X', '#practice', { mode: 'exam', limit: 3600 }],
+  missed: () => ['Missed questions', pick.missed(15), 'Q:missed', '#practice'], weak: () => ['Weak areas', pick.weak(15), 'Q:weak', '#practice'], exam: () => ['Recall exam', pick.exam(50), 'X', '#practice', { mode: 'exam', limit: 3600 }],
 };
 export const homeOf = id => id.startsWith('q-') ? DB.L[id.slice(2)] && '#learn-' + id.slice(2) : START[id]?.()[3];
-export async function startTask(id) {
-  if (id === 'exam' && !await ask('Start the recall exam?', '50 questions in 60 minutes, with no feedback until the end.', 'Start', 'Not now')) return;
-  const l = id.startsWith('q-') && id.slice(2), [t, items, task, back, o] = l ? [DB.L[l].short, pick.lesson(l), 'Q:' + l, '#home'] : START[id](); startQuiz(t, items, { task, back, ...o });
+export async function startTask(id, back) {
+  const l = id.startsWith('q-') && id.slice(2), [t, items, task, home, o] = l ? [DB.L[l].short, pick.lesson(l), 'Q:' + l, '#home'] : START[id](); if (find(task)) return startQuiz(t, items, { task });
+  if (id === 'exam' && !await ask('Start the recall exam?', '50 questions in 60 minutes, with no feedback until the end. The clock stops if you close the app or leave the page.', 'Start', 'Not now')) return;
+  startQuiz(t, items, { task, back: back || home, ...o });
 }
-export async function startQuiz(title, items, o = {}) {
-  const open = run.quiz; if (open && !open.done && open.mode === 'exam' && Object.keys(open.ans).length > 4 && !await ask(`Leave your open ${open.place ? 'placement check' : 'exam'}?`, `You are on question ${open.i + 1} of ${open.items.length}. Starting something else drops it.`, 'Leave it', 'Keep it')) { location.hash = '#session'; return; }
+const find = key => [run.quiz, ...run.parked].find(z => begun(z) && z.key === key);
+const go = () => { if (location.hash === '#session') dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = '#session'; };
+// Starting something else sets open work aside. It waits on Home with its clock stopped.
+function park() { const z = run.quiz; pauseQuiz(); if (begun(z)) run.parked = [z, ...run.parked].slice(0, 4); run.quiz = null; }
+export function resumeQuiz(z) { if (z !== run.quiz) { run.parked = run.parked.filter(x => x !== z); park(); run.quiz = z; } keepRun(); go(); }
+// o.fresh starts again even if the same set is open.
+export function startQuiz(title, items, o = {}) {
+  const key = o.key || o.task || title, open = !o.fresh && find(key); if (open) { resumeQuiz(open); toast('Picking up where you stopped.'); return; }
   if (!items.length) { toast('Nothing to review there yet.'); return; }
-  run.quiz = { title, items, i: 0, ans: {}, seed: Math.floor(Math.random() * 1e9), mode: o.mode || 'learn', limit: o.limit || 0, t0: Date.now(), task: o.task || '', place: o.place ? 1 : 0, back: o.back || location.hash || '#practice', done: false };
-  if (location.hash === '#session') dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = '#session';
+  run.parked = run.parked.filter(z => z.key !== key); if (run.quiz?.key === key) run.quiz = null; park();
+  const isNew = items.filter(it => /^(gf|unit)/.test(it.t) && !S.items[(it.t === 'unit' ? 'u_' : 'g_') + it.id]);
+  run.quiz = { key, title, items, i: 0, ans: {}, part: null, seed: Math.floor(Math.random() * 1e9), mode: o.mode || 'learn', limit: o.limit || 0, acc: 0, on: 0, task: o.task || '', place: o.place ? 1 : 0, back: o.back || location.hash || '#practice', done: false, sheet: isNew.length > 3 && !o.fresh ? 1 : 0 };
+  go();
 }
 let tick = 0;
+const fine = () => typeof matchMedia === 'function' && matchMedia('(hover:hover) and (pointer:fine)').matches;
+const box = t => t.length ? `<details class="scn terms"><summary>${plural(t.length, 'short form')} here</summary><dl class="glo one">${t.map(g => `<div><dt>${esc(g[0])}</dt><dd><b>${esc(g[1])}</b>${esc(g[2] || '')}</dd></div>`).join('')}</dl></details>` : '';
+const words = (text, right, opts) => box(termsIn(text, right, opts));
+export const termsBox = (text, skip) => box(termsIn(text).filter(g => !skip?.has(g[0])));
 export function sessionView(root) {
   clearInterval(tick); const z = run.quiz;
   if (!z) { root.innerHTML = `<div class="empty"><h1 tabindex="-1">No session open</h1><p>Pick a quiz or drill to start.</p><a class="btn" href="#practice">Go to practice</a></div>`; return; }
-  if (z.done) return results(root, z); keepRun();
-  const it = z.items[z.i], v = resolve(it, z.seed + z.i * 7919), a = z.ans[z.i], exam = z.mode === 'exam', shown = a && !exam;
-  const optBtn = (h, i) => { const st = !a ? '' : exam ? (a.p === i ? 'sel' : '') : i === v.a ? 'ok' : a.p === i ? 'no' : 'dim'; return `<button class="opt ${st} ${v.pics ? 'pic' : ''}" data-i="${i}" id="opt-${i}" ${shown ? 'disabled' : ''}><b>${'ABCDEFGH'[i]}</b><span>${h}</span>${shown && i === v.a ? icon('check') : shown && a.p === i ? icon('x') : ''}</button>`; };
-  root.innerHTML = `<div class="sess">
-    <div class="sess-top"><button class="btn ghost sm" id="quit">${icon('close')}End</button><span class="mute">${esc(z.title)}</span><span class="num" id="left"></span></div>
+  if (z.done) return results(root, z); if (!z.on) z.on = Date.now(); keepRun(); if (z.sheet) return sheetView(root, z);
+  const it = z.items[z.i], v = resolve(it, z.seed + z.i * 7919), a = z.ans[z.i], exam = z.mode === 'exam', shown = a && !exam, last = z.i === z.items.length - 1, plain = v.seq ? v.seq.join('. ') : v.pics ? '' : v.say.join('. ');
+  const optBtn = (h, i) => { const st = !a ? '' : exam ? (a.p === i ? 'sel' : '') : i === v.a ? 'ok' : a.p === i ? 'no' : 'dim'; return `<button class="opt ${st} ${v.pics ? 'pic' : ''}" data-i="${i}" id="opt-${i}" ${shown ? 'disabled' : ''} ${exam ? `aria-pressed="${a?.p === i}"` : ''}><b>${'ABCDEFGH'[i]}</b><span>${h}</span>${shown && i === v.a ? icon('check') + '<span class="vh">Right answer</span>' : shown && a.p === i ? icon('x') + '<span class="vh">Your answer</span>' : ''}</button>`; };
+  root.innerHTML = `<div class="sess live">
+    <div class="sess-top"><button class="btn ghost sm" id="quit">${icon('close')}Stop</button><span class="mute">${esc(z.title)}</span><span class="num" id="left"></span></div>
     <span class="bar"><i style="width:${(z.i + (a ? 1 : 0)) / z.items.length * 100}%"></i></span>
     <p class="mute small">Question ${z.i + 1} of ${z.items.length}</p>
     <h1 tabindex="-1" class="stem">${esc(v.stem)}</h1>
     ${v.quote ? `<blockquote>${esc(v.quote)}</blockquote>` : ''}${v.art ? `<div class="art">${v.art}</div>` : ''}
     ${v.seq ? seqHtml(v, a) : `<div class="opts ${v.pics ? 'pics' : ''}">${v.opts.map(optBtn).join('')}</div>`}
     <div id="fb" aria-live="polite">${shown ? feedback(v, a) : ''}</div>
-    <div class="row between sess-nav">${exam ? `<button class="btn ghost" id="prev" ${z.i ? '' : 'disabled'}>Back</button><button class="btn" id="next">${z.i === z.items.length - 1 ? 'Finish exam' : a ? 'Next' : 'Skip'}</button>` : `<span></span><button class="btn" id="next" aria-describedby="fb" ${a ? '' : 'hidden'}>${z.i === z.items.length - 1 ? 'See results' : 'Next'}</button>`}</div></div>`;
+    ${exam ? '' : v.seq || a ? words([v.stem, v.quote || '', plain, a ? v.why : ''].join('. ')) : words(v.stem + '. ' + (v.quote || ''), v.say[v.a], plain)}
+    ${fine() && !v.seq ? `<p class="mute small keys">Keys: ${'ABCDEFGH'[0]} to ${'ABCDEFGH'[v.opts.length - 1]} to answer, Enter for the next one.</p>` : ''}
+    <div class="row between sess-nav">${exam ? `<button class="btn ghost" id="prev" ${z.i ? '' : 'disabled'}>Back</button><button class="btn" id="next">${last ? 'Finish exam' : a ? 'Next' : 'Skip'}</button>` : `<span></span><button class="btn" id="next" aria-describedby="fb" ${a ? '' : 'hidden'}>${last ? 'See results' : 'Next'}</button>`}</div></div>`;
   const step = async d => {
-    if (d > 0 && z.i === z.items.length - 1) { if (exam) { const miss = z.items.length - Object.keys(z.ans).length; if (miss && !await ask('Finish the exam?', `${plural(miss, 'question')} left blank. Blanks count as wrong.`, 'Finish', 'Keep working')) return; } return finish(root, z); }
-    z.i += d; sessionView(root); $('.stem', root)?.focus({ preventScroll: true }); scrollTo(0, 0);
+    if (d > 0 && last) { if (exam) { const miss = z.items.length - Object.keys(z.ans).length; if (miss && !await ask('Finish the exam?', `${plural(miss, 'question')} left blank. Blanks count as wrong.`, 'Finish', 'Keep working')) return; } return finish(root, z); }
+    z.i += d; z.part = null; sessionView(root); $('.stem', root)?.focus({ preventScroll: true }); scrollTo(0, 0);
   };
-  $$('.opt', root).forEach(b => b.onclick = () => { const p = +b.dataset.i; z.ans[z.i] = { p, ok: p === v.a }; if (!exam) { note(v.rec, p === v.a); save(true); } sessionView(root); $('#next', root)?.focus({ preventScroll: true }); if (!exam) $('#fb', root).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
-  if (v.seq && !a) seqBind(root, v, (order, ok) => { z.ans[z.i] = { order, ok }; note(v.rec, ok); save(true); sessionView(root); $('#next', root)?.focus({ preventScroll: true }); });
+  const settle = () => { sessionView(root); $('#next', root)?.focus({ preventScroll: true }); };
+  $$('.opt[data-i]', root).forEach(b => b.onclick = () => { const p = +b.dataset.i; z.ans[z.i] = { p, ok: p === v.a }; if (!exam) { note(v.rec, p === v.a); save(true); } settle(); if (!exam) $('#fb', root).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  if (v.seq && !a) seqBind(root, v, z, (order, ok) => { z.part = null; z.ans[z.i] = { order, ok }; note(v.rec, ok); save(true); settle(); });
   $('#next', root).onclick = () => step(1); if ($('#prev', root)) $('#prev', root).onclick = () => step(-1);
-  $('#quit', root).onclick = async () => { const n = Object.keys(z.ans).length; if (exam && n && !await ask(z.place ? 'End the placement check?' : 'End this exam?', z.place ? 'You keep the lessons you proved so far.' : 'Your answers so far will be scored. Blanks count as wrong.', 'End and score')) return; if (!n) { run.quiz = null; keepRun(); location.hash = z.back; return; } finish(root, z); };
-  if (z.limit) { const f = () => { const l = z.limit - (Date.now() - z.t0) / 1000; const e = $('#left', root); if (!e || run.quiz !== z || z.done) return clearInterval(tick); e.textContent = clock(l); e.classList.toggle('late', l < 300); if (l <= 0) { clearInterval(tick); toast('Time is up.'); finish(root, z); } }; f(); tick = setInterval(f, 1000); }
+  $('#quit', root).onclick = async () => {
+    const n = Object.keys(z.ans).length; if (!begun(z)) { run.quiz = null; keepRun(); location.hash = z.back; return; }
+    const w = await choose('Stop here?', `<p>${n} of ${z.items.length} answered.${exam ? z.place ? ' If you end now, you keep the lessons you proved so far.' : ' If you end now, blanks count as wrong.' : ''}</p>`, [['later', 'Save for later'], ['end', exam ? 'End and score' : 'End and see results', 'ghost'], ['stay', 'Keep going', 'ghost']]);
+    if (w === 'later') { park(); keepRun(); toast('Saved. It waits on Home.'); location.hash = '#home'; } else if (w === 'end') { if (n) finish(root, z); else { run.quiz = null; keepRun(); location.hash = z.back; } }
+  };
+  if (z.limit) { const f = () => { const l = z.limit - spent(z), e = $('#left', root); if (!e || run.quiz !== z || z.done) return clearInterval(tick); if (!z.on) return; e.textContent = clock(l); e.classList.toggle('late', l < 300); if (l <= 0) { clearInterval(tick); toast('Time is up.'); finish(root, z); } }; f(); tick = setInterval(f, 1000); }
 }
-const feedback = (v, a) => `<div class="fb ${a.ok ? 'good' : 'bad'}"><strong>${a.ok ? 'Correct' : 'Not quite'}</strong><p>${esc(v.why)}</p><p class="mute small">${esc(v.ref)} <a class="rep" href="${issue(v.rec, v.stem)}" target="_blank" rel="noopener">Report this question</a></p></div>`;
-const seqHtml = (v, a) => a ? `<ol class="seq done">${v.seq.map((s, i) => `<li class="${a.order[i] === i ? 'ok' : 'no'}"><b>${i + 1}</b>${esc(s)}</li>`).join('')}</ol>`
+// Symbols nobody has shown you yet: look first, then drill.
+function sheetView(root, z) {
+  const list = z.items.filter(it => !S.items[(it.t === 'unit' ? 'u_' : 'g_') + it.id]);
+  root.innerHTML = `<div class="sess live"><div class="sess-top"><button class="btn ghost sm" id="quit">${icon('close')}Stop</button><span class="mute">${esc(z.title)}</span><span></span></div><h1 tabindex="-1">${list.length} new ones to look at first</h1><p>Study the shape and what it is for. The drill then asks about ${list.length === z.items.length ? 'them' : `these and ${plural(z.items.length - list.length, 'other')}`}.</p>
+    <ul class="gallery">${list.map(it => { const u = it.t === 'unit' && DB.U[it.id]; return `<li><div class="art sm">${u ? drawing(u, 'unit', 'Picture: ' + u.c) : drawing(DB.G[it.id], '', 'Picture: ' + DB.gClue[it.id])}</div><strong>${esc(u ? u.n : DB.gName[it.id])}</strong><span class="small">${esc(u ? u.c : DB.gMean[it.id])}</span></li>`; }).join('')}</ul>
+    <div class="row between sess-nav"><span></span><button class="btn" id="next">Start the drill</button></div></div>`;
+  $('#next', root).onclick = () => { z.sheet = 0; sessionView(root); $('.stem', root)?.focus({ preventScroll: true }); scrollTo(0, 0); }; $('#quit', root).onclick = () => { run.quiz = null; keepRun(); location.hash = z.back; };
+}
+const feedback = (v, a) => `<div class="fb ${a.ok ? 'good' : 'bad'}"><strong>${a.ok ? 'Correct' : 'Not quite'}</strong>${v.seq ? a.ok ? '' : `<p>${plural(a.order.filter((x, i) => x !== i).length, 'step')} out of place. The right order:</p><ol class="nums">${v.seq.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : a.ok ? '' : `<p><b>You chose:</b> ${esc(v.say[a.p])}</p><p><b>Answer:</b> ${esc(v.say[v.a])}</p>`}${v.why ? `<p>${esc(v.why)}</p>` : ''}<p class="mute small">${esc(v.ref)} <a class="rep" href="${issue(v.rec, v.stem)}" target="_blank" rel="noopener">Report this question</a></p></div>`;
+const nth = n => n + (['th', 'st', 'nd', 'rd'][n % 10 > 3 || (n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || 'th');
+// After an answer the list keeps your order, and each step out of place says where it goes.
+const seqHtml = (v, a) => a ? `<p class="mute">Your order</p><ol class="seq done">${a.order.map((s, i) => `<li class="${s === i ? 'ok' : 'no'}"><b>${i + 1}</b><span class="grow">${esc(v.seq[s])}</span>${s === i ? icon('check') : `<span class="tag no">Goes ${nth(s + 1)}</span>`}</li>`).join('')}</ol>`
   : `<p class="mute">Tap the steps in order. Tap a numbered step to take it back.</p><div class="seq">${v.show.map(i => `<button class="opt" data-s="${i}" id="seq-${i}"><b></b><span>${esc(v.seq[i])}</span></button>`).join('')}</div>`;
-function seqBind(root, v, done) {
-  const order = []; const paint = () => $$('[data-s]', root).forEach(b => { const n = order.indexOf(+b.dataset.s); $('b', b).textContent = n < 0 ? '' : n + 1; b.classList.toggle('sel', n >= 0); b.setAttribute('aria-pressed', n >= 0); });
-  $$('[data-s]', root).forEach(b => b.onclick = () => { const s = +b.dataset.s, n = order.indexOf(s); if (n >= 0) order.splice(n); else order.push(s); paint(); if (order.length === v.seq.length) done(order.slice(), order.every((x, i) => x === i)); });
+function seqBind(root, v, z, done) {
+  const order = z.part?.i === z.i ? z.part.order.slice() : [], paint = () => $$('[data-s]', root).forEach(b => { const n = order.indexOf(+b.dataset.s); $('b', b).textContent = n < 0 ? '' : n + 1; b.classList.toggle('sel', n >= 0); b.setAttribute('aria-pressed', n >= 0); });
+  $$('[data-s]', root).forEach(b => b.onclick = () => { const s = +b.dataset.s, n = order.indexOf(s); if (n >= 0) order.splice(n); else order.push(s); z.part = order.length ? { i: z.i, order: order.slice() } : null; keepRun(); paint(); if (order.length === v.seq.length) done(order.slice(), order.every((x, i) => x === i)); }); paint();
 }
 function finish(root, z) {
-  clearInterval(tick); z.done = true; keepRun(); z.secs = Math.round((Date.now() - z.t0) / 1000); const exam = z.mode === 'exam';
+  clearInterval(tick); pauseQuiz(); z.done = true; z.secs = Math.round(z.acc); const exam = z.mode === 'exam', answered = Object.keys(z.ans).length, whole = answered === z.items.length;
   if (exam) z.items.forEach((it, i) => { if (z.ans[i]) note(resolve(it, z.seed + i * 7919).rec, z.ans[i].ok); });
-  z.total = exam ? z.items.length : Object.keys(z.ans).length; z.right = Object.values(z.ans).filter(a => a.ok).length; const answered = Object.keys(z.ans).length;
+  z.total = exam ? z.items.length : answered; z.right = Object.values(z.ans).filter(a => a.ok).length; z.early = !exam && !whole ? z.items.length - answered : 0;
   if (answered >= 5) { const t = Date.now(); S.exams[t] = { k: z.title, s: z.right / z.total, n: z.total, m: z.secs, x: exam ? 1 : 0, t }; trimExams(S); }
-  count('m', Math.min(90, Math.max(1, Math.round(z.secs / 60)))); if (z.task && answered >= (exam ? z.items.length / 2 : Math.min(5, z.items.length))) finishTask(z.task); save(); sessionView(root); scrollTo(0, 0);
+  spend(z.secs); const l = /^Q:/.test(z.task) && !/^Q:(weak|missed)$/.test(z.task) && z.task.slice(2);
+  if (z.task && (exam ? answered >= z.items.length * .8 : whole)) finishTask(z.task);
+  if (l && whole) {
+    if (z.back === '#learn-' + l && !S.read[l]) { S.read[l] = Date.now(); finishTask('L:' + l); }
+    // A lesson skipped as known comes back when its recall check says otherwise.
+    if (S.cfg.skip.includes(l) && !S.read[l] && z.right / z.total < .7) { S.cfg.skip = S.cfg.skip.filter(x => x !== l); S.cfg.t = Date.now(); z.again = DB.L[l].title; }
+  }
+  save(); keepRun(); sessionView(root); scrollTo(0, 0); $('h1', root)?.focus({ preventScroll: true });
 }
 function results(root, z) {
   const miss = z.items.map((it, i) => ({ it, i, a: z.ans[i], v: resolve(it, z.seed + i * 7919) })).filter(x => (z.mode === 'exam' || x.a) && !x.a?.ok), p = z.total ? z.right / z.total : 0;
-  root.innerHTML = `<div class="sess"><h1 tabindex="-1">${pc(p)}% correct</h1>${z.place ? placeHtml(z) : ''}<p>${z.right} of ${z.total} in ${clock(z.secs)}. ${z.place ? 'A low score is normal before you study.' : p >= .9 ? 'Strong recall. Now prove it in writing.' : p >= .7 ? 'Good base. Clean up the misses below.' : 'Reread the lesson, then try the missed ones again.'}</p>
-    <div class="row">${miss.length ? `<button class="btn" id="redo">Retry the ${plural(miss.length, 'miss', 'misses')}</button>` : ''}<a class="btn ${miss.length ? 'ghost' : ''}" href="${esc(z.back)}" id="res-done">Done</a></div>
-    ${miss.length ? `<h2>Review</h2><ul class="review">${miss.map(x => `<li><p><strong>${esc(x.v.stem)}</strong>${x.v.quote ? ' ' + esc(x.v.quote) : ''}</p>${x.v.art ? `<div class="art sm">${x.v.art}</div>` : ''}${x.v.seq ? `<ol>${x.v.seq.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<p class="right">${icon('check')}${x.v.pics ? `<span class="art sm">${x.v.opts[x.v.a]}</span>` : `<span>${x.v.opts[x.v.a]}</span>`}</p><p class="mute">${esc(x.v.why)}</p>`}<p class="small"><a href="#learn-${x.v.l}">${esc(DB.L[x.v.l].title)}</a></p></li>`).join('')}</ul>` : '<p>No misses.</p>'}</div>`;
-  if ($('#skip', root)) $('#skip', root).onclick = () => { S.cfg.skip = [...new Set([...S.cfg.skip, ...proved(z)])]; S.cfg.t = Date.now(); save(); toast('Plan updated'); location.hash = '#plan'; };
-  if ($('#redo', root)) $('#redo', root).onclick = () => startQuiz('Retry: ' + z.title.replace(/^Retry: /, ''), miss.map(x => x.it), { back: z.back });
+  const say = z.early ? `${plural(z.early, 'question')} not answered, so the plan does not count this one as done.` : z.place ? p < .5 ? 'A low score is normal before you study.' : '' : p >= .9 && z.total >= 8 ? 'Strong recall. Now show it in writing.' : !miss.length ? 'All correct.' : p >= .7 ? 'Good base. Go over the misses below.' : 'Read the lesson again, then retry the ones you missed.';
+  root.innerHTML = `<div class="sess"><h1 tabindex="-1">${z.early ? `Stopped after ${z.total} of ${z.items.length}` : `${pc(p)}% correct`}</h1>${z.place ? placeHtml(z) : ''}<p>${z.right} of ${z.total} right in ${clock(z.secs)}. ${say}</p>${z.again ? `<p class="note"><strong>Back in your plan</strong>You skipped "${esc(z.again)}", but this score says it needs a look.</p>` : ''}
+    <div class="row">${miss.length ? `<button class="btn" id="redo">Retry the ${plural(miss.length, 'miss', 'misses')}</button>` : ''}<a class="btn ${miss.length ? 'ghost' : ''}" href="${esc(z.back)}" id="res-done">Done</a>${z.back === '#home' ? '' : '<a class="btn ghost" href="#home">Home</a>'}</div>
+    ${miss.length ? `<h2>Review</h2><ul class="review">${miss.map(x => `<li><p><strong>${esc(x.v.stem)}</strong>${x.v.quote ? ' ' + esc(x.v.quote) : ''}</p>${x.v.art ? `<div class="art sm">${x.v.art}</div>` : ''}${x.v.seq ? `<p class="mute small">The right order</p><ol class="nums">${x.v.seq.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `${x.a ? `<p class="mute">You chose: ${esc(x.v.say[x.a.p])}</p>` : '<p class="mute">Left blank</p>'}<p class="right">${icon('check')}<span><b>Answer:</b> ${esc(x.v.say[x.v.a])}</span></p>${x.v.pics ? `<div class="art sm">${x.v.opts[x.v.a]}</div>` : ''}<p class="mute">${esc(x.v.why)}</p>`}<p class="small"><a href="#learn-${x.v.l}">${esc(DB.L[x.v.l].title)}</a></p></li>`).join('')}</ul>` : z.total ? '<p>No misses.</p>' : ''}</div>`;
+  if ($('#skip', root)) $('#skip', root).onclick = () => { const on = $$('[data-skip]', root).filter(c => c.checked).map(c => c.dataset.skip); if (!on.length) { toast('Tick at least one lesson first.'); return; } S.cfg.skip = [...new Set([...S.cfg.skip, ...on])]; S.cfg.t = Date.now(); save(); toast('Plan updated'); location.hash = '#plan'; };
+  if ($('#redo', root)) $('#redo', root).onclick = () => startQuiz('Retry: ' + z.title.replace(/^Retry: /, ''), miss.map(x => x.it), { back: z.back, fresh: 1 });
 }
 const proved = z => DB.lessons.map(l => l.id).filter(id => { const a = z.items.map((it, i) => [it, z.ans[i]]).filter(([it]) => DB.Q[it.id].l === id); return a.length === 2 && a.every(([, x]) => x?.ok); });
 function placeHtml(z) {
-  const p = proved(z), fresh = p.filter(l => !S.cfg.skip.includes(l) && !S.read[l]), names = a => a.map(l => esc(DB.L[l].short)).join(', ');
-  return `<section class="note"><strong>${p.length ? `You know ${plural(p.length, 'lesson')}: ${names(p)}` : 'Start from the first lesson'}</strong><p>${p.length ? 'You got both questions right in each. Skip those lessons and the plan gives the time to the rest. A short recall check stays in the plan.' : 'No lesson had both questions right yet. The plan already covers them all in order.'}</p>${fresh.length ? `<button class="btn" id="skip">Skip ${plural(fresh.length, 'lesson')} in my plan</button>` : ''}</section>`;
+  const p = proved(z), fresh = p.filter(l => !S.cfg.skip.includes(l) && !S.read[l]);
+  return `<section class="note"><strong>${p.length ? `You probably know ${plural(p.length, 'lesson')}` : 'Start from the first lesson'}</strong><p>${p.length ? 'You got both questions right in each. Two questions are a small sample, so untick any lesson you still want to read. Each skipped lesson keeps a short recall check in the plan, and it comes back if you miss too many.' : 'No lesson had both questions right yet. The plan already covers them all in order.'}</p>${fresh.length ? `<ul class="checks two-up">${fresh.map(l => `<li><label><input type="checkbox" data-skip="${l}" id="skip-${l}" checked><span>${esc(DB.L[l].title)}</span></label></li>`).join('')}</ul><button class="btn" id="skip">Skip the ticked lessons</button>` : ''}</section>`;
 }
 export function quizKeys(e) {
-  if (location.hash !== '#session' || !run.quiz || run.quiz.done || e.target.matches('input,textarea,select')) return;
+  if (location.hash !== '#session' || !run.quiz || run.quiz.done || e.target.matches('input,textarea,select') || e.ctrlKey || e.metaKey || e.altKey) return;
   const n = '1234567'.indexOf(e.key), l = 'abcdefg'.indexOf(e.key.toLowerCase()), k = n >= 0 ? n : l; if (k >= 0) { const b = $(`.opt[data-i="${k}"]:not([disabled])`); if (b) { b.click(); e.preventDefault(); } }
 }
 
 // ---- flashcards
 export function cardsView(root) {
   const s = run.cards; if (s) return cardSession(root, s); keepRun();
-  const { size, due: owed, old, fresh, later } = deck(), all = DB.cards.length, known = Object.values(S.cards).filter(c => c.b >= 4).length;
+  const { size, due: owed, old, fresh, later } = deck(), all = DB.cards.length, known = Object.values(S.cards).filter(c => c.b >= 4).length, n = old.length + fresh.length;
   root.innerHTML = `<h1 tabindex="-1">Flashcards</h1><p class="lead">Say the answer out loud before you flip. Cards you miss come back sooner.</p>
-    <section class="hero-card"><div><b class="big">${owed}</b><span>due today</span></div><div><b class="big">${fresh.length}</b><span>new ones ready</span></div><div><b class="big">${known}<small> of ${all}</small></b><span>known well</span></div><button class="btn" id="go" ${old.length + fresh.length ? '' : 'disabled'}>Start ${old.length + fresh.length} cards</button></section>${later ? `<p class="mute">Today's deck stops at ${size}, about ${size / 3 | 0} minutes. ${plural(later, 'more card')} can wait, or start again when you finish.</p>` : ''}
+    <section class="hero-card"><div><b class="big">${owed}</b><span>due today</span></div><div><b class="big">${fresh.length}</b><span>new ones ready</span></div><div><b class="big">${known}<small> of ${all}</small></b><span>known well</span></div><button class="btn" id="go" ${n ? '' : 'disabled'}>${n ? `Start ${plural(n, 'card')}` : 'Nothing due'}</button></section>${n ? '' : `<p class="note">${Object.keys(S.cards).length ? 'You are up to date.' : 'New cards come from the lessons you have read.'} <a href="#learn">Read a lesson</a>, or study one topic below.</p>`}${later ? `<p class="mute">Today's deck stops at ${size}, about ${size / 3 | 0} minutes. ${plural(later, 'more card')} can wait, or start again when you finish.</p>` : ''}
     <h2>Study one topic</h2><ul class="list">${DB.lessons.map(l => { const n = l.cs.filter(c => S.cards[c]).length, m = l.cs.reduce((t, c) => t + Math.min(S.cards[c]?.b || 0, 4) / 4, 0) / l.cs.length; return `<li><button class="line" data-l="${l.id}" id="deck-${l.id}"><span class="grow"><strong>${esc(l.title)}</strong><span class="mute small">${plural(l.cs.length, 'card')}, ${n} seen</span></span>${bar(m)}<span class="num">${pc(m)}%</span></button></li>`; }).join('')}</ul>`;
-  const go = (ids, t, task) => { run.cards = { q: ids, n: ids.length, done: 0, flip: false, t, task, t0: Date.now(), again: {}, good: 0 }; cardsView(root); scrollTo(0, 0); };
-  $('#go', root).onclick = () => go([...old, ...fresh], 'Due today', 'C'); $$('[data-l]', root).forEach(b => b.onclick = () => go(shuffle(DB.L[b.dataset.l].cs), DB.L[b.dataset.l].title, 'C'));
+  const go = (ids, t, task, due) => { run.cards = { q: ids, n: ids.length, done: 0, flip: false, t, task, due: due ? 1 : 0, t0: Date.now(), again: {}, good: 0 }; cardsView(root); scrollTo(0, 0); $('#flash', root)?.focus({ preventScroll: true }); };
+  $('#go', root).onclick = () => go([...old, ...fresh], 'Due today', 'C', 1); $$('[data-l]', root).forEach(b => b.onclick = () => go(shuffle(DB.L[b.dataset.l].cs), DB.L[b.dataset.l].title, 'C'));
 }
 function cardSession(root, s) {
-  keepRun();
-  if (!s.q.length) { const m = Math.max(1, Math.round((Date.now() - s.t0) / 6e4)); if (!s.saved) { s.saved = 1; count('m', Math.min(60, m)); finishTask('C'); save(); } root.innerHTML = `<div class="sess"><h1 tabindex="-1">Deck done</h1><p>${plural(s.done, 'card')} in about ${plural(m, 'minute')}. ${s.good} right the first time.</p><div class="row"><button class="btn" id="fin">Back to flashcards</button><a class="btn ghost" href="#home">Home</a></div></div>`; $('#fin', root).onclick = () => { run.cards = null; cardsView(root); }; return; }
+  keepRun(); root.classList.toggle('in', s.q.length > 0);
+  if (!s.q.length) { const m = Math.max(1, Math.round((Date.now() - s.t0) / 6e4)); if (!s.saved) { s.saved = 1; count('m', Math.min(60, m)); if ((s.due && !s.left) || (S.log[dayStr()]?.c || 0) >= Math.min(10, deckSize() / 2)) finishTask('C'); save(); } root.innerHTML = `<div class="sess"><h1 tabindex="-1">${s.left ? `Stopped after ${s.done} of ${s.done + s.left}` : 'Deck done'}</h1><p>${plural(s.done, 'card')} in about ${plural(m, 'minute')}. ${s.good} right the first time.${s.left ? ` The other ${s.left} will come up again.` : ''}</p><div class="row"><button class="btn" id="fin">Back to flashcards</button><a class="btn ghost" href="#home">Home</a></div></div>`; $('#fin', root).onclick = () => { run.cards = null; cardsView(root); $('h1', root)?.focus({ preventScroll: true }); }; $('h1', root).focus({ preventScroll: true }); return; }
   const c = DB.C[s.q[0]], b = S.cards[c.id]?.b || 0, next = g => g === 0 ? 'again soon' : g === 1 ? '1 day' : plural(GAP[Math.min(5, b + (g === 2 ? 1 : 2))], 'day');
-  root.innerHTML = `<div class="sess"><h1 tabindex="-1" class="vh">Flashcards: ${esc(s.t)}</h1><div class="sess-top"><button class="btn ghost sm" id="quit">${icon('close')}End</button><span class="mute">${esc(s.t)}</span><span class="num">${s.done} done, ${s.q.length} left</span></div>
+  root.innerHTML = `<div class="sess live"><h1 tabindex="-1" class="vh">Flashcards: ${esc(s.t)}</h1><div class="sess-top"><button class="btn ghost sm" id="quit">${icon('close')}Stop</button><span class="mute">${esc(s.t)}</span><span class="num">${s.done} done, ${s.q.length} left</span></div>
     <span class="bar"><i style="width:${s.done / (s.done + s.q.length) * 100}%"></i></span>
-    <button class="flash ${s.flip ? 'on' : ''}" id="flash"><span class="mute small">${esc(DB.L[c.l].title)}</span><span class="face">${esc(c.f)}</span>${s.flip ? `<span class="ans" id="ans-t">${esc(c.b)}</span>` : '<span class="mute small tapme">Tap to flip</span>'}</button>
-    ${s.flip ? `<div class="rate">${['Again', 'Hard', 'Good', 'Easy'].map((t, g) => `<button class="btn ${g === 2 ? '' : 'ghost'}" data-g="${g}" id="rate-${g}" aria-describedby="ans-t">${t}<small>${next(g)}</small></button>`).join('')}</div>` : ''}</div>`;
-  $('#flash', root).onclick = () => { if (!s.flip) { s.flip = true; cardSession(root, s); $('#rate-2', root).focus({ preventScroll: true }); } };
-  $$('[data-g]', root).forEach(x => x.onclick = () => { const g = +x.dataset.g; rate(c.id, g); s.q.shift(); s.flip = false; if (g === 0 && (s.again[c.id] = (s.again[c.id] || 0) + 1) < 3) s.q.splice(Math.min(4, s.q.length), 0, c.id); else { s.done++; if (!s.again[c.id]) s.good++; } save(true); cardSession(root, s); $('#flash', root)?.focus({ preventScroll: true }); });
-  $('#quit', root).onclick = () => { if (s.done) { s.q = []; cardSession(root, s); } else { run.cards = null; cardsView(root); } };
+    <button class="flash ${s.flip ? 'on' : ''}" id="flash"><span class="mute small">${esc(DB.L[c.l].title)}</span><span class="face">${esc(c.f)}</span>${s.flip ? `<span class="ans" id="ans-t">${esc(c.b)}</span>` : `<span class="mute small tapme">${fine() ? 'Press Space or click to flip' : 'Tap to flip'}</span>`}</button>
+    ${s.flip ? `<div class="rate sess-nav" role="group" aria-label="How well did you know it?">${['Again', 'Hard', 'Good', 'Easy'].map((t, g) => `<button class="btn ${g === 2 ? '' : 'ghost'}" data-g="${g}" id="rate-${g}" aria-describedby="ans-t rate-h${g}">${t}<small>${next(g)}</small></button>`).join('')}</div>` : ''}
+    <p class="mute small"><span id="rate-h0">Again: you missed it.</span> <span id="rate-h1">Hard: you got it slowly.</span> <span id="rate-h2">Good: you knew it.</span> <span id="rate-h3">Easy: it was no effort.</span></p>${fine() ? '<p class="mute small keys">Keys: Space to flip, 1 to 4 to rate.</p>' : ''}</div>`;
+  $('#flash', root).onclick = () => { if (!s.flip) { s.flip = true; cardSession(root, s); $('#rate-2', root).focus({ preventScroll: true }); $('.rate', root).scrollIntoView({ block: 'nearest' }); } };
+  $$('[data-g]', root).forEach(x => x.onclick = () => { const g = +x.dataset.g; rate(c.id, g); s.q.shift(); s.flip = false; if (g === 0 && (s.again[c.id] = (s.again[c.id] || 0) + 1) < 3) s.q.splice(Math.min(4, s.q.length), 0, c.id); else { s.done++; if (!s.again[c.id]) s.good++; } save(true); cardSession(root, s); scrollTo(0, 0); $('#flash', root)?.focus({ preventScroll: true }); });
+  $('#quit', root).onclick = () => { if (s.done) { s.left = s.q.length; s.q = []; cardSession(root, s); } else { run.cards = null; root.classList.remove('in'); cardsView(root); $('h1', root)?.focus({ preventScroll: true }); } };
 }
 export function cardKeys(e) { if (location.hash !== '#cards' || !run.cards?.q.length || e.target.matches('input,textarea,select')) return; if (e.key === ' ' && !run.cards.flip && !e.target.closest('button')) { $('#flash')?.click(); e.preventDefault(); } const g = '1234'.indexOf(e.key); if (g >= 0 && run.cards.flip) $(`#rate-${g}`)?.click(); }
-
-// ---- timer shared by written and overlay work
-export function timer(id, mins) {
-  const t = run.timers[id] = run.timers[id] || { acc: 0, on: 0 }; const spent = () => t.acc + (t.on ? (Date.now() - t.on) / 1000 : 0); let h = 0;
-  return { html: `<div class="timer"><span class="num" id="t-out">0:00</span><span class="mute small">of ${mins} min</span><button class="btn ghost sm" id="t-go">Start timer</button></div>`, spent, stop() { t.acc = spent(); t.on = 0; clearInterval(h); },
-    bind(root) { const p = () => { const o = $('#t-out', root); if (!o || !o.isConnected) return clearInterval(h); o.textContent = clock(spent()); o.classList.toggle('late', spent() > mins * 60); $('#t-go', root).textContent = t.on ? 'Pause' : t.acc ? 'Resume' : 'Start timer'; }; p(); h = setInterval(p, 1000); $('#t-go', root).onclick = () => { if (t.on) { t.acc = spent(); t.on = 0; } else t.on = Date.now(); p(); keepRun(); }; } };
-}
-const rubric = (items, name, had = {}) => `<ul class="checks" id="${name}">${items.map((r, i) => `<li><label><input type="checkbox" id="${name}-${i}" ${had[i] ? 'checked' : ''}><span>${esc(r)}</span></label></li>`).join('')}</ul>`;
-const tally = (root, name) => { const c = $$(`#${name} input`, root); return c.length ? c.filter(x => x.checked).length / c.length : 0; };
-
-export function writeView(root, id) {
-  const w = DB.W[id]; if (!w) return false; const past = S.wr[id], tm = timer(id, w.mins), draft = S.dr[id]?.x || '';
-  root.innerHTML = `<p class="crumb"><a href="#event-${w.ev}">${EVENTS[w.ev].n}</a></p><h1 tabindex="-1">${esc(w.t)}</h1>
-    <div class="row between"><p class="mute">${w.words ? `Aim for about ${w.words} words. ` : ''}${past ? `Best score ${pc(past.s)}%, ${plural(past.n, 'try', 'tries')}.` : 'Not tried yet.'}</p>${tm.html}</div>
-    <p class="lead ask">${esc(w.p)}</p>${w.sc || w.ev === 'poa' ? `<details class="scn" ${w.sc ? 'open' : ''}><summary>Practice scenario</summary><p>${esc(DB.drills.scenario)}</p></details>` : ''}${w.ev === 'coa' ? '<p><a href="#overlay-coa">Open the brigade COA sketch drill</a></p>' : ''}
-    <label for="ans" class="lab">Your answer</label><textarea id="ans" rows="${w.ev === 'sae' ? 16 : 9}" placeholder="Write it as you would hand it in." maxlength="${ROOM[w.ev]}">${esc(draft)}</textarea>
-    <div class="row between"><span class="mute small" id="wc"></span><span class="mute small" id="saved">${draft ? 'Draft restored' : ''}</span></div>
-    <div class="row"><button class="btn" id="check">Check my answer</button><button class="btn ghost ai-only" id="ask-ai">Get feedback from Claude</button><button class="btn ghost not-ai" id="cp-ai">Copy for your own AI</button></div>
-    <div id="ai-out" aria-live="polite"></div>
-    <section id="score" hidden><h2>Score yourself</h2><p>Tick a line only if your answer clearly has it.</p><p class="warn" id="thin" hidden></p>${rubric(w.r, 'rub')}<div class="row"><button class="btn" id="keep">Save score</button><strong class="num" id="sc-now">0%</strong></div>
-      <details><summary>${w.x ? 'Show a model outline' : 'Show a model answer'}</summary><div class="model">${esc(w.m).replace(/\n/g, '<br>')}</div></details>${w.x ? `<details id="full"><summary>Read a full example essay</summary><div class="model">${w.x.split('\n\n').map(t => `<p>${esc(t)}</p>`).join('')}</div></details>` : ''}<p class="mute small">Reference: ${esc(DB.L[w.l].refs.join('; '))}</p></section>`;
-  const ta = $('#ans', root), wc = () => { const n = (ta.value.trim().match(/\S+/g) || []).length; $('#wc', root).textContent = plural(n, 'word'); return n; }; wc(); tm.bind(root); let h = 0;
-  const keepDraft = () => { S.dr[id] = { x: ta.value, t: Date.now() }; save(true); const e = $('#saved', root); if (e) e.textContent = 'Draft saved'; };
-  ta.oninput = () => { wc(); clearTimeout(h); h = setTimeout(keepDraft, 700); }; ta.onblur = () => { if ((S.dr[id]?.x || '') !== ta.value) keepDraft(); };
-  const want = w.words || w.m.split(/\s+/).length, show = () => { $('#score', root).hidden = false; const n = wc(), e = $('#thin', root); e.hidden = n >= want * .4; e.textContent = `Your answer is ${plural(n, 'word')}. A full one runs about ${Math.round(want / 10) * 10}. Score only what is on the page.`; now(); }, now = () => $('#sc-now', root).textContent = pc(tally(root, 'rub')) + '%';
-  $('#check', root).onclick = () => { if (wc() < 5) { toast('Write your answer first.'); ta.focus(); return; } show(); $('#score', root).scrollIntoView({ behavior: 'smooth' }); }; $('#rub', root).onchange = now;
-  $('#keep', root).onclick = () => { tm.stop(); const s = tally(root, 'rub'), p = S.wr[id]; S.wr[id] = { s: Math.max(p?.s || 0, s), last: s, n: (p?.n || 0) + 1, t: Date.now() }; count('w'); count('m', Math.min(90, Math.max(1, Math.round(tm.spent() / 60)))); run.timers[id] = { acc: 0, on: 0 }; keepRun(); finishTask('W:' + id); save(); toast(`Saved: ${pc(s)}%`); location.hash = '#event-' + w.ev; };
-  $('#cp-ai', root).onclick = async () => {
-    if (wc() < 5) { toast('Write your answer first.'); ta.focus(); return; }
-    try { await navigator.clipboard.writeText(gradeText(w, DB.drills.scenario, ta.value)); $('#ai-out', root).innerHTML = '<div class="fb"><strong>Copied, with the task and the scoring lines</strong><p>Paste it into the AI you use, such as Claude or ChatGPT. Leave out real unit plans and anything marked CUI. AI can be wrong, so check doctrine points against the reference.</p></div>'; } catch { toast('Copy was blocked by the browser.'); }
-  };
-  let ctl = null;
-  $('#ask-ai', root).onclick = async () => {
-    const b = $('#ask-ai', root), out = $('#ai-out', root); if (ctl) { ctl.abort(); return; } if (wc() < 5) { toast('Write your answer first.'); ta.focus(); return; }
-    ctl = new AbortController(); b.textContent = 'Stop'; out.innerHTML = '<p class="mute">Reading your answer. This can take up to a minute.</p>';
-    try {
-      const j = await grade(w, DB.drills.scenario, ta.value, ctl.signal), met = w.r.map((_, i) => j?.met?.[i] === true); met.forEach((m, i) => { $(`#rub-${i}`, root).checked = m; }); show();
-      const fix = Array.isArray(j?.fix) ? j.fix.slice(0, 3) : [];
-      out.innerHTML = `<div class="fb"><strong>Claude scored this ${met.filter(Boolean).length} of ${met.length}</strong><p>${esc(j?.good)}</p>${fix.length ? `<ul>${fix.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${j?.better ? `<p><b>Stronger version:</b> ${esc(j.better)}</p>` : ''}<p class="mute small">Claude can be wrong. Check doctrine points against the reference. Adjust the ticks below, then save.</p></div>`;
-    } catch (e) { hideAI(e); out.innerHTML = e?.code === 'cancelled' ? '' : `<p class="warn">${esc(aiError(e))}</p>`; }
-    ctl = null; b.textContent = 'Get feedback from Claude';
-  };
-  return true;
-}
-
-export function overlayView(root, id) {
-  const o = DB.O[id]; if (!o) return false; const past = S.ov[id], tm = timer('ov' + id, o.mins);
-  root.innerHTML = `<p class="crumb"><a href="#event-${o.ev}">${EVENTS[o.ev].n}</a></p><h1 tabindex="-1">${esc(o.t)}</h1>
-    <div class="row between"><p class="mute">${esc(o.unit)}. ${o.items.length} scored items. ${past ? `Best score ${pc(past.s)}%.` : 'Not tried yet.'}</p>${tm.html}</div>
-    <p class="lead">${esc(o.intro)}</p><section class="order"><h2>From the order</h2><ol>${o.order.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>
-    <button class="btn" id="reveal">I am done drawing. Show the model</button>
-    <section id="model" hidden><h2>Model overlay</h2><div class="row"><button class="btn ghost sm" id="zoom" aria-pressed="false">Enlarge</button><span class="mute small">Scroll sideways to see it all.</span></div><div class="sheet" id="sheet" tabindex="0" role="region" aria-label="Model overlay, scrollable"><svg viewBox="0 -54 936 684" role="img" aria-label="Model overlay for ${esc(o.t)}">${o.svg}</svg></div>
-      <h2>Score your drawing</h2><p>Tick an item only if it is drawn and labeled correctly.</p>${rubric(o.items, 'ovr')}<div class="row"><button class="btn" id="keep">Save score</button><strong class="num" id="sc-now">0%</strong></div><p class="mute small">Graphics are drawn by the Army's open-source MIL-STD-2525 renderer. Positions are approximate. Check details in FM 1-02.2.</p></section>`;
-  tm.bind(root); const now = () => $('#sc-now', root).textContent = pc(tally(root, 'ovr')) + '%'; $('#ovr', root).onchange = now;
-  $('#reveal', root).onclick = () => { tm.stop(); $('#model', root).hidden = false; $('#reveal', root).hidden = true; $('#model', root).scrollIntoView({ behavior: 'smooth' }); };
-  $('#zoom', root).onclick = e => { const on = $('#sheet', root).classList.toggle('big'); e.target.textContent = on ? 'Shrink' : 'Enlarge'; e.target.setAttribute('aria-pressed', on); };
-  $('#keep', root).onclick = () => { const s = tally(root, 'ovr'), p = S.ov[id]; S.ov[id] = { s: Math.max(p?.s || 0, s), last: s, n: (p?.n || 0) + 1, m: Math.round(tm.spent()), t: Date.now() }; count('w'); count('m', Math.min(120, Math.max(1, Math.round(tm.spent() / 60)))); run.timers['ov' + id] = { acc: 0, on: 0 }; keepRun(); finishTask('O:' + id); save(); toast(`Saved: ${pc(s)}%`); location.hash = '#event-' + o.ev; };
-  return true;
-}

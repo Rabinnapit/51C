@@ -12,7 +12,7 @@
    "NCOLCoE BSNCOC pamphlet (2024)",
    "DVIDS, Fort McCoy class 004-26 (Apr 2026)"
   ],
-  "why": "Knowing the graded events first tells you how to study. This course is written and drawn, not bubbled in.",
+  "why": "Know the graded events first, and you know how to study. The course tests you in writing and drawing, not with multiple choice.",
   "points": [
    [
     "Five assessments",
@@ -27,19 +27,19 @@
     "Foundations, mission command, the military decision-making process (MDMP), and the combined arms rehearsal (CAR)."
    ],
    [
-    "MDMP is the bulk",
+    "MDMP is the largest part",
     "Fort McCoy's course director said 111 of its 159 academic hours are MDMP. Spend your study time in the same proportion."
    ],
    [
     "Length",
-    "22 academic days. The NCOLCoE pamphlet lists 175 total hours, 30 lessons and 10 topics; Fort McCoy lists 159 academic hours. Your welcome letter settles it."
+    "22 academic days. The NCOLCoE pamphlet lists 175 total hours, 30 lessons and 10 topics; Fort McCoy lists 159 academic hours. Go by your welcome letter."
    ],
    [
-    "The CAR is the finish",
+    "The course ends with the CAR",
     "Students rehearse the brigade plan by battalion in front of a simulated brigade commander."
    ],
    [
-    "What you earn",
+    "What you receive",
     "Additional skill identifier 2S, battle staff NCO."
    ]
   ],
@@ -85,7 +85,7 @@
    ],
    [
     "Tenets",
-    "Agility, convergence, endurance, depth. Use them to test a plan or COA."
+    "Agility: move and adjust faster than the enemy. Convergence: bring capabilities from several domains and echelons together against decisive points. Endurance: keep going over time and through the depth of the fight. Depth: extend operations in time, space or purpose. Test every plan against all four."
    ],
    [
     "Dynamics of combat power",
@@ -97,11 +97,15 @@
    ],
    [
     "Defeat mechanisms",
-    "Destroy, dislocate, disintegrate, isolate. They describe how you beat an enemy. Combine them."
+    "Four ways to defeat an enemy, best used together. Destroy: damage a force so badly that it cannot function. Dislocate: win a position that makes the enemy's own position useless. Disintegrate: break the links, such as command and supply, that hold the enemy together. Isolate: cut a force off from its support."
    ],
    [
     "Operational framework",
     "Assigned areas; deep, close and rear operations; main effort, supporting effort, reserve."
+   ],
+   [
+    "Main effort",
+    "The subordinate unit whose mission matters most to success at that time. It can change by phase. It is not simply the largest unit or the one in front. A supporting effort has a mission that helps the main effort succeed."
    ],
    [
     "Elements of operational art",
@@ -208,6 +212,10 @@
     "Envelopment, frontal attack, infiltration, penetration, turning movement."
    ],
    [
+    "Axis of advance and direction of attack",
+    "An axis shows the general area most of the force moves through, and units may maneuver inside it. A direction of attack is an exact route the unit may not leave. It is common in counterattacks."
+   ],
+   [
     "Defensive operations",
     "Area defense (hold terrain), mobile defense (a striking force destroys the enemy), retrograde (delay, withdraw, retirement). They defeat an attack, gain time, and set conditions for the offense or for stability operations."
    ],
@@ -264,6 +272,11 @@
      "Seize",
      "Take possession of an area by overwhelming force",
      "Secure: keep a unit, facility or location from being damaged or destroyed by the enemy"
+    ],
+    [
+     "Clear",
+     "Remove all enemy forces from an assigned area and end organized resistance there",
+     "Seize: take the area. Clearing also means no enemy is left fighting in it"
     ],
     [
      "Retain",
@@ -394,7 +407,7 @@
   "code": "STB",
   "title": "Stability and civil support",
   "short": "Stability",
-  "mins": 18,
+  "mins": 20,
   "ev": [
    "sar",
    "sae"
@@ -418,6 +431,10 @@
    [
     "Who does it during an attack",
     "Brigades and below usually pass the need to the next headquarters, or a follow and support brigade takes it on. When the front slows down, more of it falls to the forward brigades."
+   ],
+   [
+    "Who knows the civil side",
+    "The S-9 and civil affairs units. Use ASCOPE to record areas, structures, capabilities, organizations, people and events. Work through local leaders. Coordinate with aid groups, but do not direct them. Many must stay neutral to do their work."
    ],
    [
     "Three stages",
@@ -444,6 +461,10 @@
     "The lowest level handles it first: local responders, then neighbors, then the state and its National Guard. The governor asks for federal help when the state runs out."
    ],
    [
+    "Dual status command",
+    "Federal troops and a state's National Guard can work the same disaster under one officer, if the President and the governor agree. The federal and state missions still stay separate."
+   ],
+   [
     "Immediate response authority",
     "When a civil authority asks and there is no time to call higher, a commander may help at once to save lives, prevent suffering or limit great property damage. It normally ends within 72 hours. It never allows policing civilians."
    ],
@@ -464,7 +485,7 @@
     "Restore essential services: food, water, shelter and medical care until local services return",
     "Support governance: help public offices run and answer to the people",
     "Support economic and infrastructure development: roads, power, communications and local jobs",
-    "Conduct security cooperation: organize, train, equip and advise partner forces"
+    "Conduct security cooperation: organize, train, equip and advise partner forces. The 2019 manual added this sixth task"
    ]
   },
   "table": {
@@ -558,7 +579,7 @@
   "points": [
    [
     "Frame = who",
-    "Rectangle is friendly, diamond is hostile, square is neutral, quatrefoil is unknown."
+    "The shape of the frame says whose unit it is. Rectangle: friendly. Diamond: hostile. Square: neutral. Quatrefoil, like a four-leaf clover: unknown."
    ],
    [
     "Dashed frame",
@@ -581,6 +602,10 @@
     "Dots for squad to platoon, bars for company to regiment, Xs for brigade and up."
    ],
    [
+    "Task force mark",
+    "A bracket on top of the frame, around the size mark, shows a task force: a battalion or company built for a mission from parts of other units."
+   ],
+   [
     "Text around it",
     "Unit designation lower left, higher headquarters lower right, reinforced (+), reduced (-) or both (±) upper right."
    ],
@@ -598,11 +623,27 @@
    ],
    [
     "Lines",
-    "Label phase lines at both ends, outside the boundary. If a phase line does another job, add it: PL ASH (LD/LC)."
+    "Label phase lines at both ends, in capital letters. If a phase line is also the LD or LC, write that beside the name: PL ASH (LD/LC). A line with its own job, such as an RFL, carries that label at both ends, inside the boundary."
+   ],
+   [
+    "Fire support measures",
+    "Label each one with its abbreviation, the headquarters that set it and the time it takes effect, such as CFL 3/52 120500ZFEB27. On a line, write it at both ends."
    ],
    [
     "Areas",
     "Use the prefix: AA, OBJ, EA, NAI, TAI. A battle position shows a number and an echelon mark."
+   ],
+   [
+    "Axis or direction of attack",
+    "A wide arrow is an axis of advance. A thin arrow is a direction of attack. In both, the main effort has the heavier head. On the wide arrow it is a double head."
+   ],
+   [
+    "Obstacle effects",
+    "They look like the task graphics, but they are green and have no letter. Block stops the enemy. Turn pushes the enemy to another approach. Fix slows the enemy in one area. Disrupt breaks up the enemy's formation and timing."
+   ],
+   [
+    "Wire and mines",
+    "X marks on a line are fence wire: single for one fence, pairs for a double fence. Loops are concertina: on one line for a single strand, between two lines for a triple strand. A filled circle is an antitank mine. An open circle is a mine of unstated type."
    ],
    [
     "Color",
@@ -687,9 +728,15 @@
    "nai",
    "axm",
    "axs",
+   "doam",
    "fscl",
    "cfl",
-   "coord"
+   "coord",
+   "oblock",
+   "oturn",
+   "ofix",
+   "odisrupt",
+   "wtc"
   ],
   "traps": [
    "Leaving the echelon mark off a boundary.",
@@ -697,7 +744,17 @@
    "Forgetting register marks. Without them the overlay cannot be placed back on the map."
   ],
   "graded": "G&O and COA sketch. Run the overlay drills in Graded events until you finish inside the time limit.",
-  "short": "Symbols"
+  "short": "Symbols",
+  "pics": [
+   [
+    "x_frames",
+    "Four frames: the shape says whose unit it is"
+   ],
+   [
+    "x_symbol",
+    "The parts of a unit symbol"
+   ]
+  ]
  },
  {
   "id": "bct",
@@ -729,15 +786,15 @@
    ],
    [
     "Armored BCT",
-    "Tanks and Bradleys in combined arms battalions. The most firepower, protection and shock. Heavy to move and hungry for fuel."
+    "Tanks and Bradleys in combined arms battalions. The most firepower, protection and shock. Heavy to move, and it uses a lot of fuel."
    ],
    [
     "Combined arms battalion",
-    "The ABCT's maneuver battalion, mixing tank and mechanized infantry companies. In FM 3-96 (2021) two have two armor companies and one mechanized, and the third has the reverse."
+    "The maneuver battalion of the ABCT. It mixes tank and mechanized infantry companies. In FM 3-96 (2021) an ABCT has three. Two of them have two tank companies and one mechanized infantry company. The third has one tank company and two mechanized infantry companies."
    ],
    [
     "Cavalry squadron",
-    "The brigade's eyes. It answers PIR, screens and guards, and buys the commander time to decide."
+    "It finds the enemy for the brigade. It answers PIR, screens and guards, and gives the commander time to decide."
    ],
    [
     "Brigade engineer battalion",
@@ -827,7 +884,7 @@
    ],
    [
     "Unified action",
-    "Military operations lined up with the work of other agencies, partner nations and organizations to reach unity of effort."
+    "Military operations coordinated with the work of other agencies, partner nations and organizations to reach unity of effort."
    ],
    [
     "Unity of command",
@@ -1098,7 +1155,7 @@
    ],
    [
     "Commander's intent",
-    "Purpose, key tasks, and the conditions that define the end state. It nests within intent two levels up and must be understood two echelons down."
+    "Purpose, key tasks and end state. The end state is the condition you want for friendly forces, the enemy, the terrain and civilians. The intent supports the intent two levels up, and leaders two levels down must understand it."
    ],
    [
     "Key tasks",
@@ -1114,11 +1171,15 @@
    ],
    [
     "Command and control system",
-    "People, processes, data and networks, and C2 nodes. The 2019 list ended with command posts."
+    "People, processes, data and networks, and C2 nodes. The 2019 list had command posts where this one has C2 nodes."
+   ],
+   [
+    "When the network fails",
+    "Prepare before the attack. Write a PACE plan (see Staff duties). Issue paper overlays and an execution matrix. Place liaison officers. Rehearse with the network off."
    ],
    [
     "Art and science",
-    "Command is more art. Control is more science and leans on data."
+    "Command is mostly an art. It depends on judgment and leadership. Control is mostly a science. It depends on data, time and distance."
    ],
    [
     "Commander's role",
@@ -1141,7 +1202,7 @@
     [
      "Where C2 happens",
      "Command posts",
-     "Dispersed C2 nodes; command posts are no longer the single center point"
+     "Several smaller C2 nodes, spread out. The command post is no longer the one central place"
     ],
     [
      "Terms it adds",
@@ -1193,11 +1254,11 @@
    ],
    [
     "Effective staff member",
-    "Competent, brings clarity, takes initiative, thinks critically and creatively, is adaptive, flexible, disciplined and self-confident, and plays on the team."
+    "Competent, clear, adaptable, flexible, disciplined and self-confident. Takes initiative, thinks critically and creatively, and works as part of the team."
    ],
    [
     "Common staff duties",
-    "Thirteen: manage information, keep running estimates, analyze problems, do IPB, develop information requirements, advise, recommend, write plans and orders, supervise, manage risk, assess, inspect and assist, and do staff administration."
+    "Thirteen: manage information, keep running estimates, analyze problems, do IPOE (this manual still says IPB), develop information requirements, advise, recommend, write plans and orders, supervise, manage risk, assess, inspect and assist, and do staff administration."
    ],
    [
     "Liaison functions",
@@ -1205,7 +1266,7 @@
    ],
    [
     "Running estimate",
-    "A staff section's continuous assessment: is the current operation on track with the commander's intent, and are future operations supportable?"
+    "A staff section's continuous assessment: is the current operation still following the commander's intent, and are future operations supportable?"
    ],
    [
     "What goes in it",
@@ -1221,7 +1282,7 @@
    ],
    [
     "Integrating cells",
-    "Current operations, future operations and plans line up with short, mid and long planning horizons."
+    "Current operations, future operations and plans cover the short, middle and long planning horizons."
    ],
    [
     "Battle rhythm",
@@ -1229,7 +1290,7 @@
    ],
    [
     "PACE plan",
-    "Primary, alternate, contingency, emergency. The alternate must not fail for the same reason as the primary. Build plans around movement and maneuver, intelligence, fires and sustainment. They go in Annex H."
+    "Primary, alternate, contingency, emergency: the order in which a unit uses its means of communication. The alternate must not fail for the same reason as the primary. Write one for each group of users: movement and maneuver, intelligence, fires, and sustainment. PACE plans go in Annex H."
    ],
    [
     "Your lane as the NCO",
@@ -1296,9 +1357,10 @@
   "refs": [
    "ADP 5-0 (Jul 2019)",
    "FM 5-0 (Nov 2024)",
-   "FM 3-60 (Aug 2023)"
+   "FM 3-60 (Aug 2023)",
+   "FM 3-90 (May 2023), for duties in an area"
   ],
-  "why": "These are the gears that keep warfighting functions synchronized. Essays often ask how they connect.",
+  "why": "These processes keep the warfighting functions working together. Essays often ask how they connect.",
   "points": [
    [
     "Operations process",
@@ -1313,8 +1375,8 @@
     "IPOE, information collection, targeting, risk management, knowledge management."
    ],
    [
-    "Continuing activities",
-    "Liaison, information collection, security operations, protection, terrain management, airspace control."
+    "Duties in an area of operations",
+    "A unit that is assigned an area must handle terrain management, information collection, civil affairs operations, movement control, clearance of fires, security, personnel recovery, airspace management and minimum-essential stability tasks. Older material calls a similar list continuing activities."
    ],
    [
     "Preparation functions",
@@ -1346,7 +1408,7 @@
    ],
    [
     "NAI and TAI",
-    "You watch a named area of interest to answer a requirement. You engage in a targeted area of interest."
+    "You watch a named area of interest to answer a requirement. You strike high-value targets in a target area of interest."
    ],
    [
     "Knowledge management",
@@ -1373,7 +1435,7 @@
   "refs": [
    "ATP 5-19 (Nov 2021)"
   ],
-  "why": "Risk runs through MDMP and shows up in the order. The matrix is quick points if you know it cold.",
+  "why": "Risk management runs through MDMP and appears in the order. Learn the matrix by heart, because questions on it are quick to answer.",
   "points": [
    [
     "Five steps",
@@ -1480,7 +1542,7 @@
    ],
    [
     "PNT",
-    "Position, navigation and timing. GPS tells you where you are. Its timing also keeps radios, networks and fires in step."
+    "Position, navigation and timing. GPS tells you where you are. Its time signal also keeps radios, networks and fires synchronized."
    ],
    [
     "Orbits",
@@ -1512,7 +1574,7 @@
    ],
    [
     "Build the backup in",
-    "PACE for communications, map and compass for movement, a time hack for synchronization, observed fires instead of GPS-guided rounds."
+    "PACE for communications, map and compass for movement, a time hack (everyone sets the same time) for synchronization, observed fires instead of GPS-guided rounds."
    ],
    [
     "Where it goes in the order",
@@ -1702,7 +1764,7 @@
   },
   "traps": [
    "Listing facts with no \"so what\" for the mission.",
-   "Mixing up operational variables (PMESII-PT) and mission variables (METT-TC).",
+   "Mixing up operational variables (PMESII-PT) and mission variables (METT-TC (I)).",
    "Calling information a domain. It is a dimension.",
    "Using real country names in a DATE scenario."
   ],
@@ -1724,7 +1786,7 @@
    "FM 6-22 (Nov 2022, C2)",
    "FM 6-0 (May 2022)"
   ],
-  "why": "You will plan with people you have just met, brief them and read each other's writing. Groups that settle in fast get better products.",
+  "why": "You will plan with people you have just met, brief them and read each other's writing. Groups that learn to work together early make better products.",
   "points": [
    [
     "Three stages of a team",
@@ -1744,7 +1806,7 @@
    ],
    [
     "Sustainment",
-    "Members say \"we\" and cover for each other. Protect it when tired, rushed or when someone new joins."
+    "Members say \"we\" and help each other. Protect it when tired, rushed or when someone new joins."
    ],
    [
     "Mutual trust",
@@ -1862,7 +1924,7 @@
    ],
    [
     "Ammunition forecasting",
-    "Forecast what you will use and do not front-load. Inside the lockout window you may lower a forecast but not raise it. In CONUS that is the current month plus the next two; OCONUS windows vary. Unforecasted requests can be refused and cost extra."
+    "Forecast what you will use, and do not order it all early. Inside the lockout window you may lower a forecast but not raise it. In CONUS that is the current month plus the next two; OCONUS windows vary. Unforecasted requests can be refused and cost extra."
    ]
   ],
   "steps": {
@@ -1969,7 +2031,7 @@
    "ADP 5-0 (Jul 2019)",
    "FM 5-0 (May 2022)"
   ],
-  "why": "Everything in the biggest module hangs on seven steps, three WARNORDs and one clock.",
+  "why": "This process fills the largest module of the course. Learn its seven steps, its three WARNORDs and how the time is divided.",
   "points": [
    [
     "MDMP",
@@ -1977,7 +2039,7 @@
    ],
    [
     "Troop leading procedures",
-    "Company and below, where there is no staff."
+    "Company and below use these eight steps, because they have no staff. The list is further down this page."
    ],
    [
     "Army design methodology",
@@ -1993,11 +2055,11 @@
    ],
    [
     "One-third, two-thirds",
-    "Use no more than one third of the time to execution. Give subordinates the rest."
+    "Take the time from getting the order to execution. The headquarters uses one third of it at most. Subordinate units get the rest."
    ],
    [
     "Planning time split",
-    "FM 5-0 (2022) table for the headquarters' third: mission analysis 30%, COA development 20%, analysis through decision 30%, orders 20%. Its text gives receipt 5% and analysis through decision 25%."
+    "FM 5-0 (2022) gives an example of how to divide the headquarters' third. See the table on this page, and adjust it to your mission."
    ],
    [
     "Parallel planning",
@@ -2057,7 +2119,7 @@
    "Waiting for a complete product before issuing WARNORD 1.",
    "Calling the third WARNORD after COA comparison. It follows COA approval."
   ],
-  "graded": "SAR on steps and outputs; PO&A for writing WARNORDs.",
+  "graded": "Short answers on the steps and their outputs. PO&A for writing WARNORDs.",
   "short": "MDMP",
   "table2": {
    "cap": "What goes into each step",
@@ -2068,7 +2130,7 @@
    "rows": [
     [
      "1 Receipt of mission",
-     "Higher headquarters' plan or order, or a new mission the commander sees coming"
+     "Higher headquarters' plan or order, or a new mission the commander expects"
     ],
     [
      "2 Mission analysis",
@@ -2093,6 +2155,49 @@
     [
      "7 Orders production, dissemination and transition",
      "Approved COA with changes, refined intent, CCIR and EEFI, updated assumptions"
+    ]
+   ]
+  },
+  "steps": {
+   "cap": "Troop leading procedures: eight steps",
+   "items": [
+    "Receive the mission",
+    "Issue a warning order",
+    "Make a tentative plan",
+    "Initiate movement",
+    "Conduct reconnaissance",
+    "Complete the plan",
+    "Issue the order",
+    "Supervise and refine"
+   ]
+  },
+  "table3": {
+   "cap": "Example split of the headquarters' planning time",
+   "head": [
+    "Part",
+    "Share",
+    "If you have 12 hours"
+   ],
+   "rows": [
+    [
+     "Mission analysis",
+     "30%",
+     "About 3 and a half hours"
+    ],
+    [
+     "COA development",
+     "20%",
+     "About 2 and a half hours"
+    ],
+    [
+     "War game, comparison and decision",
+     "30%",
+     "About 3 and a half hours"
+    ],
+    [
+     "Orders production",
+     "20%",
+     "About 2 and a half hours"
     ]
    ]
   }
@@ -2221,6 +2326,10 @@
     "Observation and fields of fire, avenues of approach, key terrain, obstacles, cover and concealment."
    ],
    [
+    "Terrain: how easy it is to move",
+    "Unrestricted: nothing slows the formation. Restricted: the ground slows it, so it needs some help. Severely restricted: the formation cannot use it without engineer work. Ground that is restricted for tanks can be open for Soldiers on foot."
+   ],
+   [
     "Weather",
     "Visibility, wind, precipitation, cloud cover, temperature, humidity, and how each affects friendly and enemy systems."
    ],
@@ -2229,8 +2338,12 @@
     "Areas, structures, capabilities, organizations, people, events."
    ],
    [
+    "Threat model",
+    "How this enemy normally fights: a template of the force, its tactics and options, and a list of its high-value targets. Order of battle gives the facts behind it: units, strength, equipment and leaders."
+   ],
+   [
     "Most likely and most dangerous",
-    "Build both threat COAs. Plan against the most likely and keep a branch or reserve for the most dangerous."
+    "Build as many threat COAs as time allows. The minimum is two: the most likely and the most dangerous. Plan against the most likely, and keep a branch or a reserve for the most dangerous."
    ],
    [
     "Area of influence and area of interest",
@@ -2340,8 +2453,12 @@
     "Who, what (a tactical task), when, where and why. How belongs in the concept of operations."
    ],
    [
+    "Collect early",
+    "Issue the first information collection plan during mission analysis. Scouts and sensors need time to move and report, and their answers shape the COAs."
+   ],
+   [
     "Evaluation criteria",
-    "Set before COA analysis so nobody tilts the comparison. Define each, give a benchmark and a weight."
+    "Set before COA analysis so that nobody can favor one COA. Define each, give a benchmark and a weight."
    ],
    [
     "Order of the last steps",
@@ -2350,7 +2467,7 @@
   ],
   "traps": [
    "An essential task that is missing from the mission statement.",
-   "Assumptions that wish a problem away, such as assuming the enemy will not use UAS.",
+   "Assumptions that hide a real problem, such as assuming the enemy will not use UAS.",
    "Mission statements with two \"in order to\" purposes or a list of tasks."
   ],
   "graded": "PO&A: mission statement and WARNORD. SAR: tasks, constraints, assumptions.",
@@ -2390,14 +2507,6 @@
     "Feasible, acceptable, suitable, distinguishable, complete. Every COA must pass all five."
    ],
    [
-    "Opposing force zones",
-    "TC 7-100.2 divides the enemy's area into disruption, battle and support zones, sometimes with attack and kill zones. The battle line separates battle from disruption; the support line separates support from battle."
-   ],
-   [
-    "Disruption zone",
-    "Where the enemy attacks your engineers, strips your reconnaissance, makes you deploy early and deceives you. The close fight comes in the battle zone. Battalions and below usually have no disruption zone of their own."
-   ],
-   [
     "Feasible",
     "Can be done with the time, space and resources available."
    ],
@@ -2420,6 +2529,14 @@
    [
     "COA statement",
     "Mission and intent, concept of operations, main and supporting efforts by phase, schemes of support, task and purpose for each unit including the reserve, C2, decision support products, and operational risk with mitigation."
+   ],
+   [
+    "Opposing force zones",
+    "TC 7-100.2 divides the enemy's area into disruption, battle and support zones, sometimes with attack and kill zones. The battle line separates battle from disruption; the support line separates support from battle."
+   ],
+   [
+    "Disruption zone",
+    "Where the enemy attacks your engineers, removes your reconnaissance, makes you deploy early and deceives you. The close fight comes in the battle zone. Battalions and below usually have no disruption zone of their own."
    ]
   ],
   "table": {
@@ -2492,7 +2609,7 @@
    "FM 5-0 ch. 5 (Nov 2024, C1 Aug 2025)",
    "FM 5-0 (May 2022), for the nine steps"
   ],
-  "why": "This is where the staff earns its keep. The outputs become the decision support products and the synchronization matrix.",
+  "why": "The war game tests the plan before the enemy does. Its results become the decision support products and the synchronization matrix.",
   "steps": {
    "cap": "Nine war-game steps",
    "items": [
@@ -2609,7 +2726,11 @@
    ],
    [
     "Annex A",
-    "Task organization. It does not use the five-paragraph format."
+    "Task organization. It does not use the five-paragraph format. List each headquarters, then the units under it: maneuver first, then fires, scouts, engineers, sustainment and signal. Units the headquarters keeps go under TF control."
+   ],
+   [
+    "Relationships in Annex A",
+    "Organic and attached units carry no note. Write any other relationship in parentheses: (OPCON), (TACON), (DS), (GS), (R) or (GSR). A plus or minus sign means the unit gained or gave up elements."
    ],
    [
     "Reconciliation",
@@ -2679,7 +2800,7 @@
    "JP 5-0",
    "FM 5-0 (Nov 2024, C1 Aug 2025)"
   ],
-  "why": "The joint headquarters above you plans with JPP. Map it onto MDMP and you can read its products and know what comes next.",
+  "why": "The joint headquarters above you plans with JPP. Learn how it matches MDMP, and you can read its products and know what comes next.",
   "points": [
    [
     "Planning initiation",
@@ -2798,7 +2919,7 @@
   "refs": [
    "FM 6-0 (May 2022)"
   ],
-  "why": "You brief in groups all course long and again at the CAR. Structure beats style.",
+  "why": "You brief in groups through the whole course and again at the CAR. A clear structure matters more than a polished style.",
   "points": [
    [
     "Four types",
@@ -2830,7 +2951,7 @@
    ],
    [
     "If you do not know",
-    "Say so, take the due-out, and give a time you will have it."
+    "Say so. Take it as a due-out, which is an answer you owe, and give the time you will have it."
    ]
   ],
   "traps": [
@@ -2958,7 +3079,7 @@
    "FM 6-0 (May 2022)",
    "FM 5-0 (May 2022), for the RDSP step names"
   ],
-  "why": "Plans change on contact. You need to explain how a staff decides fast and how it knows it is winning.",
+  "why": "Plans change on contact. You need to explain how a staff decides quickly and how it measures progress.",
   "steps": {
    "cap": "Rapid decision-making and synchronization process",
    "items": [
@@ -3015,7 +3136,7 @@
   "block": 4,
   "code": "SUS",
   "title": "Sustainment and contract support for planners",
-  "mins": 15,
+  "mins": 20,
   "ev": [
    "poa",
    "sar"
@@ -3023,7 +3144,8 @@
   "refs": [
    "FM 4-0 (Mar 2026)",
    "ADP 4-0 (Aug 2026)",
-   "ATP 4-10"
+   "ATP 4-10",
+   "FAR part 1, for contracting authority"
   ],
   "why": "Paragraph 4 and its annexes are easy points when you know what belongs there.",
   "points": [
@@ -3049,7 +3171,23 @@
    ],
    [
     "Operational contract support",
-    "Three parts: contract support integration, contracting support, contractor management. It is planned in Annex W and led by the S-4."
+    "Three parts. Contract support integration plans contracts together with the operation. Contracting support awards and manages the contracts. Contractor management covers the people. The S-4 leads it and writes Annex W."
+   ],
+   [
+    "From need to contract",
+    "The unit says what it needs: a work statement, a cost estimate, approved funding, and the name of a contracting officer's representative. The brigade approves the requests and ranks them. Then the contracting office can buy."
+   ],
+   [
+    "Who can commit the government",
+    "A contracting officer, within a written warrant. A few others hold limited authority in writing, such as a purchase card holder or a field ordering officer. A commander or S-4 who makes a deal with a vendor creates an unauthorized commitment. It must be ratified before anyone is paid."
+   ],
+   [
+    "Contracting officer's representative (COR)",
+    "Trained, and appointed in writing by the contracting officer. The COR checks the work, keeps records and reports problems. A COR cannot change the price, the quantity or the terms."
+   ],
+   [
+    "Contractors on the battlefield",
+    "Know by name who is in your area each day. The order says who protects, moves, feeds and treats them. A commander cannot order a contractor to fight."
    ],
    [
     "Contract risk",

@@ -16,7 +16,9 @@ export const daysBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / 864e5)
 export const niceDay = (s, o = { day: 'numeric', month: 'short' }) => toDate(s).toLocaleDateString('en-US', o);
 export const clock = sec => { sec = Math.max(0, Math.round(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
 const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-export const dtg = d => String(d.getDate()).padStart(2, '0') + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + MON[d.getMonth()] + String(d.getFullYear()).slice(2);
+// The time zone letter for an offset in minutes east of UTC. J, for local time, covers zones that have no letter, such as half-hour ones.
+export const zone = off => { const h = off / 60; return h === 0 ? 'Z' : !Number.isInteger(h) || h > 12 || h < -12 ? 'J' : h > 0 ? 'ABCDEFGHIKLM'[h - 1] : 'NOPQRSTUVWXY'[-h - 1]; };
+export const dtg = d => String(d.getDate()).padStart(2, '0') + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + zone(-d.getTimezoneOffset()) + MON[d.getMonth()] + String(d.getFullYear()).slice(2);
 
 // Seeded shuffle, so a question keeps its option order while a session is open.
 export function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -40,24 +42,29 @@ const P = {
 };
 export const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 
-export function toast(msg) {
-  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
-  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3200);
+// act: [label, function] adds one button, for example Undo.
+export function toast(msg, act) {
+  const t = $('#toast'); t.textContent = msg; if (act) { const b = document.createElement('button'); b.textContent = act[0]; b.id = 'toast-do'; b.onclick = () => { quiet(); act[1](); }; t.append(b); } t.classList.add('on'); toast.at = Date.now();
+  clearTimeout(toast.t); toast.t = setTimeout(quiet, act ? 8000 : 3200);
 }
+// Gone means gone: an Undo button nobody can see must not stay reachable by keyboard.
+export function quiet(old = 0) { const t = $('#toast'); if (!t || (old && Date.now() - (toast.at || 0) < old)) return; t.classList.remove('on'); t.textContent = ''; }
 export const bar = (v, cls = '') => `<span class="bar ${cls}"><i style="width:${pc(clamp(v, 0, 1))}%"></i></span>`;
 export const table = (head, rows, cls = 'stack') => `<div class="scroll"><table class="${cls}"><thead><tr>${head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(head[i])}">${c && c.html !== undefined ? c.html : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 // A table that scrolls sideways must be reachable by keyboard. One that fits should not add a tab stop.
-export function fitScroll() { $$('#view .scroll').forEach(e => { const on = e.scrollWidth > e.clientWidth + 1; if (on) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', 'Table, scrolls sideways'); } else { e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); } }); }
-export const drawing = (g, cls = '') => `<svg class="gfx ${cls}" viewBox="${g.b}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tactical graphic">${g.s}</svg>`;
+export function fitScroll() { $$('#view .scroll').forEach(e => { const on = e.scrollWidth > e.clientWidth + 1; e.classList.toggle('more', on); if (on) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', 'Table, scrolls sideways'); } else { e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); } }); }
+// say: what a screen reader hears. The drills pass the shape in words, so nobody needs to see the picture to answer.
+export const drawing = (g, cls = '', say = '') => g ? `<svg class="gfx ${cls}" viewBox="${g.b}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(say || 'Tactical graphic')}">${g.s}</svg>` : '<span class="mute small wait-pic">Loading picture</span>';
 
-// In-page confirm, because the viewer blocks the browser's own dialogs.
-export function ask(title, body, yes = 'Yes', no = 'Cancel') {
+// In-page dialogs, because the viewer blocks the browser's own. Focus goes back to where it was.
+export function choose(title, html, acts, focus = 0) {
   return new Promise(res => {
-    const d = $('#dialog');
-    d.innerHTML = `<h2 id="dlg-t">${esc(title)}</h2><p>${esc(body)}</p><div class="row end"><button class="btn ghost" value="n" id="dlg-no">${esc(no)}</button><button class="btn" value="y" id="dlg-yes">${esc(yes)}</button></div>`;
-    const done = v => { d.close(); res(v); };
-    $('#dlg-no').onclick = () => done(false); $('#dlg-yes').onclick = () => done(true);
-    d.oncancel = e => { e.preventDefault(); done(false); };
-    d.showModal(); $('#dlg-yes').focus();
+    const d = $('#dialog'), from = document.activeElement;
+    d.innerHTML = `<h2 id="dlg-t">${esc(title)}</h2><div class="dlg">${html}</div><div class="row end">${acts.map(([v, t, c], i) => `<button class="btn ${c || ''}" id="dlg-${v}" data-i="${i}">${esc(t)}</button>`).join('')}</div>`;
+    const done = v => { d.close(); if (from?.isConnected) from.focus({ preventScroll: true }); res(v); };
+    $$('[data-i]', d).forEach(b => b.onclick = () => done(acts[+b.dataset.i][0])); d.oncancel = e => { e.preventDefault(); done(''); };
+    d.showModal(); const long = d.scrollHeight > d.clientHeight + 8, h = $('#dlg-t', d); if (long) h.tabIndex = -1; (long ? h : $(`[data-i="${focus}"]`, d)).focus({ preventScroll: true }); d.scrollTop = 0;   // a long one starts at its title, not at the button
   });
 }
+// safe: the way back is focused first, for anything that cannot be undone.
+export const ask = (title, body, yes = 'Yes', no = 'Cancel', safe) => choose(title, `<p>${esc(body)}</p>`, [['no', no, 'ghost'], ['yes', yes, safe ? 'danger' : '']], safe ? 0 : 1).then(v => v === 'yes');

@@ -8,12 +8,12 @@
   {
    "id": 2,
    "name": "Mission command",
-   "line": "PL BIRCH"
+   "line": "PL OAK"
   },
   {
    "id": 3,
    "name": "MDMP",
-   "line": "PL CEDAR"
+   "line": "PL MAPLE"
   },
   {
    "id": 4,
@@ -21,7 +21,7 @@
    "line": "PL DATE"
   }
  ],
- "scenario": "3rd Brigade, 52nd Infantry Division (3/52 ABCT) attacks east at 120500FEB27 to destroy an enemy mechanized battalion west of PL CEDAR and let the division pass its reserve forward. PL ASH is the line of departure. TF 1-79 IN is the brigade main effort in the center. 2-79 IN attacks on its north flank and 6-52 CAV guards its south flank. 1-82 AR follows and is ready to pass through. The enemy defends OBJ LION with one mechanized infantry platoon and OBJ TIGER with another, with drones overhead and obstacles west of both. TF 1-79 has A, B and C Companies (mechanized infantry), a scout platoon, a mortar platoon and an attached engineer company (A/2-52 EN). The brigade order arrived at 101700FEB27. Do not fire within 500 meters of the hospital in KESSLER.",
+ "scenario": "Mission: 3rd Brigade, 52nd Infantry Division (3/52 ABCT) attacks east at 120500ZFEB27 to destroy an enemy mechanized battalion west of PL MAPLE, so that the division can pass its reserve forward. PL ASH is the line of departure.\nYour unit: TF 1-79 IN is the brigade main effort, in the center. Brigade orders it to seize OBJ LION in order to let 1-82 AR pass east. It has A, B and C Companies (all mechanized infantry, because it traded its tank company to 1-82 AR), a scout platoon and a mortar platoon. Its assembly area is AA HAWK, west of PL ASH. Its main C2 node is at 112420. A/2-52 EN, an engineer company, attaches to it effective 110600ZFEB27. A/1-52 FA, a cannon battery, is in direct support.\nUnits beside you: 2-79 IN attacks on the north flank. 6-52 CAV guards the south flank. 1-82 AR follows, ready to pass through.\nEnemy: one mechanized infantry platoon on OBJ LION and one on OBJ TIGER. A tank company is in reserve east of PL MAPLE. Obstacles lie west of both objectives. A stream crosses the area east of PL ASH, and scouts must confirm where it can be crossed. Enemy drones watch all the time.\nTime and limits: the brigade order arrived at 101700ZFEB27. Emission control is in effect, and cell phones are banned. Do not fire within 500 meters of the hospital in KESSLER.",
  "annexes": [
   [
    "A",
@@ -215,181 +215,181 @@
    "s1",
    "Two mechanized infantry squads and one T-72 defend OBJ LION from prepared positions.",
    0,
-   "Enemy forces"
+   "It says what the enemy has and where. That is enemy forces, in Situation"
   ],
   [
    "s2",
-   "TF 1-79 IN attacks at 120500FEB27 to seize OBJ LION in order to allow 1-82 AR to pass east.",
+   "TF 1-79 IN attacks at 120500ZFEB27 to seize OBJ LION in order to allow 1-82 AR to pass east.",
    1,
-   "The mission paragraph is one sentence"
+   "One sentence with who, what, when, where and why is the mission statement"
   ],
   [
    "s3",
    "End state: enemy in AO EAGLE defeated, TF 1-79 ready to continue the attack.",
    2,
-   "Commander's intent"
+   "The end state is part of the commander's intent, and the intent opens Execution"
   ],
   [
    "s4",
    "B Company supports by fire from SBF 1 against OBJ LION.",
    2,
-   "Tasks to subordinate units"
+   "It gives one company its task. Tasks to subordinate units are in Execution, even when the task is to fire"
   ],
   [
    "s5",
    "Priority of maintenance is C Company, engineers, B Company.",
    3,
-   "Logistics"
+   "Maintenance is logistics, so its priority is in Sustainment. Priority of fires would be in Execution"
   ],
   [
    "s6",
    "The commander moves with the tactical node behind C Company.",
    4,
-   "Location of the commander"
+   "The commander's location is the first item in Command and signal"
   ],
   [
    "s7",
    "Succession of command: executive officer, S-3, A Company commander.",
    4,
-   "Command"
+   "It says who takes over if the commander is lost. That is command, in Command and signal"
   ],
   [
    "s8",
    "2-79 IN attacks on our north flank to seize OBJ BEAR.",
    0,
-   "Friendly forces, adjacent units"
+   "It says what the unit beside you will do. That is friendly forces, in Situation. It is not a task for you"
   ],
   [
    "s9",
-   "PIR 1: Will the enemy tank company move west of PL CEDAR before 0700?",
+   "PIR 1: Will the enemy tank company move west of PL MAPLE before 0700?",
    2,
-   "CCIR in coordinating instructions"
+   "A PIR is part of CCIR, and CCIR are listed in coordinating instructions, in Execution. It asks about the enemy, but it does not describe the enemy"
   ],
   [
    "s10",
-   "A/2-52 EN is attached effective 110600FEB27.",
+   "A/2-52 EN is attached effective 110600ZFEB27.",
    0,
-   "Attachments and detachments"
+   "A change in which units belong to you goes under attachments and detachments, in Situation"
   ],
   [
    "s11",
    "BMNT 0552, sunrise 0621, illumination 12 percent, winds from the west at 10 knots.",
    0,
-   "Area of operations: weather"
+   "Light and weather describe the area of operations, in Situation"
   ],
   [
    "s12",
    "The controlled supply rate for 120mm tank ammunition is 20 rounds per tank per day.",
    3,
-   "Logistics, Class V"
+   "A supply rate limits ammunition, which is Class V. That is logistics, in Sustainment"
   ],
   [
    "s13",
    "PACE plan: JBC-P, FM, HF, runner.",
    4,
-   "Signal"
+   "It says how units will communicate. That is signal, in Command and signal. The detail is in Annex H"
   ],
   [
    "s14",
    "The task force conducts a penetration with C Company as the main effort.",
    2,
-   "Concept of operations"
+   "It says how the whole force will fight. That is the concept of operations, in Execution"
   ],
   [
    "s15",
    "Ambulance exchange point 2 opens at 145428 on order.",
    3,
-   "Health service support"
+   "Moving casualties is health service support, in Sustainment. It never goes in Command and signal"
   ],
   [
    "s16",
    "The division commander intends to pass the reserve through the northern brigade.",
    0,
-   "Friendly forces, higher headquarters"
+   "It says what higher headquarters intends. That is friendly forces, in Situation. Your own commander's intent is in Execution"
   ],
   [
    "s17",
    "Displaced civilians from KESSLER are likely to move west on Route FORD.",
    0,
-   "Civil considerations"
+   "Civilians who may be in your way are civil considerations, in Situation"
   ],
   [
    "s18",
    "The main C2 node displaces to 152436 once C Company seizes OBJ LION.",
    4,
-   "Control: C2 nodes"
+   "It says where a C2 node is and when it moves. That is control, in Command and signal"
   ],
   [
    "s19",
    "Priority of fires is C Company, A Company, B Company.",
    2,
-   "Scheme of fires"
+   "Priority of fires is part of the scheme of fires, in Execution. Priority of maintenance would be in Sustainment"
   ],
   [
    "s20",
    "LRP 1 opens at 111700. LOGPACs depart the BSA at 111600.",
    3,
-   "Logistics, distribution"
+   "A logistics release point and a LOGPAC move supplies. That is logistics, in Sustainment"
   ],
   [
    "s21",
    "Send one liaison team to 1-82 AR no later than 111800.",
    4,
-   "Command: liaison requirements"
+   "Liaison is a command requirement, so it is in Command and signal"
   ],
   [
    "s22",
    "No fires within 500 meters of the KESSLER hospital.",
    2,
-   "Coordinating instructions"
+   "Every unit must follow this limit on fires, so it is a coordinating instruction, in Execution"
   ],
   [
    "s23",
-   "The area of interest extends to PL DOGWOOD, where the enemy reserve is located.",
+   "The area of interest extends to PL WILLOW, where the enemy reserve is located.",
    0,
-   "Area of interest"
+   "The area of interest is described at the start of Situation"
   ],
   [
    "s24",
    "Contracted bulk water delivery starts at the BSA at 130600.",
    3,
-   "Logistics, operational contract support"
+   "Water from a contractor is still supply, so it is in Sustainment. The detail is in Annex W"
   ],
   [
    "s25",
    "1st Platoon, A Company is the reserve. Priority of commitment is to C Company on OBJ LION.",
    2,
-   "Tasks to subordinate units, reserve"
+   "It gives one platoon the reserve mission and its priority. That is a task to a subordinate unit, in Execution"
   ],
   [
    "s26",
    "Casualty reports go to the S-1 at the combat trains within 30 minutes.",
    3,
-   "Personnel"
+   "Casualty reports are personnel work, in Sustainment. The word report does not make it Command and signal"
   ],
   [
    "s27",
-   "Scouts screen the northern boundary between PL ASH and PL CEDAR.",
+   "Scouts screen the northern boundary between PL ASH and PL MAPLE.",
    2,
-   "Scheme of movement and maneuver or tasks"
+   "It gives the scouts their task, so it is in Execution"
   ],
   [
    "s28",
    "Commander's update reports are due to the main C2 node by 0600 and 1800 daily.",
    4,
-   "Control: reports"
+   "It says when and where routine reports are due. That is control, in Command and signal"
   ],
   [
    "s29",
    "A field ordering officer and paying agent are on call at the BSA.",
    3,
-   "Financial management"
+   "Field ordering officers and paying agents are part of financial management, in Sustainment"
   ],
   [
    "s30",
    "All vehicles display a VS-17 panel on the rear from LD until consolidation.",
    2,
-   "Coordinating instructions"
+   "Every vehicle does it, so it is a coordinating instruction, in Execution"
   ]
  ],
  "sequences": [
@@ -405,7 +405,8 @@
     "COA comparison",
     "COA approval",
     "Orders production, dissemination and transition"
-   ]
+   ],
+   "FM 5-0, chapter 5"
   ],
   [
    "q_rom",
@@ -418,7 +419,8 @@
     "Conduct initial assessment",
     "Issue commander's initial guidance",
     "Issue WARNORD 1"
-   ]
+   ],
+   "FM 5-0, chapter 5"
   ],
   [
    "q_coa",
@@ -431,7 +433,8 @@
     "Develop a broad concept",
     "Assign headquarters",
     "Prepare statements and sketches"
-   ]
+   ],
+   "FM 5-0, chapter 5"
   ],
   [
    "q_wg",
@@ -447,7 +450,8 @@
     "Select the recording technique",
     "War-game and assess the results",
     "Conduct a war-game briefing (optional)"
-   ]
+   ],
+   "FM 5-0 (May 2022), chapter 5"
   ],
   [
    "q_ipoe",
@@ -458,7 +462,8 @@
     "Describe environmental effects on operations",
     "Evaluate the threat",
     "Determine threat courses of action"
-   ]
+   ],
+   "ATP 2-01.3"
   ],
   [
    "q_rdsp",
@@ -470,7 +475,8 @@
     "Develop a course of action",
     "Refine and validate the course of action",
     "Issue and implement the order"
-   ]
+   ],
+   "FM 5-0 (May 2022)"
   ],
   [
    "q_rm",
@@ -482,7 +488,8 @@
     "Develop controls and make risk decisions",
     "Implement controls",
     "Supervise and evaluate"
-   ]
+   ],
+   "ATP 5-19"
   ],
   [
    "q_tlp",
@@ -497,7 +504,8 @@
     "Complete the plan",
     "Issue the order",
     "Supervise and refine"
-   ]
+   ],
+   "FM 5-0"
   ],
   [
    "q_opord",
@@ -509,7 +517,8 @@
     "Execution",
     "Sustainment",
     "Command and signal"
-   ]
+   ],
+   "FM 5-0"
   ],
   [
    "q_d3a",
@@ -520,7 +529,8 @@
     "Detect",
     "Deliver",
     "Assess"
-   ]
+   ],
+   "FM 3-60"
   ],
   [
    "q_ech",
@@ -534,7 +544,8 @@
     "Battalion",
     "Brigade",
     "Division"
-   ]
+   ],
+   "FM 1-02.2"
   ],
   [
    "q_jpp",
@@ -548,7 +559,8 @@
     "COA comparison",
     "COA approval",
     "Plan or order development"
-   ]
+   ],
+   "JP 5-0"
   ],
   [
    "q_adm",
@@ -559,7 +571,8 @@
     "Frame the problem",
     "Frame the solution",
     "Develop the plan"
-   ]
+   ],
+   "ATP 5-0.1"
   ],
   [
    "q_carev",
@@ -572,7 +585,8 @@
     "The commander decides at a decision point",
     "The phase reaches its end state",
     "Reset for the next branch"
-   ]
+   ],
+   "FM 6-0"
   ],
   [
    "q_contact",
@@ -583,7 +597,8 @@
     "Develop the situation",
     "Choose an action",
     "Execute and report"
-   ]
+   ],
+   "FM 3-90"
   ],
   [
    "q_tier",
@@ -595,7 +610,8 @@
     "The state uses its own agencies and National Guard",
     "Other states help under mutual aid agreements",
     "The governor asks for federal help"
-   ]
+   ],
+   "ADP 3-28"
   ],
   [
    "q_reht",
@@ -609,7 +625,8 @@
     "Terrain model",
     "Key leader",
     "Full dress"
-   ]
+   ],
+   "FM 6-0"
   ],
   [
    "q_aps",
@@ -623,549 +640,658 @@
     "Analyze the solutions",
     "Compare the solutions",
     "Make and implement the decision"
-   ]
+   ],
+   "FM 5-0"
   ]
  ],
  "graphics": [
   [
    "boundary",
    "Boundary",
-   "Echelon mark in the line, a unit on each side"
+   "Echelon mark in the line, a unit on each side",
+   "The line between two units' areas"
   ],
   [
    "pl",
    "Phase line",
-   "Labeled PL and a name at both ends"
+   "Labeled PL and a name at both ends",
+   "A line used to control and time movement"
   ],
   [
    "feba",
    "Forward edge of the battle area",
-   "Labeled FEBA at each end"
+   "Labeled FEBA at each end",
+   "The front edge of the main defense"
   ],
   [
    "flot",
    "Forward line of own troops",
-   "Row of scallops facing the enemy"
+   "Row of scallops facing the enemy",
+   "The most forward friendly positions at a set time"
   ],
   [
    "loc",
    "Line of contact",
-   "Friendly and enemy scallops back to back"
+   "Friendly and enemy scallops back to back",
+   "Where friendly and enemy forces are in contact"
   ],
   [
    "ld",
    "Line of departure",
-   "Labeled LD"
+   "Labeled LD",
+   "The line an attack crosses at a set time"
   ],
   [
    "loa",
    "Limit of advance",
-   "Labeled LOA"
+   "Labeled LOA",
+   "Do not go past this line without orders"
   ],
   [
    "fcl",
    "Final coordination line",
-   "Labeled FCL"
+   "Labeled FCL",
+   "Close to the enemy. Supporting fires are lifted or shifted before the assault crosses it"
   ],
   [
    "pld",
    "Probable line of deployment",
-   "Dashed line labeled PLD"
+   "Dashed line labeled PLD",
+   "Where the unit spreads out into assault formation"
   ],
   [
    "aa",
    "Assembly area",
-   "Closed area labeled AA"
+   "Closed area labeled AA",
+   "Where a unit gets ready for an operation"
   ],
   [
    "obj",
    "Objective",
-   "Closed area labeled OBJ"
+   "Closed area labeled OBJ",
+   "The place a unit must take or reach"
   ],
   [
    "bp",
    "Battle position",
-   "Echelon mark in the line, number inside"
+   "Echelon mark in the line, number inside",
+   "A place to defend from, facing a likely enemy approach"
   ],
   [
    "sp",
    "Strong point",
-   "Battle position with short ticks outside"
+   "Battle position with short ticks outside",
+   "A strongly built battle position that anchors the defense"
   ],
   [
    "ea",
    "Engagement area",
-   "Closed area labeled EA"
+   "Closed area labeled EA",
+   "Where you plan to trap and destroy the enemy with all your weapons"
   ],
   [
    "nai",
    "Named area of interest",
-   "Labeled NAI. You collect here"
+   "Area labeled NAI",
+   "A place you watch to answer a question about the enemy"
   ],
   [
    "tai",
-   "Targeted area of interest",
-   "Labeled TAI. You engage here"
+   "Target area of interest",
+   "Area labeled TAI",
+   "A place where you can find and strike a high-value target"
   ],
   [
    "atkpos",
    "Attack position",
-   "Labeled ATK"
+   "Labeled ATK",
+   "The last stop before the line of departure"
   ],
   [
    "obelt",
    "Obstacle belt",
-   "Green, toothed outline"
+   "Green, toothed outline",
+   "Shows where a brigade puts its obstacles"
   ],
   [
    "axm",
    "Axis of advance, main effort",
-   "Wide arrow with a double head"
+   "Wide arrow with a double head",
+   "The general path of the main effort. Units may maneuver inside it"
   ],
   [
    "axs",
    "Axis of advance, supporting effort",
-   "Wide arrow with a single head"
+   "Wide arrow with a single head",
+   "The general path of a supporting effort"
   ],
   [
    "axa",
    "Axis of advance, aviation",
-   "Wide arrow with crossed lines"
+   "Wide arrow with crossed lines",
+   "The general path for helicopters"
   ],
   [
    "doam",
    "Direction of attack, main effort",
-   "Thin arrow with a heavy head"
+   "Thin arrow with a heavy head",
+   "The exact route the main effort must follow"
   ],
   [
    "doas",
    "Direction of attack, supporting effort",
-   "Thin arrow with a light head"
+   "Thin arrow with a light head",
+   "The exact route a supporting effort must follow"
   ],
   [
    "fscl",
    "Fire support coordination line",
-   "Solid line, headquarters name and FSCL"
+   "Solid line, headquarters name and FSCL",
+   "On the near side the land commander controls the fires. Past it, coordinate with the affected commanders before you fire"
   ],
   [
    "cfl",
    "Coordinated fire line",
-   "Dashed line labeled CFL"
+   "Dashed line labeled CFL",
+   "Past this line, artillery and mortars may fire without asking first"
   ],
   [
    "rfl",
    "Restrictive fire line",
-   "Solid line labeled RFL"
+   "Solid line labeled RFL",
+   "Between two friendly forces moving toward each other. Neither may fire across it without agreement"
   ],
   [
    "nfa",
    "No-fire area",
-   "Hatched area labeled NFA"
+   "Hatched area labeled NFA",
+   "No fires here, and no effects from fires"
   ],
   [
    "rfa",
    "Restrictive fire area",
-   "Open area labeled RFA"
+   "Open area labeled RFA",
+   "Fires only within set limits"
   ],
   [
    "ffa",
    "Free-fire area",
-   "Open area labeled FFA"
+   "Open area labeled FFA",
+   "Any weapon may fire here without asking first"
   ],
   [
    "msr",
    "Main supply route",
-   "Line labeled MSR"
+   "Line labeled MSR",
+   "The main road for supplies"
   ],
   [
    "block",
    "Block",
-   "T shape, letter B"
+   "T shape, letter B",
+   "Deny the enemy an area, or stop its advance on one approach"
   ],
   [
    "breach",
    "Breach",
-   "Open bracket with ticks flared back at the ends, letter B"
+   "Open bracket with ticks flared back at the ends, letter B",
+   "Break through an obstacle or a defense, or open a lane in it"
   ],
   [
    "bypass",
    "Bypass",
-   "Open bracket ending in arrowheads, letter B"
+   "Open bracket ending in arrowheads, letter B",
+   "Go around an obstacle or enemy to keep moving"
   ],
   [
    "canalize",
    "Canalize",
-   "Open bracket with ticks slanted forward at the ends, letter C"
+   "Open bracket with ticks slanted forward at the ends, letter C",
+   "Force the enemy into a narrow zone"
   ],
   [
    "clear",
    "Clear",
-   "Three arrows to a bar, letter C"
+   "Three arrows to a bar, letter C",
+   "Remove all enemy forces from an area"
   ],
   [
    "contain",
    "Contain",
-   "Half circle with inward ticks around an enemy arrow"
+   "Half circle with inward ticks around an enemy arrow",
+   "Hold or surround the enemy so that no part of it can leave"
   ],
   [
    "delay",
    "Delay",
-   "Hooked arrow, letter D"
+   "Hooked arrow, letter D",
+   "Give up ground to gain time, and hurt the enemy while you do it"
   ],
   [
    "disrupt",
    "Disrupt",
-   "Three slanted arrows from a bar, letter D"
+   "Three slanted arrows from a bar, letter D",
+   "Break up the enemy's formation, timing or attack"
   ],
   [
    "fix",
    "Fix",
-   "Zigzag arrow, letter F"
+   "Zigzag arrow, letter F",
+   "Stop the enemy from moving any part of a force from one place, for a set time"
   ],
   [
    "fassume",
    "Follow and assume",
-   "Dashed arrow with a boxed tail"
+   "Dashed arrow with a boxed tail",
+   "Follow the lead unit, ready to take over its mission"
   ],
   [
    "fsupport",
    "Follow and support",
-   "Solid arrow with a notched tail"
+   "Solid arrow with a notched tail",
+   "Follow the lead unit and help it with set tasks"
   ],
   [
    "isolate",
    "Isolate",
-   "Circle arrow with inward triangles, letter I"
+   "Circle arrow with inward triangles, letter I",
+   "Cut the enemy off from its support"
   ],
   [
    "occupy",
    "Occupy",
-   "Circle that ends in an X, letter O"
+   "Circle that ends in an X, letter O",
+   "Move into an area and control it, with no enemy in the way"
   ],
   [
    "penetrate",
    "Penetrate",
-   "Arrow into a bar, letter P"
+   "Arrow into a bar, letter P",
+   "Break through the enemy's defense on a narrow front"
   ],
   [
    "rip",
    "Relief in place",
-   "Two arrows in opposite directions, RIP"
+   "Two arrows in opposite directions, RIP",
+   "Take over another unit's area and mission"
   ],
   [
    "retain",
    "Retain",
-   "Circle arrow with outward ticks, letter R"
+   "Circle arrow with outward ticks, letter R",
+   "Keep ground you hold out of enemy hands"
   ],
   [
    "secure",
    "Secure",
-   "Plain circle arrow, letter S"
+   "Plain circle arrow, letter S",
+   "Protect a unit, a place or a facility from the enemy"
   ],
   [
    "seize",
    "Seize",
-   "Small circle with a curved arrow, letter S"
+   "Small circle with a curved arrow, letter S",
+   "Take an area by overwhelming force"
   ],
   [
    "turn",
    "Turn",
-   "Curved arrow, letter T"
+   "Curved arrow, letter T",
+   "Force the enemy from one approach to another"
   ],
   [
    "withdraw",
    "Withdraw",
-   "Hooked arrow, letter W"
+   "Hooked arrow, letter W",
+   "Break contact and move away from the enemy"
   ],
   [
    "screen",
    "Screen",
-   "Two lightning bolts, letter S"
+   "Two lightning bolts, letter S",
+   "Give early warning to the main body"
   ],
   [
    "guard",
    "Guard",
-   "Two lightning bolts, letter G"
+   "Two lightning bolts, letter G",
+   "Fight to gain time, close enough for the main body to support with fires"
   ],
   [
    "cover",
    "Cover",
-   "Two lightning bolts, letter C"
+   "Two lightning bolts, letter C",
+   "Fight to gain time, on its own and away from the main body"
   ],
   [
    "destroy",
    "Destroy",
-   "Solid X, letter D"
+   "Solid X, letter D",
+   "Make a force unable to fight until it is rebuilt"
   ],
   [
    "neutralize",
    "Neutralize",
-   "X with one dashed arm, letter N"
+   "X with one dashed arm, letter N",
+   "Keep the enemy from interfering with one operation"
   ],
   [
    "suppress",
    "Suppress",
-   "Dashed X, letter S"
+   "Dashed X, letter S",
+   "Reduce the enemy's fire for a time"
   ],
   [
    "interdict",
    "Interdict",
-   "Two crossing arrows, letter I"
+   "Two crossing arrows, letter I",
+   "Keep the enemy from using an area or a route"
   ],
   [
    "abf",
    "Attack by fire",
-   "Base with one arrow"
+   "Base with one arrow",
+   "Fire on the enemy from a distance, with no move onto the objective"
   ],
   [
    "sbf",
    "Support by fire",
-   "Base with two arrows"
+   "Base with two arrows",
+   "Fire on the enemy so that another unit can move"
   ],
   [
    "ctratk",
    "Counterattack",
-   "Dashed axis labeled CATK"
+   "Dashed axis labeled CATK",
+   "Attack an enemy that is attacking you, often with the reserve"
   ],
   [
    "ckpt",
    "Checkpoint",
-   "Point symbol marked CKP"
+   "Point symbol marked CKP",
+   "A set point for controlling movement and reporting progress"
   ],
   [
    "contact",
    "Contact point",
-   "Square with a number"
+   "Square with a number",
+   "A place where two units must meet in person"
   ],
   [
    "coord",
-   "Coordinating point",
-   "Circle with an X"
+   "Coordination point",
+   "Circle with an X",
+   "A place on a boundary where two units agree their actions"
   ],
   [
    "dp",
    "Decision point",
-   "Star with a number"
+   "Star with a number",
+   "The point in space and time where the commander expects to make a key decision"
   ],
   [
    "pp",
    "Passage point",
-   "Point symbol marked PP"
+   "Point symbol marked PP",
+   "Where a moving unit passes through a unit that stays"
   ],
   [
    "trp",
    "Target reference point",
-   "Cross with a target number"
+   "Cross with a target number",
+   "A known point used to call for fire and shift it"
   ],
   [
    "ambush",
    "Ambush",
-   "Short lines behind an arc, one arrow out: fire from concealed positions on a moving or halted enemy"
+   "Short lines behind an arc, one arrow out",
+   "Surprise fire from hidden positions on a moving or halted enemy"
   ],
   [
    "diseng",
    "Disengage",
-   "Hook with DIS: break contact to do something else or avoid being pinned"
+   "Hooked arrow, letters DIS",
+   "Break contact to do something else, or to avoid being held in a fight"
   ],
   [
    "retire",
    "Retirement",
-   "Hook with R: a force out of contact moves away from the enemy"
+   "Hooked arrow, letter R",
+   "A force that is not in contact moves away from the enemy"
   ],
   [
    "areadef",
    "Area defense",
-   "Open circle of solid triangles, AD: deny the enemy ground for a set time"
+   "Open circle of solid triangles, letters AD",
+   "Deny the enemy ground for a set time"
   ],
   [
    "mobdef",
    "Mobile defense",
-   "Solid triangles and a striking arrow, MD: let them in, then destroy them"
+   "Solid triangles and a long arrow, letters MD",
+   "Let the enemy in, then destroy it with a striking force"
   ],
   [
    "mtc",
    "Movement to contact",
-   "Wide arrow with two lightning arrows ahead: gain or regain contact"
+   "Wide arrow with two lightning arrows ahead of it",
+   "Find the enemy, and gain or regain contact"
   ],
   [
    "exploit",
    "Exploitation",
-   "Dashed tail, long arrow: follow success and disorganize the enemy in depth"
+   "Long arrow with a dashed tail",
+   "Follow up a success and break up the enemy in depth"
   ],
   [
    "pursuit",
    "Pursuit",
-   "Hook with P around the enemy: catch or cut off a force trying to escape"
+   "Hooked arrow around the enemy, letter P",
+   "Catch or cut off an enemy that is trying to escape"
   ],
   [
    "bhl",
    "Battle handover line",
-   "Line labeled BHL at both ends: the fight passes from one unit to the next here"
+   "Line labeled BHL at both ends",
+   "The fight passes from one unit to another here"
   ],
   [
    "op",
    "Observation post",
-   "Empty triangle"
+   "Empty triangle",
+   "A place to watch from and report"
   ],
   [
    "recop",
    "Reconnaissance outpost",
-   "Triangle with the cavalry slash"
+   "Triangle with the cavalry slash",
+   "An outpost held by reconnaissance troops"
   ],
   [
    "foop",
    "Forward observer position",
-   "Triangle with the artillery dot"
+   "Triangle with the artillery dot",
+   "Where an observer directs artillery and mortar fire"
   ],
   [
    "cbrnop",
    "CBRN observation outpost",
-   "Triangle with the CBRN symbol and slash"
+   "Triangle with the CBRN symbol and slash",
+   "Watches for chemical, biological, radiological and nuclear hazards"
   ],
   [
    "cop",
    "Combat outpost",
-   "Triangle with short lines all around: it can hold ground"
+   "Triangle with short lines all around",
+   "A stronger outpost that can fight a small action"
   ],
   [
    "oblock",
    "Obstacle effect: block",
-   "Same shape as the block task, drawn green with no letter: stop the enemy on this approach"
+   "Same shape as the block task, but green with no letter",
+   "Stop the enemy on this approach"
   ],
   [
    "odisrupt",
    "Obstacle effect: disrupt",
-   "Three uneven arrows, green with no letter: break up timing and formation"
+   "Three uneven arrows, green with no letter",
+   "Break up the enemy's timing and formation"
   ],
   [
    "ofix",
    "Obstacle effect: fix",
-   "Sawtooth arrow, green with no letter: slow the enemy inside the engagement area"
+   "Sawtooth arrow, green with no letter",
+   "Slow the enemy inside the engagement area"
   ],
   [
    "oturn",
    "Obstacle effect: turn",
-   "Curved arrow, green with no letter: push the enemy where you want them"
+   "Curved arrow, green with no letter",
+   "Push the enemy onto the approach you want"
   ],
   [
    "minefld",
    "Minefield",
-   "Box with three circles. Filled circles mean antitank mines"
+   "Box with three open circles",
+   "An area of mines. Open circles mean the type is not stated. Filled circles mean antitank mines"
   ],
   [
    "apmine",
    "Antipersonnel mine",
-   "Filled circle with two antennas"
+   "Filled circle with two antennas",
+   "A mine set off by a person"
   ],
   [
    "atmine",
    "Antitank mine",
-   "Plain filled circle"
+   "Plain filled circle",
+   "A mine set off by a vehicle"
   ],
   [
    "unmine",
    "Unspecified mine",
-   "Open circle"
+   "Open circle",
+   "A mine of unknown or unstated type"
   ],
   [
    "abatis",
    "Abatis",
-   "Line with one peak: felled trees across a route"
+   "Line with one peak",
+   "Trees cut down across a route"
   ],
   [
    "rblock",
    "Roadblock, executed",
-   "Crossed pairs of lines: the block is in place"
+   "Two crossed pairs of lines on the road",
+   "A road obstacle that is now closed"
   ],
   [
    "atdu",
    "Antitank ditch, under construction",
-   "Open triangles on a line"
+   "Open triangles on a line",
+   "A ditch to stop tanks, not finished"
   ],
   [
    "atdc",
    "Antitank ditch, completed",
-   "Solid triangles on a line"
+   "Solid triangles on a line",
+   "A finished ditch to stop tanks"
   ],
   [
    "atdm",
    "Antitank ditch with antitank mines",
-   "Triangles and dots together"
+   "Triangles and dots together",
+   "A tank ditch with antitank mines added"
   ],
   [
    "wuns",
    "Wire, type unspecified",
-   "Row of X marks, no line"
+   "Row of X marks, no line",
+   "Wire, with the kind not stated"
   ],
   [
    "wsf",
    "Single wire fence",
-   "Single X marks on a line"
+   "Single X marks on a line",
+   "One wire fence"
   ],
   [
    "wdf",
    "Double wire fence",
-   "Pairs of X marks on a line"
+   "Pairs of X marks on a line",
+   "Two wire fences"
   ],
   [
    "wsc",
    "Single concertina",
-   "Loops on one line"
+   "Loops on one line",
+   "One row of coiled wire"
   ],
   [
    "wdc",
    "Double-strand concertina",
-   "Loops with a line through them and one below"
+   "Loops with a line through them and one below",
+   "Two rows of coiled wire"
   ],
   [
    "wtc",
    "Triple-strand concertina",
-   "Loops between two lines"
+   "Loops between two lines",
+   "Three rolls of coiled wire: two on the ground and one on top"
   ],
   [
    "control",
    "Control",
-   "Two arrows forming a circle, letter C"
+   "Two arrows forming a circle, letter C",
+   "Keep enough influence over an area that the enemy cannot use it"
   ],
   [
    "exfil",
    "Exfiltrate",
-   "Winding arrow leaving, letters EX"
+   "Winding arrow leaving, letters EX",
+   "Move Soldiers out of enemy-held ground without being seen"
   ],
   [
    "demo",
    "Demonstration",
-   "Hook with DEM: a show of force without contact"
+   "Hooked arrow, letters DEM",
+   "Show force to mislead the enemy, without contact"
   ],
   [
    "feint",
    "Feint",
-   "Dashed chevron that goes ahead of an attack arrow: contact made to mislead"
+   "Dashed chevron ahead of an attack arrow",
+   "Make contact to mislead the enemy about the real attack"
   ],
   [
    "wdp",
    "Withdraw under pressure",
-   "Hooked arrow, letters WP"
+   "Hooked arrow, letters WP",
+   "Pull back while the enemy is attacking you"
   ],
   [
    "polf",
    "Forward passage of lines",
-   "C-shaped hook and an arrow forward, P(F)"
+   "C-shaped hook and an arrow forward, P(F)",
+   "Move through another unit's positions toward the enemy"
   ],
   [
    "polr",
    "Rearward passage of lines",
-   "Hook and an arrow back, P(R)"
+   "Hook and an arrow back, P(R)",
+   "Move back through another unit's positions, away from the enemy"
   ],
   [
    "infil",
    "Infiltration lane",
-   "Two near-parallel lines with a name between them"
+   "Two near-parallel lines with a name between them",
+   "A lane for small groups to move quietly through enemy positions"
   ],
   [
    "cordon",
    "Cordon and search",
-   "Two arcs with inward triangles, one arrowhead, C/S"
+   "Two arcs with inward triangles, one arrowhead, C/S",
+   "Surround an area, then search it"
   ]
  ],
  "builds": [
@@ -1421,7 +1547,7 @@
    "COA evaluation criteria",
    1,
    "o",
-   "They are set before any COA exists, so nobody tilts the comparison"
+   "They are set before any COA exists, so that nobody can favor one COA"
   ],
   [
    "x10",

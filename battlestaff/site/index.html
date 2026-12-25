@@ -19,13 +19,15 @@
 function restart() {
   if (window.failed) return window.failed === 'again';
   var n = +(/[?&]again=(\d)/.exec(location.search) || [])[1] || 0; window.failed = n < 2 ? 'again' : 'stop';
-  if (n < 2) setTimeout(function () { location.replace(location.pathname + '?again=' + (n + 1) + location.hash); }, 400 * (n + 1));
+  // The new start can fail as well and leave this page open, so the button appears a few seconds later in any case.
+  if (n < 2) { setTimeout(function () { location.replace(location.pathname + '?again=' + (n + 1) + location.hash); }, 400 * (n + 1)); setTimeout(stuck, 5000); }
   return n < 2;
 }
-addEventListener('error', function (e) {
-  var t = e.target, b; if (!t || (t.tagName !== 'SCRIPT' && t.rel !== 'stylesheet') || restart()) return;
-  if ((b = document.getElementById('boot'))) { b.innerHTML = 'Part of the page did not load. Check your connection.<br><button class="btn" id="again">Try again</button>'; document.getElementById('again').onclick = function () { location.reload(); }; }
-}, true);
+function stuck() {
+  var b = document.getElementById('boot'); if (!b) return;
+  b.innerHTML = 'Part of the page did not load. Check your connection.<br><button class="btn" id="again">Try again</button>'; document.getElementById('again').onclick = function () { location.reload(); };
+}
+addEventListener('error', function (e) { var t = e.target; if (t && (t.tagName === 'SCRIPT' || t.rel === 'stylesheet') && !restart()) stuck(); }, true);
 </script>
 <link rel="stylesheet" href="css/app.css">
 </head>

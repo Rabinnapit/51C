@@ -5,9 +5,9 @@
   "q": "Which list matches the graded events on the official course pamphlet?",
   "o": [
    "Short answer response, short answer essay, graphics and overlays, COA sketch, plans/orders/attachments",
-   "Multiple-choice midterm, multiple-choice final, land navigation test, oral board, research paper",
-   "Short answer response, weapons qualification, graphics and overlays, oral board, peer evaluation",
-   "Written final, command post exercise grade, book report, COA sketch, leadership evaluation"
+   "Short answer response, short answer essay, MDMP decision brief, war-game record, combined arms rehearsal",
+   "Written final exam, running estimate, graphics and overlays, COA sketch, OPORD brief to the instructors",
+   "Short answer essay, mission analysis brief, COA sketch, synchronization matrix, plans/orders/attachments"
   ],
   "w": "The pamphlet names five assessments: SAR, SAE, G&O, COA sketch and PO&A.",
   "r": "NCOLCoE BSNCOC pamphlet (2024)"
@@ -31,9 +31,9 @@
   "q": "What is the culminating event of the course?",
   "o": [
    "The combined arms rehearsal",
-   "A 12-mile road march",
-   "An oral board with the commandant",
-   "A joint planning seminar"
+   "The war game against another small group",
+   "The OPORD brief to the commander",
+   "A decision brief on the chosen COA"
   ],
   "w": "Students rehearse the brigade plan in front of a simulated brigade commander.",
   "r": "DVIDS, class 004-26 (Apr 2026)"
@@ -100,7 +100,7 @@
    "Audacity, concentration, surprise, tempo",
    "Mass, objective, maneuver, simplicity"
   ],
-  "w": "The second list is the retired set. The third is the characteristics of the offense. The fourth is principles of war.",
+  "w": "Simultaneity, depth, synchronization and flexibility is the retired set. Audacity, concentration, surprise and tempo describe the offense. Mass, objective, maneuver and simplicity are principles of war.",
   "r": "FM 3-0 (Mar 2025)"
  },
  {
@@ -256,7 +256,7 @@
    "Raid, ambush, feint, demonstration",
    "Attack, counterattack, breach, seizure"
   ],
-  "w": "The second list is forms of maneuver.",
+  "w": "Envelopment, infiltration, penetration and turning movement are forms of maneuver. A raid and an ambush are variations of the attack.",
   "r": "FM 3-90 (May 2023)"
  },
  {
@@ -451,7 +451,7 @@
    "Disruption, flexibility, preparation, security",
    "Speed, mass, shock, violence of action"
   ],
-  "w": "The third list comes from the characteristics of the defense.",
+  "w": "Disruption, flexibility, preparation and security belong to the defense. Agility, convergence, endurance and depth are the tenets of operations.",
   "r": "ADP 3-90 (Jul 2019)"
  },
  {
@@ -602,13 +602,13 @@
   "l": "sym",
   "q": "A circle with an X in it on a boundary is which control measure?",
   "o": [
-   "Coordinating point",
+   "Coordination point",
    "Checkpoint",
    "Passage point",
    "Decision point"
   ],
-  "w": "A decision point is a star. A checkpoint is a pentagon-shaped point marked CKP.",
-  "r": "FM 1-02.2 (Jan 2025)"
+  "w": "Units on both sides of a boundary coordinate there. A decision point is a star. A checkpoint is a pentagon marked CKP. FM 1-02.2 (2022) still prints the older name, coordinating point.",
+  "r": "FM 3-90 (May 2023), para A-21; FM 1-02.2"
  },
  {
   "id": "sym13",
@@ -629,7 +629,7 @@
   "q": "Which area is where you expect to answer an information requirement?",
   "o": [
    "Named area of interest",
-   "Targeted area of interest",
+   "Target area of interest",
    "Engagement area",
    "Assembly area"
   ],
@@ -659,7 +659,7 @@
    "The Operations Process",
    "Commander and Staff Organization and Operations"
   ],
-  "w": "The second title is the 2019 edition. The third is ADP 5-0 and the fourth is FM 6-0.",
+  "w": "\"Mission Command: Command and Control of Army Forces\" is the 2019 title. \"The Operations Process\" is ADP 5-0. \"Commander and Staff Organization and Operations\" is FM 6-0.",
   "r": "ADP 6-0 (Jul 2026)"
  },
  {
@@ -711,7 +711,7 @@
    "Commander, staff, command posts, radios and vehicles",
    "Command, control, communications and intelligence"
   ],
-  "w": "The second answer is the 2019 list. The change reflects dispersed nodes instead of one large command post.",
+  "w": "The version that ends in command posts is the 2019 list. The new one reflects smaller nodes that are spread out, in place of one large command post.",
   "r": "ADP 6-0 (Jul 2026), para 1-13"
  },
  {
@@ -763,7 +763,7 @@
    "Observe, orient, decide, act, lead, assess",
    "Describe, direct, delegate, supervise, inspect, then assess"
   ],
-  "w": "The second list mixes in the operations process activities themselves.",
+  "w": "Plan, prepare, execute and assess are the activities of the operations process. This question asks what the commander does through all of them.",
   "r": "ADP 5-0; ADP 6-0"
  },
  {
@@ -854,7 +854,7 @@
    "A fuel and ammunition forecast",
    "A list of enemy courses of action"
   ],
-  "w": "It asks two things: is the current operation on track, and are future operations supportable?",
+  "w": "It asks two things: is the current operation still following the plan, and are future operations supportable?",
   "r": "FM 6-0 (May 2022)"
  },
  {
@@ -984,7 +984,7 @@
    "Liaison, area security, protection, terrain management, information collection, airspace control",
    "Fires, protection, sustainment, intelligence, maneuver"
   ],
-  "w": "The third list is mostly continuing activities.",
+  "w": "MDMP, TLP and RDSP are planning and decision methods. Terrain management and airspace control are duties of a unit in its area. Fires and sustainment are warfighting functions.",
   "r": "FM 5-0; ADP 5-0"
  },
  {
@@ -1055,15 +1055,15 @@
  {
   "id": "prc8",
   "l": "prc",
-  "q": "Which is a continuing activity, not an integrating process?",
+  "q": "Which is a duty of the unit that is assigned an area of operations, not an integrating process?",
   "o": [
-   "Airspace control",
+   "Terrain management",
    "Targeting",
    "Risk management",
    "Knowledge management"
   ],
-  "w": "The other continuing activities are liaison, information collection, security operations, protection and terrain management.",
-  "r": "ADP 5-0 (Jul 2019)"
+  "w": "That unit also handles movement control, clearance of fires, security, personnel recovery and airspace. ADP 5-0 dropped the term \"continuing activities\" in 2019.",
+  "r": "FM 3-90 (May 2023), para 1-56"
  },
  {
   "id": "prc9",
@@ -1088,7 +1088,7 @@
    "Plan, prepare, execute, assess, archive",
    "Identify, assess, control, implement, supervise"
   ],
-  "w": "The last list is a scrambled risk management process.",
+  "w": "Identify, assess, control, implement and supervise comes from risk management. Collect, process, display, store and disseminate describes information management.",
   "r": "ATP 6-01.1"
  },
  {
@@ -1302,14 +1302,14 @@
  {
   "id": "pln7",
   "l": "pln",
-  "q": "What is a sound way to shorten MDMP?",
+  "q": "What is a good way to shorten MDMP?",
   "o": [
    "The commander gives directive guidance and limits the number of COAs",
    "The staff skips mission analysis and works from last month's estimate",
    "The staff skips the war game and goes straight to COA comparison",
    "The S-3 writes the order alone and the staff reviews it at the CAR"
   ],
-  "w": "Shorten steps, do not drop them. The war game is the step most often skipped and most missed later.",
+  "w": "Shorten the steps, but do not drop any. The war game is the step staffs skip most often, and its results are the ones they miss most later.",
   "r": "FM 5-0"
  },
  {
@@ -1335,7 +1335,7 @@
    "COA development",
    "Strategic guidance"
   ],
-  "w": "After that, it tracks closely with MDMP.",
+  "w": "After that, the steps are close to MDMP.",
   "r": "JP 5-0"
  },
  {
@@ -1374,7 +1374,7 @@
    "The approved COA, the decision support matrix, the decision points and the final coordinating instructions",
    "The commander's final intent, refined CCIR and the rehearsal schedule"
   ],
-  "w": "Early beats complete. More detail follows in WARNORD 2.",
+  "w": "Sending it early matters more than making it complete. More detail follows in WARNORD 2.",
   "r": "FM 5-0 ch. 5"
  },
  {
@@ -1562,7 +1562,7 @@
  {
   "id": "man3",
   "l": "man",
-  "q": "\"Do not cross PL CEDAR before 1200Z\" is an example of what?",
+  "q": "\"Do not cross PL MAPLE before 1200Z\" is an example of what?",
   "o": [
    "Constraint",
    "Assumption",
@@ -1603,12 +1603,12 @@
   "l": "man",
   "q": "Which mission statement is written best?",
   "o": [
-   "TF 1-79 attacks NLT 120500FEB27 to seize OBJ LION in order to enable 1-82 AR to pass east.",
+   "TF 1-79 attacks NLT 120500ZFEB27 to seize OBJ LION in order to enable 1-82 AR to pass east.",
    "TF 1-79 will conduct operations near OBJ LION to support the brigade as needed.",
    "TF 1-79 attacks along AXIS STEEL with C Company leading, then seizes OBJ LION and waits there for further orders.",
    "On order, TF 1-79 destroys the enemy and wins in AO EAGLE."
   ],
-  "w": "It has who, what, when, where and why. The third answer explains how.",
+  "w": "It says who, what, when, where and why. The version with AXIS STEEL also explains how, and that belongs in the concept of operations.",
   "r": "FM 5-0 ch. 5"
  },
  {
@@ -1812,7 +1812,7 @@
   "q": "Which sentence belongs in a COA statement?",
   "o": [
    "The main effort, 1-79 IN, seizes OBJ DENVER in order to allow 1-82 AR to pass east",
-   "1-79 IN will do its best to support the brigade and stay ready for other tasks",
+   "1-79 IN supports the brigade attack and stays ready for other tasks as they come up",
    "OBJ DENVER is a hill with good fields of fire, and both sides will want to hold it before dawn",
    "The brigade has three maneuver battalions, one fires battalion and one BSB"
   ],
@@ -1967,7 +1967,7 @@
   "l": "wgm",
   "q": "What is a decision point?",
   "o": [
-   "A point in space or time where the commander expects to make a key decision",
+   "A point in space and time where the commander expects to make a key decision",
    "A point on the ground where contact with the enemy is considered most likely",
    "The place where the commander and the main command post will be located",
    "The moment each phase ends and the next phase of the operation begins"
@@ -2134,7 +2134,7 @@
  {
   "id": "ord8",
   "l": "ord",
-  "q": "A change moves LD two hours and nothing else. Which order fits?",
+  "q": "The attack will cross the line of departure (LD) two hours later. Nothing else changes. Which order do you write?",
   "o": [
    "FRAGORD",
    "OPORD",
@@ -2160,10 +2160,10 @@
  {
   "id": "ord10",
   "l": "ord",
-  "q": "An annex required by SOP is not needed. How do you label it?",
+  "q": "The SOP calls for an annex, but this order does not need it. How do you label it?",
   "o": [
    "Omitted",
-   "Not used",
+   "Reserved",
    "Spare",
    "No change"
   ],
@@ -2323,7 +2323,7 @@
    "Mission brief",
    "Backbrief"
   ],
-  "w": "Say up front that it is for information.",
+  "w": "Say at the start that it is for information.",
   "r": "FM 6-0 (May 2022)"
  },
  {
@@ -2333,7 +2333,7 @@
   "o": [
    "Plan, prepare, execute, assess",
    "Research, write, rehearse, publish",
-   "Open, brief, close, clean up",
+   "Open, brief, close, report",
    "Receive, analyze, develop, compare"
   ],
   "w": "Same rhythm as the operations process.",
@@ -2349,7 +2349,7 @@
    "\"That is not my section, sir. The S-4 should have that number.\"",
    "\"It is somewhere in the annex we sent out.\""
   ],
-  "w": "Be honest, take the due-out, give a time.",
+  "w": "Be honest, say you will find the answer, and give a time.",
   "r": "FM 6-0 (May 2022)"
  },
  {
@@ -2446,7 +2446,7 @@
  {
   "id": "car7",
   "l": "car",
-  "q": "What does the recorder do at the end?",
+  "q": "What does the recorder do at the end of the CAR?",
   "o": [
    "Restates decisions, coordination and open issues",
    "Signs and issues the FRAGORD to all units",
@@ -2648,7 +2648,7 @@
    "Theater support contracts, external support contracts, systems support contracts",
    "Contract planning, purchasing, inspection and vendor payment"
   ],
-  "w": "The third list is contract types. The fourth describes parts of the workflow.",
+  "w": "Theater, external and systems support are types of contract. Requirements, award and closeout are steps in buying, not the parts of OCS.",
   "r": "ATP 4-10"
  },
  {
@@ -2695,7 +2695,7 @@
   "l": "oen",
   "q": "You have just received a mission. Which set of variables do you sort the environment into?",
   "o": [
-   "Mission variables (METT-TC)",
+   "Mission variables (METT-TC (I))",
    "Operational variables (PMESII-PT)",
    "Civil considerations (ASCOPE)",
    "The joint functions"
@@ -2992,7 +2992,7 @@
  {
   "id": "spc4",
   "l": "spc",
-  "q": "Which service from space keeps radio networks and fires in step?",
+  "q": "Which service from space keeps radio networks and fires synchronized?",
   "o": [
    "Precise timing",
    "Weather images",
@@ -3103,7 +3103,7 @@
    "Train to standard",
    "Train to sustain"
   ],
-  "w": "The fourth is train to maintain. Standards, not the clock, decide when you are done.",
+  "w": "The four principles are train as you fight, train to standard, train to sustain and train to maintain. The standard decides when training is done, not the clock.",
   "r": "ADP 7-0 (Apr 2024)"
  },
  {
@@ -3148,7 +3148,7 @@
  {
   "id": "tmd3",
   "l": "tmd",
-  "q": "You have ten minutes to brief one current issue. What goes first?",
+  "q": "You have ten minutes to brief one current issue. After the greeting, what comes first?",
   "o": [
    "The point you want them to remember",
    "The full history of the topic",
@@ -3164,9 +3164,9 @@
   "q": "Which peer review comment helps most?",
   "o": [
    "\"Line 4 has no example. Add a battalion one.\"",
-   "\"Looks good to me, nice work.\"",
-   "\"I would have written it my way.\"",
-   "\"Fix your writing before you turn it in.\""
+   "\"The second paragraph feels too long to me.\"",
+   "\"I would have organized it another way.\"",
+   "\"Check the grammar before you turn it in.\""
   ],
   "w": "Point to the rubric line, the place in the paper and a fix.",
   "r": "FM 6-22"
@@ -3421,14 +3421,14 @@
  {
   "id": "jpp4",
   "l": "jpp",
-  "q": "How is a COA judged during JPP comparison?",
+  "q": "In JPP comparison, what does the staff score each COA against?",
   "o": [
-   "Against the evaluation criteria",
-   "Against the other COAs, side by side",
-   "By a vote of the staff directors",
-   "By cost and schedule alone"
+   "The evaluation criteria set earlier",
+   "The other COAs, in pairs",
+   "The votes of the staff directors",
+   "Its cost and schedule alone"
   ],
-  "w": "Each COA is measured on its own against the criteria. Then the results are laid out for the commander.",
+  "w": "JP 5-0 has the staff score each COA on its own against the criteria. The results are then shown together for the commander.",
   "r": "JP 5-0"
  },
  {
@@ -3454,7 +3454,7 @@
    "COA approval",
    "Orders production"
   ],
-  "w": "Both are step 1. The rest of the steps line up one for one.",
+  "w": "Both are step 1. The other steps match one for one.",
   "r": "JP 5-0; FM 5-0"
  },
  {
@@ -3597,7 +3597,7 @@
    "Ammunition types and the weapons that fire them",
    "School seats and the Soldiers who need them"
   ],
-  "w": "It shows which staff work makes each mission-essential task possible, and who owns it.",
+  "w": "It shows which staff work makes each mission-essential task possible, and who is responsible for it.",
   "r": "TC 6-0.2 (Jul 2025)"
  },
  {
@@ -3935,7 +3935,7 @@
    "Leave the need for aid groups to find and meet by themselves",
    "Hand the need down to the lead battalion"
   ],
-  "w": "A follow and support brigade may take it on. The duty does not go away, so somebody has to own it.",
+  "w": "A follow and support brigade may take it on. The duty does not go away, so one headquarters has to take responsibility for it.",
   "r": "ADP 3-07 (Jul 2019)"
  },
  {
@@ -3948,7 +3948,7 @@
    "Shape, prevent, win, consolidate gains",
    "Prepare, respond, stabilize, transition"
   ],
-  "w": "The second list is the defeat mechanisms. Those act on the enemy, and these act on the population.",
+  "w": "Destroy, dislocate, disintegrate and isolate are the defeat mechanisms. They act on the enemy. The stability mechanisms act on the population.",
   "r": "ADP 3-07 (Jul 2019)"
  },
  {
@@ -4052,7 +4052,7 @@
    "List all friendly forces",
    "Select the method"
   ],
-  "w": "Guidance comes first: technique, participants, number of COAs and how to record. Then gather the tools.",
+  "w": "Guidance comes first: technique, participants, number of COAs and how to record. Then gather the tools. The November 2024 edition was not available to check, so use the list your class hands out.",
   "r": "FM 5-0 (May 2022)"
  },
  {
@@ -4084,14 +4084,14 @@
  {
   "id": "pln13",
   "l": "pln",
-  "q": "In FM 5-0's example timeline, what share of the headquarters' planning time goes to mission analysis?",
+  "q": "The headquarters has 12 hours to plan. By the example split in FM 5-0 (2022), about how long is mission analysis?",
   "o": [
-   "30 percent",
-   "10 percent",
-   "20 percent",
-   "50 percent"
+   "About 3 and a half hours",
+   "About 1 hour",
+   "About 6 hours",
+   "About 9 hours"
   ],
-  "w": "Everything later rests on it. COA development gets 20 percent and orders 20 percent.",
+  "w": "The example gives mission analysis 30 percent, COA development 20, war game through decision 30, and orders 20. Every later step depends on good mission analysis.",
   "r": "FM 5-0 (May 2022)"
  },
  {
@@ -4320,7 +4320,7 @@
   "l": "coa",
   "q": "Which is a job of the enemy's disruption zone?",
   "o": [
-   "Strip your reconnaissance",
+   "Remove your reconnaissance",
    "Protect the supply base",
    "Fight the main close battle",
    "Rest the reserve force"
@@ -4353,5 +4353,44 @@
   ],
   "w": "The 2019 list had eight. The 2026 editions of ADP 4-0 and FM 4-0 list nine.",
   "r": "ADP 4-0 and FM 4-0 (2026)"
+ },
+ {
+  "id": "sus10",
+  "l": "sus",
+  "q": "A platoon leader tells a local vendor to start hauling gravel before anyone signs a contract. What has the platoon leader created?",
+  "o": [
+   "An unauthorized commitment",
+   "A verbal contract the government must honor",
+   "A change order that the S-4 can approve later",
+   "A task order under an existing contract"
+  ],
+  "w": "Only someone with written authority can commit the government. The commitment must be ratified before the vendor is paid.",
+  "r": "FAR 1.602-3; ATP 4-10"
+ },
+ {
+  "id": "sus11",
+  "l": "sus",
+  "q": "The contractor needs to add water points that the contract does not cover. What can the COR do?",
+  "o": [
+   "Report it and let the contracting officer decide",
+   "Approve them if the S-4 agrees in writing",
+   "Sign a small change and tell the contracting officer later",
+   "Order the contractor to add them because the mission requires it"
+  ],
+  "w": "A COR checks the work and reports. A COR cannot change the price, the quantity or the terms.",
+  "r": "FAR 1.602-2; ATP 4-10"
+ },
+ {
+  "id": "sus12",
+  "l": "sus",
+  "q": "What must the unit give the contracting office before it can buy a service?",
+  "o": [
+   "A work statement, a cost estimate, approved funding and a named COR",
+   "The name of the vendor the commander has already chosen",
+   "A signed Annex W and a delivery schedule from the vendor that won",
+   "An invoice and a receiving report signed by the S-4"
+  ],
+  "w": "The unit states the need and funds it. The contracting office chooses the vendor.",
+  "r": "ATP 4-10"
  }
 ]

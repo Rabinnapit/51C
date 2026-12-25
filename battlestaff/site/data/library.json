@@ -104,6 +104,11 @@
    "Eight principles of sustainment",
    "Nine. Synchronization was added.",
    "ADP 4-0 and FM 4-0 (2026)"
+  ],
+  [
+   "Continuing activities (liaison, protection, terrain management and others)",
+   "The term was dropped. FM 3-90 lists the duties of a unit in its area of operations.",
+   "ADP 5-0 (Jul 2019); FM 3-90 (May 2023)"
   ]
  ],
  "checked": "23 December 2026",
@@ -111,6 +116,10 @@
   [
    "Course hours",
    "The NCOLCoE pamphlet says 175 hours. Fort McCoy says 159. Go by your welcome letter."
+  ],
+  [
+   "Coming from another service",
+   "Marines: MCPP is your MDMP, and R2P2 is the fast version, like RDSP. The S-3 and the executive officer do the same jobs. Navy and Air Force: joint planning (JPP) is the closest match, and its lesson shows it beside MDMP. In this app, a unit such as 2-79 IN means 2nd Battalion, 79th Infantry."
   ],
   [
    "Annex N",
@@ -152,6 +161,11 @@
    "A way to frame an unfamiliar problem before detailed planning starts."
   ],
   [
+   "ADP",
+   "Army doctrine publication",
+   "The shortest Army manuals. They hold the main ideas."
+  ],
+  [
    "AO",
    "Area of operations",
    "The area a higher commander assigns to a unit, set by boundaries."
@@ -160,6 +174,11 @@
    "AOI",
    "Area of interest",
    "Everything that could affect the mission, larger than the area the unit can directly affect."
+  ],
+  [
+   "AR",
+   "Armor, or Army regulation",
+   "In a unit name, 1-82 AR is a tank battalion. In a reference, AR 5-13 is a regulation."
   ],
   [
    "ASCOPE",
@@ -175,6 +194,11 @@
    "ATN",
    "Army Training Network",
    "Army website with training doctrine, task lists and guides."
+  ],
+  [
+   "ATP",
+   "Army techniques publication",
+   "An Army manual on how to do one kind of work."
   ],
   [
    "ATRRS",
@@ -197,6 +221,11 @@
    "The line where responsibility for the fight passes from one unit to another."
   ],
   [
+   "BMNT",
+   "Begin morning nautical twilight",
+   "The first light you can move by, before sunrise."
+  ],
+  [
    "BP",
    "Battle position",
    "A defensive location oriented on a likely enemy avenue of approach."
@@ -214,7 +243,7 @@
   [
    "C2",
    "Command and control",
-   "A commander's exercise of authority and direction over forces to accomplish the mission."
+   "A commander's exercise of authority and direction over assigned and attached forces to accomplish the mission."
   ],
   [
    "CAB",
@@ -242,9 +271,19 @@
    "Ready-made training plans for each kind of unit and task."
   ],
   [
+   "CAV",
+   "Cavalry",
+   "In a unit name, 6-52 CAV is a cavalry squadron, about the size of a battalion."
+  ],
+  [
+   "CBRN",
+   "Chemical, biological, radiological and nuclear",
+   "Hazards or weapons of those four kinds, and the units that deal with them."
+  ],
+  [
    "CCIR",
    "Commander's critical information requirement",
-   "Information the commander needs to make a timely decision. It has two parts: PIR and FFIR."
+   "What the commander needs to know to decide in time: priority intelligence requirements (PIR) and friendly force information requirements (FFIR)."
   ],
   [
    "CFL",
@@ -277,9 +316,19 @@
    "An operation plan in short form. It needs more detail before anyone can execute it."
   ],
   [
+   "Consolidation",
+   "Making a new position safe",
+   "What a unit does right after it takes ground, so that it can hold it."
+  ],
+  [
    "COP",
    "Common operational picture",
    "One shared display of relevant information used by more than one command."
+  ],
+  [
+   "COR",
+   "Contracting officer's representative",
+   "Appointed in writing by the contracting officer to check a contractor's work."
   ],
   [
    "CP",
@@ -309,7 +358,7 @@
   [
    "DP",
    "Decision point",
-   "A point in space or time where the commander expects to make a key decision."
+   "A point in space and time where the commander expects to make a key decision."
   ],
   [
    "DS",
@@ -334,12 +383,17 @@
   [
    "DTG",
    "Date-time group",
-   "Day, time, time zone, month and year in one string, such as 120500FEB27."
+   "Day, time, time zone letter, month and year in one string, such as 120500ZFEB27."
   ],
   [
    "DTMS",
    "Digital Training Management System",
    "Where units keep training calendars, records and proficiency ratings."
+  ],
+  [
+   "Due-out",
+   "An answer or product you owe",
+   "You promised it to someone by a set time."
   ],
   [
    "EA",
@@ -355,6 +409,21 @@
    "EMAC",
    "Emergency management assistance compact",
    "The agreement states use to send each other help, including National Guard units."
+  ],
+  [
+   "EN",
+   "Engineers",
+   "In a unit name, A/2-52 EN is A Company, 2nd Battalion, 52nd Engineers."
+  ],
+  [
+   "EW",
+   "Electromagnetic warfare",
+   "Attacking or protecting radio signals, such as jamming the link to an enemy drone."
+  ],
+  [
+   "FA",
+   "Field artillery",
+   "In a unit name, 1-52 FA is a cannon battalion."
   ],
   [
    "FASDC",
@@ -387,6 +456,11 @@
    "The most forward positions of friendly forces at a given time."
   ],
   [
+   "FM",
+   "Field manual",
+   "An Army manual with tactics and procedures. In a PACE plan, FM means the short-range voice radio."
+  ],
+  [
    "FPOL",
    "Forward passage of lines",
    "Moving through another unit's positions toward the enemy."
@@ -399,7 +473,7 @@
   [
    "FSCL",
    "Fire support coordination line",
-   "Short of it, the ground commander controls attacks. Beyond it, attackers inform the affected commanders."
+   "Short of it the ground commander controls attacks. Beyond it, coordinate with the affected commanders before you fire."
   ],
   [
    "FSCM",
@@ -412,6 +486,11 @@
    "A graded event: draw and label an overlay by hand from an order."
   ],
   [
+   "G-2",
+   "Intelligence section, division and above",
+   "The same job as the S-2 in a battalion or brigade."
+  ],
+  [
    "GS",
    "General support",
    "A support relationship. The supporting unit serves the whole force, not one part of it."
@@ -419,7 +498,17 @@
   [
    "GSR",
    "General support-reinforcing",
-   "A field artillery relationship: support the whole force and reinforce another artillery unit."
+   "The unit supports the whole force and also reinforces another unit of its own type, such as artillery behind artillery."
+  ],
+  [
+   "H-hour",
+   "The time the operation starts",
+   "Other times count from it. H-10 is ten minutes before it."
+  ],
+  [
+   "HF",
+   "High frequency",
+   "A radio band that reaches over long distances without satellites or relays."
   ],
   [
    "HPT",
@@ -427,14 +516,29 @@
    "A target whose loss will help the friendly COA succeed."
   ],
   [
+   "HQ",
+   "Headquarters",
+   "The commander and staff of a unit, and the soldiers who support them."
+  ],
+  [
    "HVT",
    "High-value target",
    "A target the enemy commander needs to accomplish the mission."
   ],
   [
+   "HVTL",
+   "High-value target list",
+   "The targets the enemy needs most. A product of IPOE step 3."
+  ],
+  [
    "IBCT",
    "Infantry brigade combat team",
    "A light brigade. Deploys fast and suits restrictive terrain."
+  ],
+  [
+   "IN",
+   "Infantry",
+   "In a unit name, 1-79 IN is 1st Battalion, 79th Infantry."
   ],
   [
    "IPB",
@@ -457,9 +561,19 @@
    "The course document that sets your graded events, weights, passing standard and retest rules."
   ],
   [
+   "JBC-P",
+   "Joint Battle Command-Platform",
+   "The digital map and message system in vehicles."
+  ],
+  [
    "JIIM",
    "Joint, interagency, intergovernmental, multinational",
    "The mix of partners outside the Army that a plan has to account for."
+  ],
+  [
+   "JP",
+   "Joint publication",
+   "Doctrine for all the services together."
   ],
   [
    "JPP",
@@ -527,6 +641,11 @@
    "An IPOE step 2 product that shows how terrain affects movement."
   ],
   [
+   "MCPP",
+   "Marine Corps Planning Process",
+   "The Marine Corps method that matches MDMP. It has six steps."
+  ],
+  [
    "MDMP",
    "Military decision-making process",
    "The seven-step planning method for battalions and above."
@@ -552,9 +671,9 @@
    "A unit's mission-essential tasks, standardized by unit type."
   ],
   [
-   "METT-TC",
-   "Mission, enemy, terrain and weather, troops and support available, time available, civil considerations",
-   "The mission variables. The current form adds (I) for informational considerations."
+   "METT-TC (I)",
+   "Mission, enemy, terrain and weather, troops and support available, time available, civil considerations, informational considerations",
+   "The mission variables. Older material leaves off the (I)."
   ],
   [
    "MOE",
@@ -585,6 +704,11 @@
    "NFA",
    "No-fire area",
    "An area where fires are not allowed, with limited exceptions."
+  ],
+  [
+   "NGO",
+   "Nongovernmental organization",
+   "A private, nonprofit group such as a relief agency. It does not work for the commander."
   ],
   [
    "NIMS",
@@ -637,6 +761,11 @@
    "A directive for coordinated execution in five paragraphs."
   ],
   [
+   "Order of battle",
+   "What the enemy has",
+   "Its units, strength, equipment, leaders and tactics."
+  ],
+  [
    "PACE",
    "Primary, alternate, contingency, emergency",
    "The order in which a unit uses its means of communication."
@@ -675,6 +804,11 @@
    "PO&A",
    "Plans, orders and attachments",
    "A graded event: write parts of an order and its annexes in the right format."
+  ],
+  [
+   "R2P2",
+   "Rapid Response Planning Process",
+   "A fast planning method used by Marine expeditionary units."
   ],
   [
    "RCP",
@@ -722,6 +856,36 @@
    "Limits on force for missions in the homeland, used in place of ROE."
   ],
   [
+   "S-1",
+   "Personnel section",
+   "Personnel, casualty reporting and replacements."
+  ],
+  [
+   "S-2",
+   "Intelligence section",
+   "The enemy, terrain and weather. Leads IPOE and writes Annex B."
+  ],
+  [
+   "S-3",
+   "Operations section",
+   "Operations, training and plans. Tasks collection and writes Annexes A, C and L."
+  ],
+  [
+   "S-4",
+   "Logistics section",
+   "Supply, maintenance, transportation and contract support. Writes Annexes F, P and W."
+  ],
+  [
+   "S-6",
+   "Signal section",
+   "Communications and networks. Writes Annex H."
+  ],
+  [
+   "S-9",
+   "Civil affairs operations section",
+   "The civil side of the operation. Writes Annex K."
+  ],
+  [
    "SAE",
    "Short answer essay",
    "A graded event: a longer argument with a thesis, doctrine and a tactical example."
@@ -740,6 +904,11 @@
    "SBF",
    "Support by fire",
    "A task to engage the enemy in support of another force that is maneuvering."
+  ],
+  [
+   "SIR",
+   "Specific information requirement",
+   "One detailed question that helps to answer a PIR."
   ],
   [
    "SITREP",
@@ -778,7 +947,7 @@
   ],
   [
    "TAI",
-   "Targeted area of interest",
+   "Target area of interest",
    "A place where you can acquire and engage high-value targets."
   ],
   [
@@ -792,9 +961,19 @@
    "A unit built for a mission from parts of other units."
   ],
   [
+   "Threat model",
+   "How the enemy normally fights",
+   "A template of the force with its tactics, options and high-value targets."
+  ],
+  [
    "TLP",
    "Troop leading procedures",
    "The eight-step planning method for companies and below, where there is no staff."
+  ],
+  [
+   "TOC",
+   "Tactical operations center",
+   "An older name for the main command post."
   ],
   [
    "TRP",
@@ -822,6 +1001,11 @@
    "How a unit plans, resources, runs and assesses its training."
   ],
   [
+   "VS-17",
+   "Signal panel",
+   "A bright cloth panel that tells aircraft and other units you are friendly."
+  ],
+  [
    "WARNORD",
    "Warning order",
    "Early notice of an order that is coming, so subordinates can start to prepare."
@@ -832,34 +1016,9 @@
    "A group of tasks and systems with one purpose. There are six."
   ],
   [
-   "S-1",
-   "Personnel section",
-   "Personnel, casualty reporting and replacements."
-  ],
-  [
-   "S-2",
-   "Intelligence section",
-   "The enemy, terrain and weather. Leads IPOE and writes Annex B."
-  ],
-  [
-   "S-3",
-   "Operations section",
-   "Operations, training and plans. Tasks collection and writes Annexes A, C and L."
-  ],
-  [
-   "S-4",
-   "Logistics section",
-   "Supply, maintenance, transportation and contract support. Writes Annexes F, P and W."
-  ],
-  [
-   "S-6",
-   "Signal section",
-   "Communications and networks. Writes Annex H."
-  ],
-  [
-   "S-9",
-   "Civil affairs operations section",
-   "The civil side of the operation. Writes Annex K."
+   "XO",
+   "Executive officer",
+   "Second in command. Runs the staff and its planning timeline."
   ]
  ],
  "packing": [
