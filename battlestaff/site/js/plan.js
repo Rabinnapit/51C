@@ -47,7 +47,7 @@ const canSplit = k => /^[LOX]/.test(k) || (/^W:/.test(k) && M(k) >= 15), PART = 
 export function build(cfg) {
   const { start, created, mins } = cfg, skip = cfg.skip.filter(x => DB.L[x]), keep = cfg.keep.filter(x => DB.L[x] && !skip.includes(x)), deck = Math.round(deckSize(mins) / 3);
   // Done under another plan, including one from earlier today, so this plan leaves it out.
-  const earlier = Object.entries(S.tasks).filter(([id, ts]) => ts > 0 && /#\d+@/.test(id) && !id.endsWith('@' + created)).map(([id]) => id.split('#')[0]), before = new Set(earlier.filter(k => !/^(S:|X$|C$|K$|Q:weak$)/.test(k)));
+  const earlier = Object.entries(S.tasks).filter(([id, ts]) => ts > 0 && /#\d+@/.test(id) && !id.endsWith('@' + created)).map(([id]) => id.split('#')[0]), before = new Set([...earlier.filter(k => !/^(S:|X$|C$|K$|Q:weak$)/.test(k)), ...Object.keys(S.read).filter(l => S.read[l] > 0 && dayStr(new Date(S.read[l])) < created).map(l => 'L:' + l)]);
   const n = Math.max(1, daysBetween(created, start)), days = Array.from({ length: n }, (_, i) => ({ d: addDays(created, i), tasks: [], left: Math.max(0, mins - deck) }));
   const on = days.filter(d => cfg.days.includes(toDate(d.d).getDay())), study = on.length ? on : days; for (const d of days) if (!study.includes(d)) d.off = true;
   const light = study.length >= 8 ? 2 : study.length >= 4 ? 1 : 0, work = study.slice(0, study.length - light); study.slice(study.length - light).forEach(d => { d.light = true; });
@@ -93,9 +93,11 @@ export function build(cfg) {
   const seen = {}, groups = {}; for (const d of study) { d.tasks.sort((a, b) => (a.key === 'K' ? 1 : 0) - (b.key === 'K' ? 1 : 0)); if (mins > deck) d.tasks.splice(d === study[0] && d.tasks.length ? 1 : 0, 0, { key: 'C', m: deck }); }   // on the first day a lesson comes before its cards
   for (const d of study) for (const t of d.tasks) { if (t.part) { (groups[t.part] = groups[t.part] || []).push(t); if (groups[t.part].length > 1) continue; } seen[t.key] = (seen[t.key] || 0) + 1; t.n = seen[t.key]; }
   for (const a of Object.values(groups)) { const tot = a.reduce((s, t) => s + t.m, 0); let run = 0; a.forEach((t, i) => { run += t.m; Object.assign(t, { n: a[0].n, i: i + 1, of: a.length, upto: run / tot, more: i < a.length - 1 }); }); }
-  for (const d of days) { d.tasks = d.tasks.map(t => { const x = describe(t.key), g = `${t.key}#${t.n}`; return { ...x, id: g + (t.more ? '.' + t.i : '') + '@' + created, g, key: t.key, day: d.d, m: t.m, ...(t.of > 1 ? { i: t.i, of: t.of, upto: t.upto, more: t.more, sub: `${x.sub}, part ${t.i} of ${t.of}` } : {}) }; }); d.m = d.tasks.reduce((s, t) => s + t.m, 0); delete d.left; }
+  for (const d of days) { d.tasks = d.tasks.map(t => { const x = describe(t.key), g = `${t.key}#${t.n}`; return { ...x, id: g + (t.more ? `.${t.i}of${t.of}` : '') + '@' + created, g, key: t.key, day: d.d, m: t.m, ...(t.of > 1 ? { i: t.i, of: t.of, upto: t.upto, more: t.more, sub: `${x.sub}, part ${t.i} of ${t.of}` } : {}) }; }); d.m = d.tasks.reduce((s, t) => s + t.m, 0); delete d.left; }
   const weeks = []; days.forEach((d, x) => { const w = Math.floor(x / 7); (weeks[w] = weeks[w] || { i: w, days: [] }).days.push(d); });
   const tasks = days.flatMap(d => d.tasks), has = new Set(tasks.map(t => t.key)), out = ORDER.filter(l => !has.has('L:' + l) && !before.has('L:' + l) && !S.read[l] && !skip.includes(l)).sort((a, b) => rank('L:' + a, []) - rank('L:' + b, []));
+  // A lesson that did not fit still leaves its questions. Say so, or they look like a test on something never taught.
+  for (const t of tasks) if (t.key.startsWith('Q:') && out.includes(t.key.slice(2))) { t.t = DB.L[t.key.slice(2)].short + ': questions only'; t.sub = 'The answers teach the main points'; }
   // The shortest day length that would leave nothing out, found by trying it. 0 when even the longest would not do.
   const fits = out.length && !cfg.trial ? PACE.find(m => m > mins && !build({ ...cfg, mins: m, trial: 1 }).out.length) || 0 : 0;
   return { days, weeks, all: tasks, n, out, skip, keep, prior: earlier.filter(k => k !== 'C').length, pace: Math.round(study.reduce((s, d) => s + d.m, 0) / study.length), study: study.length, every: study.length === days.length, fits };

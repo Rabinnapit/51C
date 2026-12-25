@@ -23,8 +23,8 @@ Progress stays in each reader's browser. Setup can copy it or save it as a file,
 anything on either side, and show the steps to save the site as an app. On iPhone the saved app keeps its own record, so save it
 before studying.
 
-You score your own writing and drawing. The app shows which words of your answer match each scoring line, but it cannot judge an
-answer. The placement check asks two questions per lesson, so a lucky guess can skip a lesson; put it back on the Plan page.
+You score your own writing and drawing. The app shows which words of your answer match each scoring line, and a tick with no
+matching word does not count, but it cannot judge an answer. The placement check asks two questions per lesson, so a lucky guess can skip a lesson; put it back on the Plan page.
 
 Readers can report a wrong answer from any question. Reports arrive as public GitHub issues.
 

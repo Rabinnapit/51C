@@ -47,18 +47,19 @@ export function lineKeys(groups, topic = '') {
   for (const s of all) for (const x of s) n[x] = (n[x] || 0) + 1; return all.map((s, i) => ({ all: s, own: new Set([...own[i]].filter(x => n[x] < 3 && !skip.has(x))) }));
 }
 export function matches(want, text) { const got = new Map(); for (const x of keysIn(text)) if (want.has(stem(x)) && !got.has(stem(x))) got.set(stem(x), x); return [...got.values()]; }
-// What to say under one line. No match at all is a warning. General words alone are only a reminder to look again.
+// What to say under one line. Without any match a tick does not count, so junk cannot score. General words alone are a reminder to look again.
 export function hint(k, text) {
   const own = matches(k.own, text), any = own.length ? own : matches(k.all, text), say = any.slice(0, 7).join(', ');
-  return !any.length ? k.all.size > 2 ? { none: 1, t: 'No key word for this line is in your answer. Read it again before you tick it.' } : { t: '' } : own.length || k.own.size < 3 ? { t: `In your answer: ${say}` } : { t: `Only general words match: ${say}. Check that your answer says this.` };
+  return !any.length ? k.all.size > 2 ? { none: 1, t: 'No key word for this line is in your answer yet. A tick here does not count until one is.' } : { t: '' } : own.length ? { t: `Words that match: ${say}` } : { t: `Only general words match: ${say}. Check that your answer says this.` };
 }
 const ticks = (root, name) => $$(`#${name} input`, root).map(c => c.checked), share = a => a.length ? a.filter(Boolean).length / a.length : 0;
 const missed = (x, lines) => x?.miss?.length ? `<section class="note again"><strong>Last time you missed</strong><ul class="dots-list">${x.miss.map(i => lines[i]).filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>` : '';
-const best = x => x ? `Best score ${pc(x.s)}%, scored by you, ${plural(x.n, 'try', 'tries')}. ${isReady(x) ? 'Ready.' : `Ready means ${pc(READY)}% or more on two tries.`}` : 'Not tried yet.';
-// Saving twice on one visit corrects the score. It does not count as a second try.
+const best = x => x ? `Best score ${pc(x.s)}%, scored by you, ${plural(x.n, 'try', 'tries')}. ${isReady(x) ? 'Ready.' : `Ready means ${pc(READY)}% or more on two tries, each on its own visit.`}` : 'Not tried yet.';
+// Saving twice on one visit corrects the score. A rewritten answer keeps the better score. Neither counts as a second try.
 function keeper(map, id, task) {
-  const was = S[map][id] ? { ...S[map][id] } : null; let first = true;
-  return (s, miss, sec, extra = {}) => { S[map][id] = { ...extra, s: Math.max(was?.s || 0, s), last: s, n: (was?.n || 0) + 1, hi: (was?.hi || 0) + (s >= READY - .001 ? 1 : 0), miss, t: Date.now() }; if (first) { count('w'); spend(sec); finishTask(task); first = false; } save(); };
+  const was = S[map][id] ? { ...S[map][id] } : null; let first = true, top = 0, cur = 0;
+  const put = (s, miss, sec, extra = {}) => { cur = s; const b = Math.max(top, s); S[map][id] = { ...extra, s: Math.max(was?.s || 0, b), last: s, n: (was?.n || 0) + 1, hi: (was?.hi || 0) + (b >= READY - .001 ? 1 : 0), miss, t: Date.now() }; if (first) { count('w'); spend(sec); finishTask(task); first = false; } save(); };
+  put.rewrite = () => { top = Math.max(top, cur); }; return put;
 }
 const savedNote = (s, miss, back) => `<strong>Saved: ${pc(s)}%, scored by you</strong><p>${miss.length ? `The ${plural(miss.length, 'line')} you left open will show at the top next time.` : 'Every line ticked.'} <a href="${back}">Back to the list</a></p>`;
 
@@ -72,7 +73,7 @@ export function writeView(root, id) {
     <p class="lead ask">${esc(w.p)}</p>${missed(past, w.r)}${facts ? `<details class="scn" id="facts" ${w.sc || order ? 'open' : ''}><summary>${order ? 'Facts from the order' : 'Practice scenario'}</summary>${facts}</details>` : ''}${sk ? `<p><a href="#overlay-${sk.id}">Draw it first: ${esc(sk.t)}</a></p>` : ''}
     <div id="terms">${termsBox(about, asked)}</div>
     <div class="wbar">${tm.html}${facts ? `<button class="btn ghost sm" id="see" type="button">${order ? 'Order facts' : 'Scenario'}</button>` : ''}</div>
-    <label for="ans" class="lab">Your answer</label><textarea id="ans" rows="${w.ev === 'sae' ? 14 : 8}" placeholder="Write it as you would hand it in." maxlength="${ROOM[w.ev]}">${esc(draft)}</textarea>
+    <label for="ans" class="lab">Your answer</label><textarea id="ans" rows="${w.ev === 'sae' ? 14 : 8}" placeholder="Write it as you would hand it in." maxlength="${Math.max(ROOM[w.ev], draft.length + 500)}">${esc(draft)}</textarea>
     <div class="row between"><span class="mute small" id="wc"></span><span class="mute small" id="saved" role="status">${draft ? 'Draft restored' : ''}</span></div>${old ? `<p class="mute">This is a fresh try. <button class="link" id="old">Bring back your last answer</button></p>` : ''}
     <div class="row"><button class="btn" id="check">Check my answer</button><button class="btn ghost ai-only" id="ask-ai">Get feedback from Claude</button><button class="btn ghost not-ai" id="cp-ai">Copy for your own AI</button></div>
     <div id="ai-out" aria-live="polite"></div>
@@ -84,17 +85,19 @@ export function writeView(root, id) {
   ta.oninput = () => { size(); if (!wc()) { $('#score', root).hidden = true; } typing(id, ta.value); clearTimeout(h); h = setTimeout(keepDraft, 700); }; ta.onblur = () => { if (!old && (S.dr[id]?.x || '') !== ta.value) keepDraft(); };
   if ($('#old', root)) $('#old', root).onclick = e => { ta.value = S.dr[id].x; e.target.closest('p').remove(); wc(); size(); ta.focus(); };
   if ($('#see', root)) $('#see', root).onclick = () => choose(order ? 'Facts from the order' : 'Practice scenario', facts, [['ok', 'Back to my answer']]);
+  let trusted = new Set(), scored = null;   // lines Claude judged met, and the text the last saved score belongs to
   const want = w.words || w.m.split(/\s+/).length, need = want * (w.words ? .4 : .25), MIN = 10;
   // A very short answer can only save a small score, however many lines are ticked. The button shows what will be saved.
-  const cap = () => { const n = wc(); return n >= need ? 1 : Math.max(.1, Math.round(n / need * 5) / 10); }, thin = () => cap() < 1, worth = () => Math.min(share(ticks(root, 'rub')), cap()), now = () => $('#sc-now', root).textContent = pc(worth()) + '%';
+  const cap = () => { const n = wc(); return n >= need ? 1 : Math.max(.1, Math.round(n / need * 5) / 10); }, thin = () => cap() < 1, counted = () => ticks(root, 'rub').map((x, i) => x && (trusted.has(i) || !$(`#rub-h${i}`, root)?.classList.contains('none'))), worth = () => Math.min(share(counted()), cap()), now = () => $('#sc-now', root).textContent = pc(worth()) + '%';
   const enough = () => { const n = wc(); if (n >= MIN) return true; toast(n ? `You have ${plural(n, 'word')}. Write at least ${MIN} to check it.` : 'Write your answer first.'); ta.focus(); return false; };
   const show = () => { $('#score', root).hidden = false; const e = $('#thin', root); e.hidden = !thin(); e.textContent = `Your answer is ${plural(wc(), 'word')}. A full one runs about ${Math.round(want / 10) * 10}. Score only what is on the page. This short, it is saved as ${pc(cap())}% at most.`; $('#terms', root).innerHTML = termsBox(about + ' ' + w.m); hits(); now(); };
+  // A rewritten answer has not been scored yet, so the old ticks and the old result go.
+  const renew = () => { scored = null; trusted = new Set(); put.rewrite(); $$('#rub input', root).forEach(c => { c.checked = false; }); $('#kept', root).hidden = true; $('#keep', root).textContent = 'Save score'; };
   const keys = lineKeys(w.r.map((r, i) => [r, ...(w.e?.[i] || [])]), w.t);
   const hits = () => (w.e || []).forEach((ev, i) => { const e = $(`#rub-h${i}`, root); if (!e) return; const h = hint(keys[i], ta.value); e.classList.toggle('none', !!h.none); e.textContent = h.t; });
-  $('#check', root).onclick = () => { if (!enough()) return; show(); $('#score', root).scrollIntoView({ behavior: 'smooth' }); $('#sc-h', root).focus({ preventScroll: true }); };
+  $('#check', root).onclick = () => { if (!enough()) return; if (scored !== null && scored !== ta.value) renew(); show(); $('#score', root).scrollIntoView({ behavior: 'smooth' }); $('#sc-h', root).focus({ preventScroll: true }); };
   $('#rub', root).onchange = () => { now(); $('#kept', root).hidden = true; $('#keep', root).textContent = 'Save score'; }; $('#mdl', root).ontoggle = e => $('#rub', root).classList.toggle('with-ev', e.target.open);
-  $('#keep', root).onclick = async () => { const t = ticks(root, 'rub'), miss = t.flatMap((x, i) => x ? [] : [i]), s = worth(), sec = tm.spent(), bare = t.filter((x, i) => x && $(`#rub-h${i}`, root)?.classList.contains('none')).length;
-    if (bare > 1 && bare > t.filter(Boolean).length / 2 && !await ask('Save this score?', `${plural(bare, 'line')} you ticked ${bare === 1 ? 'has' : 'have'} no key word in your answer. A score that is too high hides what you still need to study.`, 'Save it anyway', 'Check again')) return;
+  $('#keep', root).onclick = () => { if (scored !== null && scored !== ta.value) { $('#check', root).click(); return; } hits(); const miss = counted().flatMap((x, i) => x ? [] : [i]), s = worth(), sec = tm.spent(); scored = ta.value;
     // A late draft save must not turn a scored answer back into a draft.
     clearTimeout(h); tm.stop(); S.dr[id] = { x: ta.value, t: Date.now() - 1 }; put(s, miss, sec); run.timers[id] = { acc: 0, on: 0 }; keepRun(); const k = $('#kept', root); k.innerHTML = savedNote(s, miss, '#event-' + w.ev); k.hidden = false; $('#best', root).textContent = best(S.wr[id]); $('#keep', root).textContent = 'Saved'; $('#mdl', root).open = true; };
   $('#cp-ai', root).onclick = async () => {
@@ -106,7 +109,7 @@ export function writeView(root, id) {
     const b = $('#ask-ai', root), out = $('#ai-out', root); if (ctl) { ctl.abort(); return; } if (!enough()) return;
     ctl = new AbortController(); b.textContent = 'Stop'; out.innerHTML = '<p class="mute">Reading your answer. This can take up to a minute.</p>';
     try {
-      const j = await grade(w, DB.drills.scenario, ta.value, ctl.signal), met = w.r.map((_, i) => j?.met?.[i] === true); met.forEach((m, i) => { $(`#rub-${i}`, root).checked = m; }); show();
+      const j = await grade(w, DB.drills.scenario, ta.value, ctl.signal), met = w.r.map((_, i) => j?.met?.[i] === true); if (scored !== null && scored !== ta.value) renew(); met.forEach((m, i) => { $(`#rub-${i}`, root).checked = m; }); trusted = new Set(met.flatMap((m, i) => m ? [i] : [])); show();
       const fix = Array.isArray(j?.fix) ? j.fix.slice(0, 3) : [];
       out.innerHTML = `<div class="fb"><strong>Claude scored this ${met.filter(Boolean).length} of ${met.length}</strong><p>${esc(j?.good)}</p>${fix.length ? `<ul>${fix.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${j?.better ? `<p><b>Stronger version:</b> ${esc(j.better)}</p>` : ''}<p class="mute small">Claude can be wrong. Check doctrine points against the reference. Adjust the ticks below, then save.</p></div>`;
     } catch (e) { hideAI(e); out.innerHTML = e?.code === 'cancelled' ? '' : `<p class="warn">${esc(aiError(e))}</p>`; }

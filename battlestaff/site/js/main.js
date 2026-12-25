@@ -46,6 +46,8 @@ async function start(kept) {
   await loadClass(); if (DB.klass) shell(); hookPlan(); P.restoreRun(); L.restoreLabs();
   if (kept?.run) { Object.assign(P.run, { parked: [] }, kept.run); for (const k in P.run.timers) { const t = P.run.timers[k]; if (t.on && Date.now() - t.on > 36e5) t.on = 0; } }
   if (kept?.lab) { Object.assign(L.bstate, kept.lab.b); Object.assign(L.plan0, kept.lab.p); Object.assign(L.mx, kept.lab.m); }
+  // Tapping the page you are on starts it again, as phone apps do. A finished deck makes room for the list of decks.
+  document.addEventListener('click', e => { const a = e.target.closest('[data-nav]'); if (!a || a.getAttribute('href') !== location.hash) return; e.preventDefault(); if (P.run.cards && !P.run.cards.q.length) P.run.cards = null; route(); });
   addEventListener('hashchange', () => { if ($('#dialog').open) $('#dialog').close(); route(); });
   addEventListener('keydown', e => { if ($('#dialog').open) return; if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !e.target.matches('input,textarea,select')) { e.preventDefault(); M.openSearch(); return; } P.quizKeys(e); P.cardKeys(e); });
   const away = () => { P.pauseQuiz(); V.pauseLesson(false); P.keepRun(); };

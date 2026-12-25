@@ -79,7 +79,20 @@ function listen() {
 }
 export function replaceState(x) { S = sane(x); trimExams(S); S.epoch = Date.now(); S.cfg.t = Date.now(); save(); }
 // Put a backup and this device together: the newest answer to each item wins, and nothing is lost on either side.
-export function combineState(x) { const b = sane(x); b.epoch = S.epoch; S = merge(S, b); save(); }
+export function combineState(x) { const t = textsOf(x), b = sane(x); b.epoch = S.epoch; S = merge(S, b); for (const k in t) S.dr[k] = { x: t[k].x, t: Date.now() }; save(); }
+// Where "the newest wins" would lose writing: the text to keep for each task. An earlier version of the other text is dropped. Two different texts are kept, the newer one first.
+const live = (s, k) => !!s.dr[k]?.x?.trim() && s.dr[k].t > (s.wr[k]?.t || 0);
+const runs = t => { const w = t.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []; return w.length < 5 ? [w.join(' ')] : w.slice(4).map((_, i) => w.slice(i, i + 5).join(' ')); };
+const within = (a, b) => { const B = new Set(runs(b)), A = runs(a); return b.includes(a.trim()) || A.filter(x => B.has(x)).length >= A.length * .8; };
+export function textsOf(x) {
+  const b = sane(x), out = {};
+  for (const k of new Set([...Object.keys(S.dr), ...Object.keys(b.dr)])) {
+    const p = live(S, k), q = live(b, k), m = S.dr[k]?.x || '', n = b.dr[k]?.x || ''; if (!m.trim() || !n.trim() || m.trim() === n.trim()) continue;
+    if (p && q) { const [old, cur] = S.dr[k].t < b.dr[k].t ? [m, n] : [n, m]; out[k] = within(old, cur) ? { x: cur } : within(cur, old) ? { x: old } : { x: `${cur.trim()}\n\n[From the other device]\n${old.trim()}`, two: 1 }; }
+    else if (p || q) { const d = p ? m : n; if (!within(d, p ? n : m)) out[k] = { x: d }; }   // a draft outlives an answer that was scored elsewhere
+  }
+  return out;
+}
 // What a record holds, to compare a backup with this device before one replaces the other.
 export function sumUp(s) {
   const t = k => Object.values(s[k] || {}).map(x => Math.abs(typeof x === 'number' ? x : x?.t || 0)), last = Math.max(0, ...['items', 'cards', 'wr', 'ov', 'read', 'tasks', 'dr', 'exams'].flatMap(t)), n = k => Object.keys(s[k] || {}).length;
@@ -93,7 +106,8 @@ export function count(f, n = 1) { const d = dayStr(); S.log[d] = S.log[d] || {};
 export const spend = sec => { if (sec >= 3) count('m', Math.min(180, sec / 60)); };
 export function note(id, ok) { const x = S.items[id] || { n: 0, c: 0 }; S.items[id] = { n: x.n + 1, c: x.c + (ok ? 1 : 0), l: ok ? 1 : 0, t: Date.now() }; count('q'); }
 // A positive time stamp means done, a negative one means unticked at that time.
-export const isDone = id => S.tasks[id] > 0;
+// Reading a lesson does every part of it, in this plan and the next.
+export const isDone = id => S.tasks[id] > 0 || (!(S.tasks[id] < 0) && /^L:/.test(id) && S.read[id.slice(2).split('#')[0]] > 0);
 export const setTask = (id, on) => { S.tasks[id] = on ? Date.now() : -Date.now(); };
 // A long task can sit on several days in parts. Finishing it ticks every part.
 export function finishTask(key) { const list = DB.planTasks?.() || []; const t = list.find(x => x.key === key && !x.more && !isDone(x.id) && (key !== 'C' || x.day === dayStr())); if (t) for (const x of list) if (x.g === t.g && !isDone(x.id)) setTask(x.id, true); }
@@ -106,6 +120,8 @@ export const drillIds = {
   gfx: () => DB.drills.graphics.map(g => 'g_' + g[0]), unit: () => DB.units.map(u => 'u_' + u.id), eq: () => DB.equip.map(u => 'u_' + u.id), mdmp: () => DB.drills.mdmp.map(m => 'm_' + m[0]), sort: () => DB.drills.sorter.map(s => 'p_' + s[0]), annex: () => DB.drills.annexQuiz.map(a => 'a_' + a),
   risk: () => RISK.sev.flatMap((_, i) => RISK.prob.map((_, j) => `r_${i}${j}`)), seq: l => DB.drills.sequences.filter(s => !l || s[1] === l).map(s => s[0]), build: () => DB.drills.builds.map(b => 'b_' + b[0]),
 };
+// Questions and order drills that were wrong the last time they came up.
+export const missed = () => [...DB.questions.map(q => q.id), ...drillIds.seq()].filter(id => S.items[id] && !S.items[id].l);
 export const drillScore = k => got(drillIds[k]());
 export function mastery(id) {
   const l = DB.L[id], mc = got(l.qs), sq = drillIds.seq(id);

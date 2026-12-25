@@ -3,26 +3,31 @@
 ## Battle Staff Prep: twenty practice students and two instructors (25 December 2026)
 
 Twenty simulated students and two simulated instructors used the app at the same time, each in a separate browser. They then
-came back to check the fixes. They are AI agents, not people. They find confusing screens and broken steps. They cannot show
-whether anyone learns. No instructor, real or simulated, has checked how the corrections below were made or the new practice.
+came back to check the fixes, and five fresh testers checked the rest. They are AI agents, not people. They find confusing
+screens and broken steps. They cannot show whether anyone learns. No instructor, real or simulated, has checked how the
+corrections below were made or the new practice.
 
-- **Nothing lost:** text is saved with every key press. Bringing progress in from another device keeps the drafts, open quizzes
-  and open exams of both, and says what each one holds first.
-- **Plans:** a short plan keeps symbols, tactics, planning, MDMP and orders. A lesson spread over several days shows where each
-  part ends. Adding a lesson names what it pushes out, with Undo. Home says how many lessons will not fit.
-- **Scoring yourself:** one test per line, 270 lines in all. Each line shows which words of your answer match it. A short answer
-  saves a lower score, and a high score with little behind it is questioned before it is saved.
+- **Nothing lost:** text is saved with every key press. Bringing progress in from another device keeps the drafts, open
+  quizzes and open exams of both, and says what each one holds first. Two different texts for one essay are both kept.
+- **Plans:** a short plan keeps symbols, tactics, planning, MDMP and orders. A lesson spread over several days shows where
+  each part ends. Adding a lesson names what it pushes out. That and a new pace can be undone. The plan names what will not
+  fit, graded events included.
+- **Scoring yourself:** lines that joined two tests are split, 270 lines in all. Each one shows which words of your answer
+  match it, and a tick with no matching word does not count. A short answer saves a lower score. A rewritten answer is
+  scored afresh.
 - **Clocks:** a drawing clock stops when the app closes, then offers to count the minutes you were away.
-- **Practice:** missed questions are one tap from Home. Every long lesson has a short version. Task graphics that share a letter
-  are asked side by side. Three questions and two cards on who may commit the government.
-- **New practice:** a brigade defense sketch with its COA statement, and two order-writing tasks: a concept of operations, and
-  paragraphs 4 and 5.
-- **Corrected from the manuals:** date-time groups carry their time zone letter. Phase line names no longer run in alphabetical
-  order. Fire support lines name the headquarters that set them and the time they take effect. Annex A shows command and support
-  relationships in outline form. Follow and assume is no longer treated as a reserve. The duties of a unit in its area follow
-  FM 3-90 (2023).
+- **Practice:** missed questions are one tap from Home. A recall check under 60% stays in the plan until it goes better.
+  Every long lesson has a short version. Task graphics that share a letter are asked side by side. Three questions and two
+  cards on who may commit the government.
+- **New practice:** a brigade defense sketch with its COA statement, and two order-writing tasks: a concept of operations,
+  and paragraphs 4 and 5.
+- **Corrected from the manuals:** date-time groups carry their time zone letter. Phase line names no longer run in
+  alphabetical order. Fire support lines name the headquarters that set them and the time they take effect. Annex A shows
+  command and support relationships in outline form. Follow and assume is no longer treated as a reserve. The duties of a
+  unit in its area follow FM 3-90 (2023).
 - **Glossary:** 177 terms, up from 147, and each task lists the short forms it uses.
-- **Starting up:** a file that fails to load is asked for again, and a start that still fails offers a button to try once more.
+- **Starting up:** a file that fails to load is asked for again, and a start that still fails offers a button to try once
+  more.
 
 ## Battle Staff Prep: practice users (24 December 2026)
 

@@ -210,7 +210,7 @@
   "l": "mcc",
   "t": "Commander's intent",
   "mins": 8,
-  "p": "Describe the three parts of the commander's intent. Say how its purpose differs from the \"why\" in the mission statement, what the end state covers, and who must understand it. Then show with an example how a company commander uses it when the order no longer fits.",
+  "p": "Describe the three parts of the commander's intent. Say how its purpose differs from the \"why\" in the mission statement, what the end state covers, who must understand it and whose intent it supports. Then show with an example how a company commander uses it when the order no longer fits, and name what that is called.",
   "r": [
    "Names the three parts: purpose, key tasks, end state",
    "Purpose is broader than the \"why\" in the mission statement",

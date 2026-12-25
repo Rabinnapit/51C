@@ -1,6 +1,6 @@
 // Quiz and flashcard sessions.
 import { DB, RISK, termsIn } from './data.js';
-import { S, save, note, count, spend, finishTask, rate, GAP, status, trimExams, deck, deckSize } from './state.js';
+import { S, save, note, count, spend, finishTask, rate, GAP, status, trimExams, deck, deckSize, missed } from './state.js';
 import { $, $$, esc, icon, pc, clock, rng, shuffle, drawing, bar, issue, toast, ask, choose, plural, dayStr } from './ui.js';
 
 export const run = { quiz: null, parked: [], cards: null, timers: {} };   // plain data, so an app update can restore it
@@ -30,7 +30,8 @@ export const openRun = () => { try { return JSON.parse(localStorage.getItem(KEEP
 export function adoptRun(x) {
   if (!x || typeof x !== 'object') return; const mine = { quiz: run.quiz, parked: run.parked, cards: run.cards, timers: { ...run.timers } }; run.quiz = null; run.parked = []; run.cards = null;
   try { localStorage.setItem(KEEP, JSON.stringify(x)); } catch { /* storage is blocked */ } restoreRun(); const theirs = [run.quiz, ...run.parked].filter(z => z && begun(z)), here = [mine.quiz, ...mine.parked].filter(z => z && begun(z)), cards = mine.cards?.q.length ? mine.cards : run.cards;
-  const all = [...here, ...theirs.filter(z => !here.some(h => h.key === z.key))]; run.quiz = all[0] || null; run.parked = all.slice(1, 5); run.cards = cards || null;
+  // The same session on both sides: the one that got further. Two different ones: both.
+  const same = (h, z) => h.key === z.key && h.seed === z.seed, n = z => Object.keys(z.ans).length, all = [...here.map(h => theirs.find(z => same(h, z) && n(z) > n(h)) || h), ...theirs.filter(z => !here.some(h => same(h, z)))]; run.quiz = all[0] || null; run.parked = all.slice(1, 7); run.cards = cards || null;
   for (const [k, t] of Object.entries(mine.timers)) if (t.on || t.acc >= (run.timers[k]?.acc || 0)) run.timers[k] = t; keepRun();
 }
 export function dropRun() { run.quiz = null; run.parked = []; run.cards = null; run.timers = {}; keepRun(); }
@@ -69,6 +70,7 @@ export function resolve(it, seed) {
 const gq = (id, i) => ({ t: tells(id) ? ['gfm', 'gfp'][i % 2] : ['gfx', 'gfr', 'gfm', 'gfp'][i % 4], id });
 // The exam takes questions you have not tried before it repeats any.
 const freshFirst = (list, n) => { const a = shuffle(list); return [...a.filter(q => !S.items[q.id]), ...a.filter(q => S.items[q.id])].slice(0, n); };
+const asItem = id => ({ t: DB.Q[id] ? 'q' : 'seq', id });
 export const pick = {
   lesson: id => [...shuffle(DB.L[id].qs.map(q => ({ t: 'q', id: q }))), ...DB.drills.sequences.filter(s => s[1] === id).map(s => ({ t: 'seq', id: s[0] }))],
   gfx: (n = 12) => weighted(DB.drills.graphics.map(g => g[0]), 'g_', n).map(gq),
@@ -82,8 +84,8 @@ export const pick = {
   quick: (n = 10) => weighted(DB.questions.map(q => q.id), '', n).map(id => ({ t: 'q', id })),
   // Two from every lesson. Getting both right by guessing is about a 1 in 16 chance.
   place: () => DB.lessons.flatMap(l => shuffle(l.qs).slice(0, 2)).map(id => ({ t: 'q', id })),
-  missed: (n = 15) => shuffle(DB.questions.filter(q => S.items[q.id] && !S.items[q.id].l)).slice(0, n).map(q => ({ t: 'q', id: q.id })),
-  weak: (n = 15) => { const bad = DB.lessons.filter(l => status(l.id) === 'hostile').map(l => l.id), pool = DB.questions.filter(q => (S.items[q.id] && !S.items[q.id].l) || bad.includes(q.l)); const a = shuffle(pool).slice(0, n); if (a.length < n) for (const x of weighted(DB.questions.map(q => q.id), '', n * 2)) { if (a.length >= n) break; if (!a.some(q => q.id === x)) a.push(DB.Q[x]); } return a.map(q => ({ t: 'q', id: q.id })); },
+  missed: (n = 15) => shuffle(missed()).slice(0, n).map(asItem),
+  weak: (n = 15) => { const bad = DB.lessons.filter(l => status(l.id) === 'hostile').map(l => l.id), pool = [...new Set([...missed(), ...DB.questions.filter(q => bad.includes(q.l)).map(q => q.id)])], a = shuffle(pool).slice(0, n); for (const x of weighted(DB.questions.map(q => q.id), '', n * 2)) { if (a.length >= n) break; if (!a.includes(x)) a.push(x); } return a.map(asItem); },
   exam: (n = 50) => { const mdmp = DB.questions.filter(q => ['pln', 'ipe', 'man', 'coa', 'wgm', 'ord'].includes(q.l)), rest = DB.questions.filter(q => !mdmp.includes(q)), k = Math.round(n * .6); return shuffle([...freshFirst(mdmp, k), ...freshFirst(rest, n - k)]).map(q => ({ t: 'q', id: q.id })); },
 };
 // Every question and order drill that belongs to one lesson. The same number shows wherever the lesson quiz can start.
@@ -107,7 +109,7 @@ export async function startTask(id, back) {
 const find = key => [run.quiz, ...run.parked].find(z => begun(z) && z.key === key);
 const go = () => { if (location.hash === '#session') dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = '#session'; };
 // Starting something else sets open work aside. It waits on Home with its clock stopped.
-function park() { const z = run.quiz; pauseQuiz(); if (begun(z)) run.parked = [z, ...run.parked].slice(0, 4); run.quiz = null; }
+function park() { const z = run.quiz; pauseQuiz(); if (begun(z)) run.parked = [z, ...run.parked].slice(0, 6); run.quiz = null; }
 export function resumeQuiz(z) { if (z !== run.quiz) { run.parked = run.parked.filter(x => x !== z); park(); run.quiz = z; } keepRun(); go(); }
 // o.fresh starts again even if the same set is open.
 export function startQuiz(title, items, o = {}) {
@@ -115,7 +117,7 @@ export function startQuiz(title, items, o = {}) {
   if (!items.length) { toast('Nothing to review there yet.'); return; }
   run.parked = run.parked.filter(z => z.key !== key); if (run.quiz?.key === key) run.quiz = null; park();
   const isNew = items.filter(it => /^(gf|unit)/.test(it.t) && !S.items[(it.t === 'unit' ? 'u_' : 'g_') + it.id]);
-  run.quiz = { key, title, items, i: 0, ans: {}, part: null, seed: Math.floor(Math.random() * 1e9), mode: o.mode || 'learn', limit: o.limit || 0, acc: 0, on: 0, task: o.task || '', place: o.place ? 1 : 0, back: o.back || location.hash || '#practice', done: false, sheet: isNew.length > 3 && !o.fresh ? 1 : 0 };
+  run.quiz = { key, title, items, i: 0, ans: {}, part: null, seed: Math.floor(Math.random() * 1e9), mode: o.mode || 'learn', limit: o.limit || 0, acc: 0, on: 0, task: o.task || '', after: o.after || '', place: o.place ? 1 : 0, back: o.back || location.hash || '#practice', done: false, sheet: isNew.length > 3 && !o.fresh ? 1 : 0 };
   go();
 }
 let tick = 0;
@@ -178,9 +180,11 @@ function finish(root, z) {
   z.total = exam ? z.items.length : answered; z.right = Object.values(z.ans).filter(a => a.ok).length; z.early = !exam && !whole ? z.items.length - answered : 0;
   if (answered >= 5) { const t = Date.now(); S.exams[t] = { k: z.title, s: z.right / z.total, n: z.total, m: z.secs, x: exam ? 1 : 0, t }; trimExams(S); }
   spend(z.secs); const l = /^Q:/.test(z.task) && !/^Q:(weak|missed)$/.test(z.task) && z.task.slice(2);
-  if (z.task && (exam ? answered >= z.items.length * .8 : whole)) finishTask(z.task);
+  // A recall check under 60% is not done. It stays in the plan until a second look, or a retry of the misses, goes better.
+  const good = z.total && z.right / z.total >= .6; z.low = l && whole && !good ? 1 : 0;
+  if (z.task && (exam ? answered >= z.items.length * .8 : whole && (!l || good))) finishTask(z.task); if (z.after && whole && good) finishTask(z.after);
   if (l && whole) {
-    if (z.back === '#learn-' + l && !S.read[l]) { S.read[l] = Date.now(); finishTask('L:' + l); }
+    if (z.back === '#learn-' + l && !S.read[l]) { finishTask('L:' + l); S.read[l] = Date.now(); }
     // A lesson skipped as known comes back when its recall check says otherwise.
     if (S.cfg.skip.includes(l) && !S.read[l] && z.right / z.total < .7) { S.cfg.skip = S.cfg.skip.filter(x => x !== l); S.cfg.t = Date.now(); z.again = DB.L[l].title; }
   }
@@ -188,12 +192,12 @@ function finish(root, z) {
 }
 function results(root, z) {
   const miss = z.items.map((it, i) => ({ it, i, a: z.ans[i], v: resolve(it, z.seed + i * 7919) })).filter(x => (z.mode === 'exam' || x.a) && !x.a?.ok), p = z.total ? z.right / z.total : 0;
-  const say = z.early ? `${plural(z.early, 'question')} not answered, so the plan does not count this one as done.` : z.place ? p < .5 ? 'A low score is normal before you study.' : '' : p >= .9 && z.total >= 8 ? 'Strong recall. Now show it in writing.' : !miss.length ? 'All correct.' : p >= .7 ? 'Good base. Go over the misses below.' : 'Read the lesson again, then retry the ones you missed.';
+  const say = z.early ? `${plural(z.early, 'question')} not answered, so the plan does not count this one as done.` : z.place ? p < .5 ? 'A low score is normal before you study.' : '' : p >= .9 && z.total >= 8 ? 'Strong recall. Now show it in writing.' : !miss.length ? 'All correct.' : p >= .7 ? 'Good base. Go over the misses below.' : `Read the lesson again, then retry the ones you missed.${z.low ? ' This check stays in your plan until you reach 60%.' : ''}`;
   root.innerHTML = `<div class="sess"><h1 tabindex="-1">${z.early ? `Stopped after ${z.total} of ${z.items.length}` : `${pc(p)}% correct`}</h1>${z.place ? placeHtml(z) : ''}<p>${z.right} of ${z.total} right in ${clock(z.secs)}. ${say}</p>${z.again ? `<p class="note"><strong>Back in your plan</strong>You skipped "${esc(z.again)}", but this score says it needs a look.</p>` : ''}
     <div class="row">${miss.length ? `<button class="btn" id="redo">Retry the ${plural(miss.length, 'miss', 'misses')}</button>` : ''}<a class="btn ${miss.length ? 'ghost' : ''}" href="${esc(z.back)}" id="res-done">Done</a>${z.back === '#home' ? '' : '<a class="btn ghost" href="#home">Home</a>'}</div>
     ${miss.length ? `<h2>Review</h2><ul class="review">${miss.map(x => `<li><p><strong>${esc(x.v.stem)}</strong>${x.v.quote ? ' ' + esc(x.v.quote) : ''}</p>${x.v.art ? `<div class="art sm">${x.v.art}</div>` : ''}${x.v.seq ? `<p class="mute small">The right order</p><ol class="nums">${x.v.seq.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `${x.a ? `<p class="mute">You chose: ${esc(x.v.say[x.a.p])}</p>` : '<p class="mute">Left blank</p>'}<p class="right">${icon('check')}<span><b>Answer:</b> ${esc(x.v.say[x.v.a])}</span></p>${x.v.pics ? `<div class="art sm">${x.v.opts[x.v.a]}</div>` : ''}<p class="mute">${esc(x.v.why)}</p>`}<p class="small"><a href="#learn-${x.v.l}">${esc(DB.L[x.v.l].title)}</a></p></li>`).join('')}</ul>` : z.total ? '<p>No misses.</p>' : ''}</div>`;
   if ($('#skip', root)) $('#skip', root).onclick = () => { const on = $$('[data-skip]', root).filter(c => c.checked).map(c => c.dataset.skip); if (!on.length) { toast('Tick at least one lesson first.'); return; } S.cfg.skip = [...new Set([...S.cfg.skip, ...on])]; S.cfg.t = Date.now(); save(); toast('Plan updated'); location.hash = '#plan'; };
-  if ($('#redo', root)) $('#redo', root).onclick = () => startQuiz('Retry: ' + z.title.replace(/^Retry: /, ''), miss.map(x => x.it), { back: z.back, fresh: 1 });
+  if ($('#redo', root)) $('#redo', root).onclick = () => startQuiz('Retry: ' + z.title.replace(/^Retry: /, ''), miss.map(x => x.it), { back: z.back, fresh: 1, after: z.low ? z.task : z.after });
 }
 const proved = z => DB.lessons.map(l => l.id).filter(id => { const a = z.items.map((it, i) => [it, z.ans[i]]).filter(([it]) => DB.Q[it.id].l === id); return a.length === 2 && a.every(([, x]) => x?.ok); });
 function placeHtml(z) {
@@ -203,6 +207,7 @@ function placeHtml(z) {
 export function quizKeys(e) {
   if (location.hash !== '#session' || !run.quiz || run.quiz.done || e.target.matches('input,textarea,select') || e.ctrlKey || e.metaKey || e.altKey) return;
   const n = '1234567'.indexOf(e.key), l = 'abcdefg'.indexOf(e.key.toLowerCase()), k = n >= 0 ? n : l; if (k >= 0) { const b = $(`.opt[data-i="${k}"]:not([disabled])`); if (b) { b.click(); e.preventDefault(); } }
+  if (e.key === 'Enter' && run.quiz.ans[run.quiz.i] && !e.target.closest('button,a,summary')) { const b = $('#next'); if (b && !b.hidden) { b.click(); e.preventDefault(); } }
 }
 
 // ---- flashcards
